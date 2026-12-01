@@ -41,8 +41,54 @@ public sealed class Manager : BindableBase, INotifyPropertyChanged, IDisposable
             return lastAnimationsEnabledValue.Value;
         }
     }
+    // Windows 11 look (round slider thumbs, device cards). XAML switches templates with DataTriggers on this.
+    private bool _isModernStyle;
+    public bool IsModernStyle
+    {
+        get => _isModernStyle;
+        set
+        {
+            if (_isModernStyle != value)
+            {
+                _isModernStyle = value;
+                RaisePropertyChanged(nameof(IsModernStyle));
+            }
+        }
+    }
+
+    // Windows 11 style only: whether the round slider thumb has its ring or is just the accent dot.
+    private bool _showSliderThumbRing; // set from Settings at startup (off by default)
+    public bool ShowSliderThumbRing
+    {
+        get => _showSliderThumbRing;
+        set
+        {
+            if (_showSliderThumbRing != value)
+            {
+                _showSliderThumbRing = value;
+                RaisePropertyChanged(nameof(ShowSliderThumbRing));
+            }
+        }
+    }
+
+    // Windows 11 style only: how the slider under the cursor is highlighted (Settings > Appearance).
+    private SliderHoverStyle _sliderHoverStyle = SliderHoverStyle.ThickRail;
+    public SliderHoverStyle SliderHoverStyle
+    {
+        get => _sliderHoverStyle;
+        set
+        {
+            if (_sliderHoverStyle != value)
+            {
+                _sliderHoverStyle = value;
+                RaisePropertyChanged(nameof(SliderHoverStyle));
+            }
+        }
+    }
+
     public static bool IsLightTheme => SystemSettings.IsLightTheme;
-    public static bool IsSystemLightTheme => SystemSettings.IsSystemLightTheme;
+    // Picks the window icon variant, which shows on the taskbar: follow the real taskbar, not the app theme.
+    public static bool IsSystemLightTheme => SystemSettings.IsTaskbarLightTheme;
     public static bool IsHighContrast => SystemParameters.HighContrast;
     public static bool UseAccentColorOnWindowBorders => SystemSettings.UseAccentColorOnWindowBorders;
     public static bool UseDynamicScrollbars => SystemSettings.UseDynamicScrollbars;
@@ -105,6 +151,9 @@ public sealed class Manager : BindableBase, INotifyPropertyChanged, IDisposable
                 break;
         }
     }
+
+    // Re-applies every theme brush, backdrop and icon, e.g. after Settings > Appearance > Theme changes.
+    public void NotifyThemeChanged() => OnThemeColorsChanged();
 
     private void OnThemeColorsChanged()
     {

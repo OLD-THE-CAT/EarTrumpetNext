@@ -5,6 +5,9 @@ using EarTrumpet.UI.Helpers;
 using EarTrumpet.UI.ViewModels;
 using System;
 using System.Windows;
+using System.Windows.Documents;
+using System.Windows.Input;
+using System.Windows.Threading;
 using Windows.Win32.UI.WindowsAndMessaging;
 
 namespace EarTrumpet.UI.Views;
@@ -13,12 +16,34 @@ public partial class FlyoutWindow
 {
     private readonly IFlyoutViewModel _viewModel;
 
+    // When the flyout is opened with the mouse we don't want the black keyboard focus rectangle on the first device.
+    // WPF treats window activation as keyboard input, so it can draw that rectangle *after* we focus the device
+    // (Activate/SetForegroundWindow at the end of the entrance animation). We therefore strip it on every focus
+    // change until the user actually navigates with the keyboard.
+    private bool _showKeyboardFocusVisuals;
+
+    // Windows 11 22H2 and later: a normal (not layered) window, so Windows draws the chosen window background (Settings >
+    // Appearance: Mica, Mica Alt, Acrylic or solid) behind the flyout, the same as behind the mixer and the settings.
+    // Windows only draws these behind windows that aren't layered; a layered flyout gets the older acrylic blur instead.
+    private readonly bool _usesSystemBackdrop = WindowBackdropHelper.IsSupported;
+
     public FlyoutWindow(IFlyoutViewModel viewModel)
     {
         _viewModel = viewModel;
         DataContext = _viewModel;
 
         InitializeComponent();
+
+        if (_usesSystemBackdrop)
+        {
+            // Before the window handle exists (Initialize): it can't change afterwards.
+            AllowsTransparency = false;
+            App.Settings.WindowBackdropChanged += (_, __) => EnableAcrylicIfApplicable(WindowsTaskbar.Current);
+        }
+
+        AddHandler(Keyboard.GotKeyboardFocusEvent, new KeyboardFocusChangedEventHandler((_, __) => SuppressFocusVisualIfMouseOpened()), true);
+        AddHandler(Keyboard.PreviewKeyDownEvent, new KeyEventHandler(OnPreviewKeyDownForFocusVisuals), true);
+        Activated += (_, __) => SuppressFocusVisualIfMouseOpened();
 
         _viewModel.StateChanged += OnStateChanged;
         _viewModel.WindowSizeInvalidated += OnWindowsSizeInvalidated;
@@ -28,6 +53,19 @@ public partial class FlyoutWindow
             this.EnableRoundedCornersIfApplicable();
         };
         Themes.Manager.Current.ThemeChanged += () => EnableAcrylicIfApplicable(WindowsTaskbar.Current);
+
+        // The layer behind the app/device popup shows the flyout blurred: blur a picture of it once per popup.
+        LightDismissBorder.IsVisibleChanged += (_, e) =>
+        {
+            if ((bool)e.NewValue)
+            {
+                BlurredSnapshot.Apply(BaseVisual, LightDismissSnapshot, (double)FindResource("WindowBlurRadius"));
+            }
+            else
+            {
+                LightDismissSnapshot.Background = null;
+            }
+        };
     }
 
     public void Initialize()
@@ -46,6 +84,8 @@ public partial class FlyoutWindow
         {
             case FlyoutViewState.Opening:
                 var taskbar = WindowsTaskbar.Current;
+                // Demo screenshots open the flyout with a hotkey; they shouldn't show the keyboard focus.
+                _showKeyboardFocusVisuals = _viewModel.LastInput == InputType.Keyboard && !DataModel.Audio.Demo.DemoAudio.IsEnabled;
 
                 Show();
                 EnableAcrylicIfApplicable(taskbar);
@@ -97,6 +137,60 @@ public partial class FlyoutWindow
                     });
                 }
                 break;
+        }
+    }
+
+    private void OnPreviewKeyDownForFocusVisuals(object sender, KeyEventArgs e)
+    {
+        switch (e.Key)
+        {
+            case Key.Tab:
+            case Key.Up:
+            case Key.Down:
+            case Key.Left:
+            case Key.Right:
+            case Key.Home:
+            case Key.End:
+            case Key.PageUp:
+            case Key.PageDown:
+            case Key.Space:
+            case Key.Enter:
+                // The user is driving the flyout from the keyboard: let WPF show focus as usual from now on.
+                _showKeyboardFocusVisuals = true;
+                break;
+        }
+    }
+
+    private void SuppressFocusVisualIfMouseOpened()
+    {
+        if (_showKeyboardFocusVisuals)
+        {
+            return;
+        }
+
+        RemoveFocusVisualFromFocusedElement();
+        // WPF may (re)create the rectangle later in the same focus/activation cycle; sweep again once it settles.
+        Dispatcher.BeginInvoke(DispatcherPriority.Input, new Action(RemoveFocusVisualFromFocusedElement));
+        Dispatcher.BeginInvoke(DispatcherPriority.ApplicationIdle, new Action(RemoveFocusVisualFromFocusedElement));
+    }
+
+    private void RemoveFocusVisualFromFocusedElement()
+    {
+        if (_showKeyboardFocusVisuals || Keyboard.FocusedElement is not UIElement focused)
+        {
+            return;
+        }
+
+        var adornerLayer = AdornerLayer.GetAdornerLayer(focused);
+        var adorners = adornerLayer?.GetAdorners(focused);
+        if (adorners == null)
+        {
+            return;
+        }
+
+        foreach (var adorner in adorners)
+        {
+            adornerLayer.Remove(adorner);
         }
     }
 
@@ -166,7 +260,11 @@ public partial class FlyoutWindow
             }
         }
 
-        var flyoutWidth = Width * this.DpiX();
+        // Read the width from the layout density resource rather than Width: resizing the HWND below can leave a stale
+        // local Width behind, and the density (and therefore the width) can change while the flyout is hidden.
+        // With the microphones in a column of their own the window is two columns wide.
+        var columnWidth = TryFindResource("Mutable_FlyoutWidth") is double densityWidth ? densityWidth : Width;
+        var flyoutWidth = columnWidth * (_viewModel.IsSplitLayout ? 2 : 1) * this.DpiX();
         var flyoutHeight = (LayoutRoot.DesiredSize.Height) * this.DpiY();
 
         double yOffset = 0;
@@ -210,6 +308,13 @@ public partial class FlyoutWindow
 
     private void EnableAcrylicIfApplicable(WindowsTaskbar.State taskbar)
     {
+        if (_usesSystemBackdrop)
+        {
+            // Hidden, the window is cloaked, so the material can stay on.
+            WindowBackdropHelper.Apply(this, App.Settings.WindowBackdrop);
+            return;
+        }
+
         // Note: Enable when in Opening as well as Open in case we get a theme change during a show cycle.
         if (_viewModel.State == FlyoutViewState.Opening || _viewModel.State == FlyoutViewState.Open)
         {

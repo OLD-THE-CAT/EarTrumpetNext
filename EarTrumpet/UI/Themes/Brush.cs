@@ -1,32 +1,63 @@
 ﻿using System.Collections.Generic;
+using System.Linq;
+using System.Runtime.CompilerServices;
 using System.Windows;
 
 namespace EarTrumpet.UI.Themes;
 
 public static class Brush
 {
-    private static readonly Dictionary<string, Dictionary<DependencyObject, ThemeBindingInfo<System.Windows.Media.Brush>>> _bindingInfo = 
+    // Keyed weakly: a themed element that is gone (a closed window, an app row that went away) must be
+    // collectable. A plain Dictionary kept every element that ever had a theme brush, and its whole window, alive.
+    private static readonly Dictionary<string, ConditionalWeakTable<DependencyObject, ThemeBindingInfo<System.Windows.Media.Brush>>> _bindingInfo =
         [];
+
+    private static bool _isThemeChangedHooked;
 
     private static void ImplementPropertyChanged(string propertyName, DependencyObject dependencyObject, object newValue)
     {
         var value = (string)newValue;
 
-        if (!_bindingInfo.ContainsKey(propertyName))
+        HookThemeChanged();
+
+        if (!_bindingInfo.TryGetValue(propertyName, out var table))
         {
-            _bindingInfo[propertyName] = [];
+            table = new();
+            _bindingInfo[propertyName] = table;
         }
 
-        var outgoing = _bindingInfo[propertyName].ContainsKey(dependencyObject) ? _bindingInfo[propertyName][dependencyObject] : null;
-        if (outgoing != null)
+        if (table.TryGetValue(dependencyObject, out var outgoing))
         {
-            _bindingInfo[propertyName][dependencyObject] = null;
+            table.Remove(dependencyObject);
             outgoing.Leaving();
         }
 
         if (!string.IsNullOrWhiteSpace(value))
         {
-            _bindingInfo[propertyName][dependencyObject] = new ThemeBindingInfo<System.Windows.Media.Brush>(dependencyObject, value, propertyName, BrushValueParser.Parse);
+            table.AddOrUpdate(dependencyObject, new ThemeBindingInfo<System.Windows.Media.Brush>(dependencyObject, value, propertyName, BrushValueParser.Parse));
+        }
+    }
+
+    // One subscription for all brushes. Subscribing every binding to the static ThemeChanged event
+    // would keep each of them alive for the rest of the session.
+    private static void HookThemeChanged()
+    {
+        if (!_isThemeChangedHooked && Manager.Current != null)
+        {
+            _isThemeChangedHooked = true;
+            Manager.Current.ThemeChanged += OnThemeChanged;
+        }
+    }
+
+    private static void OnThemeChanged()
+    {
+        foreach (var table in _bindingInfo.Values.ToList())
+        {
+            // Snapshot first: re-applying a brush can run triggers that change other theme brushes.
+            foreach (var info in table.Select(entry => entry.Value).ToList())
+            {
+                info.OnThemeChanged();
+            }
         }
     }
 

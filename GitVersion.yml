@@ -1,4 +1,7 @@
 assembly-versioning-scheme: MajorMinorPatchTag
+# EarTrumpet Next, modified build by OLD_THE_CAT: Windows 11 style settings, menus and popups, Mica, microphones,
+# hidden devices and apps, and more.
+next-version: 3.0.0
 branches:
   feature:
     mode: ContinuousDeployment
@@ -30,7 +33,7 @@ branches:
     increment: none
     prevent-increment-of-merged-branch-version: true
     track-merge-target: false
-    regex: master$
+    regex: ^(master|main)$
     source-branches:
     - dev
     - release

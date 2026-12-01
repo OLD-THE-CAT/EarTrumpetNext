@@ -34,10 +34,27 @@ public class FrameworkElementEx
 
     private static void OnDisplaySettingsChangedChanged(DependencyObject dependencyObject, DependencyPropertyChangedEventArgs e)
     {
-        Microsoft.Win32.SystemEvents.DisplaySettingsChanged += (_, __) =>
+        if (e.OldValue != null)
         {
+            // Already listening for this element; the handler reads the current command when it fires.
+            return;
+        }
+
+        // SystemEvents is static: holding the element (a window) or its command strongly here kept every mixer
+        // window that was ever opened alive, still reacting to audio changes. Hold it weakly and stop listening once it is gone.
+        var weakElement = new WeakReference<DependencyObject>(dependencyObject);
+        EventHandler handler = null;
+        handler = (_, __) =>
+        {
+            if (!weakElement.TryGetTarget(out var element))
+            {
+                Microsoft.Win32.SystemEvents.DisplaySettingsChanged -= handler;
+                return;
+            }
+
             // DisplaySettingsChanged has been observed to call back on a worker thread.
-            dependencyObject.Dispatcher.BeginInvoke((Action)(() => ((ICommand)e.NewValue)?.Execute(null)));
+            element.Dispatcher.BeginInvoke((Action)(() => GetDisplaySettingsChanged(element)?.Execute(null)));
         };
+        Microsoft.Win32.SystemEvents.DisplaySettingsChanged += handler;
     }
 }

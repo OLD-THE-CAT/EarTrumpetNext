@@ -11,7 +11,6 @@
         Name="WindowRoot"
         Title="{x:Static resx:Resources.FullWindowTitleText}"
         MinWidth="{StaticResource WindowAndItemSize}"
-        Theme:AcrylicBrush.Background="AcrylicColor_Settings"
         Theme:Options.Source="App"
         b:FrameworkElementEx.DisplaySettingsChanged="{Binding DisplaySettingsChanged}"
         b:FrameworkElementEx.FlowDirection="Auto"
@@ -139,13 +138,14 @@
         </Border>
         <DockPanel x:Name="ContentRoot">
             <DockPanel DockPanel.Dock="Top">
-                <Grid>
+                <Grid x:Name="TitleBar">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="*" />
                         <ColumnDefinition Width="Auto" />
                         <ColumnDefinition Width="Auto" />
                     </Grid.ColumnDefinitions>
-                    <TextBlock Padding="12,8,12,8"
+                    <TextBlock x:Name="TitleText"
+                               Padding="12,8,12,8"
                                Text="{Binding ElementName=WindowRoot, Path=Title}"
                                TextAlignment="Left" />
                     <Button x:Name="MinimizeButton"
@@ -205,7 +205,9 @@
                                     </ItemsPanelTemplate>
                                 </ItemsControl.ItemsPanel>
                             </ItemsControl>
-                            <Border Grid.Row="1" Theme:Brush.Background="Background">
+                            <Border x:Name="ManyDevicesSpacer"
+                                    Grid.Row="1"
+                                    Theme:Brush.Background="Background">
                                 <Border.Style>
                                     <Style TargetType="{x:Type Border}">
                                         <Style.Triggers>
@@ -301,19 +303,10 @@
                     </Style.Triggers>
                 </Style>
             </Border.Style>
-            <Border Margin="0,0,0,14" Opacity="0.8">
-                <Border.Effect>
-                    <BlurEffect KernelType="Gaussian"
-                                Radius="{StaticResource WindowBlurRadius}"
-                                RenderingBias="Performance" />
-                </Border.Effect>
-                <Border.Background>
-                    <VisualBrush AlignmentX="Left"
-                                 AlignmentY="Top"
-                                 Stretch="UniformToFill"
-                                 Visual="{Binding ElementName=ContentRoot}" />
-                </Border.Background>
-            </Border>
+            <!--  The blurred content behind the popup: a picture blurred once when it opens (see BlurredSnapshot)  -->
+            <Border x:Name="LightDismissSnapshot"
+                    Margin="0,0,0,14"
+                    Opacity="0.8" />
         </Border>
     </Grid>
 </Window>

@@ -60,12 +60,28 @@ internal class AudioDeviceSession : BindableBase, IAudioSessionEvents, IAudioDev
         }
     }
 
+    // Read from the system each time rather than only from the last notification: other programs can change the mute
+    // too (some apps keep a microphone's app mute and device mute in sync), and a value that is out of date would make
+    // the next click on the icon set what is already set, so the click did nothing.
     public bool IsMuted
     {
-        get => _isMuted;
+        get
+        {
+            try
+            {
+                _simpleVolume.GetMute(out var isMuted);
+                _isMuted = isMuted;
+            }
+            catch (Exception ex)
+            {
+                // The session can be gone already (e.g. AUDCLNT_E_DEVICE_INVALIDATED): keep the last known value.
+                Trace.WriteLine($"AudioDeviceSession IsMuted get failed {ex.Message}");
+            }
+            return _isMuted;
+        }
         set
         {
-            if (value != _isMuted)
+            if (value != IsMuted)
             {
                 try
                 {
@@ -216,6 +232,25 @@ internal class AudioDeviceSession : BindableBase, IAudioSessionEvents, IAudioDev
         }
     }
 
+    /// <summary>
+    ///     Stop receiving events for this session. Called when the owning device is dropped.
+    /// </summary>
+    internal void Release()
+    {
+        try
+        {
+            if (_isRegistered)
+            {
+                _isRegistered = false;
+                _session.UnregisterAudioSessionNotification(this);
+            }
+        }
+        catch (Exception ex)
+        {
+            Trace.WriteLine($"AudioDeviceSession Release failed {ExeName} {_id}: {ex}");
+        }
+    }
+
     public float GetVolumeScalar() => _volume;
     public float GetVolumeLogarithmic() => _volume.LinearToLog();
 
@@ -281,8 +316,7 @@ internal class AudioDeviceSession : BindableBase, IAudioSessionEvents, IAudioDev
         {
             PeakValue1 = newValues[0];
             PeakValue2 = newValues[1];
-        }
-    }
+        }    }
 
     private void ChooseDisplayName(string displayNameFromSession)
     {
@@ -484,7 +518,20 @@ internal class AudioDeviceSession : BindableBase, IAudioSessionEvents, IAudioDev
         }));
     }
 
-    void IAudioSessionEvents.OnSessionDisconnected(AudioSessionDisconnectReason DisconnectReason) => DisconnectSession();
+    void IAudioSessionEvents.OnSessionDisconnected(AudioSessionDisconnectReason DisconnectReason)
+    {
+        Trace.WriteLine($"AudioDeviceSession OnSessionDisconnected {DisconnectReason} {ExeName} {Id}");
+        DisconnectSession();
+
+        // The system tore the session down (device removed, shared-mode format changed, audio engine reset by a
+        // virtual device driver such as an equalizer, ...). The application usually reconnects right away, but our
+        // session manager for this device may have been invalidated too, in which case we would never hear about
+        // the new session. Ask the device manager to resync once things settle.
+        if (_isRegistered && Parent?.Parent is AudioDeviceManager manager)
+        {
+            manager.RequestRefresh($"session disconnected: {DisconnectReason}");
+        }
+    }
 
     unsafe void IAudioSessionEvents.OnChannelVolumeChanged(uint ChannelCount, float[] afNewChannelVolume, uint ChangedChannel, Guid* EventContext)
     {

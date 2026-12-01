@@ -34,7 +34,7 @@ internal class ThemeBindingInfo<T>
 
     public void Leaving()
     {
-        if (_element.TryGetTarget(out var element))
+        if (_element != null && _element.TryGetTarget(out var element))
         {
             UnregisterLoaded(element);
 
@@ -47,7 +47,6 @@ internal class ThemeBindingInfo<T>
         _isAttached = false;
         _element = null;
         _initialValue = default(T);
-        Manager.Current.ThemeChanged -= ThemeChanged;
     }
 
     private void Element_Loaded(object sender, RoutedEventArgs e)
@@ -76,16 +75,22 @@ internal class ThemeBindingInfo<T>
         var type = Options.GetSource(element);
         if (type != null)
         {
-            _isAttached = true;
-            _initialValue = (T)ReadPropertyValue(element);
+            // Applied both on creation and again on Loaded: keep the value from before the first apply,
+            // otherwise Leaving() would "restore" our own brush (e.g. a hover color stuck after a trigger ends).
+            if (!_isAttached)
+            {
+                _isAttached = true;
+                _initialValue = (T)ReadPropertyValue(element);
+            }
+
             WritePropertyValue(element, _applyCallback.Invoke(element, _value));
-            Manager.Current.ThemeChanged += ThemeChanged;
         }
     }
 
-    private void ThemeChanged()
+    // Called by Brush for every live binding when the system theme or accent color changes.
+    internal void OnThemeChanged()
     {
-        if ((_element != null) && _element.TryGetTarget(out var element))
+        if (_isAttached && (_element != null) && _element.TryGetTarget(out var element))
         {
             WritePropertyValue(element, _applyCallback.Invoke(element, _value));
         }

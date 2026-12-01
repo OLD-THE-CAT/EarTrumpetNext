@@ -5,8 +5,8 @@
              xmlns:Theme="clr-namespace:EarTrumpet.UI.Themes"
              xmlns:b="clr-namespace:EarTrumpet.UI.Behaviors"
              xmlns:bcl="clr-namespace:System;assembly=mscorlib"
+             xmlns:conv="clr-namespace:EarTrumpet.UI.Converters"
              xmlns:ctl="clr-namespace:EarTrumpet.UI.Controls"
-             xmlns:gif="https://github.com/XamlAnimatedGif/XamlAnimatedGif"
              xmlns:local="clr-namespace:EarTrumpet"
              xmlns:resx="clr-namespace:EarTrumpet.Properties"
              xmlns:views="clr-namespace:EarTrumpet.UI.Views"
@@ -17,6 +17,9 @@
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>
                 <ResourceDictionary Source="UI\Mutable.xaml" />
+                <ResourceDictionary Source="UI\Icons\FluentIcons.xaml" />
+                <ResourceDictionary Source="UI\Icons\FluentColorIcons.xaml" />
+                <ResourceDictionary Source="UI\Icons\TrayIcons.xaml" />
             </ResourceDictionary.MergedDictionaries>
 
             <Theme:Manager x:Key="ThemeManager">
@@ -98,6 +101,47 @@
                             <Theme:Rule Value="Theme={Theme}ChromeDisabledLow" />
                         </Theme:Ref.Rules>
                     </Theme:Ref>
+
+                    <!--  Windows 11 (Fluent) palette used by the settings window. Translucent values let Mica show through.  -->
+                    <Theme:Ref Key="W11TextPrimary" Value="Light=#E4000000, Dark=#FFFFFFFF, HighContrast=WindowText" />
+                    <Theme:Ref Key="W11TextSecondary" Value="Light=#9E000000, Dark=#C5FFFFFF, HighContrast=WindowText" />
+                    <Theme:Ref Key="W11TextTertiary" Value="Light=#72000000, Dark=#87FFFFFF, HighContrast=GrayText" />
+                    <Theme:Ref Key="W11TextDisabled" Value="Light=#5C000000, Dark=#5DFFFFFF, HighContrast=GrayText" />
+                    <Theme:Ref Key="W11TextOnAccent" Value="Light=#FFFFFFFF, Dark=#FF000000, HighContrast=HighlightText" />
+                    <Theme:Ref Key="W11Accent" Value="Light=SystemAccentDark1, Dark=SystemAccentLight2, HighContrast=Highlight" />
+                    <Theme:Ref Key="W11AccentHover" Value="Light=SystemAccentDark1/0.9, Dark=SystemAccentLight2/0.9, HighContrast=Highlight" />
+                    <Theme:Ref Key="W11AccentPressed" Value="Light=SystemAccentDark1/0.8, Dark=SystemAccentLight2/0.8, HighContrast=Highlight" />
+                    <Theme:Ref Key="W11AccentText" Value="Light=SystemAccentDark2, Dark=SystemAccentLight3, HighContrast=HotTrack" />
+                    <Theme:Ref Key="W11CardBackground" Value="Light=#B3FFFFFF, Dark=#0DFFFFFF, HighContrast=Window" />
+                    <Theme:Ref Key="W11CardBackgroundHover" Value="Light=#80F9F9F9, Dark=#15FFFFFF, HighContrast=Window" />
+                    <Theme:Ref Key="W11CardBackgroundPressed" Value="Light=#4DF9F9F9, Dark=#08FFFFFF, HighContrast=Window" />
+                    <Theme:Ref Key="W11CardStroke" Value="Light=#0F000000, Dark=#19000000, HighContrast=WindowText" />
+                    <Theme:Ref Key="W11ControlFill" Value="Light=#B3FFFFFF, Dark=#0FFFFFFF, HighContrast=Window" />
+                    <Theme:Ref Key="W11ControlFillHover" Value="Light=#80F9F9F9, Dark=#15FFFFFF, HighContrast=Highlight" />
+                    <Theme:Ref Key="W11ControlFillPressed" Value="Light=#4DF9F9F9, Dark=#08FFFFFF, HighContrast=Highlight" />
+                    <Theme:Ref Key="W11ControlFillDisabled" Value="Light=#4DF9F9F9, Dark=#0BFFFFFF, HighContrast=Window" />
+                    <Theme:Ref Key="W11ControlFillInput" Value="Light=#FFFFFFFF, Dark=#B31E1E1E, HighContrast=Window" />
+                    <Theme:Ref Key="W11ControlStroke" Value="Light=#0F000000, Dark=#12FFFFFF, HighContrast=WindowText" />
+                    <Theme:Ref Key="W11ControlStrongStroke" Value="Light=#72000000, Dark=#8BFFFFFF, HighContrast=WindowText" />
+                    <Theme:Ref Key="W11ControlStrongFill" Value="Light=#72000000, Dark=#8BFFFFFF, HighContrast=WindowText" />
+                    <Theme:Ref Key="W11ControlAltFill" Value="Light=#06000000, Dark=#19000000, HighContrast=Window" />
+                    <Theme:Ref Key="W11ControlAltFillHover" Value="Light=#0F000000, Dark=#0BFFFFFF, HighContrast=Window" />
+                    <Theme:Ref Key="W11SubtleHover" Value="Light=#09000000, Dark=#0FFFFFFF, HighContrast=Highlight" />
+                    <Theme:Ref Key="W11SubtlePressed" Value="Light=#06000000, Dark=#0AFFFFFF, HighContrast=Highlight" />
+                    <!--  Behind the app/device icon (the mute button) in the flyout and mixer; a bit stronger than W11SubtleHover so it shows on acrylic  -->
+                    <Theme:Ref Key="MuteButtonHover" Value="Light=#14000000, Dark=#1FFFFFFF, HighContrast=Window" />
+                    <Theme:Ref Key="MuteButtonPressed" Value="Light=#0C000000, Dark=#14FFFFFF, HighContrast=Window" />
+                    <!--  The crossed-out speaker/microphone of a muted app or device: the Windows 11 "critical" red, lighter on dark  -->
+                    <Theme:Ref Key="MutedGlyph" Value="Light=#FFC42B1C, Dark=#FFFF99A4, HighContrast=WindowText" />
+                    <Theme:Ref Key="W11Divider" Value="Light=#14000000, Dark=#15FFFFFF, HighContrast=WindowText" />
+                    <Theme:Ref Key="W11Smoke" Value="Light=#4D000000, Dark=#80000000, HighContrast=#80000000" />
+                    <Theme:Ref Key="W11DialogBackground" Value="Light=#FFFFFFFF, Dark=#FF2B2B2B, HighContrast=Window" />
+                    <Theme:Ref Key="W11DialogFooter" Value="Light=#FFF3F3F3, Dark=#FF202020, HighContrast=Window" />
+                    <Theme:Ref Key="W11FlyoutBackground" Value="Light=#FFF9F9F9, Dark=#FF2C2C2C, HighContrast=Window" />
+                    <Theme:Ref Key="W11FlyoutStroke" Value="Light=#17000000, Dark=#33000000, HighContrast=WindowText" />
+                    <Theme:Ref Key="W11ScrollThumb" Value="Light=#72000000, Dark=#8BFFFFFF, HighContrast=WindowText" />
+                    <Theme:Ref Key="W11CloseHover" Value="Theme=#FFC42B1C, HighContrast=Highlight" />
+                    <Theme:Ref Key="W11CloseHoverText" Value="Theme=#FFFFFFFF, HighContrast=HighlightText" />
                 </Theme:Manager.References>
             </Theme:Manager>
 
@@ -109,6 +153,9 @@
             <Thickness x:Key="WindowMargin">12,0,12,0</Thickness>
             <Thickness x:Key="VolumeAppListMargin">0,6,0,6</Thickness>
             <Thickness x:Key="DeviceOrAppIconMargin">5,0,0,0</Thickness>
+            <Thickness x:Key="ModernDeviceCardMargin">6,6,6,0</Thickness>
+            <CornerRadius x:Key="ModernDeviceCardCornerRadius">6</CornerRadius>
+            <CornerRadius x:Key="ModernDeviceCardHeaderCornerRadius">6,6,0,0</CornerRadius>
             <Thickness x:Key="VolumeTextMargin">-1,0,0,0</Thickness>
             <Thickness x:Key="NoItemsPaneMargin">24</Thickness>
             <bcl:Double x:Key="MutedOpacity">0.4</bcl:Double>
@@ -367,6 +414,253 @@
                     </Setter.Value>
                 </Setter>
             </Style>
+            <!--  Windows 11 style slider (Settings > Appearance > Windows 11): 4px rounded rail, round thumb with an accent dot.  -->
+            <Style x:Key="ModernSliderButtonStyle" TargetType="{x:Type RepeatButton}">
+                <Setter Property="OverridesDefaultStyle" Value="True" />
+                <Setter Property="IsTabStop" Value="False" />
+                <Setter Property="Focusable" Value="False" />
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="{x:Type RepeatButton}">
+                            <Border Background="Transparent">
+                                <Border x:Name="Rail"
+                                        Height="4"
+                                        Background="{TemplateBinding Foreground}"
+                                        CornerRadius="2"
+                                        RenderTransformOrigin="0.5,0.5">
+                                    <Border.RenderTransform>
+                                        <ScaleTransform />
+                                    </Border.RenderTransform>
+                                </Border>
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <!--
+                                    The mouse wheel changes the volume of the slider under the cursor. Hover style "Thicker rail"
+                                    (Settings > Appearance): while the cursor is over the slider its rail gets a little thicker
+                                    (4 to 6 px), so it's clear which one the wheel moves.
+                                -->
+                                <MultiDataTrigger>
+                                    <MultiDataTrigger.Conditions>
+                                        <Condition Binding="{Binding IsMouseOver, RelativeSource={RelativeSource AncestorType={x:Type Slider}}}" Value="True" />
+                                        <Condition Binding="{Binding Source={StaticResource ThemeManager}, Path=SliderHoverStyle}" Value="ThickRail" />
+                                    </MultiDataTrigger.Conditions>
+                                    <MultiDataTrigger.EnterActions>
+                                        <BeginStoryboard>
+                                            <Storyboard>
+                                                <DoubleAnimation Storyboard.TargetName="Rail" Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleY)" To="1.5" Duration="0:0:0.12" />
+                                            </Storyboard>
+                                        </BeginStoryboard>
+                                    </MultiDataTrigger.EnterActions>
+                                    <MultiDataTrigger.ExitActions>
+                                        <BeginStoryboard>
+                                            <Storyboard>
+                                                <DoubleAnimation Storyboard.TargetName="Rail" Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleY)" To="1" Duration="0:0:0.15" />
+                                            </Storyboard>
+                                        </BeginStoryboard>
+                                    </MultiDataTrigger.ExitActions>
+                                </MultiDataTrigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+            <Style x:Key="ModernSliderThumbStyle" TargetType="{x:Type Thumb}">
+                <Setter Property="OverridesDefaultStyle" Value="True" />
+                <Setter Property="Width" Value="{DynamicResource Mutable_ModernThumbSize}" />
+                <Setter Property="Height" Value="{DynamicResource Mutable_ModernThumbSize}" />
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="{x:Type Thumb}">
+                            <!--  Transparent background keeps the whole knob grabbable even when only the dot is drawn.  -->
+                            <Grid Background="Transparent">
+                                <Ellipse x:Name="Ring"
+                                         Theme:Brush.Fill="Light=#FFFFFFFF, Dark=#FF454545, HighContrast=Control"
+                                         Theme:Brush.Stroke="Light=#29000000, Dark=#24FFFFFF, HighContrast=ControlText"
+                                         StrokeThickness="1" />
+                                <!--  Two nested scales: hover grows the dot, pressing shrinks it, independently of each other.  -->
+                                <Grid x:Name="DotHost" RenderTransformOrigin="0.5,0.5">
+                                    <Grid.RenderTransform>
+                                        <ScaleTransform />
+                                    </Grid.RenderTransform>
+                                    <Ellipse x:Name="Dot"
+                                             Margin="{DynamicResource Mutable_ModernThumbInnerMargin}"
+                                             Theme:Brush.Fill="Light=SystemAccentDark1, Dark=SystemAccentLight2, HighContrast=Highlight"
+                                             RenderTransformOrigin="0.5,0.5">
+                                        <Ellipse.RenderTransform>
+                                            <ScaleTransform />
+                                        </Ellipse.RenderTransform>
+                                    </Ellipse>
+                                </Grid>
+                            </Grid>
+                            <ControlTemplate.Triggers>
+                                <!--  Optional: no ring (white in light theme, dark grey in dark), just a slightly larger accent dot.  -->
+                                <DataTrigger Binding="{Binding Source={StaticResource ThemeManager}, Path=ShowSliderThumbRing}" Value="False">
+                                    <Setter TargetName="Ring" Property="Visibility" Value="Collapsed" />
+                                    <Setter TargetName="Dot" Property="Margin" Value="{DynamicResource Mutable_ModernThumbDotOnlyMargin}" />
+                                </DataTrigger>
+                                <!--  Muted (Settings > Appearance > Red volume slider when muted): the dot in the muted red  -->
+                                <DataTrigger Binding="{Binding Path=(ctl:VolumeSlider.ShowsMutedColor), RelativeSource={RelativeSource AncestorType={x:Type Slider}}}" Value="True">
+                                    <Setter TargetName="Dot" Property="Theme:Brush.Fill" Value="MutedGlyph" />
+                                </DataTrigger>
+                                <!--  Hovering anywhere on the slider (where the mouse wheel acts), not only the knob, grows the dot  -->
+                                <DataTrigger Binding="{Binding IsMouseOver, RelativeSource={RelativeSource AncestorType={x:Type Slider}}}" Value="True">
+                                    <DataTrigger.EnterActions>
+                                        <BeginStoryboard>
+                                            <Storyboard>
+                                                <DoubleAnimation Storyboard.TargetName="Dot" Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleX)" To="1.17" Duration="0:0:0.1" />
+                                                <DoubleAnimation Storyboard.TargetName="Dot" Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleY)" To="1.17" Duration="0:0:0.1" />
+                                            </Storyboard>
+                                        </BeginStoryboard>
+                                    </DataTrigger.EnterActions>
+                                    <DataTrigger.ExitActions>
+                                        <BeginStoryboard>
+                                            <Storyboard>
+                                                <DoubleAnimation Storyboard.TargetName="Dot" Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleX)" To="1" Duration="0:0:0.1" />
+                                                <DoubleAnimation Storyboard.TargetName="Dot" Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleY)" To="1" Duration="0:0:0.1" />
+                                            </Storyboard>
+                                        </BeginStoryboard>
+                                    </DataTrigger.ExitActions>
+                                </DataTrigger>
+                                <!--  VolumeSlider captures the mouse itself while dragging, so "pressed" is the slider's capture.  -->
+                                <DataTrigger Binding="{Binding IsMouseCaptured, RelativeSource={RelativeSource AncestorType={x:Type Slider}}}" Value="True">
+                                    <DataTrigger.EnterActions>
+                                        <BeginStoryboard>
+                                            <Storyboard>
+                                                <DoubleAnimation Storyboard.TargetName="DotHost" Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleX)" To="0.72" Duration="0:0:0.08" />
+                                                <DoubleAnimation Storyboard.TargetName="DotHost" Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleY)" To="0.72" Duration="0:0:0.08" />
+                                            </Storyboard>
+                                        </BeginStoryboard>
+                                    </DataTrigger.EnterActions>
+                                    <DataTrigger.ExitActions>
+                                        <BeginStoryboard>
+                                            <Storyboard>
+                                                <DoubleAnimation Storyboard.TargetName="DotHost" Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleX)" To="1" Duration="0:0:0.1" />
+                                                <DoubleAnimation Storyboard.TargetName="DotHost" Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleY)" To="1" Duration="0:0:0.1" />
+                                            </Storyboard>
+                                        </BeginStoryboard>
+                                    </DataTrigger.ExitActions>
+                                </DataTrigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+            <ControlTemplate x:Key="ModernSliderTemplate" TargetType="{x:Type Slider}">
+                <Grid>
+                    <!--  Hover style "Highlight behind": a soft rounded highlight that fades in behind the slider  -->
+                    <Border Name="HoverHighlight"
+                            Margin="-6,1"
+                            Theme:Brush.Background="MuteButtonHover"
+                            CornerRadius="4"
+                            IsHitTestVisible="False"
+                            Opacity="0" />
+                    <Track Name="PART_Track">
+                        <Track.DecreaseRepeatButton>
+                            <RepeatButton Name="SliderLeft"
+                                          Theme:Brush.Foreground="Light=SystemAccentDark1, Dark=SystemAccentLight2, HighContrast=Highlight"
+                                          Command="Slider.DecreaseLarge"
+                                          Style="{StaticResource ModernSliderButtonStyle}" />
+                        </Track.DecreaseRepeatButton>
+                        <Track.Thumb>
+                            <Thumb Name="SliderThumb" Style="{StaticResource ModernSliderThumbStyle}" />
+                        </Track.Thumb>
+                        <Track.IncreaseRepeatButton>
+                            <RepeatButton Name="SliderRight"
+                                          Theme:Brush.Foreground="Light=#66000000, Dark=#8BFFFFFF, HighContrast=ControlText"
+                                          Command="Slider.IncreaseLarge"
+                                          Style="{StaticResource ModernSliderButtonStyle}" />
+                        </Track.IncreaseRepeatButton>
+                    </Track>
+
+                    <!--  Left/right peak meters drawn inside the filled part of the rail; where both overlap it is brighter.  -->
+                    <Border Name="PeakMeter1"
+                            Height="4"
+                            HorizontalAlignment="Left"
+                            Theme:Brush.Background="Theme=#66FFFFFF, HighContrast=HotTrack"
+                            CornerRadius="2"
+                            IsHitTestVisible="False"
+                            RenderTransformOrigin="0.5,0.5">
+                        <Border.RenderTransform>
+                            <ScaleTransform />
+                        </Border.RenderTransform>
+                    </Border>
+                    <Border Name="PeakMeter2"
+                            Height="4"
+                            HorizontalAlignment="Left"
+                            Theme:Brush.Background="Theme=#66FFFFFF, HighContrast=HotTrack"
+                            CornerRadius="2"
+                            IsHitTestVisible="False"
+                            RenderTransformOrigin="0.5,0.5">
+                        <Border.RenderTransform>
+                            <ScaleTransform />
+                        </Border.RenderTransform>
+                    </Border>
+                </Grid>
+                <ControlTemplate.Triggers>
+                    <Trigger Property="IsEnabled" Value="False">
+                        <Setter Property="Opacity" Value="0.5" />
+                    </Trigger>
+                    <!--
+                        Hover styles (Settings > Appearance > Slider highlight on hover). In template triggers RelativeSource
+                        Self is the slider itself. "Thicker rail": the peak meters thicken with the rail they are drawn in.
+                    -->
+                    <MultiDataTrigger>
+                        <MultiDataTrigger.Conditions>
+                            <Condition Binding="{Binding IsMouseOver, RelativeSource={RelativeSource Self}}" Value="True" />
+                            <Condition Binding="{Binding Source={StaticResource ThemeManager}, Path=SliderHoverStyle}" Value="ThickRail" />
+                        </MultiDataTrigger.Conditions>
+                        <MultiDataTrigger.EnterActions>
+                            <BeginStoryboard>
+                                <Storyboard>
+                                    <DoubleAnimation Storyboard.TargetName="PeakMeter1" Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleY)" To="1.5" Duration="0:0:0.12" />
+                                    <DoubleAnimation Storyboard.TargetName="PeakMeter2" Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleY)" To="1.5" Duration="0:0:0.12" />
+                                </Storyboard>
+                            </BeginStoryboard>
+                        </MultiDataTrigger.EnterActions>
+                        <MultiDataTrigger.ExitActions>
+                            <BeginStoryboard>
+                                <Storyboard>
+                                    <DoubleAnimation Storyboard.TargetName="PeakMeter1" Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleY)" To="1" Duration="0:0:0.15" />
+                                    <DoubleAnimation Storyboard.TargetName="PeakMeter2" Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleY)" To="1" Duration="0:0:0.15" />
+                                </Storyboard>
+                            </BeginStoryboard>
+                        </MultiDataTrigger.ExitActions>
+                    </MultiDataTrigger>
+                    <!--  "Highlight behind": the highlight fades in  -->
+                    <MultiDataTrigger>
+                        <MultiDataTrigger.Conditions>
+                            <Condition Binding="{Binding IsMouseOver, RelativeSource={RelativeSource Self}}" Value="True" />
+                            <Condition Binding="{Binding Source={StaticResource ThemeManager}, Path=SliderHoverStyle}" Value="Highlight" />
+                        </MultiDataTrigger.Conditions>
+                        <MultiDataTrigger.EnterActions>
+                            <BeginStoryboard>
+                                <Storyboard>
+                                    <DoubleAnimation Storyboard.TargetName="HoverHighlight" Storyboard.TargetProperty="Opacity" To="1" Duration="0:0:0.12" />
+                                </Storyboard>
+                            </BeginStoryboard>
+                        </MultiDataTrigger.EnterActions>
+                        <MultiDataTrigger.ExitActions>
+                            <BeginStoryboard>
+                                <Storyboard>
+                                    <DoubleAnimation Storyboard.TargetName="HoverHighlight" Storyboard.TargetProperty="Opacity" To="0" Duration="0:0:0.15" />
+                                </Storyboard>
+                            </BeginStoryboard>
+                        </MultiDataTrigger.ExitActions>
+                    </MultiDataTrigger>
+                    <!--  "Colored rail": the empty part of the rail takes a pale accent color  -->
+                    <MultiDataTrigger>
+                        <MultiDataTrigger.Conditions>
+                            <Condition Binding="{Binding IsMouseOver, RelativeSource={RelativeSource Self}}" Value="True" />
+                            <Condition Binding="{Binding Source={StaticResource ThemeManager}, Path=SliderHoverStyle}" Value="AccentRail" />
+                        </MultiDataTrigger.Conditions>
+                        <Setter TargetName="SliderRight" Property="Theme:Brush.Foreground" Value="Light=SystemAccentDark1/0.4, Dark=SystemAccentLight2/0.45, HighContrast=Highlight" />
+                    </MultiDataTrigger>
+                    <!--  Muted (Settings > Appearance > Red volume slider when muted): the filled part in the muted red  -->
+                    <Trigger Property="ctl:VolumeSlider.ShowsMutedColor" Value="True">
+                        <Setter TargetName="SliderLeft" Property="Theme:Brush.Foreground" Value="MutedGlyph" />
+                    </Trigger>
+                </ControlTemplate.Triggers>
+            </ControlTemplate>
             <Style x:Key="{x:Type Slider}" TargetType="{x:Type Slider}">
                 <Setter Property="OverridesDefaultStyle" Value="True" />
                 <Setter Property="Minimum" Value="0" />
@@ -376,7 +670,7 @@
                 <Setter Property="VerticalAlignment" Value="Center" />
                 <Setter Property="IsTabStop" Value="False" />
                 <Setter Property="Interval" Value="1" />
-                <Setter Property="Height" Value="32" />
+                <Setter Property="Height" Value="{DynamicResource Mutable_SliderHeight}" />
                 <Setter Property="SnapsToDevicePixels" Value="True" />
                 <Setter Property="SmallChange" Value="1" />
                 <Setter Property="LargeChange" Value="10" />
@@ -401,6 +695,10 @@
                                                     <Style.Triggers>
                                                         <DataTrigger Binding="{Binding Path=IsMouseOver, RelativeSource={RelativeSource TemplatedParent}}" Value="True">
                                                             <Setter Property="Theme:Brush.Foreground" Value="Theme=Control{Theme}SliderThumbHover, HighContrast=Highlight" />
+                                                        </DataTrigger>
+                                                        <!--  Muted (Settings > Appearance > Red volume slider when muted): the thumb in the muted red  -->
+                                                        <DataTrigger Binding="{Binding Path=(ctl:VolumeSlider.ShowsMutedColor), RelativeSource={RelativeSource TemplatedParent}}" Value="True">
+                                                            <Setter Property="Theme:Brush.Foreground" Value="MutedGlyph" />
                                                         </DataTrigger>
                                                     </Style.Triggers>
                                                 </Style>
@@ -431,10 +729,19 @@
                                 <Trigger Property="IsEnabled" Value="False">
                                     <Setter Property="Opacity" Value="0.5" />
                                 </Trigger>
+                                <!--  Muted (Settings > Appearance > Red volume slider when muted): the filled part in the muted red  -->
+                                <Trigger Property="ctl:VolumeSlider.ShowsMutedColor" Value="True">
+                                    <Setter TargetName="SliderLeft" Property="Theme:Brush.Foreground" Value="MutedGlyph" />
+                                </Trigger>
                             </ControlTemplate.Triggers>
                         </ControlTemplate>
                     </Setter.Value>
                 </Setter>
+                <Style.Triggers>
+                    <DataTrigger Binding="{Binding Source={StaticResource ThemeManager}, Path=IsModernStyle}" Value="True">
+                        <Setter Property="Template" Value="{StaticResource ModernSliderTemplate}" />
+                    </DataTrigger>
+                </Style.Triggers>
             </Style>
             <Style x:Key="GlyphTextBlockStyle" TargetType="{x:Type TextBlock}">
                 <Setter Property="HorizontalAlignment" Value="Center" />
@@ -506,6 +813,23 @@
                 </Style.Triggers>
             </Style>
 
+            <!--  Mixer window in the Windows 11 style: not layered, so DWM can draw Mica/Acrylic behind it (see FullWindow.xaml.cs).  -->
+            <Style x:Key="ModernDialogWindowStyle"
+                   BasedOn="{StaticResource DialogWindowStyle}"
+                   TargetType="{x:Type Window}">
+                <Setter Property="AllowsTransparency" Value="False" />
+                <Setter Property="BorderThickness" Value="0" />
+                <Setter Property="WindowChrome.WindowChrome">
+                    <Setter.Value>
+                        <WindowChrome CaptionHeight="40"
+                                      CornerRadius="0"
+                                      GlassFrameThickness="-1"
+                                      ResizeBorderThickness="{x:Static win:SystemParameters.WindowResizeBorderThickness}"
+                                      UseAeroCaptionButtons="False" />
+                    </Setter.Value>
+                </Setter>
+            </Style>
+
             <Style x:Key="BaseOverlayButton" TargetType="{x:Type Button}">
                 <Setter Property="Background" Value="Transparent" />
                 <Setter Property="Margin" Value="0" />
@@ -545,11 +869,12 @@
                 <Setter Property="Template">
                     <Setter.Value>
                         <ControlTemplate TargetType="{x:Type Button}">
+                            <!--  The app or device icon is the mute button: a soft highlight behind it on hover shows it can be clicked  -->
                             <Border x:Name="border"
-                                    Background="{TemplateBinding Background}"
                                     BorderBrush="{TemplateBinding BorderBrush}"
                                     BorderThickness="{TemplateBinding BorderThickness}"
-                                    SnapsToDevicePixels="True">
+                                    SnapsToDevicePixels="True"
+                                    Theme:Brush.Background="Transparent">
                                 <ContentPresenter x:Name="contentPresenter"
                                                   Margin="{TemplateBinding Padding}"
                                                   HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
@@ -560,11 +885,16 @@
                                                   SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
                             </Border>
                             <ControlTemplate.Triggers>
+                                <DataTrigger Binding="{Binding Source={StaticResource ThemeManager}, Path=IsModernStyle}" Value="True">
+                                    <Setter TargetName="border" Property="CornerRadius" Value="4" />
+                                </DataTrigger>
                                 <Trigger Property="IsMouseOver" Value="True">
                                     <Setter Property="Theme:Brush.Foreground" Value="Theme=ApplicationText{Theme}Theme/0.95, HighContrast=Highlight" />
+                                    <Setter TargetName="border" Property="Theme:Brush.Background" Value="MuteButtonHover" />
                                 </Trigger>
                                 <Trigger Property="IsPressed" Value="True">
                                     <Setter Property="Theme:Brush.Foreground" Value="Theme=ApplicationText{Theme}Theme/1, HighContrast=Highlight" />
+                                    <Setter TargetName="border" Property="Theme:Brush.Background" Value="MuteButtonPressed" />
                                 </Trigger>
                             </ControlTemplate.Triggers>
                         </ControlTemplate>
@@ -576,6 +906,401 @@
                 <Setter Property="AllowsTransparency" Value="True" />
                 <Setter Property="StaysOpen" Value="False" />
                 <Setter Property="PopupAnimation" Value="Fade" />
+            </Style>
+
+            <!--
+                Windows 11 look for menus and the app/device popup, used when Settings > Appearance > Style is "Windows 11"
+                (ThemeManager.IsModernStyle): rounded cards with a soft shadow, rounded item highlights and Fluent icons.
+                The cards sit inside a transparent margin (ModernPopupShadowMargin) so the shadow has room to draw.
+            -->
+            <conv:GlyphToFluentIconConverter x:Key="GlyphToFluentIcon" />
+            <Thickness x:Key="ModernPopupShadowMargin">12,8,12,16</Thickness>
+
+            <!--  A glyph from a view model drawn as its Fluent icon (font glyph when there is none), in the parent control's foreground  -->
+            <DataTemplate x:Key="ModernGlyphIconTemplate">
+                <Grid Width="16" Height="16">
+                    <Path x:Name="Icon"
+                          Width="16"
+                          Height="16"
+                          Data="{Binding Converter={StaticResource GlyphToFluentIcon}}"
+                          Fill="{Binding Foreground, RelativeSource={RelativeSource AncestorType={x:Type Control}}}"
+                          SnapsToDevicePixels="False"
+                          Stretch="None" />
+                    <TextBlock x:Name="Fallback"
+                               HorizontalAlignment="Center"
+                               FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets"
+                               FontSize="16"
+                               Text="{Binding}"
+                               TextOptions.TextFormattingMode="Ideal"
+                               TextTrimming="None"
+                               Visibility="Collapsed" />
+                </Grid>
+                <DataTemplate.Triggers>
+                    <DataTrigger Binding="{Binding Converter={StaticResource GlyphToFluentIcon}}" Value="{x:Null}">
+                        <Setter TargetName="Icon" Property="Visibility" Value="Collapsed" />
+                        <Setter TargetName="Fallback" Property="Visibility" Value="Visible" />
+                    </DataTrigger>
+                </DataTemplate.Triggers>
+            </DataTemplate>
+
+            <ControlTemplate x:Key="ModernContextMenuTemplate" TargetType="{x:Type ContextMenu}">
+                <Grid Margin="{StaticResource ModernPopupShadowMargin}">
+                    <Border Background="{TemplateBinding Background}" CornerRadius="8">
+                        <Border.Effect>
+                            <DropShadowEffect BlurRadius="16"
+                                              Direction="270"
+                                              Opacity="0.2"
+                                              RenderingBias="Performance"
+                                              ShadowDepth="4" />
+                        </Border.Effect>
+                    </Border>
+                    <Border Padding="0,4"
+                            Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="1"
+                            CornerRadius="8">
+                        <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+                            <StackPanel IsItemsHost="True" KeyboardNavigation.DirectionalNavigation="Cycle" />
+                        </ScrollViewer>
+                    </Border>
+                </Grid>
+            </ControlTemplate>
+
+            <ControlTemplate x:Key="ModernMenuItemTemplate" TargetType="{x:Type MenuItem}">
+                <Border x:Name="Border"
+                        MinHeight="32"
+                        Margin="4,1"
+                        Background="Transparent"
+                        CornerRadius="4"
+                        SnapsToDevicePixels="True">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="36" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <ContentPresenter x:Name="CheckMark"
+                                          HorizontalAlignment="Center"
+                                          VerticalAlignment="Center"
+                                          Content="{TemplateBinding Tag}"
+                                          ContentTemplate="{StaticResource ModernGlyphIconTemplate}"
+                                          Visibility="Hidden" />
+                        <ContentPresenter Grid.Column="1"
+                                          Margin="0,0,16,0"
+                                          VerticalAlignment="Center"
+                                          ContentSource="Header"
+                                          RecognizesAccessKey="False" />
+                        <Path x:Name="SubmenuChevron"
+                              Grid.Column="2"
+                              Width="12"
+                              Height="12"
+                              Margin="0,0,12,0"
+                              Data="{StaticResource FluentIcon.ChevronRight_12}"
+                              Fill="{TemplateBinding Foreground}"
+                              SnapsToDevicePixels="False"
+                              Visibility="Collapsed" />
+                        <Popup x:Name="Popup"
+                               AllowsTransparency="True"
+                               Focusable="False"
+                               HorizontalOffset="-12"
+                               IsOpen="{TemplateBinding IsSubmenuOpen}"
+                               Placement="Right"
+                               PopupAnimation="Fade"
+                               VerticalOffset="-13">
+                            <Grid MinWidth="200" Margin="{StaticResource ModernPopupShadowMargin}">
+                                <Border Theme:Brush.Background="W11FlyoutBackground" CornerRadius="8">
+                                    <Border.Effect>
+                                        <DropShadowEffect BlurRadius="16"
+                                                          Direction="270"
+                                                          Opacity="0.2"
+                                                          RenderingBias="Performance"
+                                                          ShadowDepth="4" />
+                                    </Border.Effect>
+                                </Border>
+                                <Border Padding="0,4"
+                                        Theme:Brush.Background="W11FlyoutBackground"
+                                        Theme:Brush.BorderBrush="W11FlyoutStroke"
+                                        BorderThickness="1"
+                                        CornerRadius="8">
+                                    <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+                                        <StackPanel IsItemsHost="True" KeyboardNavigation.DirectionalNavigation="Cycle" />
+                                    </ScrollViewer>
+                                </Border>
+                            </Grid>
+                        </Popup>
+                    </Grid>
+                </Border>
+                <ControlTemplate.Triggers>
+                    <Trigger Property="IsChecked" Value="True">
+                        <Setter TargetName="CheckMark" Property="Visibility" Value="Visible" />
+                    </Trigger>
+                    <Trigger Property="Role" Value="SubmenuHeader">
+                        <Setter TargetName="SubmenuChevron" Property="Visibility" Value="Visible" />
+                    </Trigger>
+                    <Trigger Property="IsHighlighted" Value="True">
+                        <Setter TargetName="Border" Property="Theme:Brush.Background" Value="W11SubtleHover" />
+                    </Trigger>
+                    <Trigger Property="IsSubmenuOpen" Value="True">
+                        <Setter TargetName="Border" Property="Theme:Brush.Background" Value="W11SubtleHover" />
+                    </Trigger>
+                </ControlTemplate.Triggers>
+            </ControlTemplate>
+
+            <!--  App/device popup: a card that lines up with the row it was opened from (see UI\Controls\AppPopup.cs)  -->
+            <ControlTemplate x:Key="ModernDialogChrome" TargetType="{x:Type ContentControl}">
+                <Grid Margin="{StaticResource ModernPopupShadowMargin}">
+                    <Border Theme:Brush.Background="W11FlyoutBackground" CornerRadius="8">
+                        <Border.Effect>
+                            <DropShadowEffect BlurRadius="24"
+                                              Direction="270"
+                                              Opacity="0.25"
+                                              RenderingBias="Performance"
+                                              ShadowDepth="6" />
+                        </Border.Effect>
+                    </Border>
+                    <Border Theme:Brush.Background="W11FlyoutBackground"
+                            Theme:Brush.BorderBrush="W11FlyoutStroke"
+                            BorderThickness="{StaticResource PopupBorderThickness}"
+                            CornerRadius="8">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                            </Grid.RowDefinitions>
+                            <!--  Header: same height as the classic one so the content stays over the row it came from.  -->
+                            <Border Grid.ColumnSpan="2"
+                                    Height="{DynamicResource Mutable_DeviceTitleCellHeight}"
+                                    VerticalAlignment="Top">
+                                <Border Height="1"
+                                        VerticalAlignment="Bottom"
+                                        Theme:Brush.Background="W11Divider" />
+                            </Border>
+                            <TextBlock Style="{StaticResource VirtualTitleBarTextStyle}"
+                                       Text="{Binding DisplayName}"
+                                       Theme:Brush.Foreground="W11TextPrimary" />
+                            <ItemsControl Grid.Column="1"
+                                          Margin="0,0,6,0"
+                                          VerticalAlignment="Center"
+                                          ItemsSource="{Binding Toolbar}">
+                                <ItemsControl.ItemsPanel>
+                                    <ItemsPanelTemplate>
+                                        <StackPanel Orientation="Horizontal" />
+                                    </ItemsPanelTemplate>
+                                </ItemsControl.ItemsPanel>
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate DataType="{x:Type vm:ToolbarItemViewModel}">
+                                        <Button b:ButtonEx.IsToolBarButton="True"
+                                                AutomationProperties.Name="{Binding DisplayName}"
+                                                Command="{Binding Command}"
+                                                ToolTipService.ToolTip="{Binding DisplayName}">
+                                            <Button.Template>
+                                                <ControlTemplate TargetType="{x:Type Button}">
+                                                    <Border Background="{TemplateBinding Background}" CornerRadius="4">
+                                                        <ContentPresenter HorizontalAlignment="Center"
+                                                                          VerticalAlignment="Center"
+                                                                          Content="{Binding Glyph}"
+                                                                          ContentTemplate="{StaticResource ModernGlyphIconTemplate}" />
+                                                    </Border>
+                                                </ControlTemplate>
+                                            </Button.Template>
+                                            <Button.ContextMenu>
+                                                <ContextMenu Theme:Options.Source="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=(Theme:Options.Source)}"
+                                                             ItemContainerTemplateSelector="{StaticResource MenuSelector}"
+                                                             ItemsSource="{Binding Menu}"
+                                                             UsesItemContainerTemplate="True" />
+                                            </Button.ContextMenu>
+                                            <Button.Style>
+                                                <Style TargetType="{x:Type Button}">
+                                                    <Setter Property="Width" Value="32" />
+                                                    <Setter Property="Height" Value="32" />
+                                                    <Setter Property="Margin" Value="2,0" />
+                                                    <Setter Property="BorderThickness" Value="0" />
+                                                    <Setter Property="FocusVisualStyle" Value="{StaticResource Windows10FocusVisualStyle}" />
+                                                    <Setter Property="Theme:Brush.Background" Value="Transparent" />
+                                                    <Setter Property="Theme:Brush.Foreground" Value="W11TextPrimary" />
+                                                    <Style.Triggers>
+                                                        <Trigger Property="IsMouseOver" Value="True">
+                                                            <Setter Property="Theme:Brush.Background" Value="W11SubtleHover" />
+                                                        </Trigger>
+                                                        <Trigger Property="IsPressed" Value="True">
+                                                            <Setter Property="Theme:Brush.Background" Value="W11SubtlePressed" />
+                                                            <Setter Property="Theme:Brush.Foreground" Value="W11TextSecondary" />
+                                                        </Trigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </Button.Style>
+                                        </Button>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                            <ContentPresenter Grid.Row="1" Grid.ColumnSpan="2" />
+                        </Grid>
+                    </Border>
+                </Grid>
+            </ControlTemplate>
+
+            <!--  Windows 11 window parts shared by the settings and mixer windows  -->
+            <FontFamily x:Key="W11IconFont">Segoe Fluent Icons, Segoe MDL2 Assets</FontFamily>
+            <!--  Title bar buttons (46x32 like other Windows 11 apps)  -->
+            <Style x:Key="W11CaptionButton" TargetType="{x:Type Button}">
+                <Setter Property="WindowChrome.IsHitTestVisibleInChrome" Value="True" />
+                <Setter Property="Width" Value="46" />
+                <Setter Property="Height" Value="32" />
+                <Setter Property="VerticalAlignment" Value="Top" />
+                <Setter Property="IsTabStop" Value="False" />
+                <Setter Property="Focusable" Value="False" />
+                <Setter Property="FontFamily" Value="{StaticResource W11IconFont}" />
+                <Setter Property="FontSize" Value="10" />
+                <Setter Property="Background" Value="Transparent" />
+                <Setter Property="Theme:Brush.Foreground" Value="W11TextPrimary" />
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="{x:Type Button}">
+                            <Border Background="{TemplateBinding Background}" SnapsToDevicePixels="True">
+                                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                            </Border>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+                <Style.Triggers>
+                    <Trigger Property="IsMouseOver" Value="True">
+                        <Setter Property="Theme:Brush.Background" Value="W11SubtleHover" />
+                    </Trigger>
+                    <Trigger Property="IsPressed" Value="True">
+                        <Setter Property="Theme:Brush.Background" Value="W11SubtlePressed" />
+                        <Setter Property="Theme:Brush.Foreground" Value="W11TextSecondary" />
+                    </Trigger>
+                    <DataTrigger Binding="{Binding IsActive, RelativeSource={RelativeSource AncestorType={x:Type Window}}}" Value="False">
+                        <Setter Property="Theme:Brush.Foreground" Value="W11TextTertiary" />
+                    </DataTrigger>
+                </Style.Triggers>
+            </Style>
+            <Style x:Key="W11MinimizeButton"
+                   BasedOn="{StaticResource W11CaptionButton}"
+                   TargetType="{x:Type Button}">
+                <Setter Property="Content" Value="&#xE921;" />
+                <Setter Property="b:ButtonEx.ClickAction" Value="Minimize" />
+            </Style>
+            <Style x:Key="W11MaximizeButton"
+                   BasedOn="{StaticResource W11CaptionButton}"
+                   TargetType="{x:Type Button}">
+                <Setter Property="Content" Value="&#xE922;" />
+                <Setter Property="b:ButtonEx.ClickAction" Value="Maximize" />
+                <Style.Triggers>
+                    <DataTrigger Binding="{Binding WindowState, RelativeSource={RelativeSource AncestorType={x:Type Window}}}" Value="Maximized">
+                        <Setter Property="Content" Value="&#xE923;" />
+                    </DataTrigger>
+                </Style.Triggers>
+            </Style>
+            <Style x:Key="W11CloseButton"
+                   BasedOn="{StaticResource W11CaptionButton}"
+                   TargetType="{x:Type Button}">
+                <Setter Property="Content" Value="&#xE8BB;" />
+                <Setter Property="b:ButtonEx.ClickAction" Value="Close" />
+                <Style.Triggers>
+                    <Trigger Property="IsMouseOver" Value="True">
+                        <Setter Property="Theme:Brush.Background" Value="W11CloseHover" />
+                        <Setter Property="Theme:Brush.Foreground" Value="W11CloseHoverText" />
+                    </Trigger>
+                    <Trigger Property="IsPressed" Value="True">
+                        <Setter Property="Theme:Brush.Background" Value="W11CloseHover" />
+                        <Setter Property="Theme:Brush.Foreground" Value="W11CloseHoverText" />
+                        <Setter Property="Opacity" Value="0.85" />
+                    </Trigger>
+                </Style.Triggers>
+            </Style>
+            <!--  Thin overlay scroll bars that widen on hover  -->
+            <Style x:Key="W11ScrollPageButton" TargetType="{x:Type RepeatButton}">
+                <Setter Property="OverridesDefaultStyle" Value="True" />
+                <Setter Property="Focusable" Value="False" />
+                <Setter Property="IsTabStop" Value="False" />
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="{x:Type RepeatButton}">
+                            <Border Background="Transparent" />
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+            <Style x:Key="W11ScrollThumb" TargetType="{x:Type Thumb}">
+                <Setter Property="OverridesDefaultStyle" Value="True" />
+                <Setter Property="IsTabStop" Value="False" />
+                <Setter Property="Theme:Brush.Background" Value="W11ScrollThumb" />
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="{x:Type Thumb}">
+                            <Border Background="{TemplateBinding Background}" CornerRadius="3" />
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+            <ControlTemplate x:Key="W11VerticalScrollBar" TargetType="{x:Type ScrollBar}">
+                <Grid Background="Transparent">
+                    <Track x:Name="PART_Track" IsDirectionReversed="True">
+                        <Track.DecreaseRepeatButton>
+                            <RepeatButton Command="ScrollBar.PageUpCommand" Style="{StaticResource W11ScrollPageButton}" />
+                        </Track.DecreaseRepeatButton>
+                        <Track.Thumb>
+                            <Thumb x:Name="Thumb"
+                                   Width="3"
+                                   Margin="0,2"
+                                   HorizontalAlignment="Center"
+                                   Style="{StaticResource W11ScrollThumb}" />
+                        </Track.Thumb>
+                        <Track.IncreaseRepeatButton>
+                            <RepeatButton Command="ScrollBar.PageDownCommand" Style="{StaticResource W11ScrollPageButton}" />
+                        </Track.IncreaseRepeatButton>
+                    </Track>
+                </Grid>
+                <ControlTemplate.Triggers>
+                    <Trigger Property="IsMouseOver" Value="True">
+                        <Setter TargetName="Thumb" Property="Width" Value="6" />
+                    </Trigger>
+                </ControlTemplate.Triggers>
+            </ControlTemplate>
+            <ControlTemplate x:Key="W11HorizontalScrollBar" TargetType="{x:Type ScrollBar}">
+                <Grid Background="Transparent">
+                    <Track x:Name="PART_Track" IsDirectionReversed="False">
+                        <Track.DecreaseRepeatButton>
+                            <RepeatButton Command="ScrollBar.PageLeftCommand" Style="{StaticResource W11ScrollPageButton}" />
+                        </Track.DecreaseRepeatButton>
+                        <Track.Thumb>
+                            <Thumb x:Name="Thumb"
+                                   Height="3"
+                                   Margin="2,0"
+                                   VerticalAlignment="Center"
+                                   Style="{StaticResource W11ScrollThumb}" />
+                        </Track.Thumb>
+                        <Track.IncreaseRepeatButton>
+                            <RepeatButton Command="ScrollBar.PageRightCommand" Style="{StaticResource W11ScrollPageButton}" />
+                        </Track.IncreaseRepeatButton>
+                    </Track>
+                </Grid>
+                <ControlTemplate.Triggers>
+                    <Trigger Property="IsMouseOver" Value="True">
+                        <Setter TargetName="Thumb" Property="Height" Value="6" />
+                    </Trigger>
+                </ControlTemplate.Triggers>
+            </ControlTemplate>
+            <Style x:Key="W11ScrollBarStyle" TargetType="{x:Type ScrollBar}">
+                <Setter Property="Stylus.IsPressAndHoldEnabled" Value="False" />
+                <Setter Property="Stylus.IsFlicksEnabled" Value="False" />
+                <Setter Property="Width" Value="12" />
+                <Setter Property="MinWidth" Value="12" />
+                <Setter Property="Template" Value="{StaticResource W11VerticalScrollBar}" />
+                <Style.Triggers>
+                    <Trigger Property="Orientation" Value="Horizontal">
+                        <Setter Property="Width" Value="Auto" />
+                        <Setter Property="MinWidth" Value="0" />
+                        <Setter Property="Height" Value="12" />
+                        <Setter Property="MinHeight" Value="12" />
+                        <Setter Property="Template" Value="{StaticResource W11HorizontalScrollBar}" />
+                    </Trigger>
+                </Style.Triggers>
             </Style>
 
             <!--  ContextMenu styles & templates  -->
@@ -624,6 +1349,17 @@
                         </ControlTemplate>
                     </Setter.Value>
                 </Setter>
+                <Style.Triggers>
+                    <DataTrigger Binding="{Binding Source={StaticResource ThemeManager}, Path=IsModernStyle}" Value="True">
+                        <Setter Property="Template" Value="{StaticResource ModernContextMenuTemplate}" />
+                        <Setter Property="MinWidth" Value="240" />
+                        <Setter Property="FontSize" Value="14" />
+                        <Setter Property="FontFamily" Value="Segoe UI Variable Text, Segoe UI" />
+                        <Setter Property="Theme:Brush.Foreground" Value="W11TextPrimary" />
+                        <Setter Property="Theme:Brush.Background" Value="W11FlyoutBackground" />
+                        <Setter Property="Theme:Brush.BorderBrush" Value="W11FlyoutStroke" />
+                    </DataTrigger>
+                </Style.Triggers>
             </Style>
             <Style TargetType="{x:Type Separator}">
                 <Setter Property="Margin" Value="8,2,8,2" />
@@ -639,6 +1375,12 @@
                         </ControlTemplate>
                     </Setter.Value>
                 </Setter>
+                <Style.Triggers>
+                    <DataTrigger Binding="{Binding Source={StaticResource ThemeManager}, Path=IsModernStyle}" Value="True">
+                        <Setter Property="Margin" Value="0,2" />
+                        <Setter Property="Theme:Brush.Foreground" Value="W11Divider" />
+                    </DataTrigger>
+                </Style.Triggers>
             </Style>
             <Style x:Key="{x:Type MenuItem}" TargetType="{x:Type MenuItem}">
                 <Setter Property="OverridesDefaultStyle" Value="True" />
@@ -733,6 +1475,19 @@
                         </ControlTemplate>
                     </Setter.Value>
                 </Setter>
+                <Style.Triggers>
+                    <DataTrigger Binding="{Binding Source={StaticResource ThemeManager}, Path=IsModernStyle}" Value="True">
+                        <Setter Property="Template" Value="{StaticResource ModernMenuItemTemplate}" />
+                        <Setter Property="Theme:Brush.Foreground" Value="W11TextPrimary" />
+                    </DataTrigger>
+                    <MultiDataTrigger>
+                        <MultiDataTrigger.Conditions>
+                            <Condition Binding="{Binding Source={StaticResource ThemeManager}, Path=IsModernStyle}" Value="True" />
+                            <Condition Binding="{Binding IsEnabled, RelativeSource={RelativeSource Self}}" Value="False" />
+                        </MultiDataTrigger.Conditions>
+                        <Setter Property="Theme:Brush.Foreground" Value="W11TextDisabled" />
+                    </MultiDataTrigger>
+                </Style.Triggers>
             </Style>
             <DataTemplate x:Key="ContextMenuItemTemplate">
                 <MenuItem Command="{Binding Command}"
@@ -2033,6 +2788,16 @@
                     </Grid>
                 </Border>
             </ControlTemplate>
+            <Style x:Key="DialogChromeStyle"
+                   BasedOn="{StaticResource {x:Type ContentControl}}"
+                   TargetType="{x:Type ContentControl}">
+                <Setter Property="Template" Value="{StaticResource DialogChrome}" />
+                <Style.Triggers>
+                    <DataTrigger Binding="{Binding Source={StaticResource ThemeManager}, Path=IsModernStyle}" Value="True">
+                        <Setter Property="Template" Value="{StaticResource ModernDialogChrome}" />
+                    </DataTrigger>
+                </Style.Triggers>
+            </Style>
 
             <!--  ViewModel templates  -->
             <DataTemplate DataType="{x:Type vm:AppItemViewModel}">
@@ -2102,7 +2867,7 @@
                 </Grid>
             </DataTemplate>
             <DataTemplate DataType="{x:Type vm:FocusedAppItemViewModel}">
-                <ContentControl Template="{StaticResource DialogChrome}">
+                <ContentControl Style="{StaticResource DialogChromeStyle}">
                     <Grid>
                         <Grid.RowDefinitions>
                             <RowDefinition Height="Auto" />
@@ -2127,7 +2892,7 @@
                 </ContentControl>
             </DataTemplate>
             <DataTemplate DataType="{x:Type vm:FocusedDeviceViewModel}">
-                <ContentControl Template="{StaticResource DialogChrome}">
+                <ContentControl Style="{StaticResource DialogChromeStyle}">
                     <ItemsControl ItemsSource="{Binding Addons}">
                         <ItemsControl.ItemsPanel>
                             <ItemsPanelTemplate>
@@ -2142,69 +2907,6 @@
                          LostKeyboardFocus="{Event:Binding OnLostFocus}"
                          PreviewKeyDown="{Event:Binding OnPreviewKeyDown}"
                          Text="{Binding HotkeyText, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
-            </DataTemplate>
-            <DataTemplate DataType="{x:Type vm:WelcomeViewModel}">
-                <Grid>
-                    <Grid MaxWidth="420"
-                          Margin="20,6,20,20"
-                          HorizontalAlignment="Center"
-                          VerticalAlignment="Center">
-                        <Grid.RowDefinitions>
-                            <RowDefinition Height="Auto" />
-                            <RowDefinition Height="*" />
-                            <RowDefinition Height="Auto" />
-                        </Grid.RowDefinitions>
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="Auto" />
-                            <ColumnDefinition Width="Auto" />
-                        </Grid.ColumnDefinitions>
-                        <StackPanel Grid.Row="0"
-                                    Grid.ColumnSpan="2"
-                                    Orientation="Horizontal">
-                            <Path Width="32"
-                                  Height="32"
-                                  Margin="0"
-                                  Theme:Brush.Fill="Text"
-                                  Data="M64.1,24.9c-0.8,6.8-5.5,21.5-10.2,26.1c1.2-2.3,1.8-4.9,1.7-7.7c-0.3-7.9-6.8-14.5-14.8-14.8  c-8.8-0.4-16,6.7-16,15.4c0,3.3,1.1,6.4,2.9,9C17.8,48.3,10,41.2,9.3,40.7c-1.2-0.4-3.2,2.9-2.5,4.1c53,45,74.7-10.4,75.4-12  C75.2,31.4,74.8,25.5,64.1,24.9z M38.7,31.9c7.9-1,14.6,5.7,13.6,13.6c-0.7,5.4-5,9.8-10.4,10.4c-7.9,1-14.6-5.7-13.6-13.6  C28.9,37,33.3,32.6,38.7,31.9z"
-                                  Stretch="Uniform" />
-                            <TextBlock x:Name="Welcome"
-                                       Margin="20,20,0,20"
-                                       Theme:Brush.Foreground="Text"
-                                       FontSize="18"
-                                       Text="{x:Static resx:Resources.WelcomeDialogHeaderText}" />
-                        </StackPanel>
-                        <StackPanel Grid.Row="1"
-                                    Grid.ColumnSpan="2"
-                                    Orientation="Vertical">
-                            <Image Height="275"
-                                   HorizontalAlignment="Left"
-                                   gif:AnimationBehavior.SourceUri="pack://application:,,,/EarTrumpet;component/Assets/Welcome.gif"
-                                   gif:AnimationBehavior.RepeatBehavior="Forever" />
-                            <CheckBox Margin="0,20,12,-6"
-                                        HorizontalAlignment="Left"
-                                        Content="{x:Static resx:Resources.PrivacyCheckboxText}"
-                                        IsChecked="{Binding IsTelemetryEnabled, Mode=TwoWay}" />
-                            <TextBlock Margin="0,12,12,6" Style="{StaticResource HyperlinkBlock}">
-                                <Hyperlink Command="{Binding OpenPrivacy}">
-                                    <Run Text="{x:Static resx:Resources.PrivacyPolicyText}" />
-                                </Hyperlink>
-                            </TextBlock>
-                            <TextBlock Margin="0,12,12,0" Style="{StaticResource HyperlinkBlock}">
-                                <Hyperlink Command="{Binding LearnMore}">
-                                    <Run Text="{x:Static resx:Resources.WebsiteText}" />
-                                </Hyperlink>
-                            </TextBlock>
-                        </StackPanel>
-                        <Button Grid.Row="2"
-                                Grid.Column="1"
-                                MinWidth="160"
-                                Margin="0,20,0,0"
-                                HorizontalAlignment="Right"
-                                VerticalAlignment="Bottom"
-                                b:ButtonEx.ClickAction="Close"
-                                Content="{x:Static resx:Resources.CloseButtonText}" />
-                    </Grid>
-                </Grid>
             </DataTemplate>
             <DataTemplate DataType="{x:Type vm:SettingsSearchItemViewModel}">
                 <Grid Height="44">

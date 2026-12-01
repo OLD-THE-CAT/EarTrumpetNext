@@ -78,18 +78,20 @@ public class AudioDevice : BindableBase, IAudioEndpointVolumeCallback, IAudioDev
 
         ReadProperties();
 
-        App.Settings.UseLogarithmicVolumeChanged += (sender, args) =>
+        App.Settings.UseLogarithmicVolumeChanged += OnUseLogarithmicVolumeChanged;
+    }
+
+    private void OnUseLogarithmicVolumeChanged(object sender, EventArgs args)
+    {
+        if (App.Settings.UseLogarithmicVolume)
         {
-            if (App.Settings.UseLogarithmicVolume)
-            {
-                _deviceVolume.GetMasterVolumeLevel(out _volume);
-            }
-            else
-            {
-                _deviceVolume.GetMasterVolumeLevelScalar(out _volume);
-            }
-            RaisePropertyChanged(nameof(Volume));
-        };
+            _deviceVolume.GetMasterVolumeLevel(out _volume);
+        }
+        else
+        {
+            _deviceVolume.GetMasterVolumeLevelScalar(out _volume);
+        }
+        RaisePropertyChanged(nameof(Volume));
     }
 
     ~AudioDevice()
@@ -105,6 +107,32 @@ public class AudioDevice : BindableBase, IAudioEndpointVolumeCallback, IAudioDev
         {
             Trace.WriteLine($"AudioDevice .dtor Failed {ex}");
         }
+    }
+
+    /// <summary>
+    ///     Detach this device from all system notifications once it is no longer tracked by the device manager.
+    ///     Must not be called from the UI thread (it calls into the audio service).
+    /// </summary>
+    internal void Release()
+    {
+        Trace.WriteLine($"AudioDevice Release {_id}");
+
+        App.Settings.UseLogarithmicVolumeChanged -= OnUseLogarithmicVolumeChanged;
+
+        try
+        {
+            if (_isRegistered)
+            {
+                _isRegistered = false;
+                _deviceVolume.UnregisterControlChangeNotify(this);
+            }
+        }
+        catch (Exception ex)
+        {
+            Trace.WriteLine($"AudioDevice Release UnregisterControlChangeNotify failed {ex}");
+        }
+
+        _sessions?.Release();
     }
 
     public unsafe void OnNotify(AUDIO_VOLUME_NOTIFICATION_DATA* pNotify)
@@ -155,12 +183,29 @@ public class AudioDevice : BindableBase, IAudioEndpointVolumeCallback, IAudioDev
     public float PeakValue1 { get; private set; }
     public float PeakValue2 { get; private set; }
 
+    // Read from the system each time (see AudioDeviceSession.IsMuted): another program may have changed it, and a
+    // stale value would make a click on the icon do nothing.
     public bool IsMuted
     {
-        get => _isMuted;
+        get
+        {
+            try
+            {
+                if (_deviceVolume != null)
+                {
+                    _deviceVolume.GetMute(out var isMuted);
+                    _isMuted = isMuted;
+                }
+            }
+            catch (Exception ex)
+            {
+                Trace.WriteLine($"AudioDevice IsMuted get failed {ex.Message}");
+            }
+            return _isMuted;
+        }
         set
         {
-            if (value != _isMuted)
+            if (value != IsMuted)
             {
                 try
                 {
@@ -240,7 +285,6 @@ public class AudioDevice : BindableBase, IAudioEndpointVolumeCallback, IAudioDev
             PeakValue1 = newValues[0];
             PeakValue2 = newValues[1];
         }
-
         foreach(var session in _sessions.Sessions.ToArray())
         {
             ((IAudioDeviceSessionInternal)session).UpdatePeakValueBackground();

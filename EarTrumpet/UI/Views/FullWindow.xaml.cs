@@ -3,7 +3,10 @@ using System.Windows;
 using System.Windows.Interop;
 using EarTrumpet.Extensions;
 using EarTrumpet.Interop;
+using EarTrumpet.UI.Helpers;
+using EarTrumpet.UI.Themes;
 using EarTrumpet.UI.ViewModels;
+using System.Windows.Controls.Primitives;
 using Windows.Win32.UI.WindowsAndMessaging;
 
 namespace EarTrumpet.UI.Views;
@@ -21,10 +24,40 @@ public partial class FullWindow : Window
         _windowAndItemSize = (double)App.Current.Resources["WindowAndItemSize"];
 
         InitializeComponent();
+
+        // The layer behind the app/device popup shows the mixer blurred: blur a picture of it once per popup.
+        LightDismissBorder.IsVisibleChanged += (_, e) =>
+        {
+            if ((bool)e.NewValue)
+            {
+                BlurredSnapshot.Apply(ContentRoot, LightDismissSnapshot, (double)FindResource("WindowBlurRadius"));
+            }
+            else
+            {
+                LightDismissSnapshot.Background = null;
+            }
+        };
+
+        // The window is created each time the mixer opens, so the look is picked once here.
+        _isWindows11Style = Manager.Current.IsModernStyle;
+        if (_isWindows11Style)
+        {
+            ApplyWindows11Style();
+        }
+        else
+        {
+            AcrylicBrush.SetBackground(this, "AcrylicColor_Settings");
+        }
+
         SourceInitialized += (sender, __) =>
         {
             this.Cloak();
             this.EnableRoundedCornersIfApplicable();
+
+            if (_isWindows11Style)
+            {
+                ApplyBackdrop();
+            }
 
             if (App.Settings.FullMixerWindowPlacement != null)
             {
@@ -49,7 +82,55 @@ public partial class FullWindow : Window
             ViewModel.AllDevices.CollectionChanged += OnDevicesChanged;
             OnDevicesChanged(null, null);
         };
+
+        // AllDevices outlives this window; without this the closed window stays referenced by it.
+        Closed += (_, __) =>
+        {
+            if (DataContext is FullWindowViewModel viewModel)
+            {
+                viewModel.AllDevices.CollectionChanged -= OnDevicesChanged;
+            }
+        };
     }
+
+    private readonly bool _isWindows11Style;
+
+    // Settings > Appearance > Style = Windows 11: Mica (or the chosen background), Windows 11 caption buttons
+    // and thin scroll bars, like the settings window. The device cards come from DeviceView.
+    private void ApplyWindows11Style()
+    {
+        Style = (Style)FindResource("ModernDialogWindowStyle");
+        Resources[typeof(ScrollBar)] = FindResource("W11ScrollBarStyle");
+
+        // The Windows 10 acrylic layers would cover the system backdrop.
+        AcrylicBackgroundActive.Visibility = Visibility.Collapsed;
+        AcrylicBackgroundWhileDragging.Visibility = Visibility.Collapsed;
+        AcrylicBackgroundInactive.Visibility = Visibility.Collapsed;
+        Brush.SetBackground(ManyDevicesSpacer, "Transparent");
+
+        TitleBar.MinHeight = 40;
+        TitleText.Padding = new Thickness(16, 0, 12, 0);
+        TitleText.FontSize = 12;
+        Brush.SetForeground(TitleText, "W11TextPrimary");
+        foreach (var button in new[] { MinimizeButton, CloseButton })
+        {
+            button.VerticalAlignment = VerticalAlignment.Top;
+        }
+        MinimizeButton.Style = (Style)FindResource("W11MinimizeButton");
+        CloseButton.Style = (Style)FindResource("W11CloseButton");
+
+        App.Settings.WindowBackdropChanged += OnWindowBackdropChanged;
+        Manager.Current.ThemeChanged += ApplyBackdrop;
+        Closed += (_, __) =>
+        {
+            App.Settings.WindowBackdropChanged -= OnWindowBackdropChanged;
+            Manager.Current.ThemeChanged -= ApplyBackdrop;
+        };
+    }
+
+    private void OnWindowBackdropChanged(object sender, WindowBackdrop backdrop) => ApplyBackdrop();
+
+    private void ApplyBackdrop() => WindowBackdropHelper.Apply(this, App.Settings.WindowBackdrop);
 
     private void OnDevicesChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
     {

@@ -35,6 +35,17 @@ public class AppPopup : Popup
             offsetFromWindow.Y -= (headerHeight + volumeListMargin.Bottom + popupBorderSize.Top);
         }
 
+        // The Windows 11 chrome (ModernDialogChrome) draws its card inside a transparent margin for the shadow:
+        // move the popup out by that margin so the card itself still lines up with the row.
+        var shadowMargin = Themes.Manager.Current.IsModernStyle ? (Thickness)App.Current.Resources["ModernPopupShadowMargin"] : new Thickness(0);
+        offsetFromWindow.X -= shadowMargin.Left;
+        offsetFromWindow.Y -= shadowMargin.Top;
+
+        // Windows 11: the card is as wide as the device cards (inset by their side margins), so it sits inside the
+        // window's border with a gap on both sides instead of covering the border.
+        var sideInset = Themes.Manager.Current.IsModernStyle ? (Thickness)App.Current.Resources["ModernDeviceCardMargin"] : new Thickness(0);
+        offsetFromWindow.X += sideInset.Left;
+
         Child.Measure(new Size(double.PositiveInfinity, double.PositiveInfinity));
 
         var screen = Screen.FromHandle(relativeTo.GetHandle());
@@ -58,7 +69,7 @@ public class AppPopup : Popup
             }
         }
 
-        Width = ((FrameworkElement)PlacementTarget).ActualWidth;
+        Width = ((FrameworkElement)PlacementTarget).ActualWidth - sideInset.Left - sideInset.Right + shadowMargin.Left + shadowMargin.Right;
         Height = popupHeight;
         Placement = PlacementMode.Absolute;
         HorizontalOffset = (relativeTo.PointToScreen(new Point(0, 0)).X / this.DpiX()) + offsetFromWindow.X;

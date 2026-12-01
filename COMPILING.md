@@ -1,19 +1,38 @@
-# Compiling EarTrumpet
+# Compiling EarTrumpet Next
 
 ## Requirements
-* [Visual Studio 2022](https://visualstudio.microsoft.com/vs/community/) (or newer)
+* Windows 10 version 2004 or later, or Windows 11
+* [.NET 8 SDK](https://dotnet.microsoft.com/download/dotnet/8.0)
 * [Git for Windows](https://git-scm.com/download/win)
-* [Windows 10 November 2021 Update](https://learn.microsoft.com/windows/whats-new/whats-new-windows-10-version-21h2) (or newer)
-* [.NET 8 SDK](https://dotnet.microsoft.com/en-us/download/dotnet/8.0)
-* [Windows SDK for Windows 11 (10.0.26100.4188)](https://developer.microsoft.com/en-us/windows/downloads/sdk-archive) (or newer)
-
+* Optional: [Visual Studio 2022](https://visualstudio.microsoft.com/vs/community/) (or newer) with the
+  `.NET desktop development` workload
 
 ## Step-by-step
-1. Install Visual Studio 2022 with the `.NET desktop development` and `Universal Windows Platform development` workloads.
-2. Install the Windows SDK.
-3. Install the .NET 8 SDK.
-4. Install Git for Windows.
-5. Clone the EarTrumpet repository (`git clone https://github.com/File-New-Project/EarTrumpet.git`).
-6. Open `EarTrumpet.sln` in Visual Studio.
-7. Change the target platform as needed and build the `EarTrumpet.Package` project.
-8. You're done. If you plan on submitting your changes to us, please review the [Contributing guide](https://github.com/File-New-Project/EarTrumpet/blob/master/CONTRIBUTING.md) first.
+1. Clone the repository, with its history (the version is computed from it by GitVersion):
+   `git clone https://github.com/OLD-THE-CAT/EarTrumpetNext.git`
+2. Build and publish it for your platform (`x64`, `arm64` or `x86`):
+   ```powershell
+   dotnet publish EarTrumpet\EarTrumpet.csproj /p:PublishProfile=x64 /p:Platform=x64
+   ```
+3. Run `.artifacts\base\x64\EarTrumpet.exe`.
+
+For development, open `EarTrumpet.sln` in Visual Studio and build the `EarTrumpet` project (or run
+`dotnet build EarTrumpet\EarTrumpet.csproj -c Release -p:Platform=x64`, which builds into `Build\`).
+
+`EarTrumpet.Package` and `Packaging\` are the original EarTrumpet's Microsoft Store and Chocolatey packaging; EarTrumpet
+Next doesn't use them.
+
+## Screenshots
+The welcome window gallery (`EarTrumpet\Assets\Welcome\<en|ru>\<1-6>.jpg`, also shown in the README) is made of
+screenshots of made-up devices and apps. Two environment variables help to take new ones:
+* `EARTRUMPET_DEMO=1` shows demo devices and apps (`EarTrumpet\DataModel\Audio\Demo\DemoAudio.cs`) instead of the real
+  ones. Nothing is changed in Windows: their volumes only live in the app.
+* `EARTRUMPET_LANGUAGE=ru` or `en` picks the language regardless of Settings > Appearance > Language.
+
+```powershell
+$env:EARTRUMPET_DEMO = '1'; $env:EARTRUMPET_LANGUAGE = 'en'; .\.artifacts\base\x64\EarTrumpet.exe
+```
+
+## Releases
+Releases are built by [.github/workflows/build.yml](.github/workflows/build.yml): pushing a tag like `v3.0.0` publishes
+the x64 and ARM64 zips as a GitHub release, with that version's section of [CHANGELOG.md](CHANGELOG.md) as the notes.

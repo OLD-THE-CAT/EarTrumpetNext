@@ -55,6 +55,32 @@ public class IconHelper
         }
     }
 
+    // Size of a notification area icon at the given DPI (16 px at 100%, 20 at 125%, 24 at 150%...).
+    public static int GetTrayIconSize(uint dpi) => PInvoke.GetSystemMetricsForDpi(SYSTEM_METRICS_INDEX.SM_CXSMICON, dpi);
+
+    // Draws a vector icon (scaled from its bounds to size x size pixels) into an icon for the notification area.
+    public static Icon RenderIcon(System.Windows.Media.Drawing drawing, int size)
+    {
+        var bounds = drawing.Bounds;
+        var visual = new System.Windows.Media.DrawingVisual();
+        using (var dc = visual.RenderOpen())
+        {
+            dc.PushTransform(new System.Windows.Media.ScaleTransform(size / bounds.Width, size / bounds.Height));
+            dc.PushTransform(new System.Windows.Media.TranslateTransform(-bounds.X, -bounds.Y));
+            dc.DrawDrawing(drawing);
+        }
+
+        var target = new System.Windows.Media.Imaging.RenderTargetBitmap(size, size, 96, 96, System.Windows.Media.PixelFormats.Pbgra32);
+        target.Render(visual);
+        var encoder = new System.Windows.Media.Imaging.PngBitmapEncoder();
+        encoder.Frames.Add(System.Windows.Media.Imaging.BitmapFrame.Create(target));
+        using var stream = new System.IO.MemoryStream();
+        encoder.Save(stream);
+        stream.Position = 0;
+        using var bitmap = new Bitmap(stream);
+        return Icon.FromHandle(bitmap.GetHicon()).AsDisposableIcon();
+    }
+
     public static Icon ColorIcon(Icon originalIcon, double fillPercent, System.Windows.Media.Color newColor)
     {
         using var bitmap = originalIcon.ToBitmap();

@@ -8,12 +8,11 @@ using System.Collections.Specialized;
 using System.ComponentModel;
 using System.Diagnostics;
 using System.Linq;
-using System.Timers;
-using System.Windows.Threading;
+using EarTrumpet.UI.Helpers;
 
 namespace EarTrumpet.UI.ViewModels;
 
-public class DeviceCollectionViewModel : BindableBase, IDisposable
+public class DeviceCollectionViewModel : BindableBase, IDisposable, IPeakMeterSource
 {
     private static readonly string DefaultDeviceChangedProperty = "DefaultDeviceChangedProperty";
 
@@ -23,10 +22,12 @@ public class DeviceCollectionViewModel : BindableBase, IDisposable
     public ObservableCollection<DeviceViewModel> AllDevices { get; private set; } = [];
     public DeviceViewModel Default { get; private set; }
 
+    // Recording devices (microphones) get their own collection, separate from the playback one that drives the
+    // tray icon, the volume hotkeys and the mouse wheel.
+    public bool IsRecording => _deviceManager.Kind == AudioDeviceKind.Recording.ToString();
+
     private readonly IAudioDeviceManager _deviceManager;
-    private readonly Timer _peakMeterTimer;
     private readonly AppSettings _settings;
-    private readonly Dispatcher _currentDispatcher = Dispatcher.CurrentDispatcher;
     private bool _isFlyoutVisible;
     private bool _isFullWindowVisible;
     private bool disposedValue;
@@ -38,12 +39,6 @@ public class DeviceCollectionViewModel : BindableBase, IDisposable
         _deviceManager.DefaultChanged += OnDefaultChanged;
         _deviceManager.Devices.CollectionChanged += OnCollectionChanged;
         OnCollectionChanged(null, new NotifyCollectionChangedEventArgs(NotifyCollectionChangedAction.Reset));
-
-        _peakMeterTimer = new Timer(1000 / 30)
-        {
-            AutoReset = true
-        }; // 30 fps
-        _peakMeterTimer.Elapsed += PeakMeterTimer_Elapsed;
     }
 
     private void OnDefaultChanged(object sender, IAudioDevice newDevice)
@@ -90,7 +85,10 @@ public class DeviceCollectionViewModel : BindableBase, IDisposable
             e.PropertyName == nameof(Default.IsMuted) ||
             e.PropertyName == nameof(Default.DisplayName))
         {
-            TrayPropertyChanged.Invoke();
+            // Only the playback collection drives the tray icon. The recording one (microphones) has no subscriber:
+            // invoking the null event threw here, inside the default microphone's own change notification, and the
+            // exception skipped the handlers after it - so its mute icon and volume stopped following changes.
+            TrayPropertyChanged?.Invoke();
         }
     }
 
@@ -135,17 +133,16 @@ public class DeviceCollectionViewModel : BindableBase, IDisposable
         }
     }
 
-    private void PeakMeterTimer_Elapsed(object sender, ElapsedEventArgs e)
-    {
-        _deviceManager.UpdatePeakValues();
+    // Called by PeakMeterClock (shared by the playback and recording collections): read the levels off the UI thread...
+    void IPeakMeterSource.UpdatePeakValuesBackground() => _deviceManager.UpdatePeakValues();
 
-        _currentDispatcher.BeginInvoke((Action)(() =>
+    // ...then show them on it.
+    void IPeakMeterSource.UpdatePeakValuesForeground()
+    {
+        foreach (var device in AllDevices)
         {
-            foreach (var device in AllDevices)
-            {
-                device.UpdatePeakValueForeground();
-            }
-        }));
+            device.UpdatePeakValueForeground();
+        }
     }
 
     public void MoveAppToDevice(IAppItemViewModel app, DeviceViewModel dev)
@@ -214,7 +211,7 @@ public class DeviceCollectionViewModel : BindableBase, IDisposable
 
     private void StartOrStopPeakTimer()
     {
-        _peakMeterTimer.Enabled = _isFlyoutVisible || _isFullWindowVisible;
+        PeakMeterClock.SetActive(this, _isFlyoutVisible || _isFullWindowVisible);
     }
 
     public void OnTrayFlyoutShown()
@@ -249,7 +246,7 @@ public class DeviceCollectionViewModel : BindableBase, IDisposable
                 ? $"{Default.Volume:0.0} dB"
                 : $"{Default.Volume}%";
             var stateText = Default.IsMuted ? Properties.Resources.MutedText : volumeText;
-            var prefixText = $"EarTrumpet: {stateText} - ";
+            var prefixText = $"{App.ProductName}: {stateText} - ";
             var deviceName = $"{Default.DeviceDescription} ({Default.EnumeratorName})";
 
             // Remote Audio devices may not contain an enumerator name or description.
@@ -284,7 +281,7 @@ public class DeviceCollectionViewModel : BindableBase, IDisposable
     {
         if (!disposedValue)
         {
-            _peakMeterTimer.Dispose();
+            PeakMeterClock.SetActive(this, false);
             disposedValue = true;
         }
     }

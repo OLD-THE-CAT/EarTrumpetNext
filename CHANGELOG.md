@@ -1,5 +1,60 @@
 # Changelog
 
+## 3.0.0 — EarTrumpet Next (modified build by OLD_THE_CAT)
+- Renamed to EarTrumpet Next: window titles, the About page, the tray tooltip and the file's properties (the file is still EarTrumpet.exe, so the startup shortcut and portable folders keep working)
+- English and Russian only, chosen in Settings > Appearance > Language: Same as Windows (the default: Russian on a Russian Windows, English on any other), Русский or English. It applies after a restart, which the Restart button under the list does. The original's other translations are left out of the build, as they don't cover the new settings; the download has 269 files instead of 508
+- New welcome window in the Windows 11 style (Mica, light or dark), with a gallery of six slides that change by themselves every 5 seconds (paused under the mouse; arrows, dots and the arrow keys to go through them). The slides are screenshots of made-up devices and apps, in English and Russian; the old Windows 10 window and its animated GIF are gone
+- For screenshots: EARTRUMPET_DEMO=1 shows made-up devices and apps instead of the real ones (nothing is changed in Windows), EARTRUMPET_LANGUAGE=ru or en picks the language regardless of the setting (see COMPILING.md)
+- Removed error reporting (Bugsnag) and its switch on the About page and in the welcome window: EarTrumpet Next sends nothing anywhere (see PRIVACY.md)
+- The website, feedback and privacy policy links lead to EarTrumpet Next's repository (github.com/OLD-THE-CAT/EarTrumpetNext)
+- Replaced "Use the legacy EarTrumpet icon" with a choice of the notification area icon (Settings > Appearance), each shown with its icon: the Windows 11 speaker (default), a filled speaker (both follow the volume and mute), headphones with sound, a sound wave, colored headphones, a colored megaphone, colored sliders and the classic EarTrumpet icon (Fluent UI System Icons, MIT), drawn at the exact tray size; the monochrome ones are drawn as bold as in the Settings list (lines of 4/3 px per 16 px of icon size instead of 1 px). The Windows speaker in the tray is now the same outline speaker Settings shows, instead of the older speaker icons from Windows (SndVolSSO.dll, still used if drawing fails). Whoever had the legacy icon on keeps it; the colored horn was replaced, and whoever had it gets the Windows speaker
+- Fixed the mouse cursor stuttering while the app/device popup was open: the blurred window behind it was re-blurred on every frame of the peak meters (one CPU core at 100%, which also held up the global mouse wheel hook). It is now blurred once when the popup opens (about 11% instead of 100%); same in the mixer
+- Less CPU while the volume window is open and sound is playing: the level meters of playback devices and microphones now move together on one clock, about 20 times a second instead of two separate 30 per second timers; a step is skipped while the window is still drawing the previous one, the meters only change when they move by a whole pixel, and the volume scale setting is no longer read from the registry on every step. With every meter moving, about a quarter less CPU (measured 16.7% → 12.4% of one core)
+- About page: the "Modified by OLD_THE_CAT" credit moved to the right of the app card, next to OLD_THE_CAT's logo; the version is shown as major.minor.patch
+- Added microphones to the volume flyout: recording devices and the apps using them, with their own volume, mute and level meters
+- Added a setting to show or hide the microphones (Settings > Community settings)
+- Added "Microphones in a separate column" under it: the volume window becomes two columns wide, playback devices on the left and recording devices on the right (off by default). The long default device name of the collapsed list is trimmed instead of widening the left column and pushing the right one out of the window
+- Windows 11 style for the mixer window: Mica (or the chosen window background), Windows 11 caption buttons, thin scroll bars and device cards
+- The window background (Settings > Appearance: Mica, Mica Alt, Acrylic or solid) now also applies to the volume window, so all three windows look the same; before, the volume window always had its own acrylic. On Windows 11 22H2 and later the volume window is no longer a layered window, which Windows needs to draw these materials; it now slides in without fading, and with "Show accent color on Start and taskbar" it no longer takes the accent color
+- Checked the new windows, menus and popups in the dark theme
+- Removed the Back button from the settings window: with one short list of pages it only repeated the navigation pane
+- Added a Theme setting (Settings > Appearance): use the system setting, light or dark for EarTrumpet's windows, flyout and menus; the tray icon keeps following the taskbar
+- Settings window: opens on About, pages ordered Appearance, Mouse, Community, Shortcuts, About
+- Added links to the Windows sound settings and volume mixer at the bottom of the settings navigation pane (on Windows 10 the second one opens App volume and device preferences)
+- Fixed "Find a setting" only finding page names: it now finds every setting by its name, description or choices (for example "тем" finds Theme), shows the page it is on, scrolls to it and moves focus to it, and also finds the Windows sound links
+- Colored icons in the settings navigation pane, as in Windows 11 Settings (Fluent UI System Icons color style and Fluent Emoji flat style, both MIT): 20 px, each reaching the edges of that square with its longer side, so they all look the same size; the Windows links and the icons on the pages stay monochrome
+- The Classic style is now called Windows 10; until it is changed in Settings, the style follows the installed Windows (Windows 10 or Windows 11)
+- New installs start with the Compact flyout and mixer size, without the ring around the slider knob, and with the mouse wheel changing the volume both over the tray icon and while the flyout is open (Settings > Mouse settings; the second one was off in the original)
+- Added hiding devices, microphones and apps from the volume window: right-click one and select the crossed-out eye. The mixer still shows them, the default device is always shown, and an app stays hidden on every device and after it restarts
+- Windows 11 style: hovering anywhere on a volume slider (where the mouse wheel changes the volume) now highlights it with a short animation, so it's clear which slider the wheel moves. Settings > Appearance > Slider highlight on hover offers four looks: thicker rail (default), highlight behind the slider, colored rail, or the knob only; all of them also grow the knob's dot
+- App and device icons in the volume window and the mixer now show they are mute buttons: a soft highlight appears behind them on hover, and the tooltip says "Mute" or "Unmute"; the crossed-out speaker of a muted app or device is now red (the Windows 11 red, lighter in the dark theme)
+- Added "Red volume slider when muted" (Settings > Appearance, on by default): the slider of a muted app or device is drawn in the same red as its icon (filled part and knob, in both styles) instead of only fading
+- Fixed a muted microphone still showing the plain microphone icon: it now shows the red crossed-out microphone
+- A muted app that uses a microphone now shows the crossed-out microphone instead of the crossed-out speaker
+- Fixed clicks on a mute icon sometimes doing nothing: the mute state is now read from Windows each time instead of only from the last notification, so a change made by another program (some apps keep their microphone mute and the device mute in sync) can't leave the icon out of date
+- Fixed the default microphone not following mute and volume changes (its icon stayed the same after a click): its change notification failed while trying to update the tray icon, which only belongs to playback devices
+- The Windows 11 app and device popup (right-click) is now as wide as the device cards, so it sits inside the window with a gap on both sides instead of covering its border
+- Added a Hidden items page to the settings (between Community and Shortcuts): lists what is hidden, with a Show button for each; "Find a setting" finds hidden items by name
+- Russian: the settings window and tray menu item are now called "Параметры EarTrumpet"
+
+## 2.4.2 (modified build by OLD_THE_CAT)
+- Fixed memory leaks: every closed settings or mixer window, and every app row that went away, stayed in memory for the rest of the session, and closed mixer windows kept reacting to device changes
+- Fixed volume sliders no longer following the logarithmic scale setting after being shown again
+
+## 2.4.1 (modified build by OLD_THE_CAT)
+- Windows 11 style for the notification area menu and other menus: rounded corners, soft shadow, rounded highlights and Fluent icons
+- Windows 11 style for the app and device popup (including the "move to another device" menu)
+- Both follow Settings > Appearance > Style, so the Classic (Windows 10) style keeps the original look
+
+## 2.4.0 (modified build by OLD_THE_CAT)
+- Redesigned the settings window in the Windows 11 style: navigation pane, setting cards, toggle switches and drop-down lists
+- Added Mica, Mica Alt and Acrylic window backgrounds for the settings window (Windows 11 22H2 or later, solid background elsewhere)
+- Settings icons now come from Fluent UI System Icons (MIT, the Windows 11 icon set) and are drawn as smooth vector shapes
+- Added an Appearance page: Classic or Windows 11 style, slider knob ring, flyout and mixer size (Standard, Compact, Very compact) and the legacy tray icon option (the Legacy settings page is gone)
+- Added a "Start EarTrumpet with Windows" option for the portable build
+- Fixed audio sessions going missing after device changes and after resuming from sleep
+- Added Russian translations for the new settings
+
 ## x.x.x.x
 - Added support for StartAllBack multitaskbar notification area (thanks @Simplestas!)
 - Fixed various process lifecycle trigger bugs (thanks @spacechase0!)

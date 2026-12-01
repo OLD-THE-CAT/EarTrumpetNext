@@ -19,10 +19,19 @@ public class FlyoutViewModel : BindableBase, IPopupHostViewModel, IFlyoutViewMod
     public ModalDialogViewModel Dialog { get; }
     public bool IsExpanded { get; private set; }
     public bool IsExpandingOrCollapsing { get; private set; }
-    public bool CanExpand => _mainViewModel.AllDevices.Count > 1;
+    public bool CanExpand => CountShownDevices(_mainViewModel) > 1 || CountShownDevices(_recordingViewModel) > 1;
     public string DeviceNameText => Devices.Count > 0 ? Devices[0].DisplayName : null;
     public FlyoutViewState State { get; private set; }
     public ObservableCollection<DeviceViewModel> Devices { get; private set; }
+
+    // Microphones (Settings > Community settings > Show microphones): a section of their own under the playback devices.
+    // Collapsed it holds the default recording device, expanded all of them, like the playback list.
+    public ObservableCollection<DeviceViewModel> RecordingDevices { get; } = [];
+    public bool HasRecordingDevices => RecordingDevices.Count > 0;
+
+    // Settings > Community settings > Microphones in a separate column: the microphones get a column of their own to
+    // the right of the playback devices instead of a section under them.
+    public bool IsSplitLayout => _settings.ShowRecordingDevicesInSeparateColumn && HasRecordingDevices;
     public ICommand ExpandCollapse { get; private set; }
     public InputType LastInput { get; private set; }
     public ICommand DisplaySettingsChanged { get; }
@@ -32,12 +41,15 @@ public class FlyoutViewModel : BindableBase, IPopupHostViewModel, IFlyoutViewMod
     private readonly Dispatcher _currentDispatcher = Dispatcher.CurrentDispatcher;
     private readonly Action _returnFocusToTray;
     private readonly AppSettings _settings;
+    private readonly Func<DeviceCollectionViewModel> _getRecordingViewModel;
+    private DeviceCollectionViewModel _recordingViewModel;
     private bool _closedDuringOpen;
     private MouseHook _mh;
     private Rect _winRect;
 
-    public FlyoutViewModel(DeviceCollectionViewModel mainViewModel, Action returnFocusToTray, AppSettings settings)
+    public FlyoutViewModel(DeviceCollectionViewModel mainViewModel, Action returnFocusToTray, AppSettings settings, Func<DeviceCollectionViewModel> getRecordingViewModel = null)
     {
+        _getRecordingViewModel = getRecordingViewModel;
         _settings = settings;
         IsExpanded = _settings.IsExpanded;
         Dialog = new ModalDialogViewModel();
@@ -62,6 +74,64 @@ public class FlyoutViewModel : BindableBase, IPopupHostViewModel, IFlyoutViewMod
 
         _mh = new MouseHook();
         _mh.MouseWheelEvent += OnMouseWheelEvent;
+
+        _settings.ShowRecordingDevicesChanged += (_, __) => _currentDispatcher.BeginInvoke((Action)UpdateRecordingSection);
+        UpdateRecordingSection();
+
+        _settings.HiddenFlyoutItemsChanged += (_, __) => _currentDispatcher.BeginInvoke((Action)OnHiddenFlyoutItemsChanged);
+        _settings.ShowRecordingDevicesInSeparateColumnChanged += (_, __) => _currentDispatcher.BeginInvoke((Action)(() =>
+        {
+            RaisePropertyChanged(nameof(IsSplitLayout));
+            InvalidateWindowSize();
+        }));
+    }
+
+    // A device hidden from the flyout (Settings > Hidden items) is left out of the expanded list, except while it
+    // is the default device: the flyout always shows the default device, so it never ends up empty.
+    private bool IsHiddenInFlyout(DeviceViewModel device, DeviceViewModel defaultDevice) =>
+        device.Id != defaultDevice?.Id && _settings.IsHiddenInFlyout(device.Id);
+
+    private int CountShownDevices(DeviceCollectionViewModel collection) =>
+        collection == null ? 0 : collection.AllDevices.Count(device => !IsHiddenInFlyout(device, collection.Default));
+
+    private void OnHiddenFlyoutItemsChanged()
+    {
+        foreach (var device in _mainViewModel.AllDevices)
+        {
+            device.RefreshFlyoutApps();
+        }
+
+        // Re-adds or removes playback devices and puts the default one back at the bottom.
+        OnDefaultPlaybackDeviceChanged(null, _mainViewModel.Default);
+        RebuildRecordingDevices();
+    }
+
+    // Expanded: every playback device that is not hidden, without changing the order of the ones already shown.
+    private void ApplyHiddenPlaybackDevices()
+    {
+        if (!IsExpanded)
+        {
+            return;
+        }
+
+        var defaultDevice = _mainViewModel.Default;
+        for (var i = Devices.Count - 1; i >= 0; i--)
+        {
+            if (IsHiddenInFlyout(Devices[i], defaultDevice))
+            {
+                Devices[i].Apps.CollectionChanged -= Apps_CollectionChanged;
+                Devices.RemoveAt(i);
+            }
+        }
+
+        foreach (var device in _mainViewModel.AllDevices)
+        {
+            if (!Devices.Contains(device) && !IsHiddenInFlyout(device, defaultDevice))
+            {
+                device.Apps.CollectionChanged += Apps_CollectionChanged;
+                Devices.Insert(0, device);
+            }
+        }
     }
 
     public void UpdateWindowPos(double top, double left, double height, double width)
@@ -78,7 +148,7 @@ public class FlyoutViewModel : BindableBase, IPopupHostViewModel, IFlyoutViewMod
 
     private void AddDevice(DeviceViewModel device)
     {
-        if (IsExpanded || Devices.Count == 0)
+        if ((IsExpanded || Devices.Count == 0) && !IsHiddenInFlyout(device, _mainViewModel.Default))
         {
             device.Apps.CollectionChanged += Apps_CollectionChanged;
             Devices.Insert(0, device);
@@ -161,6 +231,9 @@ public class FlyoutViewModel : BindableBase, IPopupHostViewModel, IFlyoutViewMod
             return;
         }
 
+        // A hidden device that just became the default is shown, one that stopped being the default is hidden.
+        ApplyHiddenPlaybackDevices();
+
         var foundDevice = Devices.FirstOrDefault(d => d.Id == e.Id);
         if (foundDevice != null)
         {
@@ -174,6 +247,10 @@ public class FlyoutViewModel : BindableBase, IPopupHostViewModel, IFlyoutViewMod
             {
                 // We found the device in AllDevices which was not in Devices.
                 // Thus: We are collapsed and can dump the single device in Devices:
+                foreach (var device in Devices)
+                {
+                    device.Apps.CollectionChanged -= Apps_CollectionChanged;
+                }
                 Devices.Clear();
                 foundAllDevice.Apps.CollectionChanged += Apps_CollectionChanged;
                 Devices.Add(foundAllDevice);
@@ -198,15 +275,8 @@ public class FlyoutViewModel : BindableBase, IPopupHostViewModel, IFlyoutViewMod
         _settings.IsExpanded = IsExpanded;
         if (IsExpanded)
         {
-            // Add any that aren't existing.
-            foreach (var device in _mainViewModel.AllDevices)
-            {
-                if (!Devices.Contains(device))
-                {
-                    device.Apps.CollectionChanged += Apps_CollectionChanged;
-                    Devices.Insert(0, device);
-                }
-            }
+            // Add any that aren't existing (and aren't hidden).
+            ApplyHiddenPlaybackDevices();
         }
         else
         {
@@ -222,8 +292,83 @@ public class FlyoutViewModel : BindableBase, IPopupHostViewModel, IFlyoutViewMod
             }
         }
 
+        RebuildRecordingDevices();
         UpdateTextVisibility();
         RaiseDevicesChanged();
+    }
+
+    private bool IsRecordingItem(object vm)
+    {
+        if (_recordingViewModel == null)
+        {
+            return false;
+        }
+
+        var device = vm switch
+        {
+            DeviceViewModel d => d,
+            IAppItemViewModel app => app.Parent as DeviceViewModel,
+            _ => null,
+        };
+        return device != null && _recordingViewModel.AllDevices.Contains(device);
+    }
+
+    private void UpdateRecordingSection()
+    {
+        var show = _settings.ShowRecordingDevices && _getRecordingViewModel != null;
+        if (show && _recordingViewModel == null)
+        {
+            _recordingViewModel = _getRecordingViewModel();
+            _recordingViewModel.AllDevices.CollectionChanged += RecordingDevices_CollectionChanged;
+            _recordingViewModel.DefaultChanged += OnDefaultRecordingDeviceChanged;
+            if (State == FlyoutViewState.Open)
+            {
+                _recordingViewModel.OnTrayFlyoutShown();
+            }
+        }
+        else if (!show && _recordingViewModel != null)
+        {
+            _recordingViewModel.OnTrayFlyoutHidden();
+            _recordingViewModel.AllDevices.CollectionChanged -= RecordingDevices_CollectionChanged;
+            _recordingViewModel.DefaultChanged -= OnDefaultRecordingDeviceChanged;
+            _recordingViewModel = null;
+        }
+
+        RebuildRecordingDevices();
+    }
+
+    private void RecordingDevices_CollectionChanged(object sender, NotifyCollectionChangedEventArgs e) => RebuildRecordingDevices();
+
+    private void OnDefaultRecordingDeviceChanged(object sender, DeviceViewModel e) => RebuildRecordingDevices();
+
+    private void RebuildRecordingDevices()
+    {
+        foreach (var device in RecordingDevices)
+        {
+            device.Apps.CollectionChanged -= Apps_CollectionChanged;
+        }
+        RecordingDevices.Clear();
+
+        if (_recordingViewModel != null)
+        {
+            var defaultDevice = _recordingViewModel.Default;
+            var devices = IsExpanded
+                ? _recordingViewModel.AllDevices.Where(d => !IsHiddenInFlyout(d, defaultDevice)).OrderBy(d => d == defaultDevice ? 0 : 1).ToList()
+                : _recordingViewModel.AllDevices.Where(d => d == defaultDevice).ToList();
+            foreach (var device in devices)
+            {
+                // The microphones' apps were not listed while the section was off, so their filter may be out of date.
+                device.RefreshFlyoutApps();
+                device.IsDisplayNameVisible = true;
+                device.Apps.CollectionChanged += Apps_CollectionChanged;
+                RecordingDevices.Add(device);
+            }
+        }
+
+        RaisePropertyChanged(nameof(HasRecordingDevices));
+        RaisePropertyChanged(nameof(IsSplitLayout));
+        RaisePropertyChanged(nameof(CanExpand));
+        InvalidateWindowSize();
     }
 
     private void InvalidateWindowSize()
@@ -246,6 +391,7 @@ public class FlyoutViewModel : BindableBase, IPopupHostViewModel, IFlyoutViewMod
         {
             case FlyoutViewState.Open:
                 _mainViewModel.OnTrayFlyoutShown();
+                _recordingViewModel?.OnTrayFlyoutShown();
 
                 if (_closedDuringOpen)
                 {
@@ -255,6 +401,7 @@ public class FlyoutViewModel : BindableBase, IPopupHostViewModel, IFlyoutViewMod
                 break;
             case FlyoutViewState.Closing_Stage1:
                 _mainViewModel.OnTrayFlyoutHidden();
+                _recordingViewModel?.OnTrayFlyoutHidden();
                 Dialog.IsVisible = false;
 
                 if (LastInput == InputType.Keyboard && !IsExpandingOrCollapsing)
@@ -293,14 +440,20 @@ public class FlyoutViewModel : BindableBase, IPopupHostViewModel, IFlyoutViewMod
     public void OpenPopup(object vm, FrameworkElement container)
     {
         Dialog.IsVisible = false;
+        var parent = IsRecordingItem(vm) ? _recordingViewModel : _mainViewModel;
 
-        if (vm is IAppItemViewModel)
+        // Only the flyout offers "Hide": it hides the app or device from the flyout (the mixer keeps showing it).
+        if (vm is IAppItemViewModel app)
         {
-            Dialog.Focused = new FocusedAppItemViewModel(_mainViewModel, (IAppItemViewModel)vm);
+            Dialog.Focused = new FocusedAppItemViewModel(parent, app,
+                () => _settings.HideInFlyout(HiddenFlyoutItemKind.App, app.AppId, app.DisplayName));
         }
-        else if (vm is DeviceViewModel)
+        else if (vm is DeviceViewModel device)
         {
-            var deviceViewModel = new FocusedDeviceViewModel(_mainViewModel, (DeviceViewModel)vm);
+            // The default device is always shown, so it has no Hide button.
+            Action hide = device.Id == parent.Default?.Id ? null : () => _settings.HideInFlyout(
+                parent.IsRecording ? HiddenFlyoutItemKind.RecordingDevice : HiddenFlyoutItemKind.PlaybackDevice, device.Id, device.DisplayName);
+            var deviceViewModel = new FocusedDeviceViewModel(parent, device, hide);
             if (deviceViewModel.IsApplicable)
             {
                 Dialog.Focused = deviceViewModel;

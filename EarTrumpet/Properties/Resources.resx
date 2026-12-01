@@ -136,7 +136,7 @@
     <value>It doesn't look like you have any playback devices.</value>
   </data>
   <data name="NoDeviceTrayText" xml:space="preserve">
-    <value>EarTrumpet: No playback devices</value>
+    <value>EarTrumpet Next: No playback devices</value>
   </data>
   <data name="PlaybackDevicesText" xml:space="preserve">
     <value>Playback devices</value>
@@ -238,7 +238,7 @@
     <value>Configure shortcuts and get help</value>
   </data>
   <data name="SettingsTitle" xml:space="preserve">
-    <value>EarTrumpet Settings</value>
+    <value>EarTrumpet Next Settings</value>
   </data>
   <data name="ShortcutsPageText" xml:space="preserve">
     <value>Shortcuts</value>
@@ -277,7 +277,7 @@
     <value>Close</value>
   </data>
   <data name="WelcomeDialogHeaderText" xml:space="preserve">
-    <value>Welcome to EarTrumpet</value>
+    <value>Welcome to EarTrumpet Next</value>
   </data>
   <data name="CriticalFailureDialogHeaderText" xml:space="preserve">
     <value>EarTrumpet couldn't start</value>
@@ -288,7 +288,7 @@
 Open [https://eartrumpet.app/jmp/fixfonts] now?</value>
   </data>
   <data name="MissingPoliciesDialogHeaderText" xml:space="preserve">
-    <value>EarTrumpet</value>
+    <value>EarTrumpet Next</value>
   </data>
   <data name="MissingPoliciesHelpText" xml:space="preserve">
     <value>Windows is missing registry entries that are preventing EarTrumpet from launching automatically.
@@ -684,5 +684,266 @@ Open [https://eartrumpet.app/jmp/fixstartup] to resolve this?</value>
   </data>
   <data name="VolumeUnit_Decibel" xml:space="preserve">
     <value>dB</value>
+  </data>
+  <data name="AppearanceSettingsPageText" xml:space="preserve">
+    <value>Appearance</value>
+  </data>
+  <data name="SettingsLayoutDensityText" xml:space="preserve">
+    <value>Flyout and mixer size</value>
+  </data>
+  <data name="SettingsLayoutDensityStandard" xml:space="preserve">
+    <value>Standard</value>
+  </data>
+  <data name="SettingsLayoutDensityCompact" xml:space="preserve">
+    <value>Compact</value>
+  </data>
+  <data name="SettingsLayoutDensityVeryCompact" xml:space="preserve">
+    <value>Very compact</value>
+  </data>
+  <data name="SettingsVisualStyleText" xml:space="preserve">
+    <value>Style</value>
+  </data>
+  <data name="SettingsVisualStyleClassic" xml:space="preserve">
+    <value>Windows 10</value>
+  </data>
+  <data name="SettingsVisualStyleModern" xml:space="preserve">
+    <value>Windows 11</value>
+  </data>
+  <data name="SettingsSliderThumbRing" xml:space="preserve">
+    <value>Ring around the slider knob</value>
+  </data>
+  <data name="SettingsRunAtStartup" xml:space="preserve">
+    <value>Start EarTrumpet with Windows</value>
+  </data>
+  <data name="SettingsWindowBackdropText" xml:space="preserve">
+    <value>Window background</value>
+  </data>
+  <data name="SettingsWindowBackdropDescription" xml:space="preserve">
+    <value>Windows 11 material behind the volume window, the mixer and the settings</value>
+  </data>
+  <data name="SettingsWindowBackdropUnsupportedText" xml:space="preserve">
+    <value>Needs Windows 11 version 22H2 or later, so a solid background is used</value>
+  </data>
+  <data name="SettingsWindowBackdropNone" xml:space="preserve">
+    <value>Solid</value>
+  </data>
+  <data name="SettingsWindowBackdropMica" xml:space="preserve">
+    <value>Mica</value>
+  </data>
+  <data name="SettingsWindowBackdropMicaAlt" xml:space="preserve">
+    <value>Mica Alt</value>
+  </data>
+  <data name="SettingsWindowBackdropAcrylic" xml:space="preserve">
+    <value>Acrylic</value>
+  </data>
+  <data name="SettingsVisualStyleDescription" xml:space="preserve">
+    <value>Look of the flyout and the mixer</value>
+  </data>
+  <data name="SettingsLayoutDensityDescription" xml:space="preserve">
+    <value>Row height and spacing in the flyout and the mixer</value>
+  </data>
+  <data name="AboutModifiedByText" xml:space="preserve">
+    <value>Modified by {0}</value>
+  </data>
+  <data name="AboutModifiedByLabel" xml:space="preserve">
+    <value>Modified by</value>
+  </data>
+  <data name="AboutLinksText" xml:space="preserve">
+    <value>Related links</value>
+  </data>
+  <data name="SettingsHotkeyHintText" xml:space="preserve">
+    <value>Click a field and press a key combination. Backspace or Esc removes the shortcut.</value>
+  </data>
+  <data name="SettingsUseLegacyEarTrumpetIconDescription" xml:space="preserve">
+    <value>Notification area icon from earlier EarTrumpet versions</value>
+  </data>
+  <data name="SettingsShowRecordingDevicesText" xml:space="preserve">
+    <value>Show microphones in the volume flyout</value>
+  </data>
+  <data name="SettingsShowRecordingDevicesDescription" xml:space="preserve">
+    <value>Recording devices and the apps that use them</value>
+  </data>
+  <data name="DefaultRecordingDeviceText" xml:space="preserve">
+    <value>Always use the default recording device</value>
+  </data>
+  <data name="SettingsAppThemeText" xml:space="preserve">
+    <value>Theme</value>
+  </data>
+  <data name="SettingsAppThemeDescription" xml:space="preserve">
+    <value>Colors of EarTrumpet&apos;s windows, flyout and menus</value>
+  </data>
+  <data name="SettingsAppThemeSystem" xml:space="preserve">
+    <value>Use system setting</value>
+  </data>
+  <data name="SettingsAppThemeLight" xml:space="preserve">
+    <value>Light</value>
+  </data>
+  <data name="SettingsAppThemeDark" xml:space="preserve">
+    <value>Dark</value>
+  </data>
+  <data name="SettingsWindowsSettingsHeader" xml:space="preserve">
+    <value>Windows settings</value>
+  </data>
+  <data name="SettingsWindowsSoundText" xml:space="preserve">
+    <value>Sound settings</value>
+  </data>
+  <data name="SettingsWindowsMixerText" xml:space="preserve">
+    <value>Volume mixer</value>
+  </data>
+  <data name="SettingsWindowsAppVolumeText" xml:space="preserve">
+    <value>App volume</value>
+  </data>
+  <data name="SettingsTrayIconText" xml:space="preserve">
+    <value>Notification area icon</value>
+  </data>
+  <data name="SettingsTrayIconDescription" xml:space="preserve">
+    <value>The speakers show the volume and mute, the other icons stay the same</value>
+  </data>
+  <data name="SettingsTrayIconSystem" xml:space="preserve">
+    <value>Windows speaker</value>
+  </data>
+  <data name="SettingsTrayIconFilledSpeaker" xml:space="preserve">
+    <value>Filled speaker</value>
+  </data>
+  <data name="SettingsTrayIconLegacy" xml:space="preserve">
+    <value>Classic EarTrumpet icon</value>
+  </data>
+  <data name="SettingsTrayIconHeadphones" xml:space="preserve">
+    <value>Colored headphones</value>
+  </data>
+  <data name="SettingsTrayIconMegaphone" xml:space="preserve">
+    <value>Colored megaphone</value>
+  </data>
+  <data name="SettingsTrayIconHeadphonesWave" xml:space="preserve">
+    <value>Headphones with sound</value>
+  </data>
+  <data name="SettingsTrayIconSoundWave" xml:space="preserve">
+    <value>Sound wave</value>
+  </data>
+  <data name="SettingsTrayIconSliders" xml:space="preserve">
+    <value>Colored sliders</value>
+  </data>
+  <data name="SettingsSliderHoverStyleText" xml:space="preserve">
+    <value>Slider highlight on hover</value>
+  </data>
+  <data name="SettingsSliderHoverStyleDescription" xml:space="preserve">
+    <value>Shows which slider the mouse wheel changes</value>
+  </data>
+  <data name="SettingsSliderHoverStyleThickRail" xml:space="preserve">
+    <value>Thicker rail</value>
+  </data>
+  <data name="SettingsSliderHoverStyleHighlight" xml:space="preserve">
+    <value>Highlight behind</value>
+  </data>
+  <data name="SettingsSliderHoverStyleAccentRail" xml:space="preserve">
+    <value>Colored rail</value>
+  </data>
+  <data name="SettingsSliderHoverStyleDot" xml:space="preserve">
+    <value>Knob only</value>
+  </data>
+  <data name="SettingsColorMutedSlidersText" xml:space="preserve">
+    <value>Red volume slider when muted</value>
+  </data>
+  <data name="SettingsColorMutedSlidersDescription" xml:space="preserve">
+    <value>The slider of a muted device or app turns red, like its icon, instead of only fading</value>
+  </data>
+  <data name="SettingsRecordingDevicesSeparateColumnText" xml:space="preserve">
+    <value>Microphones in a separate column</value>
+  </data>
+  <data name="SettingsRecordingDevicesSeparateColumnDescription" xml:space="preserve">
+    <value>The volume window in two columns: playback devices on the left, recording devices on the right</value>
+  </data>
+  <data name="MuteToolTip" xml:space="preserve">
+    <value>Mute</value>
+  </data>
+  <data name="UnmuteToolTip" xml:space="preserve">
+    <value>Unmute</value>
+  </data>
+  <data name="HideInFlyoutButtonText" xml:space="preserve">
+    <value>Hide from the volume window</value>
+  </data>
+  <data name="SettingsHiddenItemsPageText" xml:space="preserve">
+    <value>Hidden items</value>
+  </data>
+  <data name="SettingsHiddenItemsDescription" xml:space="preserve">
+    <value>Hidden devices and apps don't appear in the volume window, but the mixer still shows them. The default device is always shown. To hide a device or app, right-click it in the volume window and select the crossed-out eye.</value>
+  </data>
+  <data name="SettingsHiddenItemsEmptyText" xml:space="preserve">
+    <value>Nothing is hidden</value>
+  </data>
+  <data name="SettingsHiddenItemShowButton" xml:space="preserve">
+    <value>Show</value>
+  </data>
+  <data name="SettingsHiddenItemPlaybackDevice" xml:space="preserve">
+    <value>Playback device</value>
+  </data>
+  <data name="SettingsHiddenItemRecordingDevice" xml:space="preserve">
+    <value>Microphone</value>
+  </data>
+  <data name="SettingsHiddenItemApp" xml:space="preserve">
+    <value>App</value>
+  </data>
+  <data name="SettingsLanguageText" xml:space="preserve">
+    <value>Language</value>
+  </data>
+  <data name="SettingsLanguageDescription" xml:space="preserve">
+    <value>Language of EarTrumpet Next&apos;s windows and menus</value>
+  </data>
+  <data name="SettingsLanguageAuto" xml:space="preserve">
+    <value>Same as Windows</value>
+  </data>
+  <data name="SettingsLanguageRestartText" xml:space="preserve">
+    <value>The new language is used after EarTrumpet Next restarts</value>
+  </data>
+  <data name="SettingsLanguageRestartButton" xml:space="preserve">
+    <value>Restart</value>
+  </data>
+  <data name="WelcomeSubtitle" xml:space="preserve">
+    <value>EarTrumpet Next is already in the notification area. Click its icon for the volume of every app, or right-click it for the mixer and settings.</value>
+  </data>
+  <data name="WelcomeStartButton" xml:space="preserve">
+    <value>Get started</value>
+  </data>
+  <data name="WelcomePreviousSlide" xml:space="preserve">
+    <value>Previous</value>
+  </data>
+  <data name="WelcomeNextSlide" xml:space="preserve">
+    <value>Next</value>
+  </data>
+  <data name="WelcomeSlide1Title" xml:space="preserve">
+    <value>Volume of every app</value>
+  </data>
+  <data name="WelcomeSlide1Text" xml:space="preserve">
+    <value>Devices and apps, each with its own slider and level meter, in the style of Windows 11.</value>
+  </data>
+  <data name="WelcomeSlide2Title" xml:space="preserve">
+    <value>Light and dark</value>
+  </data>
+  <data name="WelcomeSlide2Text" xml:space="preserve">
+    <value>Follows Windows, or pick one in Settings &gt; Appearance.</value>
+  </data>
+  <data name="WelcomeSlide3Title" xml:space="preserve">
+    <value>Microphones</value>
+  </data>
+  <data name="WelcomeSlide3Text" xml:space="preserve">
+    <value>Microphones and the apps using them, below the speakers or in a column of their own.</value>
+  </data>
+  <data name="WelcomeSlide4Title" xml:space="preserve">
+    <value>Volume mixer</value>
+  </data>
+  <data name="WelcomeSlide4Text" xml:space="preserve">
+    <value>All devices side by side. Open it from the menu of the tray icon.</value>
+  </data>
+  <data name="WelcomeSlide5Title" xml:space="preserve">
+    <value>Make it yours</value>
+  </data>
+  <data name="WelcomeSlide5Text" xml:space="preserve">
+    <value>Mica, size, language, tray icon, slider highlight, hidden devices and apps, and more.</value>
+  </data>
+  <data name="WelcomeSlide6Title" xml:space="preserve">
+    <value>Windows 10 style</value>
+  </data>
+  <data name="WelcomeSlide6Text" xml:space="preserve">
+    <value>Prefer the classic EarTrumpet look? Switch to it in Settings &gt; Appearance.</value>
   </data>
 </root>

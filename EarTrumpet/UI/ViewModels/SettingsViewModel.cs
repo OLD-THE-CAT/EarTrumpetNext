@@ -1,7 +1,11 @@
-﻿using EarTrumpet.UI.Helpers;
+﻿using EarTrumpet.Extensions;
+using EarTrumpet.Interop.Helpers;
+using EarTrumpet.UI.Helpers;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
+using System.ComponentModel;
+using System.Linq;
 using System.Windows;
 using System.Windows.Input;
 
@@ -10,9 +14,29 @@ namespace EarTrumpet.UI.ViewModels;
 internal class SettingsViewModel : BindableBase, ISettingsViewModel
 {
     public string Title { get; private set; }
-    public ICommand GoHome { get; }
-    public BackstackViewModel Backstack { get; } = new BackstackViewModel();
     public ObservableCollection<SettingsCategoryViewModel> Categories { get; private set; }
+
+    // Every page of every category, in the order the left navigation pane lists them.
+    public ObservableCollection<SettingsNavigationItemViewModel> NavigationItems { get; } = [];
+
+    // Links at the bottom of the navigation pane to the matching Windows pages.
+    public ICommand OpenWindowsSoundSettings { get; } = new RelayCommand(() => SettingsPageHelper.Open("sound"));
+    public ICommand OpenWindowsVolumeMixer { get; } = new RelayCommand(() => SettingsPageHelper.Open("apps-volume"));
+
+    // ms-settings:apps-volume is "Volume mixer" on Windows 11 and "App volume and device preferences" on Windows 10.
+    public string WindowsVolumeMixerText => Environment.OSVersion.IsAtLeast(OSVersions.Windows11)
+        ? Properties.Resources.SettingsWindowsMixerText
+        : Properties.Resources.SettingsWindowsAppVolumeText;
+
+    // The same links for "Find a setting".
+    public IReadOnlyList<(string Title, string Glyph, ICommand Command)> WindowsLinks =>
+    [
+        (Properties.Resources.SettingsWindowsSoundText, "\xE767", OpenWindowsSoundSettings),
+        (WindowsVolumeMixerText, "\xE9E9", OpenWindowsVolumeMixer),
+    ];
+
+    // A search result for a setting: after navigating to its page, the window scrolls to the setting with this title.
+    public event Action<string> SettingRevealRequested;
 
     private SettingsDialogViewModel _dialog;
     public SettingsDialogViewModel Dialog
@@ -41,23 +65,26 @@ internal class SettingsViewModel : BindableBase, ISettingsViewModel
         {
             if (_selected != value)
             {
-                if (value != null && value is AdvertisedCategorySettingsViewModel)
+                if (value is AdvertisedCategorySettingsViewModel ad)
                 {
-                    ((AdvertisedCategorySettingsViewModel)value).Activate();
+                    ad.Activate();
                     RaisePropertyChanged(nameof(Selected));
                     return;
                 }
 
-                if (_selected != null)
-                {
-                    if (!_selected.NavigatingFrom(new NavigationCookie(() => SelectImpl(value))))
-                    {
-                        RaisePropertyChanged(nameof(Selected));
-                        return;
-                    }
-                }
+                NavigateTo(value, value?.Selected ?? value?.Pages.FirstOrDefault());
+            }
+        }
+    }
 
-                SelectImpl(value);
+    public SettingsNavigationItemViewModel SelectedNavigationItem
+    {
+        get => _selected == null ? null : NavigationItems.FirstOrDefault(item => item.Category == _selected && item.Page == _selected.Selected);
+        set
+        {
+            if (value != null)
+            {
+                NavigateTo(value.Category, value.Page);
             }
         }
     }
@@ -68,57 +95,104 @@ internal class SettingsViewModel : BindableBase, ISettingsViewModel
     {
         Title = title;
         Categories = new ObservableCollection<SettingsCategoryViewModel>(categories);
-        GoHome = new RelayCommand(() => Selected = null);
+        foreach (var category in Categories)
+        {
+            category.PropertyChanged += OnCategoryPropertyChanged;
+            category.Pages.CollectionChanged += (_, __) => RebuildNavigationItems();
+        }
+        RebuildNavigationItems();
+
+        // Open on the About page (app name, version, links); the other pages are one click away.
+        var start = NavigationItems.FirstOrDefault(item => item.Page is EarTrumpetAboutPageViewModel) ?? NavigationItems.FirstOrDefault();
+        if (start != null)
+        {
+            NavigateTo(start.Category, start.Page);
+        }
     }
 
-    public void InvokeSearchResult(SettingsCategoryViewModel cat, SettingsPageViewModel page)
+    private void OnCategoryPropertyChanged(object sender, PropertyChangedEventArgs e)
     {
-        if (Selected != null && !Selected.NavigatingFrom(new NavigationCookie(() =>
-            {
-                Selected = cat;
-                Selected.Selected = page;
-            })))
+        if (e.PropertyName == nameof(SettingsCategoryViewModel.Selected))
         {
+            RaisePropertyChanged(nameof(SelectedNavigationItem));
+        }
+    }
+
+    private void RebuildNavigationItems()
+    {
+        var categoriesWithPages = Categories.Where(c => !c.IsAd && c.Pages.Count > 0).ToList();
+        // With a single category (no add-ons) its name would only repeat the window title, so pages are listed flat.
+        var showCategoryTitles = categoriesWithPages.Count > 1;
+
+        NavigationItems.Clear();
+        foreach (var category in categoriesWithPages)
+        {
+            foreach (var page in category.Pages)
+            {
+                string groupTitle;
+                if (showCategoryTitles)
+                {
+                    groupTitle = page.GroupName == null ? category.Title : $"{category.Title} · {page.GroupName}";
+                }
+                else
+                {
+                    groupTitle = page.GroupName;
+                }
+
+                NavigationItems.Add(new SettingsNavigationItemViewModel(category, page, groupTitle));
+            }
+        }
+
+        RaisePropertyChanged(nameof(SelectedNavigationItem));
+    }
+
+    public void InvokeSearchResult(SettingsCategoryViewModel cat, SettingsPageViewModel page, string settingTitle = null)
+    {
+        NavigateTo(cat, page);
+
+        if (settingTitle != null && _selected == cat && cat.Selected == page)
+        {
+            SettingRevealRequested?.Invoke(settingTitle);
+        }
+    }
+
+    private void NavigateTo(SettingsCategoryViewModel category, SettingsPageViewModel page)
+    {
+        if (category == _selected && (category == null || category.Selected == page))
+        {
+            RaisePropertyChanged(nameof(SelectedNavigationItem));
             return;
         }
 
-        Selected = cat;
-        Selected.Selected = page;
+        void Commit() => CommitNavigation(category, page);
+
+        // The current page may keep us (e.g. to confirm unsaved changes) and continue later through the cookie.
+        if (_selected != null && !_selected.NavigatingFrom(new NavigationCookie(Commit)))
+        {
+            RaisePropertyChanged(nameof(Selected));
+            RaisePropertyChanged(nameof(SelectedNavigationItem));
+            return;
+        }
+
+        Commit();
     }
 
-    private void SelectImpl(SettingsCategoryViewModel categoryToSelect)
+    private void CommitNavigation(SettingsCategoryViewModel category, SettingsPageViewModel page)
     {
-        if (!Backstack.IsDisablingUpdates)
-        {
-            var oldSelected = _selected;
-            var oldPage = _selected == null ? null : _selected.Selected;
-            Backstack.Add(() =>
-            {
-                Backstack.IsDisablingUpdates = true;
-                Selected = oldSelected;
-                if (Selected != null)
-                {
-                    Selected.Selected = oldPage;
-                }
-                Backstack.IsDisablingUpdates = false;
-            });
-        }
-
-        _selected = categoryToSelect;
-        if (_selected != null && _selected.Pages.Count > 0)
-        {
-            _selected.Selected = _selected.Pages[0];
-        }
+        var categoryChanged = _selected != category;
+        _selected = category;
+        category?.SelectWithoutPrompt(page ?? category.Pages.FirstOrDefault());
 
         RaisePropertyChanged(nameof(Selected));
+        RaisePropertyChanged(nameof(SelectedNavigationItem));
 
-        if (_selected != null)
+        if (categoryChanged && category != null)
         {
-            _selected.NavigatedTo(this);
+            category.NavigatedTo(this);
         }
     }
 
-    public void OnClosing(object sender, System.ComponentModel.CancelEventArgs e)
+    public void OnClosing(object sender, CancelEventArgs e)
     {
         switch (_state)
         {
@@ -131,7 +205,7 @@ internal class SettingsViewModel : BindableBase, ISettingsViewModel
 
                 _state = WindowViewState.Closing;
                 e.Cancel = true;
-                WindowAnimationLibrary.BeginWindowExitAnimation((System.Windows.Window)sender, () =>
+                WindowAnimationLibrary.BeginWindowExitAnimation((Window)sender, () =>
                 {
                     _state = WindowViewState.CloseReady;
                     Window.GetWindow((DependencyObject)sender)?.Close();

@@ -4,1016 +4,1698 @@
         xmlns:Event="clr-namespace:EarTrumpet.Extensions.EventBinding"
         xmlns:Theme="clr-namespace:EarTrumpet.UI.Themes"
         xmlns:b="clr-namespace:EarTrumpet.UI.Behaviors"
-        xmlns:ctl="clr-namespace:EarTrumpet.UI.Controls"
-        xmlns:datamodel="clr-namespace:EarTrumpet.DataModel"
-        xmlns:local="clr-namespace:EarTrumpet"
+        xmlns:bcl="clr-namespace:System;assembly=mscorlib"
+        xmlns:conv="clr-namespace:EarTrumpet.UI.Converters"
         xmlns:resx="clr-namespace:EarTrumpet.Properties"
         xmlns:vm="clr-namespace:EarTrumpet.UI.ViewModels"
-        xmlns:conv="clr-namespace:EarTrumpet.UI.Converters"
+        xmlns:win="clr-namespace:System.Windows;assembly=PresentationFramework"
         Name="WindowRoot"
         Title="{Binding Title}"
-        Width="800"
-        Height="600"
-        MinWidth="770"
-        MinHeight="320"
-        Theme:AcrylicBrush.Background="AcrylicColor_Settings"
+        Width="1060"
+        Height="760"
+        MinWidth="880"
+        MinHeight="560"
         Theme:Options.Source="App"
-        b:FrameworkElementEx.DisplaySettingsChanged="{Binding DisplaySettingsChanged}"
         b:FrameworkElementEx.FlowDirection="Auto"
-        Background="Transparent"
+        AllowsTransparency="False"
+        BorderThickness="0"
         Closing="{Event:Binding OnClosing}"
+        FontFamily="Segoe UI Variable Text, Segoe UI"
+        FontSize="14"
         ResizeMode="CanResize"
         Style="{StaticResource DialogWindowStyle}"
         TextOptions.TextFormattingMode="Display"
         UseLayoutRounding="True"
         WindowStartupLocation="CenterScreen">
+    <!--
+        Windows 11 look. The window is not layered (AllowsTransparency=False) so DWM can draw Mica/Acrylic behind it;
+        SettingsWindow.xaml.cs picks the material (or a solid background) from Settings > Appearance.
+    -->
+    <WindowChrome.WindowChrome>
+        <WindowChrome CaptionHeight="48"
+                      CornerRadius="0"
+                      GlassFrameThickness="-1"
+                      ResizeBorderThickness="{x:Static win:SystemParameters.WindowResizeBorderThickness}"
+                      UseAeroCaptionButtons="False" />
+    </WindowChrome.WindowChrome>
     <Window.Resources>
-        <BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter"/>
-        <conv:NegateConverter x:Key="NegateConverter"/>
-        <DataTemplate DataType="{x:Type vm:EarTrumpetShortcutsPageViewModel}">
-            <StackPanel Orientation="Vertical">
-                <TextBlock Style="{StaticResource BodyText}" Text="{x:Static resx:Resources.SettingsOpenEarTrumpetText}" />
-                <Grid>
-                    <Grid.RowDefinitions>
-                        <RowDefinition Height="Auto" />
-                        <RowDefinition Height="Auto" />
-                    </Grid.RowDefinitions>
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="Auto" />
-                        <ColumnDefinition Width="Auto" />
-                    </Grid.ColumnDefinitions>
-                    <TextBlock VerticalAlignment="Center"
-                               Style="{StaticResource BodySubText}"
-                               Text="{x:Static resx:Resources.DefaultHotkeyDescriptionText}" />
-                    <TextBlock Grid.Column="1"
-                               VerticalAlignment="Center"
-                               Style="{StaticResource BodyText}"
-                               Text="{Binding DefaultHotKey}" />
-                    <TextBlock Grid.Row="1"
-                               VerticalAlignment="Center"
-                               Style="{StaticResource BodySubText}"
-                               Text="{x:Static resx:Resources.HotkeyDescriptionText}" />
-                    <ContentControl Grid.Row="1"
-                                    Grid.Column="1"
-                                    Content="{Binding OpenFlyoutHotkey}"
-                                    IsTabStop="False" />
-                </Grid>
-                <TextBlock Style="{StaticResource BodyText}" Text="{x:Static resx:Resources.SettingsOpenMixerText}" />
-                <Grid>
-                    <Grid.RowDefinitions>
-                        <RowDefinition Height="Auto" />
-                        <RowDefinition Height="Auto" />
-                    </Grid.RowDefinitions>
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="Auto" />
-                        <ColumnDefinition Width="Auto" />
-                    </Grid.ColumnDefinitions>
-                    <TextBlock VerticalAlignment="Center"
-                               Style="{StaticResource BodySubText}"
-                               Text="{x:Static resx:Resources.DefaultHotkeyDescriptionText}" />
-                    <TextBlock Grid.Column="1"
-                               VerticalAlignment="Center"
-                               Style="{StaticResource BodyText}"
-                               Text="{Binding DefaultMixerHotKey}" />
-                    <TextBlock Grid.Row="1"
-                               VerticalAlignment="Center"
-                               Style="{StaticResource BodySubText}"
-                               Text="{x:Static resx:Resources.HotkeyDescriptionText}" />
-                    <ContentControl Grid.Row="1"
-                                    Grid.Column="1"
-                                    Content="{Binding OpenMixerHotkey}"
-                                    IsTabStop="False" />
-                </Grid>
-                <TextBlock Style="{StaticResource BodyText}" Text="{x:Static resx:Resources.SettingsOpenSettingsText}" />
-                <Grid>
-                    <Grid.RowDefinitions>
-                        <RowDefinition Height="Auto" />
-                        <RowDefinition Height="Auto" />
-                    </Grid.RowDefinitions>
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="Auto" />
-                        <ColumnDefinition Width="Auto" />
-                    </Grid.ColumnDefinitions>
-                    <TextBlock VerticalAlignment="Center"
-                               Style="{StaticResource BodySubText}"
-                               Text="{x:Static resx:Resources.DefaultHotkeyDescriptionText}" />
-                    <TextBlock Grid.Column="1"
-                               VerticalAlignment="Center"
-                               Style="{StaticResource BodyText}"
-                               Text="{Binding DefaultSettingsHotKey}" />
-                    <TextBlock Grid.Row="1"
-                               VerticalAlignment="Center"
-                               Style="{StaticResource BodySubText}"
-                               Text="{x:Static resx:Resources.HotkeyDescriptionText}" />
-                    <ContentControl Grid.Row="1"
-                                    Grid.Column="1"
-                                    Content="{Binding OpenSettingsHotkey}"
-                                    IsTabStop="False" />
-                </Grid>
-                <TextBlock Style="{StaticResource BodyText}" Text="{x:Static resx:Resources.SettingsAbsoluteVolumeUpText}" />
-                <Grid>
-                    <Grid.RowDefinitions>
-                        <RowDefinition Height="Auto" />
-                        <RowDefinition Height="Auto" />
-                    </Grid.RowDefinitions>
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="Auto" />
-                        <ColumnDefinition Width="Auto" />
-                    </Grid.ColumnDefinitions>
-                    <TextBlock VerticalAlignment="Center"
-                               Style="{StaticResource BodySubText}"
-                               Text="{x:Static resx:Resources.DefaultHotkeyDescriptionText}" />
-                    <TextBlock Grid.Column="1"
-                               VerticalAlignment="Center"
-                               Style="{StaticResource BodyText}"
-                               Text="{Binding DefaultSettingsHotKey}" />
-                    <TextBlock Grid.Row="1"
-                               VerticalAlignment="Center"
-                               Style="{StaticResource BodySubText}"
-                               Text="{x:Static resx:Resources.HotkeyDescriptionText}" />
-                    <ContentControl Grid.Row="1"
-                                    Grid.Column="1"
-                                    Content="{Binding AbsoluteVolumeUpHotkey}"
-                                    IsTabStop="False" />
-                </Grid>
-                <TextBlock Style="{StaticResource BodyText}" Text="{x:Static resx:Resources.SettingsAbsoluteVolumeDownText}" />
-                <Grid>
-                    <Grid.RowDefinitions>
-                        <RowDefinition Height="Auto" />
-                        <RowDefinition Height="Auto" />
-                    </Grid.RowDefinitions>
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="Auto" />
-                        <ColumnDefinition Width="Auto" />
-                    </Grid.ColumnDefinitions>
-                    <TextBlock VerticalAlignment="Center"
-                               Style="{StaticResource BodySubText}"
-                               Text="{x:Static resx:Resources.DefaultHotkeyDescriptionText}" />
-                    <TextBlock Grid.Column="1"
-                               VerticalAlignment="Center"
-                               Style="{StaticResource BodyText}"
-                               Text="{Binding DefaultSettingsHotKey}" />
-                    <TextBlock Grid.Row="1"
-                               VerticalAlignment="Center"
-                               Style="{StaticResource BodySubText}"
-                               Text="{x:Static resx:Resources.HotkeyDescriptionText}" />
-                    <ContentControl Grid.Row="1"
-                                    Grid.Column="1"
-                                    Content="{Binding AbsoluteVolumeDownHotkey}"
-                                    IsTabStop="False" />
-                </Grid>
-            </StackPanel>
+        <BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter" />
+        <conv:NegateConverter x:Key="NegateConverter" />
+        <FontFamily x:Key="W11DisplayFont">Segoe UI Variable Display, Segoe UI</FontFamily>
+        <conv:GlyphToFluentIconConverter x:Key="GlyphToFluentIcon" />
+        <conv:GlyphToColorIconConverter x:Key="GlyphToColorIcon" />
+
+        <!--  Text  -->
+        <Style x:Key="W11Icon" TargetType="{x:Type TextBlock}">
+            <Setter Property="TextOptions.TextFormattingMode" Value="Ideal" />
+            <Setter Property="FontFamily" Value="{StaticResource W11IconFont}" />
+            <Setter Property="FontSize" Value="16" />
+            <Setter Property="HorizontalAlignment" Value="Center" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+            <Setter Property="TextTrimming" Value="None" />
+            <Setter Property="Theme:Brush.Foreground" Value="W11TextPrimary" />
+        </Style>
+        <!--
+            Fluent UI System Icons (UI/Icons/FluentIcons.xaml) drawn as anti-aliased vector paths.
+            Give the Path the icon's own size (the number in the resource key) so it is drawn 1:1.
+        -->
+        <Style x:Key="W11PathIcon" TargetType="{x:Type Path}">
+            <Setter Property="HorizontalAlignment" Value="Center" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+            <Setter Property="Stretch" Value="None" />
+            <Setter Property="SnapsToDevicePixels" Value="False" />
+            <Setter Property="Theme:Brush.Fill" Value="W11TextPrimary" />
+        </Style>
+        <!--  A settings page icon: the Fluent icon for EarTrumpet's own pages, the font glyph for add-on pages  -->
+        <DataTemplate x:Key="W11PageIconTemplate">
+            <Grid Width="16" Height="16">
+                <Path x:Name="Icon"
+                      Width="16"
+                      Height="16"
+                      Data="{Binding Converter={StaticResource GlyphToFluentIcon}}"
+                      Style="{StaticResource W11PathIcon}" />
+                <TextBlock x:Name="Fallback"
+                           Style="{StaticResource W11Icon}"
+                           Text="{Binding}"
+                           Visibility="Collapsed" />
+            </Grid>
+            <DataTemplate.Triggers>
+                <DataTrigger Binding="{Binding Converter={StaticResource GlyphToFluentIcon}}" Value="{x:Null}">
+                    <Setter TargetName="Icon" Property="Visibility" Value="Collapsed" />
+                    <Setter TargetName="Fallback" Property="Visibility" Value="Visible" />
+                </DataTrigger>
+            </DataTemplate.Triggers>
         </DataTemplate>
-        <DataTemplate DataType="{x:Type vm:EarTrumpetMouseSettingsPageViewModel}">
-            <StackPanel Orientation="Vertical">
-                <CheckBox HorizontalAlignment="Left"
-                          Content="{x:Static resx:Resources.SettingsUseScrollWheelInTray}"
-                          IsChecked="{Binding UseScrollWheelInTray, Mode=TwoWay}" />
-                <CheckBox HorizontalAlignment="Left"
-                          Content="{x:Static resx:Resources.SettingsUseGlobalMouseWheelHook}"
-                          IsChecked="{Binding UseGlobalMouseWheelHook, Mode=TwoWay}" />
-            </StackPanel>
-        </DataTemplate>
-        <DataTemplate DataType="{x:Type vm:EarTrumpetCommunitySettingsPageViewModel}">
-            <StackPanel Orientation="Vertical">
-                <CheckBox HorizontalAlignment="Left"
-                          Content="{x:Static resx:Resources.SettingsUseLogarithmicVolume}"
-                          IsChecked="{Binding UseLogarithmicVolume, Mode=TwoWay}" />
-                <StackPanel>
-                    <!-- Localization required -->
-                    <TextBlock VerticalAlignment="Center"
-                               Style="{StaticResource BodyText}"
-                               Text="{x:Static resx:Resources.SettingsLogarithmicScaleMinimum}" />
-                    <StackPanel Orientation="Horizontal"
-                                Margin="12,0,0,0"
-                                HorizontalAlignment="Left"
-                                VerticalAlignment="Bottom">
-                        <!--
-                            -96 dB is the min volume range of most devices
-                            -12 dB is arbitrarily chosen
-                            NegateConverter is used to flip the slider so that left is -12 and right is -96
-                        -->
-                        <Slider Minimum="12"
-                                Maximum="96"
-                                Width="200"
-                                IsEnabled="{Binding UseLogarithmicVolume}"
-                                IsSnapToTickEnabled="True"
-                                TickFrequency="1"
-                                Value="{Binding LogarithmicVolumeMinDb, Converter={StaticResource NegateConverter}, Mode=TwoWay}" />
-                        <TextBlock VerticalAlignment="Center"
-                                   Style="{StaticResource BodyText}"
-                                   Text="{Binding LogarithmicVolumeMinDb, StringFormat=\{0\} dB}" />
-                    </StackPanel>
+        <Style x:Key="W11PageTitle" TargetType="{x:Type TextBlock}">
+            <Setter Property="FontFamily" Value="{StaticResource W11DisplayFont}" />
+            <Setter Property="FontSize" Value="28" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="TextOptions.TextFormattingMode" Value="Ideal" />
+            <Setter Property="Theme:Brush.Foreground" Value="W11TextPrimary" />
+        </Style>
+        <Style x:Key="W11SectionHeader" TargetType="{x:Type TextBlock}">
+            <Setter Property="FontSize" Value="14" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Margin" Value="1,22,0,8" />
+            <Setter Property="Theme:Brush.Foreground" Value="W11TextPrimary" />
+        </Style>
+        <Style x:Key="W11BodyText" TargetType="{x:Type TextBlock}">
+            <Setter Property="FontSize" Value="14" />
+            <Setter Property="TextWrapping" Value="Wrap" />
+            <Setter Property="TextTrimming" Value="None" />
+            <Setter Property="Theme:Brush.Foreground" Value="W11TextPrimary" />
+        </Style>
+        <Style x:Key="W11CaptionText" TargetType="{x:Type TextBlock}">
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="TextWrapping" Value="Wrap" />
+            <Setter Property="TextTrimming" Value="None" />
+            <Setter Property="Theme:Brush.Foreground" Value="W11TextSecondary" />
+        </Style>
+
+        <Style x:Key="W11FocusVisual">
+            <Setter Property="Control.Template">
+                <Setter.Value>
+                    <ControlTemplate>
+                        <Border Margin="-3"
+                                Theme:Brush.BorderBrush="W11TextPrimary"
+                                BorderThickness="2"
+                                CornerRadius="7"
+                                SnapsToDevicePixels="True" />
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="W11InnerFocusVisual">
+            <Setter Property="Control.Template">
+                <Setter.Value>
+                    <ControlTemplate>
+                        <Border Theme:Brush.BorderBrush="W11TextPrimary"
+                                BorderThickness="2"
+                                CornerRadius="4"
+                                SnapsToDevicePixels="True" />
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!--  Buttons  -->
+        <Style TargetType="{x:Type Button}">
+            <Setter Property="HorizontalAlignment" Value="Left" />
+            <Setter Property="MinHeight" Value="32" />
+            <Setter Property="MinWidth" Value="96" />
+            <Setter Property="Margin" Value="12" />
+            <Setter Property="Padding" Value="12,5,12,6" />
+            <Setter Property="FontSize" Value="14" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="FocusVisualStyle" Value="{StaticResource W11FocusVisual}" />
+            <Setter Property="Theme:Brush.Foreground" Value="W11TextPrimary" />
+            <Setter Property="Theme:Brush.Background" Value="W11ControlFill" />
+            <Setter Property="Theme:Brush.BorderBrush" Value="W11ControlStroke" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type Button}">
+                        <Border x:Name="Bd"
+                                Padding="{TemplateBinding Padding}"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="4"
+                                SnapsToDevicePixels="True">
+                            <ContentPresenter HorizontalAlignment="Center"
+                                              VerticalAlignment="Center"
+                                              RecognizesAccessKey="True" />
+                        </Border>
+                        </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Theme:Brush.Background" Value="W11ControlFillHover" />
+                </Trigger>
+                <Trigger Property="IsPressed" Value="True">
+                    <Setter Property="Theme:Brush.Background" Value="W11ControlFillPressed" />
+                    <Setter Property="Theme:Brush.Foreground" Value="W11TextSecondary" />
+                </Trigger>
+                <Trigger Property="IsEnabled" Value="False">
+                    <Setter Property="Theme:Brush.Background" Value="W11ControlFillDisabled" />
+                    <Setter Property="Theme:Brush.Foreground" Value="W11TextDisabled" />
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+        <Style x:Key="W11AccentButton"
+               BasedOn="{StaticResource {x:Type Button}}"
+               TargetType="{x:Type Button}">
+            <Setter Property="Theme:Brush.Foreground" Value="W11TextOnAccent" />
+            <Setter Property="Theme:Brush.Background" Value="W11Accent" />
+            <Setter Property="Theme:Brush.BorderBrush" Value="W11Accent" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type Button}">
+                        <Border x:Name="Bd"
+                                Padding="{TemplateBinding Padding}"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="4"
+                                SnapsToDevicePixels="True">
+                            <ContentPresenter HorizontalAlignment="Center"
+                                              VerticalAlignment="Center"
+                                              RecognizesAccessKey="True" />
+                        </Border>
+                        </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Theme:Brush.Background" Value="W11AccentHover" />
+                    <Setter Property="Theme:Brush.BorderBrush" Value="W11AccentHover" />
+                </Trigger>
+                <Trigger Property="IsPressed" Value="True">
+                    <Setter Property="Theme:Brush.Background" Value="W11AccentPressed" />
+                    <Setter Property="Theme:Brush.BorderBrush" Value="W11AccentPressed" />
+                </Trigger>
+                <Trigger Property="IsEnabled" Value="False">
+                    <Setter Property="Theme:Brush.Background" Value="W11ControlFillDisabled" />
+                    <Setter Property="Theme:Brush.BorderBrush" Value="W11ControlStroke" />
+                    <Setter Property="Theme:Brush.Foreground" Value="W11TextDisabled" />
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <!--  Borderless button that only shows a background on hover (page toolbar)  -->
+        <Style x:Key="W11SubtleButton"
+               BasedOn="{StaticResource {x:Type Button}}"
+               TargetType="{x:Type Button}">
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="FocusVisualStyle" Value="{StaticResource W11InnerFocusVisual}" />
+            <Setter Property="Theme:Brush.Background" Value="Transparent" />
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Theme:Brush.Background" Value="W11SubtleHover" />
+                </Trigger>
+                <Trigger Property="IsPressed" Value="True">
+                    <Setter Property="Theme:Brush.Background" Value="W11SubtlePressed" />
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <!--  Toggle switch: "Off ( o  )" / "On (  o )"  -->
+        <Style x:Key="W11ToggleSwitch" TargetType="{x:Type CheckBox}">
+            <Setter Property="FocusVisualStyle" Value="{StaticResource W11FocusVisual}" />
+            <Setter Property="FontSize" Value="14" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+            <Setter Property="Theme:Brush.Foreground" Value="W11TextPrimary" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type CheckBox}">
+                        <Grid Background="Transparent" SnapsToDevicePixels="True">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock x:Name="StateText"
+                                       Margin="0,0,12,0"
+                                       VerticalAlignment="Center"
+                                       Foreground="{TemplateBinding Foreground}"
+                                       Text="{x:Static resx:Resources.ToggleSwitchOffText}"
+                                       TextAlignment="Right" />
+                            <Grid Grid.Column="1"
+                                  Width="40"
+                                  Height="20">
+                                <Border x:Name="Track"
+                                        Theme:Brush.Background="W11ControlAltFill"
+                                        Theme:Brush.BorderBrush="W11ControlStrongStroke"
+                                        BorderThickness="1"
+                                        CornerRadius="10" />
+                                <Ellipse x:Name="Knob"
+                                         Width="12"
+                                         Height="12"
+                                         Margin="4,0"
+                                         HorizontalAlignment="Left"
+                                         Theme:Brush.Fill="W11ControlStrongFill" />
+                            </Grid>
+                        </Grid>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Track" Property="Theme:Brush.Background" Value="W11ControlAltFillHover" />
+                                <Setter TargetName="Knob" Property="Width" Value="14" />
+                                <Setter TargetName="Knob" Property="Height" Value="14" />
+                                <Setter TargetName="Knob" Property="Margin" Value="3,0" />
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="Knob" Property="Width" Value="17" />
+                            </Trigger>
+                            <Trigger Property="IsChecked" Value="True">
+                                <Setter TargetName="StateText" Property="Text" Value="{x:Static resx:Resources.ToggleSwitchOnText}" />
+                                <Setter TargetName="Track" Property="Theme:Brush.Background" Value="W11Accent" />
+                                <Setter TargetName="Track" Property="Theme:Brush.BorderBrush" Value="W11Accent" />
+                                <Setter TargetName="Knob" Property="HorizontalAlignment" Value="Right" />
+                                <Setter TargetName="Knob" Property="Theme:Brush.Fill" Value="W11TextOnAccent" />
+                            </Trigger>
+                            <MultiTrigger>
+                                <MultiTrigger.Conditions>
+                                    <Condition Property="IsChecked" Value="True" />
+                                    <Condition Property="IsMouseOver" Value="True" />
+                                </MultiTrigger.Conditions>
+                                <Setter TargetName="Track" Property="Theme:Brush.Background" Value="W11AccentHover" />
+                                <Setter TargetName="Track" Property="Theme:Brush.BorderBrush" Value="W11AccentHover" />
+                            </MultiTrigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter Property="Opacity" Value="0.45" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!--  Drop-down list  -->
+        <Style x:Key="W11ComboBoxItem" TargetType="{x:Type ComboBoxItem}">
+            <Setter Property="OverridesDefaultStyle" Value="True" />
+            <Setter Property="SnapsToDevicePixels" Value="True" />
+            <Setter Property="MinHeight" Value="32" />
+            <Setter Property="Margin" Value="4,2" />
+            <Setter Property="Padding" Value="12,0" />
+            <Setter Property="FontSize" Value="14" />
+            <Setter Property="FocusVisualStyle" Value="{StaticResource W11InnerFocusVisual}" />
+            <Setter Property="Theme:Brush.Foreground" Value="W11TextPrimary" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type ComboBoxItem}">
+                        <Grid>
+                            <Border x:Name="Bd"
+                                    Background="Transparent"
+                                    CornerRadius="4" />
+                            <Border x:Name="Pill"
+                                    Width="3"
+                                    Height="16"
+                                    HorizontalAlignment="Left"
+                                    Theme:Brush.Background="W11Accent"
+                                    CornerRadius="1.5"
+                                    Visibility="Collapsed" />
+                            <ContentPresenter Margin="{TemplateBinding Padding}" VerticalAlignment="Center" />
+                        </Grid>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsHighlighted" Value="True">
+                                <Setter TargetName="Bd" Property="Theme:Brush.Background" Value="W11SubtleHover" />
+                            </Trigger>
+                            <Trigger Property="IsSelected" Value="True">
+                                <Setter TargetName="Bd" Property="Theme:Brush.Background" Value="W11SubtleHover" />
+                                <Setter TargetName="Pill" Property="Visibility" Value="Visible" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="W11ComboBox" TargetType="{x:Type ComboBox}">
+            <Setter Property="OverridesDefaultStyle" Value="True" />
+            <Setter Property="IsEditable" Value="False" />
+            <Setter Property="IsTabStop" Value="True" />
+            <Setter Property="Focusable" Value="True" />
+            <Setter Property="MinWidth" Value="200" />
+            <Setter Property="Height" Value="32" />
+            <Setter Property="FontSize" Value="14" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+            <Setter Property="FocusVisualStyle" Value="{StaticResource W11FocusVisual}" />
+            <Setter Property="ItemContainerStyle" Value="{StaticResource W11ComboBoxItem}" />
+            <Setter Property="ScrollViewer.HorizontalScrollBarVisibility" Value="Disabled" />
+            <Setter Property="ScrollViewer.VerticalScrollBarVisibility" Value="Auto" />
+            <Setter Property="Theme:Brush.Foreground" Value="W11TextPrimary" />
+            <Setter Property="Theme:Brush.Background" Value="W11ControlFill" />
+            <Setter Property="Theme:Brush.BorderBrush" Value="W11ControlStroke" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type ComboBox}">
+                        <Grid SnapsToDevicePixels="True">
+                            <ToggleButton x:Name="Toggle"
+                                          ClickMode="Press"
+                                          Focusable="False"
+                                          IsChecked="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}">
+                                <ToggleButton.Template>
+                                    <ControlTemplate TargetType="{x:Type ToggleButton}">
+                                        <Border x:Name="Bd"
+                                                Theme:Brush.Background="W11ControlFill"
+                                                Theme:Brush.BorderBrush="W11ControlStroke"
+                                                BorderThickness="1"
+                                                CornerRadius="4">
+                                            <Path Width="12"
+                                                  Height="12"
+                                                  Margin="0,0,12,0"
+                                                  HorizontalAlignment="Right"
+                                                  Data="{StaticResource FluentIcon.ChevronDown_12}"
+                                                  Style="{StaticResource W11PathIcon}"
+                                                  Theme:Brush.Fill="W11TextSecondary" />
+                                        </Border>
+                                        <ControlTemplate.Triggers>
+                                            <Trigger Property="IsMouseOver" Value="True">
+                                                <Setter TargetName="Bd" Property="Theme:Brush.Background" Value="W11ControlFillHover" />
+                                            </Trigger>
+                                            <Trigger Property="IsPressed" Value="True">
+                                                <Setter TargetName="Bd" Property="Theme:Brush.Background" Value="W11ControlFillPressed" />
+                                            </Trigger>
+                                        </ControlTemplate.Triggers>
+                                    </ControlTemplate>
+                                </ToggleButton.Template>
+                            </ToggleButton>
+                            <ContentPresenter Margin="12,0,36,0"
+                                              HorizontalAlignment="Left"
+                                              VerticalAlignment="Center"
+                                              Content="{TemplateBinding SelectionBoxItem}"
+                                              ContentStringFormat="{TemplateBinding SelectionBoxItemStringFormat}"
+                                              ContentTemplate="{TemplateBinding SelectionBoxItemTemplate}"
+                                              IsHitTestVisible="False" />
+                            <Popup x:Name="PART_Popup"
+                                   AllowsTransparency="True"
+                                   Focusable="False"
+                                   HorizontalOffset="0"
+                                   IsOpen="{Binding IsDropDownOpen, RelativeSource={RelativeSource TemplatedParent}}"
+                                   Placement="Bottom"
+                                   PopupAnimation="Fade"
+                                   VerticalOffset="-4">
+                                <Border Margin="8,4,8,12"
+                                        MinWidth="{Binding ActualWidth, RelativeSource={RelativeSource TemplatedParent}}"
+                                        MaxHeight="{TemplateBinding MaxDropDownHeight}"
+                                        Padding="0,2"
+                                        Theme:Brush.Background="W11FlyoutBackground"
+                                        Theme:Brush.BorderBrush="W11FlyoutStroke"
+                                        BorderThickness="1"
+                                        CornerRadius="8">
+                                    <Border.Effect>
+                                        <DropShadowEffect BlurRadius="12"
+                                                          Direction="270"
+                                                          Opacity="0.18"
+                                                          ShadowDepth="3" />
+                                    </Border.Effect>
+                                    <ScrollViewer>
+                                        <ItemsPresenter KeyboardNavigation.DirectionalNavigation="Contained" />
+                                    </ScrollViewer>
+                                </Border>
+                            </Popup>
+                        </Grid>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter Property="Opacity" Value="0.45" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!--  Text input (also used by the shortcut boxes). The clear button empties the box, as before.  -->
+        <Style TargetType="{x:Type TextBox}">
+            <Setter Property="Theme:Brush.Background" Value="W11ControlFill" />
+            <Setter Property="Theme:Brush.BorderBrush" Value="W11ControlStroke" />
+            <Setter Property="Theme:Brush.Foreground" Value="W11TextPrimary" />
+            <Setter Property="Theme:Brush.SelectionBrush" Value="W11Accent" />
+            <Setter Property="Theme:Brush.CaretBrush" Value="W11TextPrimary" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="FontSize" Value="14" />
+            <Setter Property="Padding" Value="10,0,4,0" />
+            <Setter Property="MinWidth" Value="160" />
+            <Setter Property="MinHeight" Value="32" />
+            <Setter Property="Margin" Value="0" />
+            <Setter Property="VerticalContentAlignment" Value="Center" />
+            <Setter Property="KeyboardNavigation.TabNavigation" Value="None" />
+            <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+            <Setter Property="AllowDrop" Value="True" />
+            <Setter Property="ScrollViewer.PanningMode" Value="VerticalFirst" />
+            <Setter Property="Stylus.IsFlicksEnabled" Value="False" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type TextBox}">
+                        <Grid SnapsToDevicePixels="True">
+                            <Border x:Name="border"
+                                    Theme:Brush.Background="W11ControlFill"
+                                    Theme:Brush.BorderBrush="W11ControlStroke"
+                                    BorderThickness="{TemplateBinding BorderThickness}"
+                                    CornerRadius="4" />
+                            <Border x:Name="underline"
+                                    Height="1"
+                                    Margin="1,0"
+                                    VerticalAlignment="Bottom"
+                                    Theme:Brush.Background="W11ControlStrongStroke"
+                                    CornerRadius="0,0,4,4" />
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <ScrollViewer x:Name="PART_ContentHost"
+                                              Margin="{TemplateBinding Padding}"
+                                              VerticalAlignment="Center"
+                                              Focusable="False"
+                                              HorizontalScrollBarVisibility="Hidden"
+                                              VerticalScrollBarVisibility="Hidden" />
+                                <Grid x:Name="ClearButtonGrid"
+                                      Grid.Column="1"
+                                      Visibility="Collapsed">
+                                    <Button x:Name="ClearButton"
+                                            Width="28"
+                                            Height="24"
+                                            MinWidth="0"
+                                            MinHeight="0"
+                                            Margin="0,0,4,0"
+                                            Padding="0"
+                                            Focusable="False"
+                                            Style="{StaticResource BaseOverlayButton}">
+                                        <Path Width="12"
+                                               Height="12"
+                                               Data="{StaticResource FluentIcon.Dismiss_12}"
+                                               Style="{StaticResource W11PathIcon}"
+                                               Theme:Brush.Fill="W11TextSecondary" />
+                                    </Button>
+                                </Grid>
+                            </Grid>
+                        </Grid>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="Text" Value="{x:Static bcl:String.Empty}">
+                                <Setter TargetName="ClearButton" Property="Visibility" Value="Collapsed" />
+                            </Trigger>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="border" Property="Theme:Brush.Background" Value="W11ControlFillHover" />
+                            </Trigger>
+                            <Trigger SourceName="ClearButton" Property="IsMouseOver" Value="True">
+                                <Setter TargetName="ClearButton" Property="Theme:Brush.Background" Value="W11SubtleHover" />
+                            </Trigger>
+                            <Trigger SourceName="ClearButton" Property="IsPressed" Value="True">
+                                <Setter TargetName="ClearButton" Property="Theme:Brush.Background" Value="W11SubtlePressed" />
+                                <Setter Property="b:TextBoxEx.ClearText" Value="False" />
+                            </Trigger>
+                            <Trigger SourceName="ClearButton" Property="IsPressed" Value="False">
+                                <Setter Property="b:TextBoxEx.ClearText" Value="True" />
+                            </Trigger>
+                            <Trigger Property="IsKeyboardFocused" Value="True">
+                                <Setter TargetName="border" Property="Theme:Brush.Background" Value="W11ControlFillInput" />
+                                <Setter TargetName="underline" Property="Height" Value="2" />
+                                <Setter TargetName="underline" Property="Theme:Brush.Background" Value="W11Accent" />
+                                <Trigger.EnterActions>
+                                    <BeginStoryboard>
+                                        <Storyboard>
+                                            <ObjectAnimationUsingKeyFrames Storyboard.TargetName="ClearButtonGrid" Storyboard.TargetProperty="Visibility">
+                                                <DiscreteObjectKeyFrame KeyTime="00:00:00.1" Value="{x:Static Visibility.Visible}" />
+                                            </ObjectAnimationUsingKeyFrames>
+                                        </Storyboard>
+                                    </BeginStoryboard>
+                                </Trigger.EnterActions>
+                                <Trigger.ExitActions>
+                                    <BeginStoryboard>
+                                        <Storyboard>
+                                            <ObjectAnimationUsingKeyFrames Storyboard.TargetName="ClearButtonGrid" Storyboard.TargetProperty="Visibility">
+                                                <DiscreteObjectKeyFrame KeyTime="00:00:00.1" Value="{x:Static Visibility.Collapsed}" />
+                                            </ObjectAnimationUsingKeyFrames>
+                                        </Storyboard>
+                                    </BeginStoryboard>
+                                </Trigger.ExitActions>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter Property="Opacity" Value="0.45" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!--  Search box: the existing editable search ComboBox, dressed as a Windows 11 AutoSuggestBox  -->
+        <Style x:Key="W11SearchTextBox"
+               BasedOn="{StaticResource {x:Type TextBox}}"
+               TargetType="{x:Type TextBox}">
+            <Setter Property="MinWidth" Value="0" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type TextBox}">
+                        <Grid SnapsToDevicePixels="True">
+                            <Border x:Name="border"
+                                    Theme:Brush.Background="W11ControlFill"
+                                    Theme:Brush.BorderBrush="W11ControlStroke"
+                                    BorderThickness="{TemplateBinding BorderThickness}"
+                                    CornerRadius="4" />
+                            <Border x:Name="underline"
+                                    Height="1"
+                                    Margin="1,0"
+                                    VerticalAlignment="Bottom"
+                                    Theme:Brush.Background="W11ControlStrongStroke"
+                                    CornerRadius="0,0,4,4" />
+                            <TextBlock x:Name="PromptText"
+                                       Margin="12,0,36,0"
+                                       VerticalAlignment="Center"
+                                       IsHitTestVisible="False"
+                                       Text="{x:Static resx:Resources.FindASettingText}"
+                                       Theme:Brush.Foreground="W11TextSecondary"
+                                       Visibility="Collapsed" />
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <ScrollViewer x:Name="PART_ContentHost"
+                                              Margin="{TemplateBinding Padding}"
+                                              VerticalAlignment="Center"
+                                              Focusable="False"
+                                              HorizontalScrollBarVisibility="Hidden"
+                                              VerticalScrollBarVisibility="Hidden" />
+                                <Path x:Name="SearchGlyph"
+                                      Grid.Column="1"
+                                      Width="16"
+                                      Height="16"
+                                      Margin="0,0,10,0"
+                                      Data="{StaticResource FluentIcon.Search_16}"
+                                      Style="{StaticResource W11PathIcon}"
+                                      Theme:Brush.Fill="W11TextSecondary"
+                                      Visibility="Collapsed" />
+                                <Button x:Name="ClearButton"
+                                        Grid.Column="1"
+                                        Width="28"
+                                        Height="24"
+                                        MinWidth="0"
+                                        MinHeight="0"
+                                        Margin="0,0,4,0"
+                                        Padding="0"
+                                        Focusable="False"
+                                        Style="{StaticResource BaseOverlayButton}">
+                                    <Path Width="12"
+                                               Height="12"
+                                               Data="{StaticResource FluentIcon.Dismiss_12}"
+                                               Style="{StaticResource W11PathIcon}"
+                                               Theme:Brush.Fill="W11TextSecondary" />
+                                </Button>
+                            </Grid>
+                        </Grid>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="Text" Value="{x:Static bcl:String.Empty}">
+                                <Setter TargetName="ClearButton" Property="Visibility" Value="Collapsed" />
+                                <Setter TargetName="SearchGlyph" Property="Visibility" Value="Visible" />
+                                <Setter TargetName="PromptText" Property="Visibility" Value="Visible" />
+                            </Trigger>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="border" Property="Theme:Brush.Background" Value="W11ControlFillHover" />
+                            </Trigger>
+                            <Trigger SourceName="ClearButton" Property="IsMouseOver" Value="True">
+                                <Setter TargetName="ClearButton" Property="Theme:Brush.Background" Value="W11SubtleHover" />
+                            </Trigger>
+                            <Trigger SourceName="ClearButton" Property="IsPressed" Value="True">
+                                <Setter TargetName="ClearButton" Property="Theme:Brush.Background" Value="W11SubtlePressed" />
+                                <Setter Property="b:TextBoxEx.ClearText" Value="False" />
+                            </Trigger>
+                            <Trigger SourceName="ClearButton" Property="IsPressed" Value="False">
+                                <Setter Property="b:TextBoxEx.ClearText" Value="True" />
+                            </Trigger>
+                            <Trigger Property="IsKeyboardFocused" Value="True">
+                                <Setter TargetName="border" Property="Theme:Brush.Background" Value="W11ControlFillInput" />
+                                <Setter TargetName="underline" Property="Height" Value="2" />
+                                <Setter TargetName="underline" Property="Theme:Brush.Background" Value="W11Accent" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="W11SearchItem"
+               BasedOn="{StaticResource {x:Type ComboBoxItem}}"
+               TargetType="{x:Type ComboBoxItem}">
+            <Setter Property="Margin" Value="4,2" />
+            <Setter Property="Padding" Value="12,0" />
+            <Setter Property="FocusVisualStyle" Value="{StaticResource W11InnerFocusVisual}" />
+            <Setter Property="Theme:Brush.Foreground" Value="W11TextPrimary" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type ComboBoxItem}">
+                        <Grid>
+                            <Border x:Name="Bd"
+                                    Background="Transparent"
+                                    CornerRadius="4" />
+                            <ContentPresenter Margin="{TemplateBinding Padding}" VerticalAlignment="Center" />
+                        </Grid>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsHighlighted" Value="True">
+                                <Setter TargetName="Bd" Property="Theme:Brush.Background" Value="W11SubtleHover" />
+                            </Trigger>
+                            <Trigger Property="IsSelected" Value="True">
+                                <Setter TargetName="Bd" Property="Theme:Brush.Background" Value="W11SubtleHover" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="W11SearchBox"
+               BasedOn="{StaticResource {x:Type ComboBox}}"
+               TargetType="{x:Type ComboBox}">
+            <Setter Property="Height" Value="32" />
+            <Setter Property="ItemContainerStyle" Value="{StaticResource W11SearchItem}" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type ComboBox}">
+                        <Grid SnapsToDevicePixels="True">
+                            <TextBox x:Name="PART_EditableTextBox"
+                                     HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                     VerticalContentAlignment="Center"
+                                     IsReadOnly="{Binding IsReadOnly, RelativeSource={RelativeSource TemplatedParent}}"
+                                     Style="{StaticResource W11SearchTextBox}" />
+                            <Popup x:Name="PART_Popup"
+                                   AllowsTransparency="True"
+                                   Focusable="False"
+                                   HorizontalOffset="0"
+                                   IsOpen="{Binding IsDropDownOpen, RelativeSource={RelativeSource TemplatedParent}}"
+                                   Placement="Bottom"
+                                   PopupAnimation="Fade">
+                                <Border Width="{Binding ActualWidth, RelativeSource={RelativeSource TemplatedParent}}"
+                                        Margin="8,4,8,12"
+                                        Padding="0,2"
+                                        Theme:Brush.Background="W11FlyoutBackground"
+                                        Theme:Brush.BorderBrush="W11FlyoutStroke"
+                                        BorderThickness="1"
+                                        CornerRadius="8">
+                                    <Border.Effect>
+                                        <DropShadowEffect BlurRadius="12"
+                                                          Direction="270"
+                                                          Opacity="0.18"
+                                                          ShadowDepth="3" />
+                                    </Border.Effect>
+                                    <ItemsPresenter KeyboardNavigation.DirectionalNavigation="Contained" />
+                                </Border>
+                            </Popup>
+                        </Grid>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <!--  Search result: the setting (or page) and, for a setting, the page it is on  -->
+        <DataTemplate DataType="{x:Type vm:SettingsSearchItemViewModel}">
+            <Grid MinHeight="32" Margin="0,4">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="28" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <ContentControl HorizontalAlignment="Left"
+                                VerticalAlignment="Center"
+                                Content="{Binding Glyph}"
+                                ContentTemplate="{StaticResource W11PageIconTemplate}" />
+                <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                    <TextBlock Text="{Binding DisplayName}"
+                               TextTrimming="None"
+                               TextWrapping="Wrap"
+                               Theme:Brush.Foreground="W11TextPrimary" />
+                    <TextBlock x:Name="Detail"
+                               FontSize="12"
+                               Text="{Binding Detail}"
+                               Theme:Brush.Foreground="W11TextSecondary" />
                 </StackPanel>
-                <CheckBox HorizontalAlignment="Left"
-                          Content="{x:Static resx:Resources.SettingsShowFullMixerWindowOnStartup}"
-                          IsChecked="{Binding ShowFullMixerWindowOnStartup, Mode=TwoWay}" />
+            </Grid>
+            <DataTemplate.Triggers>
+                <DataTrigger Binding="{Binding Detail}" Value="{x:Null}">
+                    <Setter TargetName="Detail" Property="Visibility" Value="Collapsed" />
+                </DataTrigger>
+            </DataTemplate.Triggers>
+        </DataTemplate>
+
+        <Style BasedOn="{StaticResource W11ScrollBarStyle}" TargetType="{x:Type ScrollBar}" />
+
+        <!--
+            Settings cards. Header = title, AutomationProperties.HelpText = description (also read by screen readers),
+            Tag = Segoe Fluent Icons glyph, Content = the control on the right.
+        -->
+        <Style x:Key="W11CardBorder" TargetType="{x:Type Border}">
+            <Setter Property="Margin" Value="0,0,0,4" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="4" />
+            <Setter Property="SnapsToDevicePixels" Value="True" />
+            <Setter Property="Theme:Brush.Background" Value="W11CardBackground" />
+            <Setter Property="Theme:Brush.BorderBrush" Value="W11CardStroke" />
+        </Style>
+        <ControlTemplate x:Key="W11SettingsRowTemplate" TargetType="{x:Type HeaderedContentControl}">
+            <Border Padding="{TemplateBinding Padding}"
+                    Background="{TemplateBinding Background}"
+                    BorderBrush="{TemplateBinding BorderBrush}"
+                    BorderThickness="{TemplateBinding BorderThickness}"
+                    CornerRadius="4"
+                    SnapsToDevicePixels="True">
+                <Grid MinHeight="{TemplateBinding MinHeight}">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <Path x:Name="Icon"
+                          Width="20"
+                          Height="20"
+                          Margin="2,0,18,0"
+                          Data="{Binding Tag, RelativeSource={RelativeSource TemplatedParent}}"
+                          Style="{StaticResource W11PathIcon}" />
+                    <StackPanel x:Name="Texts"
+                                Grid.Column="1"
+                                Margin="0,0,16,0"
+                                VerticalAlignment="Center">
+                        <TextBlock Style="{StaticResource W11BodyText}" Text="{Binding Header, RelativeSource={RelativeSource TemplatedParent}}" />
+                        <TextBlock x:Name="Description"
+                                   Style="{StaticResource W11CaptionText}"
+                                   Text="{Binding (AutomationProperties.HelpText), RelativeSource={RelativeSource TemplatedParent}}" />
+                    </StackPanel>
+                    <ContentPresenter Grid.Column="2"
+                                      HorizontalAlignment="Right"
+                                      VerticalAlignment="Center" />
+                </Grid>
+            </Border>
+            <ControlTemplate.Triggers>
+                <Trigger Property="Tag" Value="{x:Null}">
+                    <Setter TargetName="Icon" Property="Visibility" Value="Collapsed" />
+                </Trigger>
+                <Trigger Property="AutomationProperties.HelpText" Value="">
+                    <Setter TargetName="Description" Property="Visibility" Value="Collapsed" />
+                </Trigger>
+                <Trigger Property="IsEnabled" Value="False">
+                    <Setter TargetName="Texts" Property="Opacity" Value="0.45" />
+                    <Setter TargetName="Icon" Property="Opacity" Value="0.45" />
+                </Trigger>
+            </ControlTemplate.Triggers>
+        </ControlTemplate>
+        <!--  Stand-alone card  -->
+        <Style x:Key="W11SettingsCard" TargetType="{x:Type HeaderedContentControl}">
+            <Setter Property="Focusable" Value="False" />
+            <Setter Property="IsTabStop" Value="False" />
+            <Setter Property="Margin" Value="0,0,0,4" />
+            <Setter Property="MinHeight" Value="46" />
+            <Setter Property="Padding" Value="16,10" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="Theme:Brush.Background" Value="W11CardBackground" />
+            <Setter Property="Theme:Brush.BorderBrush" Value="W11CardStroke" />
+            <Setter Property="Theme:Brush.Foreground" Value="W11TextPrimary" />
+            <Setter Property="Template" Value="{StaticResource W11SettingsRowTemplate}" />
+        </Style>
+        <!--  First row of a card that holds more rows (wrap them in a W11CardBorder)  -->
+        <Style x:Key="W11SettingsGroupHeader"
+               BasedOn="{StaticResource W11SettingsCard}"
+               TargetType="{x:Type HeaderedContentControl}">
+            <Setter Property="Margin" Value="0" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="Theme:Brush.Background" Value="Transparent" />
+        </Style>
+        <!--  Nested row under a group header, separated by a divider and indented past the icon  -->
+        <Style x:Key="W11SettingsSubRow"
+               BasedOn="{StaticResource W11SettingsCard}"
+               TargetType="{x:Type HeaderedContentControl}">
+            <Setter Property="Margin" Value="0" />
+            <Setter Property="MinHeight" Value="32" />
+            <Setter Property="Padding" Value="56,10,16,10" />
+            <Setter Property="BorderThickness" Value="0,1,0,0" />
+            <Setter Property="Theme:Brush.Background" Value="Transparent" />
+            <Setter Property="Theme:Brush.BorderBrush" Value="W11Divider" />
+        </Style>
+        <!--  Clickable card (links and actions)  -->
+        <Style x:Key="W11ActionCard" TargetType="{x:Type Button}">
+            <Setter Property="HorizontalAlignment" Value="Stretch" />
+            <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+            <Setter Property="Margin" Value="0,0,0,4" />
+            <Setter Property="MinHeight" Value="48" />
+            <Setter Property="Padding" Value="16,10" />
+            <Setter Property="FontSize" Value="14" />
+            <Setter Property="FocusVisualStyle" Value="{StaticResource W11InnerFocusVisual}" />
+            <Setter Property="Theme:Brush.Foreground" Value="W11TextPrimary" />
+            <Setter Property="Theme:Brush.Background" Value="W11CardBackground" />
+            <Setter Property="Theme:Brush.BorderBrush" Value="W11CardStroke" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type Button}">
+                        <Border x:Name="Bd"
+                                Padding="{TemplateBinding Padding}"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="1"
+                                CornerRadius="4"
+                                SnapsToDevicePixels="True">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <Path Width="20"
+                                      Height="20"
+                                      Margin="2,0,18,0"
+                                      Data="{Binding Tag, RelativeSource={RelativeSource TemplatedParent}}"
+                                      Style="{StaticResource W11PathIcon}" />
+                                <ContentPresenter Grid.Column="1"
+                                                  VerticalAlignment="Center"
+                                                  RecognizesAccessKey="True" />
+                                <Path x:Name="Chevron"
+                                      Grid.Column="2"
+                                      Width="16"
+                                      Height="16"
+                                      Margin="16,0,2,0"
+                                      Data="{StaticResource FluentIcon.Open_16}"
+                                      Style="{StaticResource W11PathIcon}"
+                                      Theme:Brush.Fill="W11TextSecondary" />
+                            </Grid>
+                        </Border>
+                        </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Theme:Brush.Background" Value="W11CardBackgroundHover" />
+                </Trigger>
+                <Trigger Property="IsPressed" Value="True">
+                    <Setter Property="Theme:Brush.Background" Value="W11CardBackgroundPressed" />
+                    <Setter Property="Theme:Brush.Foreground" Value="W11TextSecondary" />
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <!--  Left navigation  -->
+        <Style x:Key="W11NavItem" TargetType="{x:Type ListViewItem}">
+            <Setter Property="OverridesDefaultStyle" Value="True" />
+            <Setter Property="SnapsToDevicePixels" Value="True" />
+            <Setter Property="Height" Value="36" />
+            <Setter Property="Margin" Value="0,2" />
+            <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+            <Setter Property="FocusVisualStyle" Value="{StaticResource W11InnerFocusVisual}" />
+            <Setter Property="Theme:Brush.Foreground" Value="W11TextPrimary" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type ListViewItem}">
+                        <Grid>
+                            <Border x:Name="Bd"
+                                    Background="Transparent"
+                                    CornerRadius="4" />
+                            <Border x:Name="Pill"
+                                    Width="3"
+                                    Height="16"
+                                    HorizontalAlignment="Left"
+                                    Theme:Brush.Background="W11Accent"
+                                    CornerRadius="1.5"
+                                    Visibility="Collapsed" />
+                            <ContentPresenter VerticalAlignment="Center" />
+                        </Grid>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Bd" Property="Theme:Brush.Background" Value="W11SubtleHover" />
+                            </Trigger>
+                            <Trigger Property="IsSelected" Value="True">
+                                <Setter TargetName="Bd" Property="Theme:Brush.Background" Value="W11SubtleHover" />
+                                <Setter TargetName="Pill" Property="Visibility" Value="Visible" />
+                            </Trigger>
+                            <MultiTrigger>
+                                <MultiTrigger.Conditions>
+                                    <Condition Property="IsSelected" Value="True" />
+                                    <Condition Property="IsMouseOver" Value="True" />
+                                </MultiTrigger.Conditions>
+                                <Setter TargetName="Bd" Property="Theme:Brush.Background" Value="W11SubtlePressed" />
+                            </MultiTrigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="W11NavList" TargetType="{x:Type ListView}">
+            <Setter Property="OverridesDefaultStyle" Value="True" />
+            <Setter Property="SelectionMode" Value="Single" />
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="Focusable" Value="False" />
+            <Setter Property="IsTabStop" Value="False" />
+            <Setter Property="ItemContainerStyle" Value="{StaticResource W11NavItem}" />
+            <Setter Property="ScrollViewer.CanContentScroll" Value="False" />
+            <Setter Property="ScrollViewer.HorizontalScrollBarVisibility" Value="Disabled" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type ListView}">
+                        <ScrollViewer Padding="{TemplateBinding Padding}"
+                                      Focusable="False"
+                                      HorizontalScrollBarVisibility="Disabled"
+                                      VerticalScrollBarVisibility="Auto">
+                            <ItemsPresenter />
+                        </ScrollViewer>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="W11NavLink" TargetType="{x:Type Button}">
+            <Setter Property="Height" Value="36" />
+            <Setter Property="Margin" Value="0,2" />
+            <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+            <Setter Property="FocusVisualStyle" Value="{StaticResource W11InnerFocusVisual}" />
+            <Setter Property="Theme:Brush.Background" Value="Transparent" />
+            <Setter Property="Theme:Brush.Foreground" Value="W11TextPrimary" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type Button}">
+                        <Border Background="{TemplateBinding Background}" CornerRadius="4">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <Path Width="16"
+                                      Height="16"
+                                      Margin="14,0,14,0"
+                                      Data="{Binding Tag, RelativeSource={RelativeSource TemplatedParent}}"
+                                      Style="{StaticResource W11PathIcon}" />
+                                <ContentPresenter Grid.Column="1" VerticalAlignment="Center" />
+                                <Path Grid.Column="2"
+                                      Width="16"
+                                      Height="16"
+                                      Margin="8,0,12,0"
+                                      Data="{StaticResource FluentIcon.Open_16}"
+                                      Style="{StaticResource W11PathIcon}"
+                                      Theme:Brush.Fill="W11TextSecondary" />
+                            </Grid>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Theme:Brush.Background" Value="W11SubtleHover" />
+                </Trigger>
+                <Trigger Property="IsPressed" Value="True">
+                    <Setter Property="Theme:Brush.Background" Value="W11SubtlePressed" />
+                    <Setter Property="Theme:Brush.Foreground" Value="W11TextSecondary" />
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <!--  Page header  -->
+        <DataTemplate DataType="{x:Type vm:SettingsPageHeaderViewModel}">
+            <TextBlock Style="{StaticResource W11PageTitle}" Text="{Binding Title}" />
+        </DataTemplate>
+
+        <!--  Pages  -->
+        <!--  Hidden items: devices and apps hidden from the volume window, each with a Show button  -->
+        <DataTemplate DataType="{x:Type vm:EarTrumpetHiddenItemsPageViewModel}">
+            <StackPanel>
+                <TextBlock Margin="1,0,0,12"
+                           Style="{StaticResource W11BodyText}"
+                           Text="{x:Static resx:Resources.SettingsHiddenItemsDescription}"
+                           TextWrapping="Wrap"
+                           Theme:Brush.Foreground="W11TextSecondary" />
+                <HeaderedContentControl Header="{x:Static resx:Resources.SettingsHiddenItemsEmptyText}" Tag="{StaticResource FluentIcon.EyeOff_20}">
+                    <HeaderedContentControl.Style>
+                        <Style BasedOn="{StaticResource W11SettingsCard}" TargetType="{x:Type HeaderedContentControl}">
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding HasItems}" Value="True">
+                                    <Setter Property="Visibility" Value="Collapsed" />
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </HeaderedContentControl.Style>
+                </HeaderedContentControl>
+                <ItemsControl Focusable="False"
+                              IsTabStop="False"
+                              ItemsSource="{Binding Items}">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <HeaderedContentControl AutomationProperties.HelpText="{Binding KindText}" Header="{Binding DisplayName}">
+                                <HeaderedContentControl.Style>
+                                    <Style BasedOn="{StaticResource W11SettingsCard}" TargetType="{x:Type HeaderedContentControl}">
+                                        <Setter Property="Tag" Value="{StaticResource FluentIcon.Speaker2_20}" />
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding Kind}" Value="RecordingDevice">
+                                                <Setter Property="Tag" Value="{StaticResource FluentIcon.Mic_20}" />
+                                            </DataTrigger>
+                                            <DataTrigger Binding="{Binding Kind}" Value="App">
+                                                <Setter Property="Tag" Value="{StaticResource FluentIcon.AppGeneric_20}" />
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </HeaderedContentControl.Style>
+                                <Button MinWidth="96"
+                                        Command="{Binding Show}"
+                                        Content="{x:Static resx:Resources.SettingsHiddenItemShowButton}" />
+                            </HeaderedContentControl>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
             </StackPanel>
         </DataTemplate>
-        <DataTemplate DataType="{x:Type vm:EarTrumpetLegacySettingsPageViewModel}">
-            <StackPanel Orientation="Vertical">
-                <CheckBox HorizontalAlignment="Left"
-                          Content="{x:Static resx:Resources.SettingsUseLegacyEarTrumpetIcon}"
-                          IsChecked="{Binding UseLegacyIcon, Mode=TwoWay}" />
+
+        <DataTemplate DataType="{x:Type vm:EarTrumpetShortcutsPageViewModel}">
+            <StackPanel>
+                <TextBlock Margin="1,0,0,12"
+                           Style="{StaticResource W11BodyText}"
+                           Text="{x:Static resx:Resources.SettingsHotkeyHintText}"
+                           Theme:Brush.Foreground="W11TextSecondary" />
+                <HeaderedContentControl Header="{x:Static resx:Resources.SettingsOpenEarTrumpetText}"
+                                        Style="{StaticResource W11SettingsCard}"
+                                        Tag="{StaticResource FluentIcon.Speaker2_20}">
+                    <ContentControl Width="200" Content="{Binding OpenFlyoutHotkey}" />
+                </HeaderedContentControl>
+                <HeaderedContentControl Header="{x:Static resx:Resources.SettingsOpenMixerText}"
+                                        Style="{StaticResource W11SettingsCard}"
+                                        Tag="{StaticResource FluentIcon.Options_20}">
+                    <ContentControl Width="200" Content="{Binding OpenMixerHotkey}" />
+                </HeaderedContentControl>
+                <HeaderedContentControl Header="{x:Static resx:Resources.SettingsOpenSettingsText}"
+                                        Style="{StaticResource W11SettingsCard}"
+                                        Tag="{StaticResource FluentIcon.Settings_20}">
+                    <ContentControl Width="200" Content="{Binding OpenSettingsHotkey}" />
+                </HeaderedContentControl>
+                <HeaderedContentControl Header="{x:Static resx:Resources.SettingsAbsoluteVolumeUpText}"
+                                        Style="{StaticResource W11SettingsCard}"
+                                        Tag="{StaticResource FluentIcon.AddCircle_20}">
+                    <ContentControl Width="200" Content="{Binding AbsoluteVolumeUpHotkey}" />
+                </HeaderedContentControl>
+                <HeaderedContentControl Header="{x:Static resx:Resources.SettingsAbsoluteVolumeDownText}"
+                                        Style="{StaticResource W11SettingsCard}"
+                                        Tag="{StaticResource FluentIcon.SubtractCircle_20}">
+                    <ContentControl Width="200" Content="{Binding AbsoluteVolumeDownHotkey}" />
+                </HeaderedContentControl>
             </StackPanel>
         </DataTemplate>
+
+        <DataTemplate DataType="{x:Type vm:EarTrumpetAppearanceSettingsPageViewModel}">
+            <StackPanel>
+                <HeaderedContentControl AutomationProperties.HelpText="{x:Static resx:Resources.SettingsAppThemeDescription}"
+                                        Header="{x:Static resx:Resources.SettingsAppThemeText}"
+                                        Style="{StaticResource W11SettingsCard}"
+                                        Tag="{StaticResource FluentIcon.DarkTheme_20}">
+                    <ComboBox ItemsSource="{Binding AppThemeOptions}"
+                              SelectedIndex="{Binding AppThemeIndex, Mode=TwoWay}"
+                              Style="{StaticResource W11ComboBox}" />
+                </HeaderedContentControl>
+                <!--  Language (applied at startup): a different choice shows a row with a Restart button under it  -->
+                <Border Style="{StaticResource W11CardBorder}">
+                    <StackPanel>
+                        <HeaderedContentControl AutomationProperties.HelpText="{x:Static resx:Resources.SettingsLanguageDescription}"
+                                                Header="{x:Static resx:Resources.SettingsLanguageText}"
+                                                Style="{StaticResource W11SettingsGroupHeader}"
+                                                Tag="{StaticResource FluentIcon.LocalLanguage_20}">
+                            <ComboBox ItemsSource="{Binding LanguageOptions}"
+                                      SelectedIndex="{Binding LanguageIndex, Mode=TwoWay}"
+                                      Style="{StaticResource W11ComboBox}" />
+                        </HeaderedContentControl>
+                        <HeaderedContentControl Header="{x:Static resx:Resources.SettingsLanguageRestartText}"
+                                                Style="{StaticResource W11SettingsSubRow}"
+                                                Visibility="{Binding IsRestartNeeded, Converter={StaticResource BooleanToVisibilityConverter}}">
+                            <Button MinWidth="120"
+                                    Padding="12,5"
+                                    Command="{Binding RestartCommand}"
+                                    Content="{x:Static resx:Resources.SettingsLanguageRestartButton}"
+                                    Style="{StaticResource W11AccentButton}" />
+                        </HeaderedContentControl>
+                    </StackPanel>
+                </Border>
+                <Border Style="{StaticResource W11CardBorder}">
+                    <StackPanel>
+                        <HeaderedContentControl AutomationProperties.HelpText="{x:Static resx:Resources.SettingsVisualStyleDescription}"
+                                                Header="{x:Static resx:Resources.SettingsVisualStyleText}"
+                                                Style="{StaticResource W11SettingsGroupHeader}"
+                                                Tag="{StaticResource FluentIcon.StyleGuide_20}">
+                            <ComboBox ItemsSource="{Binding VisualStyleOptions}"
+                                      SelectedIndex="{Binding VisualStyleIndex, Mode=TwoWay}"
+                                      Style="{StaticResource W11ComboBox}" />
+                        </HeaderedContentControl>
+                        <HeaderedContentControl Header="{x:Static resx:Resources.SettingsSliderThumbRing}"
+                                                IsEnabled="{Binding IsModernStyle}"
+                                                Style="{StaticResource W11SettingsSubRow}">
+                            <CheckBox IsChecked="{Binding ShowSliderThumbRing, Mode=TwoWay}" Style="{StaticResource W11ToggleSwitch}" />
+                        </HeaderedContentControl>
+                        <!--  Windows 11 style: how the slider under the cursor (the one the mouse wheel moves) is highlighted  -->
+                        <HeaderedContentControl AutomationProperties.HelpText="{x:Static resx:Resources.SettingsSliderHoverStyleDescription}"
+                                                Header="{x:Static resx:Resources.SettingsSliderHoverStyleText}"
+                                                IsEnabled="{Binding IsModernStyle}"
+                                                Style="{StaticResource W11SettingsSubRow}">
+                            <ComboBox ItemsSource="{Binding SliderHoverStyleOptions}"
+                                      SelectedIndex="{Binding SliderHoverStyleIndex, Mode=TwoWay}"
+                                      Style="{StaticResource W11ComboBox}" />
+                        </HeaderedContentControl>
+                    </StackPanel>
+                </Border>
+                <!--  Both styles: the slider of a muted app or device in red instead of only faded  -->
+                <HeaderedContentControl AutomationProperties.HelpText="{x:Static resx:Resources.SettingsColorMutedSlidersDescription}"
+                                        Header="{x:Static resx:Resources.SettingsColorMutedSlidersText}"
+                                        Style="{StaticResource W11SettingsCard}"
+                                        Tag="{StaticResource FluentIcon.SpeakerMute_20}">
+                    <CheckBox IsChecked="{Binding ColorMutedSliders, Mode=TwoWay}" Style="{StaticResource W11ToggleSwitch}" />
+                </HeaderedContentControl>
+                <HeaderedContentControl AutomationProperties.HelpText="{x:Static resx:Resources.SettingsLayoutDensityDescription}"
+                                        Header="{x:Static resx:Resources.SettingsLayoutDensityText}"
+                                        Style="{StaticResource W11SettingsCard}"
+                                        Tag="{StaticResource FluentIcon.TextDensity_20}">
+                    <ComboBox ItemsSource="{Binding LayoutDensityOptions}"
+                              SelectedIndex="{Binding LayoutDensityIndex, Mode=TwoWay}"
+                              Style="{StaticResource W11ComboBox}" />
+                </HeaderedContentControl>
+                <HeaderedContentControl Header="{x:Static resx:Resources.SettingsWindowBackdropText}" Tag="{StaticResource FluentIcon.ColorBackground_20}">
+                    <HeaderedContentControl.Style>
+                        <Style BasedOn="{StaticResource W11SettingsCard}" TargetType="{x:Type HeaderedContentControl}">
+                            <Setter Property="AutomationProperties.HelpText" Value="{x:Static resx:Resources.SettingsWindowBackdropDescription}" />
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding IsWindowBackdropSupported}" Value="False">
+                                    <Setter Property="AutomationProperties.HelpText" Value="{x:Static resx:Resources.SettingsWindowBackdropUnsupportedText}" />
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </HeaderedContentControl.Style>
+                    <ComboBox IsEnabled="{Binding IsWindowBackdropSupported}"
+                              ItemsSource="{Binding WindowBackdropOptions}"
+                              SelectedIndex="{Binding WindowBackdropIndex, Mode=TwoWay}"
+                              Style="{StaticResource W11ComboBox}" />
+                </HeaderedContentControl>
+                <!--  The notification area icon; each choice shows its icon (replaces "Use the legacy EarTrumpet icon")  -->
+                <HeaderedContentControl AutomationProperties.HelpText="{x:Static resx:Resources.SettingsTrayIconDescription}"
+                                        Header="{x:Static resx:Resources.SettingsTrayIconText}"
+                                        Style="{StaticResource W11SettingsCard}"
+                                        Tag="{StaticResource FluentIcon.Image_20}">
+                    <ComboBox ItemsSource="{Binding TrayIconOptions}"
+                              SelectedIndex="{Binding TrayIconIndex, Mode=TwoWay}"
+                              Style="{StaticResource W11ComboBox}">
+                        <ComboBox.ItemTemplate>
+                            <DataTemplate>
+                                <StackPanel Orientation="Horizontal">
+                                    <Grid Width="16"
+                                          Height="16"
+                                          Margin="0,0,10,0"
+                                          VerticalAlignment="Center">
+                                        <Path x:Name="Glyph"
+                                              Data="{Binding Glyph}"
+                                              Stretch="Uniform"
+                                              Theme:Brush.Fill="W11TextPrimary" />
+                                        <Image x:Name="Picture"
+                                               RenderOptions.BitmapScalingMode="HighQuality"
+                                               Source="{Binding Image}" />
+                                    </Grid>
+                                    <TextBlock VerticalAlignment="Center" Text="{Binding Name}" />
+                                </StackPanel>
+                                <DataTemplate.Triggers>
+                                    <DataTrigger Binding="{Binding Glyph}" Value="{x:Null}">
+                                        <Setter TargetName="Glyph" Property="Visibility" Value="Collapsed" />
+                                    </DataTrigger>
+                                    <DataTrigger Binding="{Binding Image}" Value="{x:Null}">
+                                        <Setter TargetName="Picture" Property="Visibility" Value="Collapsed" />
+                                    </DataTrigger>
+                                </DataTemplate.Triggers>
+                            </DataTemplate>
+                        </ComboBox.ItemTemplate>
+                    </ComboBox>
+                </HeaderedContentControl>
+            </StackPanel>
+        </DataTemplate>
+
+        <DataTemplate DataType="{x:Type vm:EarTrumpetMouseSettingsPageViewModel}">
+            <StackPanel>
+                <HeaderedContentControl Header="{x:Static resx:Resources.SettingsUseScrollWheelInTray}"
+                                        Style="{StaticResource W11SettingsCard}"
+                                        Tag="{StaticResource FluentIcon.CursorHover_20}">
+                    <CheckBox IsChecked="{Binding UseScrollWheelInTray, Mode=TwoWay}" Style="{StaticResource W11ToggleSwitch}" />
+                </HeaderedContentControl>
+                <HeaderedContentControl Header="{x:Static resx:Resources.SettingsUseGlobalMouseWheelHook}"
+                                        Style="{StaticResource W11SettingsCard}"
+                                        Tag="{StaticResource FluentIcon.DesktopCursor_20}">
+                    <CheckBox IsChecked="{Binding UseGlobalMouseWheelHook, Mode=TwoWay}" Style="{StaticResource W11ToggleSwitch}" />
+                </HeaderedContentControl>
+            </StackPanel>
+        </DataTemplate>
+
+        <DataTemplate DataType="{x:Type vm:EarTrumpetCommunitySettingsPageViewModel}">
+            <StackPanel>
+                <HeaderedContentControl Header="{x:Static resx:Resources.SettingsRunAtStartup}"
+                                        Style="{StaticResource W11SettingsCard}"
+                                        Tag="{StaticResource FluentIcon.Power_20}"
+                                        Visibility="{Binding IsAutostartSupported, Converter={StaticResource BooleanToVisibilityConverter}}">
+                    <CheckBox IsChecked="{Binding RunAtStartup, Mode=TwoWay}" Style="{StaticResource W11ToggleSwitch}" />
+                </HeaderedContentControl>
+                <Border Style="{StaticResource W11CardBorder}">
+                    <StackPanel>
+                        <HeaderedContentControl Header="{x:Static resx:Resources.SettingsUseLogarithmicVolume}"
+                                                Style="{StaticResource W11SettingsGroupHeader}"
+                                                Tag="{StaticResource FluentIcon.DataLine_20}">
+                            <CheckBox IsChecked="{Binding UseLogarithmicVolume, Mode=TwoWay}" Style="{StaticResource W11ToggleSwitch}" />
+                        </HeaderedContentControl>
+                        <HeaderedContentControl Header="{x:Static resx:Resources.SettingsLogarithmicScaleMinimum}"
+                                                IsEnabled="{Binding UseLogarithmicVolume}"
+                                                Style="{StaticResource W11SettingsSubRow}">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock MinWidth="56"
+                                           Margin="0,0,12,0"
+                                           VerticalAlignment="Center"
+                                           Text="{Binding LogarithmicVolumeMinDb, StringFormat=\{0\} dB}"
+                                           TextAlignment="Right"
+                                           Theme:Brush.Foreground="W11TextPrimary" />
+                                <!--
+                                    -96 dB is the min volume range of most devices, -12 dB is arbitrarily chosen.
+                                    NegateConverter flips the slider so that left is -12 and right is -96.
+                                -->
+                                <Slider Width="160"
+                                        IsSnapToTickEnabled="True"
+                                        Maximum="96"
+                                        Minimum="12"
+                                        Template="{StaticResource ModernSliderTemplate}"
+                                        TickFrequency="1"
+                                        Value="{Binding LogarithmicVolumeMinDb, Converter={StaticResource NegateConverter}, Mode=TwoWay}" />
+                            </StackPanel>
+                        </HeaderedContentControl>
+                    </StackPanel>
+                </Border>
+                <HeaderedContentControl Header="{x:Static resx:Resources.SettingsShowFullMixerWindowOnStartup}"
+                                        Style="{StaticResource W11SettingsCard}"
+                                        Tag="{StaticResource FluentIcon.WindowNew_20}">
+                    <CheckBox IsChecked="{Binding ShowFullMixerWindowOnStartup, Mode=TwoWay}" Style="{StaticResource W11ToggleSwitch}" />
+                </HeaderedContentControl>
+                <Border Style="{StaticResource W11CardBorder}">
+                    <StackPanel>
+                        <HeaderedContentControl AutomationProperties.HelpText="{x:Static resx:Resources.SettingsShowRecordingDevicesDescription}"
+                                                Header="{x:Static resx:Resources.SettingsShowRecordingDevicesText}"
+                                                Style="{StaticResource W11SettingsGroupHeader}"
+                                                Tag="{StaticResource FluentIcon.Mic_20}">
+                            <CheckBox IsChecked="{Binding ShowRecordingDevices, Mode=TwoWay}" Style="{StaticResource W11ToggleSwitch}" />
+                        </HeaderedContentControl>
+                        <!--  Two columns in the volume window: playback on the left, microphones on the right  -->
+                        <HeaderedContentControl AutomationProperties.HelpText="{x:Static resx:Resources.SettingsRecordingDevicesSeparateColumnDescription}"
+                                                Header="{x:Static resx:Resources.SettingsRecordingDevicesSeparateColumnText}"
+                                                IsEnabled="{Binding ShowRecordingDevices}"
+                                                Style="{StaticResource W11SettingsSubRow}">
+                            <CheckBox IsChecked="{Binding ShowRecordingDevicesInSeparateColumn, Mode=TwoWay}" Style="{StaticResource W11ToggleSwitch}" />
+                        </HeaderedContentControl>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </DataTemplate>
+
+
         <DataTemplate DataType="{x:Type vm:EarTrumpetAboutPageViewModel}">
             <StackPanel>
-                <StackPanel Margin="12,24" Orientation="Horizontal">
-                    <Border Width="40"
-                            Height="30"
-                            Margin="0,0,8,0">
-                        <Canvas>
+                <Border Padding="16" Style="{StaticResource W11CardBorder}">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <Border Width="64"
+                                Height="64"
+                                Margin="0,0,16,0"
+                                VerticalAlignment="Top"
+                                Theme:Brush.Background="W11ControlAltFill"
+                                CornerRadius="8">
                             <Path Width="40"
                                   Height="30"
-                                  Theme:Brush.Fill="Text"
                                   Data="F 1 M 64.1,24.9 C 63.3,31.7 58.6,46.4 53.9,51 55.1,48.7 55.7,46.1 55.6,43.3 55.3,35.4 48.8,28.8 40.8,28.5 32,28.1 24.8,35.2 24.8,43.9 24.8,47.2 25.9,50.3 27.7,52.9 17.8,48.3 10,41.2 9.3,40.7 8.1,40.3 6.1,43.6 6.8,44.8 59.8,89.8 81.5,34.4 82.2,32.8 75.2,31.4 74.8,25.5 64.1,24.9 Z M 38.7,31.9 C 46.6,30.9 53.3,37.6 52.3,45.5 51.6,50.9 47.3,55.3 41.9,55.9 34,56.9 27.3,50.2 28.3,42.3 28.9,37 33.3,32.6 38.7,31.9 Z"
-                                  Stretch="Uniform" />
-                        </Canvas>
-                    </Border>
-                    <TextBlock FontSize="24" Text="EarTrumpet" />
-                </StackPanel>
-                <StackPanel Orientation="Horizontal">
+                                  Stretch="Uniform"
+                                  Theme:Brush.Fill="W11Accent" />
+                        </Border>
+                        <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                            <TextBlock FontFamily="{StaticResource W11DisplayFont}"
+                                       FontSize="20"
+                                       FontWeight="SemiBold"
+                                       Text="{Binding ProductName}"
+                                       Theme:Brush.Foreground="W11TextPrimary" />
+                            <TextBlock Margin="0,2,0,0"
+                                       Style="{StaticResource W11CaptionText}"
+                                       Text="{Binding AboutText}" />
+                            <TextBlock Style="{StaticResource W11CaptionText}" Text="© File-New-Project" />
+                        </StackPanel>
+                        <!--  Author of this modified build: "Modified by" and the name, with OLD_THE_CAT's logo  -->
+                        <StackPanel Grid.Column="2"
+                                    Margin="16,0,0,0"
+                                    VerticalAlignment="Center"
+                                    Orientation="Horizontal">
+                            <StackPanel Margin="0,0,12,0" VerticalAlignment="Center">
+                                <TextBlock HorizontalAlignment="Right"
+                                           Style="{StaticResource W11CaptionText}"
+                                           Text="{x:Static resx:Resources.AboutModifiedByLabel}" />
+                                <TextBlock HorizontalAlignment="Right"
+                                           FontSize="14"
+                                           FontWeight="SemiBold"
+                                           Text="{Binding ModificationAuthorName}"
+                                           Theme:Brush.Foreground="W11AccentText" />
+                            </StackPanel>
+                            <Image Width="48"
+                                   Height="48"
+                                   AutomationProperties.Name="{Binding ModifiedByText}"
+                                   RenderOptions.BitmapScalingMode="HighQuality"
+                                   Source="pack://application:,,,/EarTrumpet;component/Assets/OldTheCat.png" />
+                        </StackPanel>
+                    </Grid>
+                </Border>
+                <!--  No "Send error data" switch: EarTrumpet Next sends nothing anywhere (see Diagnosis\ErrorReporter.cs)  -->
+                <TextBlock Style="{StaticResource W11SectionHeader}" Text="{x:Static resx:Resources.AboutLinksText}" />
+                <Button Command="{Binding OpenAboutCommand}"
+                        Content="{x:Static resx:Resources.WebsiteText}"
+                        Style="{StaticResource W11ActionCard}"
+                        Tag="{StaticResource FluentIcon.Globe_20}" />
+                <Button Command="{Binding OpenFeedbackCommand}"
+                        Content="{x:Static resx:Resources.ContextMenuSendFeedback}"
+                        Style="{StaticResource W11ActionCard}"
+                        Tag="{StaticResource FluentIcon.PersonFeedback_20}" />
+                <Button Command="{Binding OpenPrivacyPolicyCommand}"
+                        Content="{x:Static resx:Resources.PrivacyPolicyText}"
+                        Style="{StaticResource W11ActionCard}"
+                        Tag="{StaticResource FluentIcon.LockClosed_20}" />
+                <Button Command="{Binding OpenDiagnosticsCommand}"
+                        Content="{x:Static resx:Resources.TroubleshootEarTrumpetText}"
+                        Style="{StaticResource W11ActionCard}"
+                        Tag="{StaticResource FluentIcon.Bug_20}" />
+            </StackPanel>
+        </DataTemplate>
+
+        <DataTemplate DataType="{x:Type vm:AddonAboutPageViewModel}">
+            <StackPanel>
+                <Border Padding="16" Style="{StaticResource W11CardBorder}">
                     <StackPanel>
-                        <TextBlock VerticalAlignment="Center"
-                                   Style="{StaticResource BodyText}"
-                                   Text="{Binding AboutText}" />
-                        <TextBlock VerticalAlignment="Center"
-                                   Style="{StaticResource BodyText}"
-                                   Text="© File-New-Project" />
-                        <CheckBox Margin="12,24,12,-6"
-                                  HorizontalAlignment="Left"
-                                  Content="{x:Static resx:Resources.PrivacyCheckboxText}"
-                                  IsChecked="{Binding IsTelemetryEnabled, Mode=TwoWay}" />
-                        <TextBlock Style="{StaticResource HyperlinkBlock}">
-                            <Hyperlink Command="{Binding OpenPrivacyPolicyCommand}">
-                                <Run Text="{x:Static resx:Resources.PrivacyPolicyText}" />
-                            </Hyperlink>
+                        <TextBlock FontFamily="{StaticResource W11DisplayFont}"
+                                   FontSize="20"
+                                   FontWeight="SemiBold"
+                                   Text="{Binding DisplayName}"
+                                   Theme:Brush.Foreground="W11TextPrimary" />
+                        <TextBlock Margin="0,4,0,0" Style="{StaticResource W11CaptionText}">
+                            <Run Text="{x:Static resx:Resources.PublisherText}" />
+                            <Run Text="{Binding PublisherName, Mode=OneWay}" />
                         </TextBlock>
-                        <TextBlock Style="{StaticResource HyperlinkBlock}"><Hyperlink Command="{Binding OpenAboutCommand}">
-                                <Run Text="{x:Static resx:Resources.WebsiteText}" />
-                            </Hyperlink>
-                        </TextBlock>
-                        <TextBlock Style="{StaticResource HyperlinkBlock}">
-                            <Hyperlink Command="{Binding OpenFeedbackCommand}">
-                                <Run Text="{x:Static resx:Resources.ContextMenuSendFeedback}" />
-                            </Hyperlink>
-                        </TextBlock>
-                        <TextBlock Style="{StaticResource HyperlinkBlock}">
-                            <Hyperlink Command="{Binding OpenDiagnosticsCommand}">
-                                <Run Text="{x:Static resx:Resources.TroubleshootEarTrumpetText}" />
-                            </Hyperlink>
+                        <TextBlock Style="{StaticResource W11CaptionText}">
+                            <Run Text="{x:Static resx:Resources.VersionText}" />
+                            <Run Text="{Binding Version, Mode=OneWay}" />
                         </TextBlock>
                     </StackPanel>
-                </StackPanel>
+                </Border>
+                <Button Command="{Binding OpenHelpLink}"
+                        Content="{x:Static resx:Resources.WebsiteText}"
+                        Style="{StaticResource W11ActionCard}"
+                        Tag="{StaticResource FluentIcon.Globe_20}" />
+                <TextBlock Style="{StaticResource W11SectionHeader}" Text="{x:Static resx:Resources.AddonUninstallTitle}" />
+                <HeaderedContentControl Header="{x:Static resx:Resources.AddonUninstallDescriptionText}"
+                                        Style="{StaticResource W11SettingsCard}"
+                                        Tag="{StaticResource FluentIcon.Delete_20}">
+                    <Button Margin="0"
+                            Command="{Binding Uninstall}"
+                            Content="{x:Static resx:Resources.AddonUninstallButtonText}" />
+                </HeaderedContentControl>
             </StackPanel>
         </DataTemplate>
-        <DataTemplate DataType="{x:Type vm:SettingsPageHeaderViewModel}">
-            <Grid Height="64">
-                <TextBlock Margin="24,0,0,6"
-                           VerticalAlignment="Bottom"
-                           FontSize="26"
-                           Text="{Binding Title}" />
-            </Grid>
-        </DataTemplate>
-        <DataTemplate DataType="{x:Type vm:AddonAboutPageViewModel}">
-            <StackPanel Orientation="Vertical">
-                <Grid>
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="Auto" />
-                        <ColumnDefinition Width="Auto" />
-                    </Grid.ColumnDefinitions>
-                    <Grid.RowDefinitions>
-                        <RowDefinition Height="Auto" />
-                        <RowDefinition Height="Auto" />
-                        <RowDefinition Height="Auto" />
-                    </Grid.RowDefinitions>
+    </Window.Resources>
 
-                    <TextBlock Style="{StaticResource BodyText}" Text="{x:Static resx:Resources.AddonNameText}" />
-                    <TextBlock Grid.Row="1"
-                               Style="{StaticResource BodyText}"
-                               Text="{x:Static resx:Resources.PublisherText}" />
-                    <TextBlock Grid.Row="2"
-                               Style="{StaticResource BodyText}"
-                               Text="{x:Static resx:Resources.VersionText}" />
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="48" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
 
-                    <TextBlock Grid.Column="1"
-                               Style="{StaticResource BodySubText}"
-                               Text="{Binding DisplayName}" />
-                    <TextBlock Grid.Row="1"
-                               Grid.Column="1"
-                               Style="{StaticResource BodySubText}"
-                               Text="{Binding PublisherName}" />
-                    <TextBlock Grid.Row="2"
-                               Grid.Column="1"
-                               Style="{StaticResource BodySubText}"
-                               Text="{Binding Version}" />
-                </Grid>
-                <TextBlock Style="{StaticResource HyperlinkBlock}"><Hyperlink Command="{Binding OpenHelpLink}">
-                        <Run Text="{x:Static resx:Resources.WebsiteText}" />
-                    </Hyperlink></TextBlock>
-
-                <TextBlock Style="{StaticResource HeadingText}" Text="{x:Static resx:Resources.AddonUninstallTitle}" />
-                <TextBlock Style="{StaticResource BodyText}" Text="{x:Static resx:Resources.AddonUninstallDescriptionText}" />
-                <Button Command="{Binding Uninstall}" Content="{x:Static resx:Resources.AddonUninstallButtonText}" />
-            </StackPanel>
-        </DataTemplate>
-        <DataTemplate DataType="{x:Type vm:SettingsCategoryViewModel}">
-            <Grid PreviewMouseRightButtonDown="{Event:HandledBinding}">
-                <Grid.Style>
-                    <Style TargetType="Grid">
-                        <Setter Property="Background" Value="Transparent" />
+        <!--  Title bar  -->
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <!--  Source is set in code: the icon variant follows Settings > Appearance > Theme.  -->
+            <Image x:Name="TitleIcon"
+                   Width="16"
+                   Height="16"
+                   Margin="16,0,0,0"
+                   VerticalAlignment="Center"
+                   RenderOptions.BitmapScalingMode="HighQuality" />
+            <TextBlock Grid.Column="1"
+                       Margin="12,0,0,0"
+                       VerticalAlignment="Center"
+                       FontSize="12"
+                       Text="{Binding Title}">
+                <TextBlock.Style>
+                    <Style TargetType="{x:Type TextBlock}">
+                        <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+                        <Setter Property="Theme:Brush.Foreground" Value="W11TextPrimary" />
                         <Style.Triggers>
-                            <DataTrigger Binding="{Binding IsAd}" Value="True">
-                                <Setter Property="Theme:Brush.Background" Value="AcrylicBackgroundFallback" />
+                            <DataTrigger Binding="{Binding IsActive, ElementName=WindowRoot}" Value="False">
+                                <Setter Property="Theme:Brush.Foreground" Value="W11TextTertiary" />
                             </DataTrigger>
                         </Style.Triggers>
                     </Style>
-                </Grid.Style>
+                </TextBlock.Style>
+            </TextBlock>
+            <Button x:Name="MinimizeButton"
+                    Grid.Column="2"
+                    Style="{StaticResource W11MinimizeButton}" />
+            <Button x:Name="MaximizeRestoreButton"
+                    Grid.Column="3"
+                    Style="{StaticResource W11MaximizeButton}" />
+            <Button x:Name="CloseButton"
+                    Grid.Column="4"
+                    Style="{StaticResource W11CloseButton}" />
+        </Grid>
 
-                <Polygon HorizontalAlignment="Right"
-                         Theme:Brush.Fill="SystemAccent"
-                         Points="0,0 40,0 40,40">
-                    <Polygon.Style>
-                        <Style TargetType="Polygon">
-                            <Style.Triggers>
-                                <DataTrigger Binding="{Binding IsAd}" Value="False">
-                                    <Setter Property="Visibility" Value="Collapsed" />
-                                </DataTrigger>
-                            </Style.Triggers>
-                        </Style>
-                    </Polygon.Style>
-                </Polygon>
-
-                <TextBlock Margin="4,6,4,4"
-                           HorizontalAlignment="Right"
-                           VerticalAlignment="Top"
-                           Theme:Brush.Foreground="ApplicationTextDarkTheme"
-                           FontSize="12"
-                           Text="&#xE896;">
-                    <TextBlock.Style>
-                        <Style BasedOn="{StaticResource GlyphTextBlockStyle}" TargetType="TextBlock">
-                            <Style.Triggers>
-                                <DataTrigger Binding="{Binding IsAd}" Value="False">
-                                    <Setter Property="Visibility" Value="Collapsed" />
-                                </DataTrigger>
-                            </Style.Triggers>
-                        </Style>
-                    </TextBlock.Style>
-                </TextBlock>
-
-                <Grid>
-                    <Grid.RowDefinitions>
-                        <RowDefinition Height="Auto" />
-                        <RowDefinition Height="*" />
-                    </Grid.RowDefinitions>
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="58" />
-                        <ColumnDefinition Width="*" />
-                    </Grid.ColumnDefinitions>
-
-                    <TextBlock Grid.RowSpan="2"
-                               Margin="0,-6,0,0"
-                               VerticalAlignment="Center"
-                               FontSize="30"
-                               Text="{Binding Glyph}">
-                        <TextBlock.Style>
-                            <Style BasedOn="{StaticResource GlyphTextBlockStyle}" TargetType="TextBlock">
-                                <Setter Property="Theme:Brush.Foreground" Value="SystemAccent" />
-                                <Style.Triggers>
-                                    <DataTrigger Binding="{Binding IsAd}" Value="True">
-                                        <Setter Property="Theme:Brush.Foreground" Value="DarkGray" />
-                                    </DataTrigger>
-                                </Style.Triggers>
-                            </Style>
-                        </TextBlock.Style>
-                    </TextBlock>
-                    <TextBlock Grid.Column="1"
-                               Margin="6,12,0,0"
-                               VerticalAlignment="Top"
-                               FontSize="15"
-                               Text="{Binding Title}" />
-                    <TextBlock Grid.Row="1"
-                               Grid.Column="1"
-                               Margin="6,2,8,6"
-                               VerticalAlignment="Top"
-                               Theme:Brush.Foreground="GrayText"
-                               FontSize="12"
-                               Text="{Binding Description}"
-                               TextWrapping="Wrap" />
-                </Grid>
-            </Grid>
-        </DataTemplate>
-        <Style x:Key="SettingsListViewItem" TargetType="{x:Type ListViewItem}">
-            <Setter Property="OverridesDefaultStyle" Value="True" />
-            <Setter Property="SnapsToDevicePixels" Value="True" />
-            <Setter Property="HorizontalContentAlignment" Value="Left" />
-            <Setter Property="VerticalContentAlignment" Value="Center" />
-            <Setter Property="Background" Value="Transparent" />
-            <Setter Property="Height" Value="48" />
-            <Setter Property="FocusVisualStyle" Value="{StaticResource Windows10FocusVisualStyle}" />
-            <Setter Property="Template">
-                <Setter.Value>
-                    <ControlTemplate TargetType="{x:Type ListViewItem}">
-                        <Border x:Name="Bd"
-                                Background="{TemplateBinding Background}"
-                                SnapsToDevicePixels="true">
-                            <ContentPresenter Margin="0"
-                                              HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
-                                              VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
-                                              SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
-                        </Border>
-                        <ControlTemplate.Triggers>
-                            <MultiTrigger>
-                                <MultiTrigger.Conditions>
-                                    <Condition Property="IsMouseOver" Value="True" />
-                                </MultiTrigger.Conditions>
-                                <Setter TargetName="Bd" Property="Theme:Brush.Background" Value="Theme={Theme}ListLow, HighContrast=Highlight" />
-                            </MultiTrigger>
-                        </ControlTemplate.Triggers>
-                    </ControlTemplate>
-                </Setter.Value>
-            </Setter>
-        </Style>
-        <Style x:Key="SettingsListView" TargetType="{x:Type ListView}">
-            <Setter Property="OverridesDefaultStyle" Value="True" />
-            <Setter Property="HorizontalContentAlignment" Value="Stretch" />
-            <Setter Property="ScrollViewer.VerticalScrollBarVisibility" Value="Auto" />
-            <Setter Property="ScrollViewer.CanContentScroll" Value="true" />
-            <Setter Property="ItemContainerStyle" Value="{StaticResource SettingsListViewItem}" />
-            <Setter Property="Template">
-                <Setter.Value>
-                    <ControlTemplate TargetType="{x:Type ListView}">
-                        <Border x:Name="Bd"
-                                Background="{TemplateBinding Background}"
-                                SnapsToDevicePixels="true">
-                            <ScrollViewer Padding="{TemplateBinding Padding}" Focusable="false">
-                                <ItemsPresenter SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
-                            </ScrollViewer>
-                        </Border>
-                    </ControlTemplate>
-                </Setter.Value>
-            </Setter>
-        </Style>
-        <Style x:Key="MainListItem" TargetType="{x:Type ListViewItem}">
-            <Setter Property="OverridesDefaultStyle" Value="True" />
-            <Setter Property="SnapsToDevicePixels" Value="True" />
-            <Setter Property="HorizontalContentAlignment" Value="Stretch" />
-            <Setter Property="VerticalContentAlignment" Value="Stretch" />
-            <Setter Property="Height" Value="86" />
-            <Setter Property="Width" Value="250" />
-            <Setter Property="Margin" Value="12" />
-            <Setter Property="Background" Value="Transparent" />
-            <Setter Property="FocusVisualStyle" Value="{StaticResource Windows10FocusVisualStyle}" />
-            <Setter Property="Template">
-                <Setter.Value>
-                    <ControlTemplate TargetType="{x:Type ListViewItem}">
-                        <Border x:Name="Bd"
-                                Background="{TemplateBinding Background}"
-                                BorderThickness="2"
-                                SnapsToDevicePixels="true">
-
-                            <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
-                                              VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
-                                              SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
-
-                        </Border>
-                        <ControlTemplate.Triggers>
-                            <MultiTrigger>
-                                <MultiTrigger.Conditions>
-                                    <Condition Property="IsMouseOver" Value="True" />
-                                </MultiTrigger.Conditions>
-                                <Setter TargetName="Bd" Property="Theme:Brush.BorderBrush" Value="Light=LightBaseMediumLow/0.12, Dark=DarkBaseMediumLow/0.12, HighContrast=Highlight" />
-                            </MultiTrigger>
-                        </ControlTemplate.Triggers>
-                    </ControlTemplate>
-                </Setter.Value>
-            </Setter>
-        </Style>
-        <Style x:Key="MainList" TargetType="{x:Type ListView}">
-            <Setter Property="OverridesDefaultStyle" Value="True" />
-            <Setter Property="HorizontalContentAlignment" Value="Center" />
-            <Setter Property="ScrollViewer.VerticalScrollBarVisibility" Value="Auto" />
-            <Setter Property="ScrollViewer.CanContentScroll" Value="true" />
-            <Setter Property="ItemContainerStyle" Value="{StaticResource MainListItem}" />
-            <Setter Property="Template">
-                <Setter.Value>
-                    <ControlTemplate TargetType="{x:Type ListView}">
-                        <Border x:Name="Bd"
-                                Background="{TemplateBinding Background}"
-                                SnapsToDevicePixels="true">
-                            <ScrollViewer Padding="{TemplateBinding Padding}" Focusable="false">
-                                <ItemsPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
-                            </ScrollViewer>
-                        </Border>
-                    </ControlTemplate>
-                </Setter.Value>
-            </Setter>
-        </Style>
-    </Window.Resources>
-    <Grid>
-        <!--  Background  -->
-        <Grid>
+        <Grid Grid.Row="1">
             <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="320" />
+                <ColumnDefinition Width="280" />
                 <ColumnDefinition Width="*" />
             </Grid.ColumnDefinitions>
 
-            <Border Name="AcrylicBackgroundActive" Theme:Brush.Background="AcrylicBackground" />
-            <Border Name="AcrylicBackgroundWhileDragging">
-                <Border.Style>
-                    <Style TargetType="{x:Type Border}">
-                        <Setter Property="Theme:Brush.Background" Value="AcrylicBackgroundFallback" />
-                        <Setter Property="Opacity" Value="0" />
-                        <Style.Triggers>
-                            <DataTrigger Binding="{Binding ElementName=WindowRoot, Path=(Theme:AcrylicBrush.IsSuppressed)}" Value="True">
-                                <DataTrigger.EnterActions>
-                                    <BeginStoryboard Name="IsSuppressed_Enter_AnimationsOn">
-                                        <Storyboard>
-                                            <DoubleAnimation Storyboard.TargetProperty="Opacity"
-                                                             From="0"
-                                                             To="1"
-                                                             Duration="00:00:00" />
-                                        </Storyboard>
-                                    </BeginStoryboard>
-                                </DataTrigger.EnterActions>
-                                <DataTrigger.ExitActions>
-                                    <BeginStoryboard Name="IsSuppressed_Exit_AnimationsOn">
-                                        <Storyboard>
-                                            <DoubleAnimationUsingKeyFrames BeginTime="0:0:0"
-                                                                           Storyboard.TargetProperty="Opacity"
-                                                                           Duration="0:00:00.25">
-                                                <EasingDoubleKeyFrame KeyTime="0:0:0" Value="1" />
-                                                <EasingDoubleKeyFrame KeyTime="0:0:0.1" Value="1" />
-                                                <EasingDoubleKeyFrame KeyTime="0:0:0.25" Value="0" />
-                                            </DoubleAnimationUsingKeyFrames>
-                                        </Storyboard>
-                                    </BeginStoryboard>
-                                </DataTrigger.ExitActions>
-                            </DataTrigger>
-                        </Style.Triggers>
-                    </Style>
-                </Border.Style>
-            </Border>
-            <Border Name="AcrylicBackgroundInactive">
-                <Border.Style>
-                    <Style TargetType="{x:Type Border}">
-                        <Setter Property="Theme:Brush.Background" Value="AcrylicBackgroundFallback" />
-                        <Setter Property="Opacity" Value="1" />
-                        <Style.Triggers>
-                            <MultiDataTrigger>
-                                <MultiDataTrigger.Conditions>
-                                    <Condition Binding="{Binding Source={StaticResource ThemeManager}, Path=AnimationsEnabled}" Value="True" />
-                                    <Condition Binding="{Binding ElementName=WindowRoot, Path=IsActive}" Value="True" />
-                                </MultiDataTrigger.Conditions>
-                                <MultiDataTrigger.EnterActions>
-                                    <StopStoryboard BeginStoryboardName="IsActive_Exit_AnimationsOff" />
-                                    <StopStoryboard BeginStoryboardName="IsActive_Enter_AnimationsOff" />
-                                    <BeginStoryboard Name="IsActive_Enter_AnimationsOn">
-                                        <Storyboard>
-                                            <DoubleAnimation Storyboard.TargetProperty="Opacity"
-                                                             From="1"
-                                                             To="0"
-                                                             Duration="00:00:00.15" />
-                                        </Storyboard>
-                                    </BeginStoryboard>
-                                </MultiDataTrigger.EnterActions>
-                                <MultiDataTrigger.ExitActions>
-                                    <StopStoryboard BeginStoryboardName="IsActive_Enter_AnimationsOff" />
-                                    <StopStoryboard BeginStoryboardName="IsActive_Exit_AnimationsOff" />
-                                    <BeginStoryboard Name="IsActive_Exit_AnimationsOn">
-                                        <Storyboard>
-                                            <DoubleAnimation Storyboard.TargetProperty="Opacity"
-                                                             From="0"
-                                                             To="1"
-                                                             Duration="00:00:00.15" />
-                                        </Storyboard>
-                                    </BeginStoryboard>
-                                </MultiDataTrigger.ExitActions>
-                            </MultiDataTrigger>
-                            <MultiDataTrigger>
-                                <MultiDataTrigger.Conditions>
-                                    <Condition Binding="{Binding Source={StaticResource ThemeManager}, Path=AnimationsEnabled}" Value="False" />
-                                    <Condition Binding="{Binding ElementName=WindowRoot, Path=IsActive}" Value="True" />
-                                </MultiDataTrigger.Conditions>
-                                <MultiDataTrigger.EnterActions>
-                                    <StopStoryboard BeginStoryboardName="IsActive_Enter_AnimationsOn" />
-                                    <StopStoryboard BeginStoryboardName="IsActive_Exit_AnimationsOn" />
-                                    <BeginStoryboard Name="IsActive_Enter_AnimationsOff">
-                                        <Storyboard>
-                                            <DoubleAnimation Storyboard.TargetProperty="Opacity"
-                                                             From="1"
-                                                             To="0"
-                                                             Duration="00:00:00" />
-                                        </Storyboard>
-                                    </BeginStoryboard>
-                                </MultiDataTrigger.EnterActions>
-                                <MultiDataTrigger.ExitActions>
-                                    <StopStoryboard BeginStoryboardName="IsActive_Exit_AnimationsOn" />
-                                    <StopStoryboard BeginStoryboardName="IsActive_Enter_AnimationsOn" />
-                                    <BeginStoryboard Name="IsActive_Exit_AnimationsOff">
-                                        <Storyboard>
-                                            <DoubleAnimation Storyboard.TargetProperty="Opacity"
-                                                             From="0"
-                                                             To="1"
-                                                             Duration="00:00:00" />
-                                        </Storyboard>
-                                    </BeginStoryboard>
-                                </MultiDataTrigger.ExitActions>
-                            </MultiDataTrigger>
-                        </Style.Triggers>
-                    </Style>
-                </Border.Style>
-            </Border>
-            <Border Theme:Brush.Background="Background">
-                <Border.Style>
-                    <Style TargetType="Border">
-                        <Style.Triggers>
-                            <DataTrigger Binding="{Binding Selected}" Value="{x:Null}">
-                                <Setter Property="Visibility" Value="Visible" />
-                            </DataTrigger>
-                        </Style.Triggers>
-                        <Setter Property="Visibility" Value="Collapsed" />
-                    </Style>
-                </Border.Style>
-            </Border>
-            <Border Grid.Column="1" Theme:Brush.Background="Background" />
-        </Grid>
-        <DockPanel LastChildFill="True">
-            <!--  TitleBar  -->
-            <Grid DockPanel.Dock="Top">
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="Auto" />
-                    <ColumnDefinition Width="*" />
-                    <ColumnDefinition Width="Auto" />
-                    <ColumnDefinition Width="Auto" />
-                    <ColumnDefinition Width="Auto" />
-                </Grid.ColumnDefinitions>
-                <Button x:Name="BackButton"
-                        Command="{Binding Backstack.GoBack}"
-                        FontSize="13">
-                    <Button.Style>
-                        <Style BasedOn="{StaticResource CaptionButtonStyle}" TargetType="Button">
-                            <Setter Property="IsEnabled" Value="False" />
-                            <Setter Property="Content" Value="&#xE72B;" />
-                            <Style.Triggers>
-                                <DataTrigger Binding="{Binding Backstack.CanGoBack}" Value="False">
-                                    <Setter Property="Visibility" Value="Collapsed" />
-                                </DataTrigger>
-                                <DataTrigger Binding="{Binding Source={x:Static datamodel:SystemSettings.IsRTL}}" Value="True">
-                                    <Setter Property="Content" Value="&#xE72A;" />
-                                </DataTrigger>
-                                <Trigger Property="IsMouseOver" Value="True">
-                                    <Setter Property="Theme:Brush.Foreground" Value="Theme=ApplicationTextDarkTheme, HighContrast=HighlightText" />
-                                    <Setter Property="Theme:Brush.Background" Value="Theme=SystemAccent, HighContrast=Highlight" />
-                                </Trigger>
-                                <Trigger Property="IsPressed" Value="True">
-                                    <Setter Property="Theme:Brush.Foreground" Value="Theme=ApplicationTextDarkTheme, HighContrast=HighlightText" />
-                                    <Setter Property="Theme:Brush.Background" Value="Theme=SystemAccent{Theme}1, HighContrast=Highlight" />
-                                </Trigger>
-                                <DataTrigger Binding="{Binding Dialog}" Value="{x:Null}">
-                                    <Setter Property="IsEnabled" Value="True" />
-                                </DataTrigger>
-                            </Style.Triggers>
-                        </Style>
-                    </Button.Style>
-                </Button>
-
-                <TextBlock Grid.Column="1"
-                           Margin="14,0,0,0"
-                           Text="{Binding Title}"
-                           TextAlignment="Left" />
-                <Button x:Name="MinimizeButton"
-                        Grid.Column="2"
-                        Style="{StaticResource MinimizeButton}" />
-                <Button x:Name="MaximizeRestoreButton"
-                        Grid.Column="3"
-                        Style="{StaticResource MaximizeButton}" />
-                <Button x:Name="CloseButton"
-                        Grid.Column="4"
-                        Style="{StaticResource CloseButtonStyle}" />
-            </Grid>
-            <Grid>
-                <!--  Main  -->
-                <Grid>
-                    <Grid.Style>
-                        <Style TargetType="Grid">
-                            <Style.Triggers>
-                                <DataTrigger Binding="{Binding Selected}" Value="{x:Null}">
-                                    <Setter Property="Visibility" Value="Visible" />
-                                </DataTrigger>
-                            </Style.Triggers>
-                            <Setter Property="Visibility" Value="Collapsed" />
-                        </Style>
-                    </Grid.Style>
-                    <Grid.RowDefinitions>
-                        <RowDefinition Height="90" />
-                        <RowDefinition Height="46" />
-                        <RowDefinition Height="*" />
-                    </Grid.RowDefinitions>
-                    <TextBlock HorizontalAlignment="Center"
-                               FontSize="26"
-                               FontWeight="Light"
-                               Style="{StaticResource HeadingText}"
-                               Text="{x:Static resx:Resources.SettingsTitle}" />
-                    <ComboBox Grid.Row="1"
-                              Width="332"
-                              Height="32"
-                              Margin="0"
-                              VerticalContentAlignment="Center"
-                              b:ComboBoxEx.SearchItemsSource="{Binding}" />
-                    <ctl:ListView Grid.Row="2"
-                                  ItemInvoked="{Event:Binding OnInvoked}"
-                                  ItemsSource="{Binding Categories}"
-                                  Style="{StaticResource MainList}">
-                        <ListView.ItemsPanel>
-                            <ItemsPanelTemplate>
-                                <WrapPanel Margin="0,24" />
-                            </ItemsPanelTemplate>
-                        </ListView.ItemsPanel>
-                    </ctl:ListView>
-                </Grid>
-                <!--  Subview  -->
-                <Grid>
-                    <Grid.Style>
-                        <Style TargetType="Grid">
-                            <Style.Triggers>
-                                <DataTrigger Binding="{Binding Selected}" Value="{x:Null}">
-                                    <Setter Property="Visibility" Value="Collapsed" />
-                                </DataTrigger>
-                            </Style.Triggers>
-                            <Setter Property="Visibility" Value="Visible" />
-                        </Style>
-                    </Grid.Style>
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="320" />
-                        <ColumnDefinition Width="*" />
-                    </Grid.ColumnDefinitions>
-                    <Grid>
-                        <Grid.Resources>
-                            <CollectionViewSource x:Key="cvs"
-                                                  IsLiveGroupingRequested="True"
-                                                  Source="{Binding Selected.Pages}">
-                                <CollectionViewSource.GroupDescriptions>
-                                    <PropertyGroupDescription PropertyName="GroupName" />
-                                </CollectionViewSource.GroupDescriptions>
-                            </CollectionViewSource>
-                        </Grid.Resources>
-                        <Grid.RowDefinitions>
-                            <RowDefinition Height="16" />
-                            <RowDefinition Height="48" />
-                            <RowDefinition Height="48" />
-                            <RowDefinition Height="48" />
-                            <RowDefinition Height="*" />
-                        </Grid.RowDefinitions>
-                        <Button Grid.Row="1"
-                                HorizontalAlignment="Stretch"
-                                HorizontalContentAlignment="Stretch"
-                                AutomationProperties.Name="{x:Static resx:Resources.HomeButtonText}"
-                                Command="{Binding GoHome}"
-                                Style="{StaticResource InvisibleButtonStyle}">
-                            <Button.Content>
-                                <Grid>
-                                    <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="Auto" />
-                                        <ColumnDefinition Width="*" />
-                                    </Grid.ColumnDefinitions>
-                                    <TextBlock Margin="16,0,4,0"
-                                               FontSize="16"
-                                               Text="&#xE10F;">
-                                        <TextBlock.Style>
-                                            <Style BasedOn="{StaticResource GlyphTextBlockStyle}" TargetType="TextBlock">
-                                                <Style.Triggers>
-                                                    <DataTrigger Binding="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type Button}}, Path=IsMouseOver}" Value="True">
-                                                        <Setter Property="Theme:Brush.Foreground" Value="Theme=Text, HighContrast=HighlightText" />
-                                                    </DataTrigger>
-                                                </Style.Triggers>
-                                            </Style>
-                                        </TextBlock.Style>
-                                    </TextBlock>
-                                    <TextBlock Grid.Column="1"
-                                               HorizontalAlignment="Left"
-                                               VerticalAlignment="Center"
-                                               FontSize="15"
-                                               Text="{x:Static resx:Resources.HomeButtonText}">
-                                        <TextBlock.Style>
-                                            <Style BasedOn="{StaticResource BodyText}" TargetType="TextBlock">
-                                                <Style.Triggers>
-                                                    <DataTrigger Binding="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type Button}}, Path=IsMouseOver}" Value="True">
-                                                        <Setter Property="Theme:Brush.Foreground" Value="Theme=Text, HighContrast=HighlightText" />
-                                                    </DataTrigger>
-                                                </Style.Triggers>
-                                            </Style>
-                                        </TextBlock.Style>
-                                    </TextBlock>
-                                </Grid>
-                            </Button.Content>
-                        </Button>
-                        <ComboBox Grid.Row="2"
-                                  Height="32"
-                                  Margin="16,2,16,0"
-                                  VerticalContentAlignment="Center"
-                                  b:ComboBoxEx.SearchItemsSource="{Binding}" />
-                        <Grid Grid.Row="3">
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="*" />
-                                <ColumnDefinition Width="Auto" />
-                            </Grid.ColumnDefinitions>
-                            <TextBlock Margin="16,0,0,0"
-                                       FontSize="15"
-                                       FontWeight="Bold"
-                                       Text="{Binding Selected.Title}" />
-                            <ItemsControl Grid.Column="1"
-                                          IsTabStop="False"
-                                          ItemsSource="{Binding Selected.Toolbar}">
-                                <ItemsControl.ItemsPanel>
-                                    <ItemsPanelTemplate>
-                                        <StackPanel Orientation="Horizontal" />
-                                    </ItemsPanelTemplate>
-                                </ItemsControl.ItemsPanel>
-                                <ItemsControl.ItemTemplate>
-                                    <DataTemplate DataType="{x:Type vm:ToolbarItemViewModel}">
-                                        <Button VerticalAlignment="Center"
-                                                HorizontalContentAlignment="Stretch"
-                                                AutomationProperties.Name="{Binding DisplayName}"
-                                                BorderThickness="0"
-                                                Command="{Binding Command}"
-                                                Style="{StaticResource ToolbarButtonStyle}"
-                                                ToolTipService.ToolTip="{Binding DisplayName}">
-                                            <TextBlock FontSize="{Binding GlyphFontSize}"
-                                                       Style="{StaticResource GlyphTextBlockStyle}"
-                                                       Text="{Binding Glyph}" />
-                                        </Button>
-                                    </DataTemplate>
-                                </ItemsControl.ItemTemplate>
-                            </ItemsControl>
-                        </Grid>
-                        <ListView Grid.Row="4"
-                                  IsSynchronizedWithCurrentItem="True"
-                                  ItemsSource="{Binding Source={StaticResource cvs}}"
-                                  ScrollViewer.CanContentScroll="False"
-                                  SelectedItem="{Binding Selected.Selected, Mode=TwoWay}"
-                                  Style="{StaticResource SettingsListView}">
-                            <ListView.ItemTemplate>
-                                <DataTemplate>
-                                    <Grid>
-                                        <Grid.ColumnDefinitions>
-                                            <ColumnDefinition Width="4" />
-                                            <ColumnDefinition Width="30" />
-                                            <ColumnDefinition Width="*" />
-                                        </Grid.ColumnDefinitions>
-                                        <Border x:Name="selectedIndicator"
-                                                Width="4"
-                                                Height="24">
-                                            <Border.Style>
-                                                <Style TargetType="Border">
-                                                    <Setter Property="Theme:Brush.Background" Value="Transparent" />
-                                                    <Style.Triggers>
-                                                        <DataTrigger Binding="{Binding IsSelected}" Value="True">
-                                                            <Setter Property="Theme:Brush.Background" Value="SystemAccent" />
-                                                        </DataTrigger>
-                                                    </Style.Triggers>
-                                                </Style>
-                                            </Border.Style>
-                                        </Border>
-                                        <TextBlock Grid.Column="1"
-                                                   HorizontalAlignment="Center"
-                                                   FontSize="16"
-                                                   Text="{Binding Glyph}">
-                                            <TextBlock.Style>
-                                                <Style BasedOn="{StaticResource GlyphTextBlockStyle}" TargetType="TextBlock">
-                                                    <Style.Triggers>
-                                                        <DataTrigger Binding="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type ListViewItem}}, Path=IsMouseOver}" Value="True">
-                                                            <Setter Property="Theme:Brush.Foreground" Value="Theme=Text, HighContrast=HighlightText" />
-                                                        </DataTrigger>
-                                                    </Style.Triggers>
-                                                </Style>
-                                            </TextBlock.Style>
-                                        </TextBlock>
-                                        <TextBlock Grid.Column="2"
-                                                   Margin="4,0,12,0"
-                                                   FontSize="15"
-                                                   Text="{Binding Title}">
-                                            <TextBlock.Style>
-                                                <Style TargetType="TextBlock">
-                                                    <Style.Triggers>
-                                                        <DataTrigger Binding="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type ListViewItem}}, Path=IsMouseOver}" Value="True">
-                                                            <Setter Property="Theme:Brush.Foreground" Value="Theme=Text, HighContrast=HighlightText" />
-                                                        </DataTrigger>
-                                                    </Style.Triggers>
-                                                </Style>
-                                            </TextBlock.Style>
-                                        </TextBlock>
-                                    </Grid>
-                                </DataTemplate>
-                            </ListView.ItemTemplate>
-                            <ListView.GroupStyle>
-                                <GroupStyle>
-                                    <GroupStyle.HeaderTemplate>
-                                        <DataTemplate>
-                                            <TextBlock Margin="16,12,0,6"
-                                                       Theme:Brush.Foreground="GrayText"
-                                                       FontSize="15"
-                                                       Text="{Binding Name}">
-                                                <TextBlock.Style>
-                                                    <Style TargetType="TextBlock">
-                                                        <Style.Triggers>
-                                                            <DataTrigger Binding="{Binding Name}" Value="{x:Null}">
-                                                                <Setter Property="Visibility" Value="Collapsed" />
-                                                            </DataTrigger>
-                                                        </Style.Triggers>
-                                                    </Style>
-                                                </TextBlock.Style>
-                                            </TextBlock>
-                                        </DataTemplate>
-                                    </GroupStyle.HeaderTemplate>
-                                </GroupStyle>
-                            </ListView.GroupStyle>
-                        </ListView>
-                    </Grid>
-                    <Border Grid.Column="1" Theme:Brush.BorderBrush="Theme=Transparent, HighContrast=Text">
-                        <Border.Style>
-                            <Style TargetType="Border">
-                                <Style.Triggers>
-                                    <DataTrigger Binding="{Binding Source={StaticResource ThemeManager}, Path=IsHighContrast}" Value="True">
-                                        <Setter Property="BorderThickness" Value="1,0,0,0" />
-                                    </DataTrigger>
-                                </Style.Triggers>
-                            </Style>
-                        </Border.Style>
-
-                        <Grid>
-                            <Grid.RowDefinitions>
-                                <RowDefinition Height="Auto" />
-                                <RowDefinition Height="*" />
-                            </Grid.RowDefinitions>
-                            <ContentControl Content="{Binding Selected.Selected.Header}" IsTabStop="False" />
-                            <ScrollViewer Grid.Row="1"
-                                          b:ScrollViewerEx.ScrollToTopOnChanged="{Binding Selected.Selected}"
-                                          HorizontalScrollBarVisibility="Disabled"
-                                          VerticalScrollBarVisibility="Auto">
-                                <ContentControl Margin="12,0,0,0"
-                                                Content="{Binding Selected.Selected}"
-                                                FocusVisualStyle="{x:Null}"
-                                                Focusable="False"
-                                                IsTabStop="False" />
-                            </ScrollViewer>
-                        </Grid>
-                    </Border>
-                </Grid>
-                <!--  Dialog  -->
-                <Grid>
-                    <Grid.Style>
-                        <Style TargetType="Grid">
-                            <Style.Triggers>
-                                <DataTrigger Binding="{Binding Dialog}" Value="{x:Null}">
-                                    <Setter Property="Visibility" Value="Collapsed" />
-                                </DataTrigger>
-                            </Style.Triggers>
-                        </Style>
-                    </Grid.Style>
-                    <Grid Background="LightGray" Opacity="0.5" />
-                    <Border MinWidth="300"
-                            HorizontalAlignment="Center"
-                            VerticalAlignment="Center"
-                            Theme:Brush.BorderBrush="SystemAccent"
-                            BorderThickness="1">
-                        <Grid Theme:Brush.Background="Background">
-                            <Grid Margin="12" KeyboardNavigation.TabNavigation="Cycle">
-                                <Grid.RowDefinitions>
-                                    <RowDefinition Height="*" />
-                                    <RowDefinition Height="Auto" />
-                                </Grid.RowDefinitions>
+            <!--  Navigation pane  -->
+            <DockPanel Margin="8,0,8,8">
+                <DockPanel.Resources>
+                    <CollectionViewSource x:Key="NavigationView" Source="{Binding NavigationItems}">
+                        <CollectionViewSource.GroupDescriptions>
+                            <PropertyGroupDescription PropertyName="GroupTitle" />
+                        </CollectionViewSource.GroupDescriptions>
+                    </CollectionViewSource>
+                </DockPanel.Resources>
+                <!--  Links to the Windows pages, under the navigation  -->
+                <StackPanel Margin="8,4,8,0" DockPanel.Dock="Bottom">
+                    <TextBlock Margin="14,8,8,4"
+                               FontSize="12"
+                               FontWeight="SemiBold"
+                               Text="{x:Static resx:Resources.SettingsWindowsSettingsHeader}"
+                               Theme:Brush.Foreground="W11TextSecondary" />
+                    <Button Command="{Binding OpenWindowsSoundSettings}"
+                            Style="{StaticResource W11NavLink}"
+                            Tag="{StaticResource FluentIcon.Speaker2_16}">
+                        <TextBlock Text="{x:Static resx:Resources.SettingsWindowsSoundText}" Theme:Brush.Foreground="W11TextPrimary" />
+                    </Button>
+                    <Button Command="{Binding OpenWindowsVolumeMixer}"
+                            Style="{StaticResource W11NavLink}"
+                            Tag="{StaticResource FluentIcon.Options_16}">
+                        <TextBlock Text="{Binding WindowsVolumeMixerText}" Theme:Brush.Foreground="W11TextPrimary" />
+                    </Button>
+                </StackPanel>
+                <ComboBox Margin="8,4,8,12"
+                          VerticalContentAlignment="Center"
+                          b:ComboBoxEx.SearchItemsSource="{Binding}"
+                          DockPanel.Dock="Top"
+                          Style="{StaticResource W11SearchBox}" />
+                <ListView Padding="8,0"
+                          ItemsSource="{Binding Source={StaticResource NavigationView}}"
+                          SelectedItem="{Binding SelectedNavigationItem, Mode=TwoWay}"
+                          Style="{StaticResource W11NavList}">
+                    <ListView.ItemTemplate>
+                        <DataTemplate DataType="{x:Type vm:SettingsNavigationItemViewModel}">
+                            <Grid>
                                 <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
                                     <ColumnDefinition Width="*" />
                                 </Grid.ColumnDefinitions>
-                                <StackPanel Grid.ColumnSpan="2" Orientation="Vertical">
-                                    <TextBlock Margin="12,12,12,0"
-                                               Style="{StaticResource HeadingText}"
-                                               Text="{Binding Dialog.Title}" />
-                                    <TextBlock Margin="12,12,12,24"
-                                               Style="{StaticResource BodyText}"
-                                               Text="{Binding Dialog.Description}" />
-                                </StackPanel>
-                                <Button Grid.Row="1"
-                                        Margin="12,12,2,12"
-                                        HorizontalAlignment="Stretch"
-                                        Theme:Brush.Background="SystemAccent"
-                                        Theme:Brush.Foreground="Light=ApplicationTextDarkTheme, Dark=Text"
-                                        Command="{Binding Dialog.Button1Command}"
-                                        Content="{Binding Dialog.Button1Text}" />
-                                <Button Grid.Row="1"
-                                        Grid.Column="1"
-                                        Margin="2,12,12,12"
-                                        HorizontalAlignment="Stretch"
-                                        Command="{Binding Dialog.Button2Command}"
-                                        Content="{Binding Dialog.Button2Text}" />
+                                <!--  Colored icon like in Windows 11 Settings (20 px, longer side to the edge); pages without one keep the monochrome icon  -->
+                                <Image x:Name="ColorIcon"
+                                       Width="20"
+                                       Height="20"
+                                       Margin="12,0,12,0"
+                                       Source="{Binding Page.Glyph, Converter={StaticResource GlyphToColorIcon}}"
+                                       Stretch="Uniform" />
+                                <ContentControl x:Name="MonochromeIcon"
+                                                Margin="14,0,14,0"
+                                                Content="{Binding Page.Glyph}"
+                                                ContentTemplate="{StaticResource W11PageIconTemplate}"
+                                                Visibility="Collapsed" />
+                                <TextBlock Grid.Column="1"
+                                           Margin="0,0,12,0"
+                                           Text="{Binding Page.Title}"
+                                           Theme:Brush.Foreground="W11TextPrimary" />
                             </Grid>
+                            <DataTemplate.Triggers>
+                                <DataTrigger Binding="{Binding Page.Glyph, Converter={StaticResource GlyphToColorIcon}}" Value="{x:Null}">
+                                    <Setter TargetName="ColorIcon" Property="Visibility" Value="Collapsed" />
+                                    <Setter TargetName="MonochromeIcon" Property="Visibility" Value="Visible" />
+                                </DataTrigger>
+                            </DataTemplate.Triggers>
+                        </DataTemplate>
+                    </ListView.ItemTemplate>
+                    <ListView.GroupStyle>
+                        <GroupStyle>
+                            <GroupStyle.HeaderTemplate>
+                                <DataTemplate>
+                                    <TextBlock x:Name="GroupHeader"
+                                               Margin="14,14,8,4"
+                                               FontSize="12"
+                                               FontWeight="SemiBold"
+                                               Text="{Binding Name}"
+                                               Theme:Brush.Foreground="W11TextSecondary" />
+                                    <DataTemplate.Triggers>
+                                        <DataTrigger Binding="{Binding Name}" Value="{x:Null}">
+                                            <Setter TargetName="GroupHeader" Property="Visibility" Value="Collapsed" />
+                                        </DataTrigger>
+                                    </DataTemplate.Triggers>
+                                </DataTemplate>
+                            </GroupStyle.HeaderTemplate>
+                        </GroupStyle>
+                    </ListView.GroupStyle>
+                </ListView>
+            </DockPanel>
+
+            <!--  Page  -->
+            <Grid Grid.Column="1">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+                <Grid MaxWidth="1000" Margin="28,4,40,20">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <ContentControl Content="{Binding Selected.Selected.Header}" IsTabStop="False" />
+                    <ItemsControl Grid.Column="1"
+                                  VerticalAlignment="Center"
+                                  IsTabStop="False"
+                                  ItemsSource="{Binding Selected.Toolbar}">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <StackPanel Orientation="Horizontal" />
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate DataType="{x:Type vm:ToolbarItemViewModel}">
+                                <Button Width="40"
+                                        Height="36"
+                                        MinWidth="0"
+                                        Margin="4,0,0,0"
+                                        Padding="0"
+                                        AutomationProperties.Name="{Binding DisplayName}"
+                                        Command="{Binding Command}"
+                                        Style="{StaticResource W11SubtleButton}"
+                                        ToolTipService.ToolTip="{Binding DisplayName}">
+                                    <TextBlock FontSize="{Binding GlyphFontSize}"
+                                               Style="{StaticResource W11Icon}"
+                                               Text="{Binding Glyph}" />
+                                </Button>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </Grid>
+                <ScrollViewer Grid.Row="1"
+                              b:ScrollViewerEx.ScrollToTopOnChanged="{Binding Selected.Selected}"
+                              HorizontalScrollBarVisibility="Disabled"
+                              VerticalScrollBarVisibility="Auto">
+                    <ContentControl x:Name="PageContent"
+                                    MaxWidth="1000"
+                                    Margin="28,0,40,28"
+                                    Content="{Binding Selected.Selected}"
+                                    FocusVisualStyle="{x:Null}"
+                                    Focusable="False"
+                                    IsTabStop="False" />
+                </ScrollViewer>
+            </Grid>
+        </Grid>
+
+        <!--  Dialog (ContentDialog look)  -->
+        <Grid Grid.RowSpan="2" Theme:Brush.Background="W11Smoke">
+            <Grid.Style>
+                <Style TargetType="{x:Type Grid}">
+                    <Style.Triggers>
+                        <DataTrigger Binding="{Binding Dialog}" Value="{x:Null}">
+                            <Setter Property="Visibility" Value="Collapsed" />
+                        </DataTrigger>
+                    </Style.Triggers>
+                </Style>
+            </Grid.Style>
+            <Border MinWidth="320"
+                    MaxWidth="548"
+                    Margin="24"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center"
+                    Theme:Brush.Background="W11DialogBackground"
+                    Theme:Brush.BorderBrush="W11FlyoutStroke"
+                    BorderThickness="1"
+                    CornerRadius="8">
+                <Border.Effect>
+                    <DropShadowEffect BlurRadius="32"
+                                      Direction="270"
+                                      Opacity="0.25"
+                                      ShadowDepth="8" />
+                </Border.Effect>
+                <Grid KeyboardNavigation.TabNavigation="Cycle">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+                    <StackPanel Margin="24,24,24,20">
+                        <TextBlock FontFamily="{StaticResource W11DisplayFont}"
+                                   FontSize="20"
+                                   FontWeight="SemiBold"
+                                   Text="{Binding Dialog.Title}"
+                                   TextWrapping="Wrap"
+                                   Theme:Brush.Foreground="W11TextPrimary" />
+                        <TextBlock Margin="0,12,0,0"
+                                   Style="{StaticResource W11BodyText}"
+                                   Text="{Binding Dialog.Description}" />
+                    </StackPanel>
+                    <Border Grid.Row="1"
+                            Padding="24"
+                            Theme:Brush.Background="W11DialogFooter"
+                            Theme:Brush.BorderBrush="W11Divider"
+                            BorderThickness="0,1,0,0"
+                            CornerRadius="0,0,7,7">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="8" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <Button Margin="0"
+                                    HorizontalAlignment="Stretch"
+                                    Command="{Binding Dialog.Button1Command}"
+                                    Content="{Binding Dialog.Button1Text}"
+                                    Style="{StaticResource W11AccentButton}" />
+                            <Button Grid.Column="2"
+                                    Margin="0"
+                                    HorizontalAlignment="Stretch"
+                                    Command="{Binding Dialog.Button2Command}"
+                                    Content="{Binding Dialog.Button2Text}" />
                         </Grid>
                     </Border>
                 </Grid>
-            </Grid>
-        </DockPanel>
+            </Border>
+        </Grid>
     </Grid>
 </Window>

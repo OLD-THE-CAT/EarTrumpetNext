@@ -31,9 +31,13 @@ public class TemporaryAppItemViewModel : BindableBase, IAppItemViewModel
             {
                 _isMuted = value;
                 RaisePropertyChanged(nameof(IsMuted));
+                RaisePropertyChanged(nameof(ToggleMuteText));
             }
         }
     }
+
+    // Tooltip of the icon (mute button), as for AppItemViewModel.
+    public string ToggleMuteText => IsMuted ? Properties.Resources.UnmuteToolTip : Properties.Resources.MuteToolTip;
     public float Volume
     {
         get => ChildApps != null ? ChildApps[0].Volume : _volume;

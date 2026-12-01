@@ -34,6 +34,15 @@ public class SettingsCategoryViewModel : BindableBase
         }
     }
 
+    // Selects a page once the owner has already asked the current page whether it can be left.
+    internal void SelectWithoutPrompt(SettingsPageViewModel page)
+    {
+        if (_selected != page)
+        {
+            SelectImpl(page);
+        }
+    }
+
     private void SelectImpl(SettingsPageViewModel page)
     {
         if (_selected != null)

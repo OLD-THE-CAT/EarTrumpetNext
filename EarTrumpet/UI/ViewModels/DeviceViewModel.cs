@@ -4,9 +4,11 @@ using EarTrumpet.Extensions;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
+using System.ComponentModel;
 using System.Diagnostics;
 using System.Globalization;
 using System.Linq;
+using System.Windows.Data;
 
 namespace EarTrumpet.UI.ViewModels;
 
@@ -30,7 +32,15 @@ public class DeviceViewModel : AudioSessionViewModel, IDeviceViewModel
         Bar2,
         Bar3,
         Microphone,
+        MicrophoneMute,
     }
+
+    // The crossed-out microphone that Windows 11 shows for a muted microphone (Segoe MDL2 Assets "MicOff2"). Older
+    // Windows 10 builds may not have it in the font, so fall back to the microphone with a "no" sign ("MicOff").
+    public static string MutedMicrophoneGlyph { get; } =
+        new System.Windows.Media.Typeface("Segoe MDL2 Assets").TryGetGlyphTypeface(out var font) && font.CharacterToGlyphMap.ContainsKey(0xF781)
+            ? ""
+            : "";
 
     public string DisplayName => _device.DisplayName;
     public string AccessibleName => IsMuted ? Properties.Resources.AppOrDeviceMutedFormatAccessibleText.Replace("{Name}", DisplayName) :
@@ -39,6 +49,20 @@ public class DeviceViewModel : AudioSessionViewModel, IDeviceViewModel
     public string EnumeratorName => ((IAudioDeviceWindowsAudio)_device).EnumeratorName;
     public string InterfaceName => ((IAudioDeviceWindowsAudio)_device).InterfaceName;
     public ObservableCollection<IAppItemViewModel> Apps { get; }
+
+    // A microphone (recording device): its apps show the crossed-out microphone when muted, not the speaker.
+    public bool IsRecording => _device.Parent?.Kind == AudioDeviceKind.Recording.ToString();
+
+    // The flyout's app list: Apps without the apps hidden from the flyout (the mixer lists Apps itself).
+    public ICollectionView FlyoutApps => _flyoutApps ??= new ListCollectionView(Apps)
+    {
+        Filter = item => !App.Settings.IsHiddenInFlyout(((IAppItemViewModel)item).AppId),
+    };
+
+    // Called by the flyout when the hidden list changes.
+    public void RefreshFlyoutApps() => _flyoutApps?.Refresh();
+
+    private ListCollectionView _flyoutApps;
 
     public bool IsDisplayNameVisible
     {
@@ -125,7 +149,7 @@ public class DeviceViewModel : AudioSessionViewModel, IDeviceViewModel
     {
         if (_device.Parent.Kind == AudioDeviceKind.Recording.ToString())
         {
-            IconKind = DeviceIconKind.Microphone;
+            IconKind = _device.IsMuted ? DeviceIconKind.MicrophoneMute : DeviceIconKind.Microphone;
         }
         else
         {

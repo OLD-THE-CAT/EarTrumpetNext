@@ -11,8 +11,16 @@ public static class SystemSettings
 
     public static bool IsTransparencyEnabled => ReadDword(s_PersonalizeKey, "EnableTransparency");
     public static bool UseAccentColor => ReadDword(s_PersonalizeKey, "ColorPrevalence");
-    public static bool IsLightTheme => ReadDword(s_PersonalizeKey, "AppsUseLightTheme", 1);
-    public static bool IsSystemLightTheme => LightThemeShim(ReadDword(s_PersonalizeKey, "SystemUsesLightTheme"));
+    // Settings > Appearance > Theme: null follows Windows; true/false forces light/dark for EarTrumpet's own
+    // windows, flyout and menus.
+    public static bool? ThemeOverride { get; set; }
+
+    public static bool IsLightTheme => ThemeOverride ?? ReadDword(s_PersonalizeKey, "AppsUseLightTheme", 1);
+    public static bool IsSystemLightTheme => ThemeOverride ?? IsTaskbarLightTheme;
+
+    // The real taskbar theme, regardless of ThemeOverride: the tray icon and the taskbar button icon
+    // must stay visible on the actual taskbar.
+    public static bool IsTaskbarLightTheme => LightThemeShim(ReadDword(s_PersonalizeKey, "SystemUsesLightTheme"));
     public static bool UseDynamicScrollbars => ReadDword(@"Control Panel\Accessibility", "DynamicScrollbars", 1);
     public static bool UseAccentColorOnWindowBorders => ReadDword(@"Software\Microsoft\Windows\DWM", "ColorPrevalence");
     public static bool IsRTL => CultureInfo.CurrentUICulture.TextInfo.IsRightToLeft;

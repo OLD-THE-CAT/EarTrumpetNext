@@ -956,7 +956,7 @@ namespace EarTrumpet.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to EarTrumpet: No playback devices.
+        ///   Looks up a localized string similar to EarTrumpet Next: No playback devices.
         /// </summary>
         public static string NoDeviceTrayText {
             get {
@@ -1451,7 +1451,7 @@ namespace EarTrumpet.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to EarTrumpet Settings.
+        ///   Looks up a localized string similar to EarTrumpet Next Settings.
         /// </summary>
         public static string SettingsTitle {
             get {
@@ -1739,7 +1739,7 @@ namespace EarTrumpet.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Welcome to EarTrumpet.
+        ///   Looks up a localized string similar to Welcome to EarTrumpet Next.
         /// </summary>
         public static string WelcomeDialogHeaderText {
             get {
@@ -1753,6 +1753,789 @@ namespace EarTrumpet.Properties {
         public static string WindowsLegacyMenuText {
             get {
                 return ResourceManager.GetString("WindowsLegacyMenuText", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Appearance.
+        /// </summary>
+        public static string AppearanceSettingsPageText {
+            get {
+                return ResourceManager.GetString("AppearanceSettingsPageText", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Flyout and mixer size.
+        /// </summary>
+        public static string SettingsLayoutDensityText {
+            get {
+                return ResourceManager.GetString("SettingsLayoutDensityText", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Standard.
+        /// </summary>
+        public static string SettingsLayoutDensityStandard {
+            get {
+                return ResourceManager.GetString("SettingsLayoutDensityStandard", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Compact.
+        /// </summary>
+        public static string SettingsLayoutDensityCompact {
+            get {
+                return ResourceManager.GetString("SettingsLayoutDensityCompact", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Very compact.
+        /// </summary>
+        public static string SettingsLayoutDensityVeryCompact {
+            get {
+                return ResourceManager.GetString("SettingsLayoutDensityVeryCompact", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Style.
+        /// </summary>
+        public static string SettingsVisualStyleText {
+            get {
+                return ResourceManager.GetString("SettingsVisualStyleText", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Windows 10.
+        /// </summary>
+        public static string SettingsVisualStyleClassic {
+            get {
+                return ResourceManager.GetString("SettingsVisualStyleClassic", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Windows 11.
+        /// </summary>
+        public static string SettingsVisualStyleModern {
+            get {
+                return ResourceManager.GetString("SettingsVisualStyleModern", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Ring around the slider knob.
+        /// </summary>
+        public static string SettingsSliderThumbRing {
+            get {
+                return ResourceManager.GetString("SettingsSliderThumbRing", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Start EarTrumpet with Windows.
+        /// </summary>
+        public static string SettingsRunAtStartup {
+            get {
+                return ResourceManager.GetString("SettingsRunAtStartup", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Window background.
+        /// </summary>
+        public static string SettingsWindowBackdropText {
+            get {
+                return ResourceManager.GetString("SettingsWindowBackdropText", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Windows 11 material behind the volume window, the mixer and the settings.
+        /// </summary>
+        public static string SettingsWindowBackdropDescription {
+            get {
+                return ResourceManager.GetString("SettingsWindowBackdropDescription", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Needs Windows 11 version 22H2 or later, so a solid background is used.
+        /// </summary>
+        public static string SettingsWindowBackdropUnsupportedText {
+            get {
+                return ResourceManager.GetString("SettingsWindowBackdropUnsupportedText", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Solid.
+        /// </summary>
+        public static string SettingsWindowBackdropNone {
+            get {
+                return ResourceManager.GetString("SettingsWindowBackdropNone", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Mica.
+        /// </summary>
+        public static string SettingsWindowBackdropMica {
+            get {
+                return ResourceManager.GetString("SettingsWindowBackdropMica", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Mica Alt.
+        /// </summary>
+        public static string SettingsWindowBackdropMicaAlt {
+            get {
+                return ResourceManager.GetString("SettingsWindowBackdropMicaAlt", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Acrylic.
+        /// </summary>
+        public static string SettingsWindowBackdropAcrylic {
+            get {
+                return ResourceManager.GetString("SettingsWindowBackdropAcrylic", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Look of the flyout and the mixer.
+        /// </summary>
+        public static string SettingsVisualStyleDescription {
+            get {
+                return ResourceManager.GetString("SettingsVisualStyleDescription", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Row height and spacing in the flyout and the mixer.
+        /// </summary>
+        public static string SettingsLayoutDensityDescription {
+            get {
+                return ResourceManager.GetString("SettingsLayoutDensityDescription", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Modified by {0}.
+        /// </summary>
+        public static string AboutModifiedByText {
+            get {
+                return ResourceManager.GetString("AboutModifiedByText", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Modified by.
+        /// </summary>
+        public static string AboutModifiedByLabel {
+            get {
+                return ResourceManager.GetString("AboutModifiedByLabel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Related links.
+        /// </summary>
+        public static string AboutLinksText {
+            get {
+                return ResourceManager.GetString("AboutLinksText", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Click a field and press a key combination. Backspace or Esc removes the shortcut..
+        /// </summary>
+        public static string SettingsHotkeyHintText {
+            get {
+                return ResourceManager.GetString("SettingsHotkeyHintText", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Notification area icon from earlier EarTrumpet versions.
+        /// </summary>
+        public static string SettingsUseLegacyEarTrumpetIconDescription {
+            get {
+                return ResourceManager.GetString("SettingsUseLegacyEarTrumpetIconDescription", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Show microphones in the volume flyout.
+        /// </summary>
+        public static string SettingsShowRecordingDevicesText {
+            get {
+                return ResourceManager.GetString("SettingsShowRecordingDevicesText", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Recording devices and the apps that use them.
+        /// </summary>
+        public static string SettingsShowRecordingDevicesDescription {
+            get {
+                return ResourceManager.GetString("SettingsShowRecordingDevicesDescription", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Always use the default recording device.
+        /// </summary>
+        public static string DefaultRecordingDeviceText {
+            get {
+                return ResourceManager.GetString("DefaultRecordingDeviceText", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Theme.
+        /// </summary>
+        public static string SettingsAppThemeText {
+            get {
+                return ResourceManager.GetString("SettingsAppThemeText", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Colors of EarTrumpet&apos;s windows, flyout and menus.
+        /// </summary>
+        public static string SettingsAppThemeDescription {
+            get {
+                return ResourceManager.GetString("SettingsAppThemeDescription", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Use system setting.
+        /// </summary>
+        public static string SettingsAppThemeSystem {
+            get {
+                return ResourceManager.GetString("SettingsAppThemeSystem", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Light.
+        /// </summary>
+        public static string SettingsAppThemeLight {
+            get {
+                return ResourceManager.GetString("SettingsAppThemeLight", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Dark.
+        /// </summary>
+        public static string SettingsAppThemeDark {
+            get {
+                return ResourceManager.GetString("SettingsAppThemeDark", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Windows settings.
+        /// </summary>
+        public static string SettingsWindowsSettingsHeader {
+            get {
+                return ResourceManager.GetString("SettingsWindowsSettingsHeader", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Notification area icon.
+        /// </summary>
+        public static string SettingsTrayIconText {
+            get {
+                return ResourceManager.GetString("SettingsTrayIconText", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The speakers show the volume and mute, the other icons stay the same.
+        /// </summary>
+        public static string SettingsTrayIconDescription {
+            get {
+                return ResourceManager.GetString("SettingsTrayIconDescription", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Windows speaker.
+        /// </summary>
+        public static string SettingsTrayIconSystem {
+            get {
+                return ResourceManager.GetString("SettingsTrayIconSystem", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Filled speaker.
+        /// </summary>
+        public static string SettingsTrayIconFilledSpeaker {
+            get {
+                return ResourceManager.GetString("SettingsTrayIconFilledSpeaker", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Classic EarTrumpet icon.
+        /// </summary>
+        public static string SettingsTrayIconLegacy {
+            get {
+                return ResourceManager.GetString("SettingsTrayIconLegacy", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Colored headphones.
+        /// </summary>
+        public static string SettingsTrayIconHeadphones {
+            get {
+                return ResourceManager.GetString("SettingsTrayIconHeadphones", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Colored megaphone.
+        /// </summary>
+        public static string SettingsTrayIconMegaphone {
+            get {
+                return ResourceManager.GetString("SettingsTrayIconMegaphone", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Headphones with sound.
+        /// </summary>
+        public static string SettingsTrayIconHeadphonesWave {
+            get {
+                return ResourceManager.GetString("SettingsTrayIconHeadphonesWave", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Sound wave.
+        /// </summary>
+        public static string SettingsTrayIconSoundWave {
+            get {
+                return ResourceManager.GetString("SettingsTrayIconSoundWave", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Colored sliders.
+        /// </summary>
+        public static string SettingsTrayIconSliders {
+            get {
+                return ResourceManager.GetString("SettingsTrayIconSliders", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Slider highlight on hover.
+        /// </summary>
+        public static string SettingsSliderHoverStyleText {
+            get {
+                return ResourceManager.GetString("SettingsSliderHoverStyleText", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Shows which slider the mouse wheel changes.
+        /// </summary>
+        public static string SettingsSliderHoverStyleDescription {
+            get {
+                return ResourceManager.GetString("SettingsSliderHoverStyleDescription", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Thicker rail.
+        /// </summary>
+        public static string SettingsSliderHoverStyleThickRail {
+            get {
+                return ResourceManager.GetString("SettingsSliderHoverStyleThickRail", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Highlight behind.
+        /// </summary>
+        public static string SettingsSliderHoverStyleHighlight {
+            get {
+                return ResourceManager.GetString("SettingsSliderHoverStyleHighlight", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Colored rail.
+        /// </summary>
+        public static string SettingsSliderHoverStyleAccentRail {
+            get {
+                return ResourceManager.GetString("SettingsSliderHoverStyleAccentRail", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Knob only.
+        /// </summary>
+        public static string SettingsSliderHoverStyleDot {
+            get {
+                return ResourceManager.GetString("SettingsSliderHoverStyleDot", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Red volume slider when muted.
+        /// </summary>
+        public static string SettingsColorMutedSlidersText {
+            get {
+                return ResourceManager.GetString("SettingsColorMutedSlidersText", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to The slider of a muted device or app turns red, like its icon, instead of only fading.
+        /// </summary>
+        public static string SettingsColorMutedSlidersDescription {
+            get {
+                return ResourceManager.GetString("SettingsColorMutedSlidersDescription", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Microphones in a separate column.
+        /// </summary>
+        public static string SettingsRecordingDevicesSeparateColumnText {
+            get {
+                return ResourceManager.GetString("SettingsRecordingDevicesSeparateColumnText", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to The volume window in two columns: playback devices on the left, recording devices on the right.
+        /// </summary>
+        public static string SettingsRecordingDevicesSeparateColumnDescription {
+            get {
+                return ResourceManager.GetString("SettingsRecordingDevicesSeparateColumnDescription", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Mute.
+        /// </summary>
+        public static string MuteToolTip {
+            get {
+                return ResourceManager.GetString("MuteToolTip", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Unmute.
+        /// </summary>
+        public static string UnmuteToolTip {
+            get {
+                return ResourceManager.GetString("UnmuteToolTip", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Hide from the volume window.
+        /// </summary>
+        public static string HideInFlyoutButtonText {
+            get {
+                return ResourceManager.GetString("HideInFlyoutButtonText", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Hidden items.
+        /// </summary>
+        public static string SettingsHiddenItemsPageText {
+            get {
+                return ResourceManager.GetString("SettingsHiddenItemsPageText", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Hidden devices and apps don&apos;t appear in the volume window, but the mixer still shows them....
+        /// </summary>
+        public static string SettingsHiddenItemsDescription {
+            get {
+                return ResourceManager.GetString("SettingsHiddenItemsDescription", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Nothing is hidden.
+        /// </summary>
+        public static string SettingsHiddenItemsEmptyText {
+            get {
+                return ResourceManager.GetString("SettingsHiddenItemsEmptyText", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Show.
+        /// </summary>
+        public static string SettingsHiddenItemShowButton {
+            get {
+                return ResourceManager.GetString("SettingsHiddenItemShowButton", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Playback device.
+        /// </summary>
+        public static string SettingsHiddenItemPlaybackDevice {
+            get {
+                return ResourceManager.GetString("SettingsHiddenItemPlaybackDevice", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Microphone.
+        /// </summary>
+        public static string SettingsHiddenItemRecordingDevice {
+            get {
+                return ResourceManager.GetString("SettingsHiddenItemRecordingDevice", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to App.
+        /// </summary>
+        public static string SettingsHiddenItemApp {
+            get {
+                return ResourceManager.GetString("SettingsHiddenItemApp", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Sound settings.
+        /// </summary>
+        public static string SettingsWindowsSoundText {
+            get {
+                return ResourceManager.GetString("SettingsWindowsSoundText", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Volume mixer.
+        /// </summary>
+        public static string SettingsWindowsMixerText {
+            get {
+                return ResourceManager.GetString("SettingsWindowsMixerText", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to App volume.
+        /// </summary>
+        public static string SettingsWindowsAppVolumeText {
+            get {
+                return ResourceManager.GetString("SettingsWindowsAppVolumeText", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Language.
+        /// </summary>
+        public static string SettingsLanguageText {
+            get {
+                return ResourceManager.GetString("SettingsLanguageText", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Language of EarTrumpet Next&apos;s windows and menus.
+        /// </summary>
+        public static string SettingsLanguageDescription {
+            get {
+                return ResourceManager.GetString("SettingsLanguageDescription", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Same as Windows.
+        /// </summary>
+        public static string SettingsLanguageAuto {
+            get {
+                return ResourceManager.GetString("SettingsLanguageAuto", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The new language is used after EarTrumpet Next restarts.
+        /// </summary>
+        public static string SettingsLanguageRestartText {
+            get {
+                return ResourceManager.GetString("SettingsLanguageRestartText", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Restart.
+        /// </summary>
+        public static string SettingsLanguageRestartButton {
+            get {
+                return ResourceManager.GetString("SettingsLanguageRestartButton", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to EarTrumpet Next is already in the notification area. Click its icon for the volume of every app, or right-click it for the mixer and settings..
+        /// </summary>
+        public static string WelcomeSubtitle {
+            get {
+                return ResourceManager.GetString("WelcomeSubtitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Get started.
+        /// </summary>
+        public static string WelcomeStartButton {
+            get {
+                return ResourceManager.GetString("WelcomeStartButton", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Previous.
+        /// </summary>
+        public static string WelcomePreviousSlide {
+            get {
+                return ResourceManager.GetString("WelcomePreviousSlide", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Next.
+        /// </summary>
+        public static string WelcomeNextSlide {
+            get {
+                return ResourceManager.GetString("WelcomeNextSlide", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Volume of every app.
+        /// </summary>
+        public static string WelcomeSlide1Title {
+            get {
+                return ResourceManager.GetString("WelcomeSlide1Title", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Devices and apps, each with its own slider and level meter, in the style of Windows 11..
+        /// </summary>
+        public static string WelcomeSlide1Text {
+            get {
+                return ResourceManager.GetString("WelcomeSlide1Text", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Light and dark.
+        /// </summary>
+        public static string WelcomeSlide2Title {
+            get {
+                return ResourceManager.GetString("WelcomeSlide2Title", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Follows Windows, or pick one in Settings &gt; Appearance..
+        /// </summary>
+        public static string WelcomeSlide2Text {
+            get {
+                return ResourceManager.GetString("WelcomeSlide2Text", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Microphones.
+        /// </summary>
+        public static string WelcomeSlide3Title {
+            get {
+                return ResourceManager.GetString("WelcomeSlide3Title", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Microphones and the apps using them, below the speakers or in a column of their own..
+        /// </summary>
+        public static string WelcomeSlide3Text {
+            get {
+                return ResourceManager.GetString("WelcomeSlide3Text", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Volume mixer.
+        /// </summary>
+        public static string WelcomeSlide4Title {
+            get {
+                return ResourceManager.GetString("WelcomeSlide4Title", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to All devices side by side. Open it from the menu of the tray icon..
+        /// </summary>
+        public static string WelcomeSlide4Text {
+            get {
+                return ResourceManager.GetString("WelcomeSlide4Text", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Make it yours.
+        /// </summary>
+        public static string WelcomeSlide5Title {
+            get {
+                return ResourceManager.GetString("WelcomeSlide5Title", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Mica, size, language, tray icon, slider highlight, hidden devices and apps, and more..
+        /// </summary>
+        public static string WelcomeSlide5Text {
+            get {
+                return ResourceManager.GetString("WelcomeSlide5Text", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Windows 10 style.
+        /// </summary>
+        public static string WelcomeSlide6Title {
+            get {
+                return ResourceManager.GetString("WelcomeSlide6Title", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Prefer the classic EarTrumpet look? Switch to it in Settings &gt; Appearance..
+        /// </summary>
+        public static string WelcomeSlide6Text {
+            get {
+                return ResourceManager.GetString("WelcomeSlide6Text", resourceCulture);
             }
         }
     }

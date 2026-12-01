@@ -81,7 +81,9 @@ public class FullWindowViewModel : BindableBase, IPopupHostViewModel
                 e.Cancel = true;
                 break;
             case WindowViewState.CloseReady:
-                // Accept the close.
+                // Accept the close. The device list lives for the whole session: stop listening to it,
+                // or every closed mixer window would stay in memory and keep reacting to device changes.
+                _mainViewModel.AllDevices.CollectionChanged -= OnDevicesChanged;
                 break;
         }
     }

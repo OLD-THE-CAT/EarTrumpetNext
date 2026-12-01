@@ -7,6 +7,7 @@
              xmlns:resx="clr-namespace:EarTrumpet.Properties"
              xmlns:views="clr-namespace:EarTrumpet.UI.Views"
              xmlns:conv="clr-namespace:EarTrumpet.UI.Converters"
+             xmlns:vm="clr-namespace:EarTrumpet.UI.ViewModels"
              IsTabStop="False">
     <UserControl.Resources>
         <conv:VolumeToStringConverter x:Key="VolumeToStringConverter"/>
@@ -30,7 +31,23 @@
                         </Style.Triggers>
                     </Style>
                 </Border.Style>
-                <Grid Theme:Brush.Background=":=Transparent, Flyout:Theme=SystemAccent/0.3/0.5, :HighContrast=Transparent, Flyout:HighContrast=Transparent">
+                <Border x:Name="DeviceCard">
+                    <Border.Style>
+                        <Style TargetType="Border">
+                            <Setter Property="Theme:Brush.Background" Value=":=Transparent, Flyout:Theme=SystemAccent/0.3/0.5, :HighContrast=Transparent, Flyout:HighContrast=Transparent" />
+                            <Style.Triggers>
+                                <!--  Windows 11 style (flyout and mixer): a rounded card instead of the accent band.  -->
+                                <DataTrigger Binding="{Binding Source={StaticResource ThemeManager}, Path=IsModernStyle}" Value="True">
+                                    <Setter Property="Margin" Value="{StaticResource ModernDeviceCardMargin}" />
+                                    <Setter Property="CornerRadius" Value="{StaticResource ModernDeviceCardCornerRadius}" />
+                                    <Setter Property="BorderThickness" Value="1" />
+                                    <Setter Property="Theme:Brush.Background" Value="Light=#B3FFFFFF, Dark=#0DFFFFFF, HighContrast=Window" />
+                                    <Setter Property="Theme:Brush.BorderBrush" Value="Light=#0F000000, Dark=#19000000, HighContrast=WindowText" />
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Border.Style>
+                <Grid>
                     <Grid.RowDefinitions>
                         <RowDefinition Height="Auto" />
                         <RowDefinition Height="Auto" />
@@ -57,16 +74,16 @@
                             <ColumnDefinition Width="{DynamicResource Mutable_VolumeCellWidth}" />
                         </Grid.ColumnDefinitions>
 
+                        <!--  The speaker icon is the mute button: highlighted on hover, the tooltip says what a click does  -->
                         <Button Name="MuteButton"
-                                Width="{DynamicResource Mutable_AppIconSize}"
-                                Height="{DynamicResource Mutable_AppIconSize}"
+                                Width="{DynamicResource Mutable_MuteButtonSize}"
+                                Height="{DynamicResource Mutable_MuteButtonSize}"
                                 Margin="{StaticResource DeviceOrAppIconMargin}"
                                 HorizontalAlignment="Center"
-                                Background="Transparent"
                                 Command="{Binding Device.ToggleMute}"
                                 IsTabStop="False"
                                 Opacity="1"
-                                ToolTipService.ToolTip="{x:Static resx:Resources.ToggleMuteToolTip}">
+                                ToolTipService.ToolTip="{Binding Device.ToggleMuteText}">
                             <Button.Style>
                                 <Style BasedOn="{StaticResource MuteButton}" TargetType="{x:Type Button}" />
                             </Button.Style>
@@ -79,25 +96,38 @@
                                             <Style BasedOn="{StaticResource GlyphTextBlockStyle}" TargetType="{x:Type TextBlock}">
                                                 <Setter Property="Text" Value="&#xE995;" />
                                                 <Style.Triggers>
+                                                    <!--  Muted: no faint layer, so the red glyph above is not mixed with grey  -->
                                                     <DataTrigger Binding="{Binding Device.IconKind}" Value="Mute">
-                                                        <Setter Property="Text" Value="&#xE74F;" />
+                                                        <Setter Property="Visibility" Value="Collapsed" />
                                                     </DataTrigger>
                                                     <DataTrigger Binding="{Binding Device.IconKind}" Value="Microphone">
                                                         <Setter Property="Text" Value="&#xE720;" />
+                                                    </DataTrigger>
+                                                    <DataTrigger Binding="{Binding Device.IconKind}" Value="MicrophoneMute">
+                                                        <Setter Property="Visibility" Value="Collapsed" />
                                                     </DataTrigger>
                                                 </Style.Triggers>
                                             </Style>
                                         </TextBlock.Style>
                                     </TextBlock>
-                                    <TextBlock Theme:Brush.Foreground="{Binding (Theme:Brush.Foreground), RelativeSource={RelativeSource AncestorType=Button}}" FontSize="{DynamicResource Mutable_DeviceVolumeTextFontSize}">
+                                    <TextBlock FontSize="{DynamicResource Mutable_DeviceVolumeTextFontSize}">
                                         <TextBlock.Style>
                                             <Style BasedOn="{StaticResource GlyphTextBlockStyle}" TargetType="{x:Type TextBlock}">
+                                                <!--  In the style, not on the element, so the muted triggers below can color it red  -->
+                                                <Setter Property="Theme:Brush.Foreground" Value="{Binding (Theme:Brush.Foreground), RelativeSource={RelativeSource AncestorType=Button}}" />
                                                 <Style.Triggers>
+                                                    <!--  Muted output: the crossed-out speaker in red  -->
                                                     <DataTrigger Binding="{Binding Device.IconKind}" Value="Mute">
                                                         <Setter Property="Text" Value="&#xE74F;" />
+                                                        <Setter Property="Theme:Brush.Foreground" Value="MutedGlyph" />
                                                     </DataTrigger>
                                                     <DataTrigger Binding="{Binding Device.IconKind}" Value="Microphone">
                                                         <Setter Property="Text" Value="&#xE720;" />
+                                                    </DataTrigger>
+                                                    <!--  Muted microphone: the crossed-out microphone in red, like the speaker of a muted output  -->
+                                                    <DataTrigger Binding="{Binding Device.IconKind}" Value="MicrophoneMute">
+                                                        <Setter Property="Text" Value="{x:Static vm:DeviceViewModel.MutedMicrophoneGlyph}" />
+                                                        <Setter Property="Theme:Brush.Foreground" Value="MutedGlyph" />
                                                     </DataTrigger>
                                                     <DataTrigger Binding="{Binding Device.IconKind}" Value="Bar0">
                                                         <Setter Property="Text" Value="&#xE992;" />
@@ -120,6 +150,7 @@
                         </Button>
 
                         <ctl:VolumeSlider Grid.Column="1"
+                                          IsMuted="{Binding Device.IsMuted}"
                                           PeakValue1="{Binding Device.PeakValue1}"
                                           PeakValue2="{Binding Device.PeakValue2}"
                                           PreviewMouseUp="TouchSlider_MouseUp"
@@ -131,23 +162,29 @@
                                    Text="{Binding Device.Volume, Mode=OneWay, Converter={StaticResource VolumeToStringConverter}}" />
                     </Grid>
                 </Grid>
+                </Border>
             </Border>
         </ListViewItem>
 
-        <Border Grid.Row="1" Theme:Brush.Background=":=Background, Flyout:FlyoutBackground">
+        <Border Grid.Row="1">
             <Border.Style>
                 <Style TargetType="Border">
+                    <Setter Property="Theme:Brush.Background" Value=":=Background, Flyout:FlyoutBackground" />
                     <Style.Triggers>
+                        <!--  Windows 11 mixer: the app list sits on the window's Mica/solid background.  -->
+                        <DataTrigger Binding="{Binding Source={StaticResource ThemeManager}, Path=IsModernStyle}" Value="True">
+                            <Setter Property="Theme:Brush.Background" Value=":=Transparent, Flyout:FlyoutBackground" />
+                        </DataTrigger>
                         <DataTrigger Binding="{Binding IsAppListVisible}" Value="False">
                             <Setter Property="Visibility" Value="Collapsed" />
                         </DataTrigger>
                     </Style.Triggers>
                 </Style>
             </Border.Style>
+            <!--  ItemsSource is set in code: Device.Apps in the mixer, Device.FlyoutApps (without hidden apps) in the flyout  -->
             <ListView Name="AppList"
                       Margin="{StaticResource VolumeAppListMargin}"
-                      AutomationProperties.Name="{x:Static resx:Resources.AppsListAccessibleText}"
-                      ItemsSource="{Binding Device.Apps, Mode=OneWay}" />
+                      AutomationProperties.Name="{x:Static resx:Resources.AppsListAccessibleText}" />
         </Border>
     </Grid>
 </UserControl>

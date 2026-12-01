@@ -92,7 +92,9 @@ public class WindowAnimationLibrary
             moveAnimation.From = window.Top;
         }
 
-        if (SystemSettings.IsTransparencyEnabled)
+        // Only a layered window can fade (on Windows 11 22H2 and later the flyout isn't one, see FlyoutWindow).
+        var canFade = window.AllowsTransparency && SystemSettings.IsTransparencyEnabled;
+        if (canFade)
         {
             window.Opacity = 0.8;
         }
@@ -105,7 +107,7 @@ public class WindowAnimationLibrary
         };
         storyboard.Children.Add(moveAnimation);
 
-        if (SystemSettings.IsTransparencyEnabled)
+        if (canFade)
         {
             storyboard.Children.Add(fadeAnimation);
         }
@@ -190,7 +192,7 @@ public class WindowAnimationLibrary
         };
         storyboard.Children.Add(moveAnimation);
 
-        if (SystemSettings.IsTransparencyEnabled)
+        if (window.AllowsTransparency && SystemSettings.IsTransparencyEnabled)
         {
             storyboard.Children.Add(fadeAnimation);
         }

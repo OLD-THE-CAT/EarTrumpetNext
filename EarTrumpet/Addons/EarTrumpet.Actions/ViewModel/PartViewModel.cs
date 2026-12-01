@@ -70,7 +70,7 @@ public class PartViewModel : BindableBase
     private string ResolveResource(string suffix)
     {
         var res = $"{Part.GetType().Name}_{suffix}";
-        var ret = Properties.Resources.ResourceManager.GetString(res, CultureInfo.CurrentCulture);
+        var ret = Properties.Resources.ResourceManager.GetString(res, CultureInfo.CurrentUICulture);
         if (string.IsNullOrWhiteSpace(ret))
         {
             throw new NotImplementedException($"Missing resource: {res}");

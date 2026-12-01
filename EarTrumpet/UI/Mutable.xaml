@@ -16,4 +16,13 @@
     <bcl:Double x:Key="Mutable_DeviceVolumeTextFontSize">24</bcl:Double>
     <bcl:Double x:Key="Mutable_LargeWindowTextFontSize">15</bcl:Double>
     <bcl:Double x:Key="Mutable_AppIconTextFontSize">16</bcl:Double>
+    <bcl:Double x:Key="Mutable_SliderHeight">32</bcl:Double>
+    <bcl:Double x:Key="Mutable_FlyoutWidth">360</bcl:Double>
+    <!--  Windows 11 style slider: round thumb diameter and the gap around its accent dot.  -->
+    <bcl:Double x:Key="Mutable_ModernThumbSize">20</bcl:Double>
+    <Thickness x:Key="Mutable_ModernThumbInnerMargin">4</Thickness>
+    <Thickness x:Key="Mutable_ModernThumbDotOnlyMargin">3</Thickness>
+    <!--  The app/device icon's mute button: the icon plus room for the hover highlight around it.  -->
+    <bcl:Double x:Key="Mutable_MuteButtonSize">34</bcl:Double>
+    <!--  These are the Standard values; UI\Helpers\LayoutDensityHelper.cs overrides them for compact layouts.  -->
 </ResourceDictionary>

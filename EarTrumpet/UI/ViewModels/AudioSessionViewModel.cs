@@ -28,10 +28,17 @@ public class AudioSessionViewModel : BindableBase
     private void Stream_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e)
     {
         RaisePropertyChanged(e.PropertyName);
+        if (e.PropertyName == nameof(IsMuted))
+        {
+            RaisePropertyChanged(nameof(ToggleMuteText));
+        }
     }
 
     public string Id => _stream.Id;
-    public ICommand ToggleMute { get; } 
+    public ICommand ToggleMute { get; }
+
+    // Tooltip of the mute button (the app or device icon): what a click does.
+    public string ToggleMuteText => IsMuted ? Properties.Resources.UnmuteToolTip : Properties.Resources.MuteToolTip;
     public bool IsMuted
     {
         get => _stream.IsMuted;

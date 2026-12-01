@@ -32,6 +32,26 @@ public class VolumeSlider : Slider
     public static readonly DependencyProperty UseCustomRangeProperty = DependencyProperty.Register(
       "UseCustomRange", typeof(bool), typeof(VolumeSlider), new PropertyMetadata(false));
 
+    // The app or device this slider controls is muted (bound by the app and device views).
+    public bool IsMuted
+    {
+        get { return (bool)this.GetValue(IsMutedProperty); }
+        set { this.SetValue(IsMutedProperty, value); }
+    }
+    public static readonly DependencyProperty IsMutedProperty = DependencyProperty.Register(
+      "IsMuted", typeof(bool), typeof(VolumeSlider), new PropertyMetadata(false, (d, __) => ((VolumeSlider)d).UpdateShowsMutedColor()));
+
+    // True while muted and Settings > Appearance > "Red volume slider when muted" is on: the slider templates then draw
+    // the filled part and the knob in the muted red. Attached, so the templates (TargetType Slider) can trigger on it.
+    public static bool GetShowsMutedColor(DependencyObject obj) => (bool)obj.GetValue(ShowsMutedColorProperty);
+    public static void SetShowsMutedColor(DependencyObject obj, bool value) => obj.SetValue(ShowsMutedColorProperty, value);
+    public static readonly DependencyProperty ShowsMutedColorProperty = DependencyProperty.RegisterAttached(
+      "ShowsMutedColor", typeof(bool), typeof(VolumeSlider), new PropertyMetadata(false));
+
+    private void UpdateShowsMutedColor() => SetShowsMutedColor(this, IsMuted && App.Settings.ColorMutedSliders);
+
+    private void ColorMutedSlidersChangedHandler(object sender, bool e) => UpdateShowsMutedColor();
+
 
 
     private Border _peakMeter1;
@@ -50,8 +70,6 @@ public class VolumeSlider : Slider
         MouseWheel += OnMouseWheel;
         Loaded += OnLoaded;
         Unloaded += OnUnloaded;
-
-        App.Settings.UseLogarithmicVolumeChanged += UseLogarithmicVolumeChangedHandler;
     }
 
     private void UseLogarithmicVolumeChangedHandler(object sender, EventArgs e)
@@ -62,15 +80,37 @@ public class VolumeSlider : Slider
 
     private void OnLoaded(object sender, RoutedEventArgs e)
     {
-        _thumb = (Thumb)GetTemplateChild("SliderThumb");
-        _peakMeter1 = (Border)GetTemplateChild("PeakMeter1");
-        _peakMeter2 = (Border)GetTemplateChild("PeakMeter2");
+        // Subscribe while loaded (and again after every reload): App.Settings lives for the whole session.
+        App.Settings.UseLogarithmicVolumeChanged -= UseLogarithmicVolumeChangedHandler;
+        App.Settings.UseLogarithmicVolumeChanged += UseLogarithmicVolumeChangedHandler;
+        App.Settings.ColorMutedSlidersChanged -= ColorMutedSlidersChangedHandler;
+        App.Settings.ColorMutedSlidersChanged += ColorMutedSlidersChangedHandler;
+        UpdateShowsMutedColor();
+        _dpiScale = System.Windows.Media.VisualTreeHelper.GetDpi(this).DpiScaleX;
+        FindTemplateParts();
         UseLogarithmicVolumeChangedHandler(null, new EventArgs());
+    }
+
+    // The template is swapped at runtime when the visual style changes (classic <-> Windows 11),
+    // so the parts must be looked up again or we keep sizing the old, detached peak meters.
+    public override void OnApplyTemplate()
+    {
+        base.OnApplyTemplate();
+        FindTemplateParts();
+        SizeOrVolumeOrPeakValueChanged();
+    }
+
+    private void FindTemplateParts()
+    {
+        _thumb = GetTemplateChild("SliderThumb") as Thumb;
+        _peakMeter1 = GetTemplateChild("PeakMeter1") as Border;
+        _peakMeter2 = GetTemplateChild("PeakMeter2") as Border;
     }
 
     private void OnUnloaded(object sender, RoutedEventArgs e)
     {
         App.Settings.UseLogarithmicVolumeChanged -= UseLogarithmicVolumeChangedHandler;
+        App.Settings.ColorMutedSlidersChanged -= ColorMutedSlidersChangedHandler;
     }
 
     protected override Size ArrangeOverride(Size arrangeBounds)
@@ -105,29 +145,41 @@ public class VolumeSlider : Slider
 
     private void SizeOrVolumeOrPeakValueChanged()
     {
+        var thumbWidth = _thumb?.ActualWidth ?? 0;
+
         if (_peakMeter1 != null)
         {
-            if (App.Settings.UseLogarithmicVolume)
-            {
-                _peakMeter1.Width = Math.Max(0, (ActualWidth - _thumb.ActualWidth) * (PeakValue1 - Value / Minimum));
-            }
-            else
-            {
-                _peakMeter1.Width = Math.Max(0, (ActualWidth - _thumb.ActualWidth) * PeakValue1 * (Value / 100f));
-            }
+            SetPeakMeterWidth(_peakMeter1, App.Settings.UseLogarithmicVolume
+                ? (ActualWidth - thumbWidth) * (PeakValue1 - Value / Minimum)
+                : (ActualWidth - thumbWidth) * PeakValue1 * (Value / 100f));
         }
 
         if (_peakMeter2 != null)
         {
-            if (App.Settings.UseLogarithmicVolume)
-            {
-                _peakMeter2.Width = Math.Max(0, (ActualWidth - _thumb.ActualWidth) * (PeakValue2 - Value / Minimum));
-            }
-            else
-            {
-                _peakMeter2.Width = Math.Max(0, (ActualWidth - _thumb.ActualWidth) * PeakValue2 * (Value / 100f));
-            }
+            SetPeakMeterWidth(_peakMeter2, App.Settings.UseLogarithmicVolume
+                ? (ActualWidth - thumbWidth) * (PeakValue2 - Value / Minimum)
+                : (ActualWidth - thumbWidth) * PeakValue2 * (Value / 100f));
         }
+    }
+
+    // Whole device pixels: a change smaller than a pixel would redraw the (layered, software rendered) window for
+    // nothing visible, and the meters change many times a second.
+    private void SetPeakMeterWidth(Border meter, double width)
+    {
+        var scale = _dpiScale > 0 ? _dpiScale : 1;
+        width = Math.Round(Math.Max(0, width) * scale) / scale;
+        if (meter.Width != width)
+        {
+            meter.Width = width;
+        }
+    }
+
+    private double _dpiScale;
+
+    protected override void OnDpiChanged(DpiScale oldDpi, DpiScale newDpi)
+    {
+        base.OnDpiChanged(oldDpi, newDpi);
+        _dpiScale = newDpi.DpiScaleX;
     }
 
     private void OnTouchDown(object sender, TouchEventArgs e)
@@ -147,7 +199,7 @@ public class VolumeSlider : Slider
             _lastMousePosition = e.GetPosition(this);
             VisualStateManager.GoToState((FrameworkElement)sender, "Pressed", true);
 
-            if (!_thumb.IsMouseOver)
+            if (_thumb?.IsMouseOver != true)
             {
                 SetPositionByControlPoint(_lastMousePosition);
             }

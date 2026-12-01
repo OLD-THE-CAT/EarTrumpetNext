@@ -15,9 +15,13 @@ internal class FocusedDeviceViewModel : IFocusedViewModel
 
     public ObservableCollection<object> Addons { get; }
 
-    public bool IsApplicable => (Addons != null && Addons.Count > 0);
+    // Shown when an add-on has something for the device, or when the device can be hidden from the flyout.
+    public bool IsApplicable => (Addons != null && Addons.Count > 0) || _canHide;
 
-    public FocusedDeviceViewModel(DeviceCollectionViewModel mainViewModel, DeviceViewModel device)
+    private readonly bool _canHide;
+
+    // hide: hides the device from the volume flyout; null in the mixer and for the default device.
+    public FocusedDeviceViewModel(DeviceCollectionViewModel mainViewModel, DeviceViewModel device, Action hide = null)
     {
         DisplayName = device.DisplayName;
         Toolbar =
@@ -30,6 +34,22 @@ internal class FocusedDeviceViewModel : IFocusedViewModel
                 Command = new RelayCommand(() => RequestClose.Invoke())
             },
         ];
+
+        _canHide = hide != null;
+        if (_canHide)
+        {
+            Toolbar.Insert(0, new ToolbarItemViewModel
+            {
+                GlyphFontSize = 16,
+                DisplayName = Properties.Resources.HideInFlyoutButtonText,
+                Glyph = "\uED1A",
+                Command = new RelayCommand(() =>
+                {
+                    RequestClose.Invoke();
+                    hide();
+                }),
+            });
+        }
 
         var contentItems = AddonManager.Host.DeviceContentItems;
         if (contentItems != null)

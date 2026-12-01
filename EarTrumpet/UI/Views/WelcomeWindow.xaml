@@ -1,0 +1,320 @@
+<Window x:Class="EarTrumpet.UI.Views.WelcomeWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:Theme="clr-namespace:EarTrumpet.UI.Themes"
+        xmlns:b="clr-namespace:EarTrumpet.UI.Behaviors"
+        xmlns:resx="clr-namespace:EarTrumpet.Properties"
+        Name="WindowRoot"
+        Width="720"
+        Title="{Binding Title}"
+        Theme:Options.Source="App"
+        b:FrameworkElementEx.FlowDirection="Auto"
+        AllowsTransparency="False"
+        BorderThickness="0"
+        FontFamily="Segoe UI Variable Text, Segoe UI"
+        FontSize="14"
+        ResizeMode="CanMinimize"
+        SizeToContent="Height"
+        Style="{StaticResource DialogWindowStyle}"
+        TextOptions.TextFormattingMode="Display"
+        UseLayoutRounding="True"
+        WindowStartupLocation="CenterScreen">
+    <!--
+        The first-run welcome window in the Windows 11 look, like the settings window: not layered, so Windows draws the
+        chosen window background (Mica...) behind it. A gallery of screenshots changes by itself every few seconds
+        (paused under the mouse), with arrows, dots and the arrow keys to go through it.
+    -->
+    <WindowChrome.WindowChrome>
+        <WindowChrome CaptionHeight="32"
+                      CornerRadius="0"
+                      GlassFrameThickness="-1"
+                      ResizeBorderThickness="0"
+                      UseAeroCaptionButtons="False" />
+    </WindowChrome.WindowChrome>
+    <Window.Resources>
+        <Style x:Key="WelcomeFocusVisual">
+            <Setter Property="Control.Template">
+                <Setter.Value>
+                    <ControlTemplate>
+                        <Border Margin="-3"
+                                Theme:Brush.BorderBrush="W11TextPrimary"
+                                BorderThickness="2"
+                                CornerRadius="7"
+                                SnapsToDevicePixels="True" />
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="WelcomeAccentButton" TargetType="{x:Type Button}">
+            <Setter Property="FocusVisualStyle" Value="{StaticResource WelcomeFocusVisual}" />
+            <Setter Property="Padding" Value="20,6" />
+            <Setter Property="MinWidth" Value="120" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="Theme:Brush.Foreground" Value="W11TextOnAccent" />
+            <Setter Property="Theme:Brush.Background" Value="W11Accent" />
+            <Setter Property="Theme:Brush.BorderBrush" Value="W11Accent" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type Button}">
+                        <Border Padding="{TemplateBinding Padding}"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="4"
+                                SnapsToDevicePixels="True">
+                            <ContentPresenter HorizontalAlignment="Center"
+                                              VerticalAlignment="Center"
+                                              RecognizesAccessKey="True" />
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Theme:Brush.Background" Value="W11AccentHover" />
+                    <Setter Property="Theme:Brush.BorderBrush" Value="W11AccentHover" />
+                </Trigger>
+                <Trigger Property="IsPressed" Value="True">
+                    <Setter Property="Theme:Brush.Background" Value="W11AccentPressed" />
+                    <Setter Property="Theme:Brush.BorderBrush" Value="W11AccentPressed" />
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <!--  Hyperlink-looking text button  -->
+        <Style x:Key="WelcomeLinkButton" TargetType="{x:Type Button}">
+            <Setter Property="FocusVisualStyle" Value="{StaticResource WelcomeFocusVisual}" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+            <Setter Property="Theme:Brush.Foreground" Value="W11AccentText" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type Button}">
+                        <TextBlock x:Name="Text"
+                                   Background="Transparent"
+                                   Text="{TemplateBinding Content}" />
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Text" Property="TextDecorations" Value="Underline" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!--  Round arrow button on the gallery; shown while the mouse is over the gallery or the button has focus  -->
+        <Style x:Key="WelcomeFlipButton" TargetType="{x:Type Button}">
+            <Setter Property="FocusVisualStyle" Value="{StaticResource WelcomeFocusVisual}" />
+            <Setter Property="Width" Value="32" />
+            <Setter Property="Height" Value="32" />
+            <Setter Property="Margin" Value="12,0" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+            <Setter Property="Opacity" Value="0" />
+            <Setter Property="FontFamily" Value="{StaticResource W11IconFont}" />
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="Theme:Brush.Foreground" Value="W11TextPrimary" />
+            <Setter Property="Theme:Brush.Background" Value="W11FlyoutBackground" />
+            <Setter Property="Theme:Brush.BorderBrush" Value="W11FlyoutStroke" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type Button}">
+                        <Border Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="16">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding IsMouseOver, ElementName=Gallery}" Value="True">
+                    <Setter Property="Opacity" Value="1" />
+                </DataTrigger>
+                <Trigger Property="IsKeyboardFocused" Value="True">
+                    <Setter Property="Opacity" Value="1" />
+                </Trigger>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Theme:Brush.Background" Value="W11CardBackgroundHover" />
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <!--  A dot for each slide (Windows 11 "pips"): the current one is a wider accent-colored pill  -->
+        <Style x:Key="WelcomePipButton" TargetType="{x:Type Button}">
+            <Setter Property="FocusVisualStyle" Value="{StaticResource WelcomeFocusVisual}" />
+            <Setter Property="Width" Value="24" />
+            <Setter Property="Height" Value="16" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type Button}">
+                        <Grid Background="Transparent">
+                            <Border x:Name="Dot"
+                                    Width="6"
+                                    Height="6"
+                                    HorizontalAlignment="Center"
+                                    VerticalAlignment="Center"
+                                    Theme:Brush.Background="W11TextTertiary"
+                                    CornerRadius="3" />
+                        </Grid>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Dot" Property="Theme:Brush.Background" Value="W11TextSecondary" />
+                            </Trigger>
+                            <DataTrigger Binding="{Binding IsSelected}" Value="True">
+                                <Setter TargetName="Dot" Property="Width" Value="16" />
+                                <Setter TargetName="Dot" Property="Theme:Brush.Background" Value="W11Accent" />
+                            </DataTrigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="32" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <!--  Title bar  -->
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <!--  Source is set in code: the icon variant follows the theme.  -->
+            <Image x:Name="TitleIcon"
+                   Width="16"
+                   Height="16"
+                   Margin="16,0,0,0"
+                   VerticalAlignment="Center"
+                   RenderOptions.BitmapScalingMode="HighQuality" />
+            <TextBlock Grid.Column="1"
+                       Margin="12,0,0,0"
+                       VerticalAlignment="Center"
+                       FontSize="12"
+                       Text="EarTrumpet Next">
+                <TextBlock.Style>
+                    <Style TargetType="{x:Type TextBlock}">
+                        <Setter Property="Theme:Brush.Foreground" Value="W11TextPrimary" />
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding IsActive, ElementName=WindowRoot}" Value="False">
+                                <Setter Property="Theme:Brush.Foreground" Value="W11TextTertiary" />
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </TextBlock.Style>
+            </TextBlock>
+            <Button Grid.Column="2" Style="{StaticResource W11CloseButton}" />
+        </Grid>
+
+        <StackPanel Grid.Row="1" Margin="24,8,24,0">
+            <TextBlock FontFamily="Segoe UI Variable Display, Segoe UI"
+                       FontSize="24"
+                       FontWeight="SemiBold"
+                       Theme:Brush.Foreground="W11TextPrimary"
+                       Text="{Binding Title}"
+                       TextOptions.TextFormattingMode="Ideal"
+                       TextWrapping="Wrap" />
+            <TextBlock Margin="0,6,0,0"
+                       Theme:Brush.Foreground="W11TextSecondary"
+                       Text="{x:Static resx:Resources.WelcomeSubtitle}"
+                       TextWrapping="Wrap" />
+
+            <!--  Gallery: two layers that cross-fade (WelcomeWindow.xaml.cs)  -->
+            <Grid x:Name="Gallery"
+                  Width="672"
+                  Height="420"
+                  Margin="0,18,0,0"
+                  AutomationProperties.Name="{Binding CurrentSlide.AccessibleName}"
+                  Background="Transparent">
+                <Border x:Name="SlideBack"
+                        Panel.ZIndex="-2"
+                        CornerRadius="8" />
+                <Border x:Name="SlideFront"
+                        Panel.ZIndex="-1"
+                        CornerRadius="8" />
+                <Border BorderThickness="1"
+                        CornerRadius="8"
+                        IsHitTestVisible="False"
+                        Theme:Brush.BorderBrush="W11CardStroke" />
+                <Button HorizontalAlignment="Left"
+                        AutomationProperties.Name="{x:Static resx:Resources.WelcomePreviousSlide}"
+                        Command="{Binding PreviousCommand}"
+                        Content="&#xE76B;"
+                        Style="{StaticResource WelcomeFlipButton}"
+                        ToolTip="{x:Static resx:Resources.WelcomePreviousSlide}" />
+                <Button HorizontalAlignment="Right"
+                        AutomationProperties.Name="{x:Static resx:Resources.WelcomeNextSlide}"
+                        Command="{Binding NextCommand}"
+                        Content="&#xE76C;"
+                        Style="{StaticResource WelcomeFlipButton}"
+                        ToolTip="{x:Static resx:Resources.WelcomeNextSlide}" />
+            </Grid>
+
+            <ItemsControl Margin="0,10,0,0"
+                          HorizontalAlignment="Center"
+                          Focusable="False"
+                          ItemsSource="{Binding Slides}">
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <StackPanel Orientation="Horizontal" />
+                    </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Button AutomationProperties.Name="{Binding Title}"
+                                Command="{Binding DataContext.SelectSlideCommand, ElementName=WindowRoot}"
+                                CommandParameter="{Binding}"
+                                Style="{StaticResource WelcomePipButton}" />
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+
+            <TextBlock Margin="0,10,0,0"
+                       FontSize="16"
+                       FontWeight="SemiBold"
+                       Theme:Brush.Foreground="W11TextPrimary"
+                       Text="{Binding CurrentSlide.Title}"
+                       TextWrapping="Wrap" />
+            <!--  Room for two lines, so the window doesn't change height between slides  -->
+            <TextBlock MinHeight="40"
+                       Margin="0,4,0,0"
+                       Theme:Brush.Foreground="W11TextSecondary"
+                       Text="{Binding CurrentSlide.Text}"
+                       TextWrapping="Wrap" />
+        </StackPanel>
+
+        <Border Grid.Row="2"
+                Margin="0,20,0,0"
+                Padding="24,18"
+                BorderThickness="0,1,0,0"
+                Theme:Brush.Background="W11DialogFooter"
+                Theme:Brush.BorderBrush="W11Divider">
+            <DockPanel LastChildFill="False">
+                <Button b:ButtonEx.ClickAction="Close"
+                        Content="{x:Static resx:Resources.WelcomeStartButton}"
+                        DockPanel.Dock="Right"
+                        IsDefault="True"
+                        Style="{StaticResource WelcomeAccentButton}" />
+                <Button Command="{Binding OpenPrivacy}"
+                        Content="{x:Static resx:Resources.PrivacyPolicyText}"
+                        DockPanel.Dock="Left"
+                        Style="{StaticResource WelcomeLinkButton}" />
+                <Button Margin="24,0,0,0"
+                        Command="{Binding LearnMore}"
+                        Content="{x:Static resx:Resources.WebsiteText}"
+                        DockPanel.Dock="Left"
+                        Style="{StaticResource WelcomeLinkButton}" />
+            </DockPanel>
+        </Border>
+    </Grid>
+</Window>

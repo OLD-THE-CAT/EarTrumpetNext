@@ -48,7 +48,7 @@ internal class OptionViewModel : BindableBase, IOptionViewModel
     {
         var propType = _target.GetType().GetProperty(_property).PropertyType;
         var resourceName = $"{propType.Name}_{name}";
-        var ret = Properties.Resources.ResourceManager.GetString(resourceName, CultureInfo.CurrentCulture);
+        var ret = Properties.Resources.ResourceManager.GetString(resourceName, CultureInfo.CurrentUICulture);
         if (string.IsNullOrWhiteSpace(ret))
         {
             throw new NotImplementedException(resourceName);

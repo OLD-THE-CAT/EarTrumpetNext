@@ -42,6 +42,12 @@ public class SettingsPageViewModel : BindableBase
 
     public SettingsPageHeaderViewModel Header { get; protected set; }
 
+    // The settings on this page for "Find a setting" (the page title is always searched too).
+    public System.Collections.Generic.IReadOnlyList<SettingsSearchTerm> SearchTerms { get; protected set; } = [];
+
+    // More words that find the page itself, besides its title.
+    public string Keywords { get; protected set; }
+
     public virtual bool NavigatingFrom(NavigationCookie cookie)
     {
         return true;

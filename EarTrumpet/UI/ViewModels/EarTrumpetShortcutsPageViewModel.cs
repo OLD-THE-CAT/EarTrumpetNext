@@ -26,6 +26,15 @@ internal class EarTrumpetShortcutsPageViewModel : SettingsPageViewModel
         Title = Properties.Resources.ShortcutsPageText;
         Glyph = "\xE765";
 
+        SearchTerms =
+        [
+            new(Properties.Resources.SettingsOpenEarTrumpetText, Properties.Resources.SettingsHotkeyHintText),
+            new(Properties.Resources.SettingsOpenMixerText, Properties.Resources.SettingsHotkeyHintText),
+            new(Properties.Resources.SettingsOpenSettingsText, Properties.Resources.SettingsHotkeyHintText),
+            new(Properties.Resources.SettingsAbsoluteVolumeUpText, Properties.Resources.SettingsHotkeyHintText),
+            new(Properties.Resources.SettingsAbsoluteVolumeDownText, Properties.Resources.SettingsHotkeyHintText),
+        ];
+
         OpenFlyoutHotkey = new HotkeyViewModel(settings.FlyoutHotkey, (newHotkey) => settings.FlyoutHotkey = newHotkey);
         OpenMixerHotkey = new HotkeyViewModel(settings.MixerHotkey, (newHotkey) => settings.MixerHotkey = newHotkey);
         OpenSettingsHotkey = new HotkeyViewModel(settings.SettingsHotkey, (newHotkey) => settings.SettingsHotkey = newHotkey);

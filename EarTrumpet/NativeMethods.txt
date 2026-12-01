@@ -19,6 +19,7 @@ DEVPKEY_DeviceClass_IconPath
 DEVPKEY_DeviceInterface_FriendlyName
 DWM_WINDOW_CORNER_PREFERENCE
 DwmSetWindowAttribute
+DwmExtendFrameIntoClientArea
 DWMWINDOWATTRIBUTE
 EDataFlow
 ERole

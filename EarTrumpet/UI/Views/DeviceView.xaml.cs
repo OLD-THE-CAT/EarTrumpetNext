@@ -23,6 +23,11 @@ public partial class DeviceView : UserControl
     public static readonly DependencyProperty IsAppListVisibleProperty =
         DependencyProperty.Register("IsAppListVisible", typeof(bool), typeof(DeviceView), new PropertyMetadata(true));
 
+    // In the volume flyout the app list leaves out the apps hidden from it; the mixer lists every app.
+    public bool IsInFlyout { get { return (bool)GetValue(IsInFlyoutProperty); } set { SetValue(IsInFlyoutProperty, value); } }
+    public static readonly DependencyProperty IsInFlyoutProperty =
+        DependencyProperty.Register("IsInFlyout", typeof(bool), typeof(DeviceView), new PropertyMetadata(false, (d, __) => ((DeviceView)d).UpdateAppListSource()));
+
     public DeviceView()
     {
         InitializeComponent();
@@ -99,6 +104,12 @@ public partial class DeviceView : UserControl
     {
         var self = (DeviceView)d;
         self.GridRoot.DataContext = self;
+        self.UpdateAppListSource();
+    }
+
+    private void UpdateAppListSource()
+    {
+        AppList.ItemsSource = Device == null ? null : IsInFlyout ? Device.FlyoutApps : Device.Apps;
     }
 
     private void TouchSlider_TouchUp(object sender, TouchEventArgs e)

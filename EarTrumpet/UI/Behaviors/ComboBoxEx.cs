@@ -11,7 +11,7 @@ namespace EarTrumpet.UI.Behaviors;
 
 public class ComboBoxEx
 {
-    private static readonly int MaxSearchBoxResultItems = 5;
+    private static readonly int MaxSearchBoxResultItems = 8;
 
     // Since we don't use SelectionChanged, this handler makes item click work using mouse events.
     public static bool GetItemClickEnabled(DependencyObject obj) => (bool)obj.GetValue(ItemClickEnabledProperty);
@@ -29,8 +29,15 @@ public class ComboBoxEx
     private static void OnComboBoxItemPreviewMouseLeftButtonDown(object sender, System.Windows.Input.MouseButtonEventArgs e)
     {
         var comboBoxItem = (ComboBoxItem)sender;
+
+        // The handler is attached by the app-wide implicit ComboBoxItem style, which every item gets before its
+        // ItemContainerStyle replaces it. Only search results (style still enabling item clicks) are invoked here.
+        if (!GetItemClickEnabled(comboBoxItem) || comboBoxItem.DataContext is not SettingsSearchItemViewModel item)
+        {
+            return;
+        }
+
         var comboBox = comboBoxItem.FindVisualParent<ComboBox>();
-        var item = (SettingsSearchItemViewModel)comboBoxItem.DataContext;
         InvokeSearchItem(item, comboBox);
     }
 
@@ -87,32 +94,67 @@ public class ComboBoxEx
         }
     }
 
+    // Searches page titles and every setting the pages list in SearchTerms (title, description, choices),
+    // plus the Windows links of the navigation pane. All words of the query must match; "ё" counts as "е".
     private static IEnumerable<SettingsSearchItemViewModel> DoSearch(SettingsViewModel viewModel, string text)
     {
-        var results = new List<SettingsSearchItemViewModel>();
+        var words = Normalize(text).Split(' ', StringSplitOptions.RemoveEmptyEntries);
+        bool Matches(params string[] fields)
+        {
+            var haystack = Normalize(string.Join(" ", fields));
+            return words.Length > 0 && words.All(haystack.Contains);
+        }
 
+        // Rank: a page, then a setting found by its name, then one found by its description or choices.
+        var ranked = new List<(int Rank, SettingsSearchItemViewModel Item)>();
         foreach (var cat in viewModel.Categories)
         {
             foreach (var page in cat.Pages)
             {
-                if (page.Title.IndexOf(text, StringComparison.InvariantCultureIgnoreCase) > -1)
+                if (Matches(page.Title, page.Keywords))
                 {
-                    results.Add(new SettingsSearchItemViewModel
+                    ranked.Add((Matches(page.Title) ? 0 : 2, new SettingsSearchItemViewModel
                     {
                         DisplayName = page.Title,
                         Glyph = page.Glyph,
                         Invoke = () => viewModel.InvokeSearchResult(cat, page),
                         SearchText = text,
-                    });
+                    }));
+                }
 
-                    if (results.Count >= MaxSearchBoxResultItems)
+                foreach (var term in page.SearchTerms)
+                {
+                    if (Matches(term.Title, term.Keywords))
                     {
-                        return results;
+                        ranked.Add((Matches(term.Title) ? 1 : 2, new SettingsSearchItemViewModel
+                        {
+                            DisplayName = term.Title,
+                            Detail = page.Title,
+                            Glyph = page.Glyph,
+                            Invoke = () => viewModel.InvokeSearchResult(cat, page, term.Title),
+                            SearchText = text,
+                        }));
                     }
                 }
             }
         }
 
+        foreach (var link in viewModel.WindowsLinks)
+        {
+            if (Matches(link.Title, Properties.Resources.SettingsWindowsSettingsHeader))
+            {
+                ranked.Add((Matches(link.Title) ? 1 : 2, new SettingsSearchItemViewModel
+                {
+                    DisplayName = link.Title,
+                    Detail = Properties.Resources.SettingsWindowsSettingsHeader,
+                    Glyph = link.Glyph,
+                    Invoke = () => link.Command.Execute(null),
+                    SearchText = text,
+                }));
+            }
+        }
+
+        var results = ranked.OrderBy(r => r.Rank).Select(r => r.Item).Take(MaxSearchBoxResultItems).ToList();
         if (results.Count == 0)
         {
             results.Add(new SettingsSearchItemViewModel
@@ -123,6 +165,8 @@ public class ComboBoxEx
         }
         return results;
     }
+
+    private static string Normalize(string value) => (value ?? "").ToLowerInvariant().Replace('ё', 'е');
 
     private static void InvokeSearchItem(SettingsSearchItemViewModel item, ComboBox comboBox)
     {

@@ -1,37 +1,36 @@
-# Information Collected And Transmitted By EarTrumpet
+# Privacy / Конфиденциальность
 
-First, a reminder: EarTrumpet is provided "as is", without warranty of any kind, express or
-implied, including but not limited to the warranties of merchantability,
-fitness for a particular purpose and noninfringement.
+**English** · [Русский](#русский)
 
-With that out of the way, here's a breakdown of all the information we may [collect](./EarTrumpet/Diagnosis/SnapshotData.cs) **at crash time** via Bugsnag.
+EarTrumpet Next doesn't collect or send any data.
 
-### Application-Level
-Includes:
-* Exception information
-  * Could, in rare cases, contain paths to applications on your computer
-* Version number (e.g. 2.0.x.x)
-* App state (e.g. is shutting down)
-* App identity present (true/false)
-* Time between starting and crashing (e.g. 30 minutes)
-* Handle count (e.g. 1002)
-* GDI and User object counts (e.g. 900)
+- No error reports, telemetry or analytics. The original EarTrumpet can send crash reports to its authors through
+  Bugsnag; EarTrumpet Next has that removed entirely, along with its on/off switch.
+- The app itself makes no internet connections. Links on the About page and in the welcome window open in your browser
+  only when you click them.
+- Settings are stored on your computer only, in the registry under `HKEY_CURRENT_USER\Software\EarTrumpet`.
+- **Settings > About > Collect troubleshooting data** writes diagnostic information (versions, Windows settings, recent log messages)
+  to a text file in your temporary folder and opens it. It stays on your computer unless you share it yourself.
+- A trace log (`%TEMP%\EarTrumpetTrace.log`) is written only if you hold the left Alt key while EarTrumpet Next starts,
+  or set the `EARTRUMPET_TRACE=1` environment variable.
 
-### Operating System-Level
-Includes:
-* Architecture (e.g. 32-bit)
-* Windows Build (e.g. 17134.1.amd64fre.rs4_release.180410-1804)
-* Available processors/cores (e.g. 8 cores)
-* .NET Framework Common Language Runtime version (e.g. 4.0.30319.42000)
-* Light/Dark mode configuration (light/dark)
-* Right-to-Left configuration (on/off)
-* Transparency configuration (on/off)
-* Accent color configuration (on/off)
-* System Animations configuration (on/off)
-* High Contrast theme configuration (on/off)
-* Language and region (e.g. en-US)
+EarTrumpet Next is provided "as is", without warranty of any kind (see [LICENSE](LICENSE)).
 
-### Third-Party Policies
+---
 
-* Bugsnag https://docs.bugsnag.com/legal/privacy-policy/
-* Microsoft Store https://docs.microsoft.com/en-us/legal/windows/agreements/store-policies
+## Русский
+
+EarTrumpet Next не собирает и не отправляет никаких данных.
+
+- Никаких отчётов об ошибках, телеметрии и аналитики. Оригинальный EarTrumpet может отправлять отчёты о сбоях своим
+  авторам через Bugsnag; в EarTrumpet Next это полностью убрано вместе с переключателем.
+- Сама программа не подключается к интернету. Ссылки на странице «О приложении» и в приветственном окне открываются в
+  браузере, только когда вы по ним нажимаете.
+- Настройки хранятся только на вашем компьютере, в реестре: `HKEY_CURRENT_USER\Software\EarTrumpet`.
+- **Параметры > О приложении > Сбор данных для устранения неполадок** записывает диагностические сведения (версии,
+  настройки Windows, последние сообщения журнала) в текстовый файл во временной папке и открывает его. Файл остаётся
+  на вашем компьютере, пока вы сами им не поделитесь.
+- Журнал трассировки (`%TEMP%\EarTrumpetTrace.log`) пишется, только если при запуске EarTrumpet Next удерживать левый
+  Alt или задать переменную среды `EARTRUMPET_TRACE=1`.
+
+EarTrumpet Next предоставляется «как есть», без каких-либо гарантий (см. [LICENSE](LICENSE)).

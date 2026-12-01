@@ -23,6 +23,8 @@
         <SelfContained>true</SelfContained>
         <UseRidGraph>true</UseRidGraph>
         <PublishProfile>Properties\PublishProfiles\$(Platform).pubxml</PublishProfile>
+        <!-- Only the Russian translations of .NET, WPF and the packages (English is built in), see App.xaml.cs. -->
+        <SatelliteResourceLanguages>ru</SatelliteResourceLanguages>
     </PropertyGroup>
     <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x86'">
         <TreatWarningsAsErrors>False</TreatWarningsAsErrors>
@@ -56,10 +58,12 @@
         <Resource Include="Assets\Logo-Dark.png" />
         <Resource Include="Assets\Logo-Light.png" />
         <Resource Include="Assets\Icon-Dark.ico" />
-        <Resource Include="Assets\Welcome.gif" />
+        <!-- Logo of OLD_THE_CAT, the author of this modified build (About page). -->
+        <Resource Include="Assets\OldTheCat.png" />
+        <!-- Welcome window gallery (UI\Views\WelcomeWindow.xaml): demo screenshots, one set per language. -->
+        <Resource Include="Assets\Welcome\**\*.jpg" />
     </ItemGroup>
     <ItemGroup>
-        <PackageReference Include="Bugsnag" Version="3.1.0" />
         <PackageReference Include="GitVersion.MsBuild" Version="5.12.0">
             <PrivateAssets>all</PrivateAssets>
             <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
@@ -75,10 +79,13 @@
         <PackageReference Include="System.Composition.Runtime" Version="9.0.0" />
         <PackageReference Include="System.Net.Http" Version="4.3.4" />
         <PackageReference Include="System.Private.Uri" Version="4.3.2" />
-        <PackageReference Include="XamlAnimatedGif" Version="2.3.0" />
     </ItemGroup>
     <ItemGroup>
-        <None Update="App.config">
+        <!-- EarTrumpet Next speaks English and Russian only (see App.xaml.cs): the original's other translations are
+             left out of the build, as their new settings would show up in English among translated text. -->
+        <EmbeddedResource Remove="Properties\Resources.*.resx" />
+        <EmbeddedResource Include="Properties\Resources.ru-RU.resx" />
+        <None Update="ThirdPartyNotices.txt">
             <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
         </None>
         <Page Remove="UI\Controls\SearchBox.xaml" />

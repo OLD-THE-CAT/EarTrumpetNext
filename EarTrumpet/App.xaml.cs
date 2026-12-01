@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
+using System.Globalization;
 using System.Linq;
 using System.Threading;
 using System.Windows;
@@ -39,6 +40,34 @@ public sealed partial class App : IDisposable
     {
         get; private set;
     }
+    // Name of this modified build (OLD_THE_CAT), shown in window titles, the About page and the tray tooltip.
+    public const string ProductName = "EarTrumpet Next";
+
+    // Where EarTrumpet Next lives: the About page and the welcome window link here (website, feedback, privacy policy).
+    public const string RepositoryUrl = "https://github.com/OLD-THE-CAT/EarTrumpetNext";
+
+    // EarTrumpet Next speaks Russian or English (Settings > Appearance > Language; Auto: Russian when Windows is in
+    // Russian, English everywhere else). Its own settings are only translated into these two, and the build leaves the
+    // original's other translations out (EarTrumpet.csproj). Set before anything is loaded, so every text comes from the
+    // same language; changing it takes a restart. Only the language changes: numbers and dates keep the Windows
+    // regional format. EARTRUMPET_LANGUAGE=ru or en overrides the setting (for screenshots of both).
+    public static AppLanguage LanguageAtStartup { get; } = AppSettings.ReadLanguageAtStartup();
+
+    static App()
+    {
+        var requested = Environment.GetEnvironmentVariable("EARTRUMPET_LANGUAGE");
+        var isRussian = requested is "ru" or "en" ? requested == "ru" : LanguageAtStartup switch
+        {
+            AppLanguage.Russian => true,
+            AppLanguage.English => false,
+            _ => CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "ru",
+        };
+        var language = isRussian ? "ru-RU" : "en-US";
+        var culture = CultureInfo.GetCultureInfo(language);
+        CultureInfo.DefaultThreadCurrentUICulture = culture;
+        CultureInfo.CurrentUICulture = culture;
+    }
+
     public static Version PackageVersion
     {
         get; private set;
@@ -78,8 +107,9 @@ public sealed partial class App : IDisposable
         PackageName = PackageHelper.GetFamilyName(HasIdentity);
 
         Settings = new AppSettings();
-        _errorReporter = new ErrorReporter(Settings);
+        _errorReporter = new ErrorReporter();
 
+        WaitForRestartingInstance(e.Args);
         if (SingleInstanceAppMutex.TakeExclusivity())
         {
             Exit += (_, __) => SingleInstanceAppMutex.ReleaseExclusivity();
@@ -105,6 +135,24 @@ public sealed partial class App : IDisposable
     {
         ((UI.Themes.Manager)Resources["ThemeManager"]).Load();
 
+        // Settings > Appearance > Theme: applied before any window exists, and live when it changes.
+        DataModel.SystemSettings.ThemeOverride = ToThemeOverride(Settings.AppTheme);
+        Settings.AppThemeChanged += (_, theme) =>
+        {
+            DataModel.SystemSettings.ThemeOverride = ToThemeOverride(theme);
+            UI.Themes.Manager.Current.NotifyThemeChanged();
+        };
+
+        // Apply the row/icon sizes before any window is created, and live whenever the setting changes.
+        LayoutDensityHelper.Apply(Settings.LayoutDensity);
+        Settings.LayoutDensityChanged += (_, density) => LayoutDensityHelper.Apply(density);
+        UI.Themes.Manager.Current.IsModernStyle = Settings.VisualStyle == VisualStyle.Modern;
+        Settings.VisualStyleChanged += (_, style) => UI.Themes.Manager.Current.IsModernStyle = style == VisualStyle.Modern;
+        UI.Themes.Manager.Current.ShowSliderThumbRing = Settings.ShowSliderThumbRing;
+        Settings.ShowSliderThumbRingChanged += (_, show) => UI.Themes.Manager.Current.ShowSliderThumbRing = show;
+        UI.Themes.Manager.Current.SliderHoverStyle = Settings.SliderHoverStyle;
+        Settings.SliderHoverStyleChanged += (_, style) => UI.Themes.Manager.Current.SliderHoverStyle = style;
+
         var deviceManager = WindowsAudioFactory.Create(AudioDeviceKind.Playback);
         deviceManager.Loaded += (_, __) => CompleteStartup();
         CollectionViewModel = new DeviceCollectionViewModel(deviceManager, Settings);
@@ -113,7 +161,7 @@ public sealed partial class App : IDisposable
         Exit += (_, __) => _trayIcon.IsVisible = false;
         CollectionViewModel.TrayPropertyChanged += () => UpdateTrayTooltip();
 
-        _flyoutViewModel = new FlyoutViewModel(CollectionViewModel, () => _trayIcon.SetFocus(), Settings);
+        _flyoutViewModel = new FlyoutViewModel(CollectionViewModel, () => _trayIcon.SetFocus(), Settings, GetRecordingCollectionViewModel);
         FlyoutWindow = new FlyoutWindow(_flyoutViewModel);
         // Initialize the FlyoutWindow last because its Show/Hide cycle will pump messages, causing UI frames
         // to be executed, breaking the assumption that startup is complete.
@@ -123,12 +171,26 @@ public sealed partial class App : IDisposable
         // When user come back after user switch, do some workaround for issue of losing audio sessions
         SystemEvents.SessionSwitch += SystemEvents_SessionSwitch;
         Exit += (_, __) => SystemEvents.SessionSwitch -= SystemEvents_SessionSwitch;
+
+        // Audio sessions can also be invalidated across sleep/hibernate, so resync the same way after resume.
+        SystemEvents.PowerModeChanged += SystemEvents_PowerModeChanged;
+        Exit += (_, __) => SystemEvents.PowerModeChanged -= SystemEvents_PowerModeChanged;
     }
 
     private void SystemEvents_SessionSwitch(object sender, SessionSwitchEventArgs e)
     {
         Trace.WriteLine($"Detected User Session Switch: {e.Reason}");
         if (e.Reason == SessionSwitchReason.ConsoleConnect)
+        {
+            var devManager = WindowsAudioFactory.Create(AudioDeviceKind.Playback);
+            devManager.RefreshAllDevices();
+        }
+    }
+
+    private void SystemEvents_PowerModeChanged(object sender, PowerModeChangedEventArgs e)
+    {
+        Trace.WriteLine($"Detected Power Mode Change: {e.Mode}");
+        if (e.Mode == PowerModes.Resume)
         {
             var devManager = WindowsAudioFactory.Create(AudioDeviceKind.Playback);
             devManager.RefreshAllDevices();
@@ -162,6 +224,12 @@ public sealed partial class App : IDisposable
 
         DisplayFirstRunExperience();
         ShowFullMixerWindowIfConfigured();
+
+        // Portable build: if the autostart shortcut points at a folder this copy was moved out of, repoint it.
+        if (!HasIdentity)
+        {
+            AutostartHelper.RepairIfMoved();
+        }
     }
 
     private void ShowFullMixerWindowIfConfigured()
@@ -193,6 +261,49 @@ public sealed partial class App : IDisposable
         }
     }
 
+    private const string RestartAfterArgument = "--restart-after=";
+
+    // Starts a new EarTrumpet Next and exits (Settings > Appearance > Language). The new one waits until this one is gone:
+    // only one can run at a time, and it needs this one's tray icon removed.
+    public static void Restart()
+    {
+        Trace.WriteLine("App Restart");
+        try
+        {
+            using (Process.Start(new ProcessStartInfo(Environment.ProcessPath, $"{RestartAfterArgument}{Environment.ProcessId}") { UseShellExecute = false }))
+            {
+            }
+        }
+        catch (Exception ex)
+        {
+            // Stay open rather than leave the user without EarTrumpet.
+            Trace.WriteLine($"App Restart failed: {ex}");
+            return;
+        }
+        Current.Shutdown();
+    }
+
+    private static void WaitForRestartingInstance(string[] args)
+    {
+        var argument = args.FirstOrDefault(a => a.StartsWith(RestartAfterArgument, StringComparison.Ordinal));
+        if (argument != null && int.TryParse(argument.AsSpan(RestartAfterArgument.Length), out var processId))
+        {
+            try
+            {
+                using var previous = Process.GetProcessById(processId);
+                previous.WaitForExit(10000);
+            }
+            catch (ArgumentException)
+            {
+                // Already gone.
+            }
+            catch (Exception ex)
+            {
+                Trace.WriteLine($"App WaitForRestartingInstance: {ex.Message}");
+            }
+        }
+    }
+
     private static void DisplayFirstRunExperience()
     {
         if (!Settings.HasShownFirstRun
@@ -204,7 +315,7 @@ public sealed partial class App : IDisposable
             Trace.WriteLine($"App DisplayFirstRunExperience Showing welcome dialog");
             Settings.HasShownFirstRun = true;
 
-            var dialog = new DialogWindow { DataContext = new WelcomeViewModel(Settings) };
+            var dialog = new WelcomeWindow(new WelcomeViewModel());
             dialog.Show();
             dialog.RaiseWindow();
         }
@@ -365,10 +476,11 @@ public sealed partial class App : IDisposable
             EarTrumpet.Properties.Resources.SettingsDescriptionText,
             null,
             [
-                new EarTrumpetShortcutsPageViewModel(Settings),
+                new EarTrumpetAppearanceSettingsPageViewModel(Settings),
                 new EarTrumpetMouseSettingsPageViewModel(Settings),
                 new EarTrumpetCommunitySettingsPageViewModel(Settings),
-                new EarTrumpetLegacySettingsPageViewModel(Settings),
+                new EarTrumpetHiddenItemsPageViewModel(Settings),
+                new EarTrumpetShortcutsPageViewModel(Settings),
                 new EarTrumpetAboutPageViewModel(_errorReporter.DisplayDiagnosticData, Settings)
             ]);
 
@@ -397,6 +509,19 @@ public sealed partial class App : IDisposable
         }
         return category;
     }
+
+    // Microphones for the flyout, created the first time they are shown. Kept apart from CollectionViewModel,
+    // which the tray icon, the volume hotkeys and the mouse wheel act on.
+    private DeviceCollectionViewModel _recordingCollectionViewModel;
+    private DeviceCollectionViewModel GetRecordingCollectionViewModel() =>
+        _recordingCollectionViewModel ??= new DeviceCollectionViewModel(WindowsAudioFactory.Create(AudioDeviceKind.Recording), Settings);
+
+    private static bool? ToThemeOverride(AppTheme theme) => theme switch
+    {
+        AppTheme.Light => true,
+        AppTheme.Dark => false,
+        _ => null,
+    };
 
     private Window CreateMixerExperience() => new FullWindow { DataContext = new FullWindowViewModel(CollectionViewModel) };
 

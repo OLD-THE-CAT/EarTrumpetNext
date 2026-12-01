@@ -14,22 +14,32 @@ internal class EarTrumpetAboutPageViewModel : SettingsPageViewModel
     public ICommand OpenPrivacyPolicyCommand { get; }
     public string AboutText { get; }
 
-    public bool IsTelemetryEnabled
-    {
-        get => _settings.IsTelemetryEnabled;
-        set => _settings.IsTelemetryEnabled = value;
-    }
+    // Author of this modified build, shown on the About page next to the original copyright.
+    public const string ModificationAuthor = "OLD_THE_CAT";
+    public string ModifiedByText { get; } = string.Format(Properties.Resources.AboutModifiedByText, ModificationAuthor);
+
+    // For the About page's author badge (the logo with "Modified by" and the name on the right of the app card).
+    public string ProductName => App.ProductName;
+    public string ModificationAuthorName => ModificationAuthor;
 
     private readonly Action _openDiagnostics;
-    private readonly AppSettings _settings;
 
     public EarTrumpetAboutPageViewModel(Action openDiagnostics, AppSettings settings) : base(null)
     {
-        _settings = settings;
         _openDiagnostics = openDiagnostics;
         Glyph = "\xE946";
         Title = Properties.Resources.AboutTitle;
-        AboutText = $"EarTrumpet {App.PackageVersion}";
+        // Major.minor.patch (3.0.0): the fourth part is only GitVersion's build counter.
+        AboutText = $"{App.ProductName} {App.PackageVersion.ToString(Math.Min(3, App.PackageVersion.ToString().Split('.').Length))}";
+
+        SearchTerms =
+        [
+            new(AboutText, $"{Properties.Resources.VersionText} {ModifiedByText}"),
+            new(Properties.Resources.WebsiteText, "GitHub"),
+            new(Properties.Resources.ContextMenuSendFeedback),
+            new(Properties.Resources.PrivacyPolicyText),
+            new(Properties.Resources.TroubleshootEarTrumpetText),
+        ];
 
         OpenAboutCommand = new RelayCommand(OpenAbout);
         OpenDiagnosticsCommand = new RelayCommand(OpenDiagnostics);
@@ -48,7 +58,8 @@ internal class EarTrumpetAboutPageViewModel : SettingsPageViewModel
         _openDiagnostics.Invoke();
     }
 
-    private void OpenGitHubIssueChooser() => ProcessHelper.StartNoThrow("https://github.com/File-New-Project/EarTrumpet/issues/new/choose");
-    private void OpenAbout() => ProcessHelper.StartNoThrow("https://github.com/File-New-Project/EarTrumpet");
-    private void OpenPrivacyPolicy() => ProcessHelper.StartNoThrow("https://github.com/File-New-Project/EarTrumpet/blob/master/PRIVACY.md");
+    // EarTrumpet Next's own repository: its issues and privacy policy, not the original EarTrumpet's.
+    private void OpenGitHubIssueChooser() => ProcessHelper.StartNoThrow($"{App.RepositoryUrl}/issues/new/choose");
+    private void OpenAbout() => ProcessHelper.StartNoThrow(App.RepositoryUrl);
+    private void OpenPrivacyPolicy() => ProcessHelper.StartNoThrow($"{App.RepositoryUrl}/blob/main/PRIVACY.md");
 }

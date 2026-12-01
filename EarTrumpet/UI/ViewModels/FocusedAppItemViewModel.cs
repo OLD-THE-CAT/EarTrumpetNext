@@ -15,7 +15,8 @@ public class FocusedAppItemViewModel : IFocusedViewModel
     public string DisplayName => App.DisplayName;
     public ObservableCollection<object> Addons { get; }
 
-    public FocusedAppItemViewModel(DeviceCollectionViewModel parent, IAppItemViewModel app)
+    // hide: hides the app from the volume flyout; null in the mixer, which has no Hide button.
+    public FocusedAppItemViewModel(DeviceCollectionViewModel parent, IAppItemViewModel app, Action hide = null)
     {
         App = app;
 
@@ -29,6 +30,21 @@ public class FocusedAppItemViewModel : IFocusedViewModel
                 Command = new RelayCommand(() => RequestClose.Invoke())
             },
         ];
+
+        if (hide != null)
+        {
+            Toolbar.Insert(0, new ToolbarItemViewModel
+            {
+                GlyphFontSize = 16,
+                DisplayName = Properties.Resources.HideInFlyoutButtonText,
+                Glyph = "\uED1A",
+                Command = new RelayCommand(() =>
+                {
+                    RequestClose.Invoke();
+                    hide();
+                }),
+            });
+        }
 
         if (app.IsMovable)
         {
@@ -47,7 +63,7 @@ public class FocusedAppItemViewModel : IFocusedViewModel
 
             items.Insert(0, new ContextMenuItem
             {
-                DisplayName = Properties.Resources.DefaultDeviceText,
+                DisplayName = parent.IsRecording ? Properties.Resources.DefaultRecordingDeviceText : Properties.Resources.DefaultDeviceText,
                 IsChecked = (string.IsNullOrWhiteSpace(persistedDeviceId)),
                 Command = new RelayCommand(() =>
                 {

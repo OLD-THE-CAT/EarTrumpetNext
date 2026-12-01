@@ -40,13 +40,16 @@ internal class AcrylicBrush
             }
         };
 
-        Manager.Current.ThemeChanged += () =>
+        void OnThemeChanged()
         {
             if (window != null)
             {
                 ApplyAcrylicToWindow(window, (string)e.NewValue);
             }
-        };
+        }
+        Manager.Current.ThemeChanged += OnThemeChanged;
+        // ThemeChanged is app-wide: let go of the handler (and its timer) when the window closes.
+        window.Closed += (_, __) => Manager.Current.ThemeChanged -= OnThemeChanged;
     }
 
     private static void SuppressAryclic(Window window, DispatcherTimer timer)

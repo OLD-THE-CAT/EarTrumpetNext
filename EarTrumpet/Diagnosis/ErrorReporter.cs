@@ -1,52 +1,32 @@
-﻿using Bugsnag;
-using System;
-using System.Collections.Generic;
+﻿using System;
 using System.Diagnostics;
 using System.IO;
 using System.Windows.Input;
-using System.Xml.Linq;
-using System.Xml.XPath;
 
 namespace EarTrumpet.Diagnosis;
 
+/// <summary>
+///     Keeps a log of recent trace messages for the diagnostic data (Settings > About > Troubleshoot). EarTrumpet Next
+///     sends nothing anywhere: the error reports the original EarTrumpet sends to its authors (Bugsnag) are removed.
+/// </summary>
 internal class ErrorReporter : IDisposable
 {
     private static ErrorReporter s_instance;
-    private readonly Client _bugsnagClient;
     private readonly CircularBufferTraceListener _listener;
-    private readonly AppSettings _settings;
 
-    public ErrorReporter(AppSettings settings)
+    public ErrorReporter()
     {
         Debug.Assert(s_instance == null);
         s_instance = this;
 
         _listener = new CircularBufferTraceListener();
-        _settings = settings;
         Trace.Listeners.Clear();
         Trace.Listeners.Add(_listener);
 
-        if (Keyboard.IsKeyDown(Key.LeftAlt))
+        if (Keyboard.IsKeyDown(Key.LeftAlt) || Environment.GetEnvironmentVariable("EARTRUMPET_TRACE") == "1")
         {
             Trace.Listeners.Add(new TextWriterTraceListener(Path.Combine(Path.GetTempPath(), "EarTrumpetTrace.log")));
             Trace.AutoFlush = true;
-        }
-
-        if (_settings.IsTelemetryEnabled)
-        {
-            try
-            {
-                var apikey = XDocument.Load("app.config")?.XPathSelectElement("//bugsnag")?.Attribute("apiKey")?.Value;
-                if (!string.IsNullOrWhiteSpace(apikey) && apikey != "{bugsnag.apikey}")
-                {
-                    _bugsnagClient = new Client(apikey);
-                    _bugsnagClient.BeforeNotify(new Middleware(OnBeforeNotify));
-                }
-            }
-            catch (Exception ex)
-            {
-                Trace.WriteLine($"ErrorReporter .ctor Failed: {ex}");
-            }
         }
     }
 
@@ -55,40 +35,7 @@ internal class ErrorReporter : IDisposable
         LocalDataExporter.DumpAndShowData(_listener.GetLogText());
     }
 
-    public static void LogWarning(Exception ex) => s_instance.LogWarningInstance(ex);
-    private void LogWarningInstance(Exception ex)
-    {
-        Trace.WriteLine($"## Warning Notify ##: {ex}");
-        _bugsnagClient?.Notify(ex, Severity.Warning);
-    }
-
-    private void OnBeforeNotify(Bugsnag.Payload.Report error)
-    {
-        try
-        {
-            // Remove default properties that we don't need.
-            error.Event.Device.Clear();
-            Fill(error.Event.Device, SnapshotData.Device);
-
-            Fill(error.Event.App, SnapshotData.App);
-
-            var appSettings = new Dictionary<string, object>();
-            error.Event.Metadata.Add("AppSettings", appSettings);
-            Fill(appSettings, SnapshotData.AppSettings);
-        }
-        catch (Exception ex)
-        {
-            Trace.WriteLine($"## ErrorReporter OnBeforeNotify: {ex}");
-        }
-    }
-
-    private static void Fill(Dictionary<string, object> dest, Dictionary<string, Func<object>> source)
-    {
-        foreach (var key in source.Keys)
-        {
-            dest[key] = SnapshotData.InvokeNoThrow(source[key]);
-        }
-    }
+    public static void LogWarning(Exception ex) => Trace.WriteLine($"## Warning ##: {ex}");
 
     public void Dispose()
     {

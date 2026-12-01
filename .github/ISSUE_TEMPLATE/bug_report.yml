@@ -1,36 +1,36 @@
-name: Bug report
-description: Report a problem with EarTrumpet or related add-on
+name: Bug report / Сообщить об ошибке
+description: Report a problem with EarTrumpet Next / Сообщить о проблеме с EarTrumpet Next
 body:
   - type: textarea
     id: summary
     attributes:
-      label: Summary
-      description: A clear explaination of what the problem is.
+      label: Summary / Что случилось
+      description: A clear explanation of what the problem is. / Понятное описание проблемы.
     validations:
       required: true
   - type: textarea
     id: steps
     attributes:
-      label: Steps to reproduce
+      label: Steps to reproduce / Как повторить
     validations:
       required: true
   - type: input
     id: eartrumpet_version
     attributes:
-      label: EarTrumpet version
-      description: Right-click the EarTrumpet icon, then click Settings > General > About.
+      label: EarTrumpet Next version / Версия EarTrumpet Next
+      description: Right-click the tray icon, then Settings > About. / Правый клик по значку в трее, затем Параметры > О приложении.
     validations:
       required: true
   - type: input
     id: windows_version
     attributes:
-      label: Windows version
-      description: Open the Command Prompt and observe the version shown on the first line.
+      label: Windows version / Версия Windows
+      description: Open the Command Prompt and observe the version shown on the first line. / Откройте командную строку, версия в первой строке.
       placeholder: 10.0.22000.1024
     validations:
       required: true
   - type: textarea
     id: additional_info
     attributes:
-      label: Additional information
-      description: Screenshots, logs, and other supplemental data go here.
+      label: Additional information / Дополнительно
+      description: Screenshots, logs, and other supplemental data go here. / Скриншоты, логи и прочее.

@@ -1,10 +1,13 @@
 ﻿using EarTrumpet.DataModel.Audio;
+using EarTrumpet.Extensions;
+using EarTrumpet.Interop;
 using EarTrumpet.Interop.MMDeviceAPI;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Diagnostics;
 using System.Linq;
+using System.Threading.Tasks;
 using System.Windows.Threading;
 using Windows.Win32;
 using Windows.Win32.Media.Audio;
@@ -18,8 +21,11 @@ internal class AudioDeviceSessionCollection : IAudioSessionNotification
     private readonly Dispatcher _dispatcher;
     private readonly ObservableCollection<IAudioDeviceSession> _sessions = [];
     private readonly List<IAudioDeviceSession> _movedSessions = [];
+    // Every session object we created (visible, moved or already expired), so Release() can detach them all.
+    private readonly List<AudioDeviceSession> _createdSessions = [];
     private IAudioSessionManager2 _sessionManager;
     private WeakReference<IAudioDevice> _parent;
+    private volatile bool _isReleased;
 
     public AudioDeviceSessionCollection(IAudioDevice parent, IMMDevice device, Dispatcher foregroundDispatcher)
     {
@@ -44,6 +50,13 @@ internal class AudioDeviceSessionCollection : IAudioSessionNotification
         {
             device.GetId(out var deviceId);
             Trace.WriteLine($"AudioDeviceSessionCollection Create dev={deviceId} {ex}");
+
+            // We caught the device mid-reset (e.g. an equalizer restarting its virtual device). Without a working
+            // session manager this device would show no apps at all, so try again shortly (bounded).
+            if (ex.Is(HRESULT.AUDCLNT_E_DEVICE_INVALIDATED))
+            {
+                RequestManagerRefresh("session manager invalidated during creation", isRetry: true);
+            }
         }
     }
 
@@ -59,11 +72,53 @@ internal class AudioDeviceSessionCollection : IAudioSessionNotification
             session.PropertyChanged -= MovedSession_PropertyChanged;
         }
 
-        _sessionManager.UnregisterSessionNotification(this);
+        if (!_isReleased)
+        {
+            _sessionManager?.UnregisterSessionNotification(this);
+        }
+    }
+
+    /// <summary>
+    ///     Stop receiving session notifications and detach every session we created.
+    ///     Called when the owning device is dropped by the device manager. Must not be called from the UI thread.
+    /// </summary>
+    internal void Release()
+    {
+        if (_isReleased)
+        {
+            return;
+        }
+        _isReleased = true;
+
+        try
+        {
+            _sessionManager?.UnregisterSessionNotification(this);
+        }
+        catch (Exception ex)
+        {
+            Trace.WriteLine($"AudioDeviceSessionCollection Release UnregisterSessionNotification failed {ex}");
+        }
+
+        AudioDeviceSession[] sessions;
+        lock (_createdSessions)
+        {
+            sessions = [.. _createdSessions];
+            _createdSessions.Clear();
+        }
+
+        foreach (var session in sessions)
+        {
+            session.Release();
+        }
     }
 
     private void CreateAndAddSession(IAudioSessionControl session)
     {
+        if (_isReleased)
+        {
+            return;
+        }
+
         try
         {
             if (!_parent.TryGetTarget(out var parent))
@@ -72,8 +127,18 @@ internal class AudioDeviceSessionCollection : IAudioSessionNotification
             }
 
             var newSession = new AudioDeviceSession(parent, session, _dispatcher);
+            lock (_createdSessions)
+            {
+                _createdSessions.Add(newSession);
+            }
+
             _dispatcher.BeginInvoke((Action)(() =>
             {
+                if (_isReleased)
+                {
+                    return;
+                }
+
                 if (newSession.State == SessionState.Moved)
                 {
                     _movedSessions.Add(newSession);
@@ -83,11 +148,29 @@ internal class AudioDeviceSessionCollection : IAudioSessionNotification
                 {
                     AddSession(newSession);
                 }
+                else
+                {
+                    ForgetSession(newSession);
+                }
             }));
         }
         catch (Exception ex)
         {
             Trace.WriteLine($"AudioDeviceSessionCollection CreateAndAddSession {ex}");
+
+            // A new session arrived but the device is already invalid: our view of this device is stale.
+            if (ex.Is(HRESULT.AUDCLNT_E_DEVICE_INVALIDATED))
+            {
+                RequestManagerRefresh("new session on invalidated device", isRetry: false);
+            }
+        }
+    }
+
+    private void RequestManagerRefresh(string reason, bool isRetry)
+    {
+        if (!_isReleased && _parent.TryGetTarget(out var parent) && parent.Parent is AudioDeviceManager manager)
+        {
+            manager.RequestRefresh(reason, isRetry);
         }
     }
 
@@ -190,6 +273,22 @@ internal class AudioDeviceSessionCollection : IAudioSessionNotification
         }
     }
 
+    // An expired session is never shown again, so stop listening to it and let it be collected.
+    private void ForgetSession(IAudioDeviceSession session)
+    {
+        if (session is not AudioDeviceSession audioSession)
+        {
+            return;
+        }
+
+        lock (_createdSessions)
+        {
+            _createdSessions.Remove(audioSession);
+        }
+
+        Task.Run(audioSession.Release);
+    }
+
     private void Session_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e)
     {
         var session = (IAudioDeviceSession)sender;
@@ -199,6 +298,7 @@ internal class AudioDeviceSessionCollection : IAudioSessionNotification
             if (session.State == SessionState.Expired)
             {
                 RemoveSession(session);
+                ForgetSession(session);
             }
             else if (session.State == SessionState.Moved)
             {

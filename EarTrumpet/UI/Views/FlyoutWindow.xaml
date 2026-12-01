@@ -8,8 +8,8 @@
         xmlns:resx="clr-namespace:EarTrumpet.Properties"
         xmlns:views="clr-namespace:EarTrumpet.UI.Views"
         xmlns:vm="clr-namespace:EarTrumpet.UI.ViewModels"
-        Title="EarTrumpet"
-        Width="{StaticResource WindowAndItemSize}"
+        Title="EarTrumpet Next"
+        Width="{DynamicResource Mutable_FlyoutWidth}"
         Theme:Brush.Foreground="Text"
         Theme:Options.Scope="Flyout"
         Theme:Options.Source="System"
@@ -43,6 +43,12 @@
                                 SnapsToDevicePixels="True">
                             <ContentPresenter RecognizesAccessKey="True" />
                         </Border>
+                        <ControlTemplate.Triggers>
+                            <!--  Windows 11 style: the button sits on the first device card, so round its top like the card.  -->
+                            <DataTrigger Binding="{Binding Source={StaticResource ThemeManager}, Path=IsModernStyle}" Value="True">
+                                <Setter TargetName="border" Property="CornerRadius" Value="{StaticResource ModernDeviceCardHeaderCornerRadius}" />
+                            </DataTrigger>
+                        </ControlTemplate.Triggers>
                     </ControlTemplate>
                 </Setter.Value>
             </Setter>
@@ -87,16 +93,28 @@
             <Setter Property="Margin" Value="0" />
         </Style>
         <DataTemplate DataType="{x:Type vm:DeviceViewModel}">
-            <views:DeviceView Width="{StaticResource WindowAndItemSize}"
+            <views:DeviceView Width="{DynamicResource Mutable_FlyoutWidth}"
                               Device="{Binding}"
-                              IsDisplayNameVisible="{Binding IsDisplayNameVisible}" />
+                              IsDisplayNameVisible="{Binding IsDisplayNameVisible}"
+                              IsInFlyout="True" />
         </DataTemplate>
     </Window.Resources>
     <Grid x:Name="LayoutRoot">
         <ScrollViewer Name="BaseVisual" VerticalScrollBarVisibility="Auto">
             <Grid Name="ContentGrid" VerticalAlignment="Top">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+                <!--  The second column holds the microphones when they have a column of their own (IsSplitLayout)  -->
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
 
-                <Border VerticalAlignment="Center" Theme:Brush.Background="FlyoutBackground">
+                <Border Width="{DynamicResource Mutable_FlyoutWidth}"
+                        VerticalAlignment="Center"
+                        Theme:Brush.Background="FlyoutBackground">
                     <Border.Style>
                         <Style TargetType="Border">
                             <Setter Property="Visibility" Value="Collapsed" />
@@ -113,7 +131,12 @@
                                Text="{x:Static resx:Resources.NoDevicesPanelContent}"
                                TextWrapping="Wrap" />
                 </Border>
-                <Grid>
+                <!--
+                    Top-aligned: next to a taller microphone column the expand/collapse button must stay on the first device.
+                    Fixed width: the grid columns size to their content, and the button's device name (the long default
+                    device name when collapsed) would otherwise widen this column instead of being trimmed.
+                -->
+                <Grid Width="{DynamicResource Mutable_FlyoutWidth}" VerticalAlignment="Top">
                     <Grid.Style>
                         <Style TargetType="Grid">
                             <Style.Triggers>
@@ -133,6 +156,9 @@
                         <Button.Style>
                             <Style BasedOn="{StaticResource ExpandCollapseButtonStyle}" TargetType="{x:Type Button}">
                                 <Style.Triggers>
+                                    <DataTrigger Binding="{Binding Source={StaticResource ThemeManager}, Path=IsModernStyle}" Value="True">
+                                        <Setter Property="Margin" Value="{StaticResource ModernDeviceCardMargin}" />
+                                    </DataTrigger>
                                     <MultiDataTrigger>
                                         <MultiDataTrigger.Conditions>
                                             <Condition Binding="{Binding CanExpand}" Value="True" />
@@ -187,6 +213,31 @@
                         </Button.Content>
                     </Button>
                 </Grid>
+                <!--
+                    Microphones (Settings > Community settings): below the playback devices, or in a column of their own
+                    to the right of them (Microphones in a separate column).
+                -->
+                <ItemsControl Name="RecordingDevicesList"
+                              VerticalAlignment="Top"
+                              FocusVisualStyle="{x:Null}"
+                              IsTabStop="False"
+                              ItemsSource="{Binding RecordingDevices}">
+                    <ItemsControl.Style>
+                        <Style TargetType="{x:Type ItemsControl}">
+                            <Setter Property="Grid.Row" Value="1" />
+                            <Setter Property="Grid.Column" Value="0" />
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding IsSplitLayout}" Value="True">
+                                    <Setter Property="Grid.Row" Value="0" />
+                                    <Setter Property="Grid.Column" Value="1" />
+                                </DataTrigger>
+                                <DataTrigger Binding="{Binding HasRecordingDevices}" Value="False">
+                                    <Setter Property="Visibility" Value="Collapsed" />
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </ItemsControl.Style>
+                </ItemsControl>
             </Grid>
         </ScrollViewer>
         <Border Name="LightDismissBorder"
@@ -264,20 +315,8 @@
                     </Style.Triggers>
                 </Style>
             </Border.Style>
-            <Border Margin="0,0,0,14">
-                <Border.Effect>
-                    <BlurEffect KernelType="Gaussian"
-                                Radius="{StaticResource WindowBlurRadius}"
-                                RenderingBias="Performance" />
-                </Border.Effect>
-                <Border.Background>
-
-                    <VisualBrush AlignmentX="Left"
-                                 AlignmentY="Top"
-                                 Stretch="UniformToFill"
-                                 Visual="{Binding ElementName=BaseVisual}" />
-                </Border.Background>
-            </Border>
+            <!--  The blurred content behind the popup: a picture blurred once when it opens (see BlurredSnapshot)  -->
+            <Border x:Name="LightDismissSnapshot" Margin="0,0,0,14" />
         </Border>
         <ctl:AppPopup IsOpen="{Binding Dialog.IsVisible, Mode=TwoWay}"
                       PlacementTarget="{Binding Dialog.Source}"

@@ -127,7 +127,7 @@
     <value>Отправить отзыв</value>
   </data>
   <data name="FullWindowTitleText" xml:space="preserve">
-    <value>Микшер громкости EarTrumpet</value>
+    <value>Микшер громкости EarTrumpet Next</value>
   </data>
   <data name="LegacyVolumeMixerText" xml:space="preserve">
     <value>Микшер громкости(старый)</value>
@@ -136,7 +136,7 @@
     <value>Не похоже, что у вас есть какое-либо устройство воспроизведения.</value>
   </data>
   <data name="NoDeviceTrayText" xml:space="preserve">
-    <value>EarTrumpet: нет устройств воспроизведения</value>
+    <value>EarTrumpet Next: нет устройств воспроизведения</value>
   </data>
   <data name="PlaybackDevicesText" xml:space="preserve">
     <value>Устройства воспроизведения</value>
@@ -145,7 +145,7 @@
     <value>Записывающие устройства</value>
   </data>
   <data name="SettingsWindowText" xml:space="preserve">
-    <value>Параметры EarTrumpet / О приложении</value>
+    <value>Параметры EarTrumpet Next</value>
   </data>
   <data name="SoundsControlPanelText" xml:space="preserve">
     <value>Звуки</value>
@@ -238,7 +238,7 @@
     <value>Настроить сочетания клавиш и получить справку</value>
   </data>
   <data name="SettingsTitle" xml:space="preserve">
-    <value>Параметры EarTrumpet</value>
+    <value>Параметры EarTrumpet Next</value>
   </data>
   <data name="ShortcutsPageText" xml:space="preserve">
     <value>Сочетания клавиш</value>
@@ -277,7 +277,7 @@
     <value>Закрыть</value>
   </data>
   <data name="WelcomeDialogHeaderText" xml:space="preserve">
-    <value>Добро пожаловать в EarTrumpet</value>
+    <value>Добро пожаловать в EarTrumpet Next</value>
   </data>
   <data name="CriticalFailureDialogHeaderText" xml:space="preserve">
     <value>Произошла ошибка при запуске EarTrumpet</value>
@@ -288,7 +288,7 @@
 Перейти по ссылке [https://eartrumpet.app/jmp/fixfonts] сейчас?</value>
   </data>
   <data name="MissingPoliciesDialogHeaderText" xml:space="preserve">
-    <value>EarTrumpet</value>
+    <value>EarTrumpet Next</value>
   </data>
   <data name="MissingPoliciesHelpText" xml:space="preserve">
     <value>В реестре Windows отсутствуют необходимые записи, что препятствует автоматическому запуску EarTrumpet.
@@ -675,5 +675,269 @@
   </data>
   <data name="SettingsShowFullMixerWindowOnStartup" xml:space="preserve">
     <value>Показывать полное окно микшера при старте</value>
+  </data>
+  <data name="AppearanceSettingsPageText" xml:space="preserve">
+    <value>Внешний вид</value>
+  </data>
+  <data name="SettingsLayoutDensityText" xml:space="preserve">
+    <value>Размер окна громкости и микшера</value>
+  </data>
+  <data name="SettingsLayoutDensityStandard" xml:space="preserve">
+    <value>Стандартный</value>
+  </data>
+  <data name="SettingsLayoutDensityCompact" xml:space="preserve">
+    <value>Компактный</value>
+  </data>
+  <data name="SettingsLayoutDensityVeryCompact" xml:space="preserve">
+    <value>Очень компактный</value>
+  </data>
+  <data name="SettingsVisualStyleText" xml:space="preserve">
+    <value>Стиль оформления</value>
+  </data>
+  <data name="SettingsVisualStyleClassic" xml:space="preserve">
+    <value>Windows 10</value>
+  </data>
+  <data name="SettingsVisualStyleModern" xml:space="preserve">
+    <value>Windows 11</value>
+  </data>
+  <data name="SettingsSliderThumbRing" xml:space="preserve">
+    <value>Ободок вокруг кружка ползунка</value>
+  </data>
+  <data name="SettingsRunAtStartup" xml:space="preserve">
+    <value>Запускать EarTrumpet вместе с Windows</value>
+  </data>
+  <data name="SettingsWindowBackdropText" xml:space="preserve">
+    <value>Фон окна</value>
+  </data>
+  <data name="SettingsWindowBackdropDescription" xml:space="preserve">
+    <value>Материал Windows 11 за окном громкости, микшером и параметрами</value>
+  </data>
+  <data name="SettingsWindowBackdropUnsupportedText" xml:space="preserve">
+    <value>Нужна Windows 11 версии 22H2 или новее, поэтому используется сплошной фон</value>
+  </data>
+  <data name="SettingsWindowBackdropNone" xml:space="preserve">
+    <value>Сплошной</value>
+  </data>
+  <data name="SettingsWindowBackdropMica" xml:space="preserve">
+    <value>Mica</value>
+  </data>
+  <data name="SettingsWindowBackdropMicaAlt" xml:space="preserve">
+    <value>Mica Alt</value>
+  </data>
+  <data name="SettingsWindowBackdropAcrylic" xml:space="preserve">
+    <value>Акрил</value>
+  </data>
+  <data name="SettingsVisualStyleDescription" xml:space="preserve">
+    <value>Вид всплывающего окна и микшера</value>
+  </data>
+  <data name="SettingsLayoutDensityDescription" xml:space="preserve">
+    <value>Высота строк и отступы во всплывающем окне и микшере</value>
+  </data>
+  <data name="AboutModifiedByText" xml:space="preserve">
+    <value>Доработка: {0}</value>
+  </data>
+  <data name="AboutModifiedByLabel" xml:space="preserve">
+    <value>Доработка</value>
+  </data>
+  <data name="AboutLinksText" xml:space="preserve">
+    <value>Ссылки</value>
+  </data>
+  <data name="SettingsLogarithmicScaleMinimum" xml:space="preserve">
+    <value>Нижняя граница логарифмической шкалы</value>
+  </data>
+  <data name="SettingsHotkeyHintText" xml:space="preserve">
+    <value>Щёлкните поле и нажмите сочетание клавиш. Backspace или Esc удаляет сочетание.</value>
+  </data>
+  <data name="SettingsUseLegacyEarTrumpetIconDescription" xml:space="preserve">
+    <value>Значок в области уведомлений из прежних версий EarTrumpet</value>
+  </data>
+  <data name="SettingsShowRecordingDevicesText" xml:space="preserve">
+    <value>Показывать микрофоны в окне громкости</value>
+  </data>
+  <data name="SettingsShowRecordingDevicesDescription" xml:space="preserve">
+    <value>Устройства записи и приложения, которые их используют</value>
+  </data>
+  <data name="DefaultRecordingDeviceText" xml:space="preserve">
+    <value>Всегда использовать устройство записи по умолчанию</value>
+  </data>
+  <data name="SettingsAppThemeText" xml:space="preserve">
+    <value>Тема</value>
+  </data>
+  <data name="SettingsAppThemeDescription" xml:space="preserve">
+    <value>Цвета окон, всплывающего окна и меню EarTrumpet</value>
+  </data>
+  <data name="SettingsAppThemeSystem" xml:space="preserve">
+    <value>Как в системе</value>
+  </data>
+  <data name="SettingsAppThemeLight" xml:space="preserve">
+    <value>Светлая</value>
+  </data>
+  <data name="SettingsAppThemeDark" xml:space="preserve">
+    <value>Тёмная</value>
+  </data>
+  <data name="SettingsWindowsSettingsHeader" xml:space="preserve">
+    <value>Параметры Windows</value>
+  </data>
+  <data name="SettingsWindowsSoundText" xml:space="preserve">
+    <value>Параметры звука</value>
+  </data>
+  <data name="SettingsWindowsMixerText" xml:space="preserve">
+    <value>Микшер громкости</value>
+  </data>
+  <data name="SettingsWindowsAppVolumeText" xml:space="preserve">
+    <value>Громкость приложений</value>
+  </data>
+  <data name="SettingsTrayIconText" xml:space="preserve">
+    <value>Значок в области уведомлений</value>
+  </data>
+  <data name="SettingsTrayIconDescription" xml:space="preserve">
+    <value>Динамики показывают громкость и выключенный звук, остальные значки не меняются</value>
+  </data>
+  <data name="SettingsTrayIconSystem" xml:space="preserve">
+    <value>Динамик Windows</value>
+  </data>
+  <data name="SettingsTrayIconFilledSpeaker" xml:space="preserve">
+    <value>Динамик с заливкой</value>
+  </data>
+  <data name="SettingsTrayIconLegacy" xml:space="preserve">
+    <value>Старый значок EarTrumpet</value>
+  </data>
+  <data name="SettingsTrayIconHeadphones" xml:space="preserve">
+    <value>Цветные наушники</value>
+  </data>
+  <data name="SettingsTrayIconMegaphone" xml:space="preserve">
+    <value>Цветной рупор</value>
+  </data>
+  <data name="SettingsTrayIconHeadphonesWave" xml:space="preserve">
+    <value>Наушники со звуком</value>
+  </data>
+  <data name="SettingsTrayIconSoundWave" xml:space="preserve">
+    <value>Звуковая волна</value>
+  </data>
+  <data name="SettingsTrayIconSliders" xml:space="preserve">
+    <value>Цветные ползунки</value>
+  </data>
+  <data name="SettingsSliderHoverStyleText" xml:space="preserve">
+    <value>Выделение ползунка при наведении</value>
+  </data>
+  <data name="SettingsSliderHoverStyleDescription" xml:space="preserve">
+    <value>Показывает, громкость какого ползунка меняет колесо мыши</value>
+  </data>
+  <data name="SettingsSliderHoverStyleThickRail" xml:space="preserve">
+    <value>Толстая полоска</value>
+  </data>
+  <data name="SettingsSliderHoverStyleHighlight" xml:space="preserve">
+    <value>Подсветка фона</value>
+  </data>
+  <data name="SettingsSliderHoverStyleAccentRail" xml:space="preserve">
+    <value>Цветная полоска</value>
+  </data>
+  <data name="SettingsSliderHoverStyleDot" xml:space="preserve">
+    <value>Только кружок</value>
+  </data>
+  <data name="SettingsColorMutedSlidersText" xml:space="preserve">
+    <value>Красный ползунок при выключенном звуке</value>
+  </data>
+  <data name="SettingsColorMutedSlidersDescription" xml:space="preserve">
+    <value>Ползунок громкости выключенного устройства или приложения окрашивается в красный, как его значок, а не только затемняется</value>
+  </data>
+  <data name="SettingsRecordingDevicesSeparateColumnText" xml:space="preserve">
+    <value>Микрофоны в отдельной колонке</value>
+  </data>
+  <data name="SettingsRecordingDevicesSeparateColumnDescription" xml:space="preserve">
+    <value>Окно громкости в две колонки: слева устройства вывода, справа устройства ввода</value>
+  </data>
+  <data name="MuteToolTip" xml:space="preserve">
+    <value>Выключить звук</value>
+  </data>
+  <data name="UnmuteToolTip" xml:space="preserve">
+    <value>Включить звук</value>
+  </data>
+  <data name="HideInFlyoutButtonText" xml:space="preserve">
+    <value>Скрыть из окна громкости</value>
+  </data>
+  <data name="SettingsHiddenItemsPageText" xml:space="preserve">
+    <value>Скрытые элементы</value>
+  </data>
+  <data name="SettingsHiddenItemsDescription" xml:space="preserve">
+    <value>Скрытые устройства и приложения не показываются в окне громкости, но остаются в микшере. Устройство по умолчанию показывается всегда. Чтобы скрыть устройство или приложение, щёлкните его правой кнопкой мыши в окне громкости и нажмите перечёркнутый глаз.</value>
+  </data>
+  <data name="SettingsHiddenItemsEmptyText" xml:space="preserve">
+    <value>Сейчас ничего не скрыто</value>
+  </data>
+  <data name="SettingsHiddenItemShowButton" xml:space="preserve">
+    <value>Показать</value>
+  </data>
+  <data name="SettingsHiddenItemPlaybackDevice" xml:space="preserve">
+    <value>Устройство вывода</value>
+  </data>
+  <data name="SettingsHiddenItemRecordingDevice" xml:space="preserve">
+    <value>Микрофон</value>
+  </data>
+  <data name="SettingsHiddenItemApp" xml:space="preserve">
+    <value>Приложение</value>
+  </data>
+  <data name="SettingsLanguageText" xml:space="preserve">
+    <value>Язык</value>
+  </data>
+  <data name="SettingsLanguageDescription" xml:space="preserve">
+    <value>Язык окон и меню EarTrumpet Next</value>
+  </data>
+  <data name="SettingsLanguageAuto" xml:space="preserve">
+    <value>Как в Windows</value>
+  </data>
+  <data name="SettingsLanguageRestartText" xml:space="preserve">
+    <value>Новый язык включится после перезапуска EarTrumpet Next</value>
+  </data>
+  <data name="SettingsLanguageRestartButton" xml:space="preserve">
+    <value>Перезапустить</value>
+  </data>
+  <data name="WelcomeSubtitle" xml:space="preserve">
+    <value>EarTrumpet Next уже в области уведомлений. Нажмите на его значок, чтобы открыть громкость приложений, или правой кнопкой — чтобы открыть микшер и параметры.</value>
+  </data>
+  <data name="WelcomeStartButton" xml:space="preserve">
+    <value>Начать</value>
+  </data>
+  <data name="WelcomePreviousSlide" xml:space="preserve">
+    <value>Назад</value>
+  </data>
+  <data name="WelcomeNextSlide" xml:space="preserve">
+    <value>Далее</value>
+  </data>
+  <data name="WelcomeSlide1Title" xml:space="preserve">
+    <value>Громкость каждого приложения</value>
+  </data>
+  <data name="WelcomeSlide1Text" xml:space="preserve">
+    <value>Устройства и приложения — у каждого свой ползунок и индикатор уровня — в стиле Windows 11.</value>
+  </data>
+  <data name="WelcomeSlide2Title" xml:space="preserve">
+    <value>Светлая и тёмная тема</value>
+  </data>
+  <data name="WelcomeSlide2Text" xml:space="preserve">
+    <value>Как в Windows или на ваш выбор в «Параметры &gt; Внешний вид».</value>
+  </data>
+  <data name="WelcomeSlide3Title" xml:space="preserve">
+    <value>Микрофоны</value>
+  </data>
+  <data name="WelcomeSlide3Text" xml:space="preserve">
+    <value>Микрофоны и приложения, которые их используют, — под динамиками или в отдельной колонке.</value>
+  </data>
+  <data name="WelcomeSlide4Title" xml:space="preserve">
+    <value>Микшер громкости</value>
+  </data>
+  <data name="WelcomeSlide4Text" xml:space="preserve">
+    <value>Все устройства рядом. Открывается из меню значка в трее.</value>
+  </data>
+  <data name="WelcomeSlide5Title" xml:space="preserve">
+    <value>Настройте под себя</value>
+  </data>
+  <data name="WelcomeSlide5Text" xml:space="preserve">
+    <value>Mica, размер, язык, значок в трее, подсветка ползунков, скрытые устройства и приложения и многое другое.</value>
+  </data>
+  <data name="WelcomeSlide6Title" xml:space="preserve">
+    <value>Стиль Windows 10</value>
+  </data>
+  <data name="WelcomeSlide6Text" xml:space="preserve">
+    <value>Привычнее классический вид EarTrumpet? Он включается в «Параметры &gt; Внешний вид».</value>
   </data>
 </root>

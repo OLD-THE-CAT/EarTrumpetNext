@@ -1,0 +1,514 @@
+﻿<!--
+    Notification area (tray) icons, chosen in Settings > Appearance > Tray icon. Drawn by TaskbarIconSource at the exact
+    tray size, so they stay sharp at every scale. The monochrome icons keep only their 16 px design: it is scaled to the
+    tray size and drawn a little bolder, as thick as in the Settings list. The colored icons have designs for several
+    sizes and the nearest one is used.
+
+    All from Fluent UI System Icons, https://github.com/microsoft/fluentui-system-icons, Copyright (c) 2020 Microsoft
+    Corporation, MIT License (see ThirdPartyNotices.txt): the speakers (regular and filled), headphones with sound and
+    sound wave (regular), headphones, megaphone and sliders (color).
+
+    The geometries are monochrome (white on a dark taskbar, black on a light one); the speakers follow the volume and
+    mute. The colored images are drawn as they are, with a transparent frame of their own box.
+-->
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Geometry x:Key="TrayIcon.Speaker0_16">F1 M9 2.5a.5.5 0 0 0-.85-.36L5.22 5H3.5C2.67 5 2 5.66 2 6.5v3c0 .82.67 1.5 1.5 1.5h1.72l2.93 2.87A.5.5 0 0 0 9 13.5z</Geometry>
+    <Geometry x:Key="TrayIcon.Speaker1_16">F1 M9 2.5a.5.5 0 0 0-.85-.36L5.22 5H3.5C2.67 5 2 5.66 2 6.5v3c0 .82.67 1.5 1.5 1.5h1.72l2.93 2.87A.5.5 0 0 0 9 13.5zm1.11 2.69a.5.5 0 0 1 .7-.08h.01l.02.02.19.18c.1.12.26.3.4.54.3.48.57 1.2.57 2.15a4 4 0 0 1-.97 2.69l-.2.2h-.01s-.45.24-.7-.08a.5.5 0 0 1 .07-.7l.02-.01.08-.09q.12-.12.29-.38c.2-.35.42-.88.42-1.63a3 3 0 0 0-.7-2l-.11-.11a.5.5 0 0 1-.08-.7m.08.7Z</Geometry>
+    <Geometry x:Key="TrayIcon.Speaker2_16">F1 M9 2.5a.5.5 0 0 0-.85-.36L5.22 5H3.5C2.67 5 2 5.66 2 6.5v3c0 .82.67 1.5 1.5 1.5h1.72l2.93 2.87A.5.5 0 0 0 9 13.5zm1.11 2.69a.5.5 0 0 1 .7-.08h.01l.02.02.19.18c.1.12.26.3.4.54.3.48.57 1.2.57 2.15a4 4 0 0 1-.97 2.69l-.2.2h-.01s-.45.24-.7-.08a.5.5 0 0 1 .07-.7l.02-.01.08-.09q.12-.12.29-.38c.2-.35.42-.88.42-1.63a3 3 0 0 0-.7-2l-.11-.11a.5.5 0 0 1-.08-.7m1.7-2.08a.5.5 0 1 0-.62.78l.01.01.25.24A5.5 5.5 0 0 1 13 8a5.5 5.5 0 0 1-1.8 4.1h-.01a.5.5 0 0 0 .62.8l.04-.04.32-.3A6.5 6.5 0 0 0 14 8a6.5 6.5 0 0 0-2.15-4.86l-.03-.02zM10.2 5.89Z</Geometry>
+    <Geometry x:Key="TrayIcon.SpeakerMute_16">F1 M9 2.5a.5.5 0 0 0-.85-.36L5.22 5H3.5C2.67 5 2 5.66 2 6.5v3c0 .82.67 1.5 1.5 1.5h1.72l2.93 2.87A.5.5 0 0 0 9 13.5zm1.15 3.65c.2-.2.5-.2.7 0L12 7.29l1.15-1.14a.5.5 0 1 1 .7.7L12.71 8l1.14 1.15a.5.5 0 1 1-.7.7L12 8.71l-1.15 1.14a.5.5 0 0 1-.7-.7L11.29 8l-1.14-1.15a.5.5 0 0 1 0-.7</Geometry>
+    <Geometry x:Key="TrayIcon.SpeakerOff_16">F1 m9 9.7 5.15 5.15a.5.5 0 0 0 .7-.7l-13-13a.5.5 0 1 0-.7.7L4.29 5H3.5C2.67 5 2 5.66 2 6.5v3c0 .82.67 1.5 1.5 1.5h1.72l2.93 2.87A.5.5 0 0 0 9 13.5zm2.7-.11-.79-.8a3.4 3.4 0 0 0-.33-2.42 2 2 0 0 0-.4-.48h.01a.5.5 0 0 1 .62-.78h.01l.02.02.19.18q.17.18.4.54c.3.48.57 1.2.57 2.15q-.01.95-.3 1.59m1.53 1.51-.75-.74a5.5 5.5 0 0 0-.4-5.42 6 6 0 0 0-.88-1.04h-.01a.5.5 0 0 1 .62-.8v.01h.01l.03.03.32.3A6.5 6.5 0 0 1 14 8a6.5 6.5 0 0 1-.77 3.1M9 6.88 6.18 4.06l1.97-1.92A.5.5 0 0 1 9 2.5z</Geometry>
+    <DrawingImage x:Key="TrayIcon.Headphones_20">
+        <DrawingImage.Drawing>
+            <DrawingGroup>
+                <GeometryDrawing Brush="Transparent" Geometry="M0,0 H20 V20 H0 Z" />
+                <GeometryDrawing Geometry="F1 m3 13-1-1v-2a8 8 0 1 1 16 0v2l-1 1-1-1v-2a6 6 0 0 0-12 0v2z">
+                    <GeometryDrawing.Brush>
+                      <LinearGradientBrush MappingMode="Absolute" StartPoint="-3.71,2" EndPoint="-1.29,11.18">
+                        <GradientStop Offset="0" Color="#B9C0C7" />
+                        <GradientStop Offset="1" Color="#70777D" />
+                      </LinearGradientBrush>
+                    </GeometryDrawing.Brush>
+                </GeometryDrawing>
+                <GeometryDrawing Geometry="F1 M4.5 11H2v5c0 1.1.9 2 2 2h1v-6.5a.5.5 0 0 0-.5-.5">
+                    <GeometryDrawing.Brush>
+                      <LinearGradientBrush MappingMode="Absolute" StartPoint="16.5,11" EndPoint="16.5,18">
+                        <GradientStop Offset="0" Color="#0078D4" />
+                        <GradientStop Offset="1" Color="#2052CB" />
+                      </LinearGradientBrush>
+                    </GeometryDrawing.Brush>
+                </GeometryDrawing>
+                <GeometryDrawing Geometry="F1 M17.5 11H15v7h1a2 2 0 0 0 2-2v-4.5a.5.5 0 0 0-.5-.5">
+                    <GeometryDrawing.Brush>
+                      <LinearGradientBrush MappingMode="Absolute" StartPoint="16.5,11" EndPoint="16.5,18">
+                        <GradientStop Offset="0" Color="#0078D4" />
+                        <GradientStop Offset="1" Color="#2052CB" />
+                      </LinearGradientBrush>
+                    </GeometryDrawing.Brush>
+                </GeometryDrawing>
+                <GeometryDrawing Geometry="F1 M7 11H4v7h3a1 1 0 0 0 1-1v-5a1 1 0 0 0-1-1">
+                    <GeometryDrawing.Brush>
+                      <LinearGradientBrush MappingMode="Absolute" StartPoint="14.25,11" EndPoint="14.25,18">
+                        <GradientStop Offset="0" Color="#0FAFFF" />
+                        <GradientStop Offset="1" Color="#0067BF" />
+                      </LinearGradientBrush>
+                    </GeometryDrawing.Brush>
+                </GeometryDrawing>
+                <GeometryDrawing Geometry="F1 M13 11h3v7h-3a1 1 0 0 1-1-1v-5a1 1 0 0 1 1-1">
+                    <GeometryDrawing.Brush>
+                      <LinearGradientBrush MappingMode="Absolute" StartPoint="14.25,11" EndPoint="14.25,18">
+                        <GradientStop Offset="0" Color="#0FAFFF" />
+                        <GradientStop Offset="1" Color="#0067BF" />
+                      </LinearGradientBrush>
+                    </GeometryDrawing.Brush>
+                </GeometryDrawing>
+            </DrawingGroup>
+        </DrawingImage.Drawing>
+    </DrawingImage>
+    <DrawingImage x:Key="TrayIcon.Headphones_24">
+        <DrawingImage.Drawing>
+            <DrawingGroup>
+                <GeometryDrawing Brush="Transparent" Geometry="M0,0 H24 V24 H0 Z" />
+                <GeometryDrawing Geometry="F0 M12 4a8 8 0 0 0-8 8v2l-1 1-1-1v-2a10 10 0 1 1 20 0v2l-1 1-1-1v-2a8 8 0 0 0-8-8">
+                    <GeometryDrawing.Brush>
+                      <LinearGradientBrush MappingMode="Absolute" StartPoint="-3.43,3" EndPoint="-0.86,13.05">
+                        <GradientStop Offset="0" Color="#B9C0C7" />
+                        <GradientStop Offset="1" Color="#70777D" />
+                      </LinearGradientBrush>
+                    </GeometryDrawing.Brush>
+                </GeometryDrawing>
+                <GeometryDrawing Geometry="F1 M3.5 14v7.6q.67.39 1.5.4h3a1 1 0 0 0 1-1v-6a1 1 0 0 0-1-1z">
+                    <GeometryDrawing.Brush>
+                      <LinearGradientBrush MappingMode="Absolute" StartPoint="17.75,14" EndPoint="17.75,22">
+                        <GradientStop Offset="0" Color="#0FAFFF" />
+                        <GradientStop Offset="1" Color="#0067BF" />
+                      </LinearGradientBrush>
+                    </GeometryDrawing.Brush>
+                </GeometryDrawing>
+                <GeometryDrawing Geometry="F1 M20.5 21.6V14H16a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h3q.83-.01 1.5-.4">
+                    <GeometryDrawing.Brush>
+                      <LinearGradientBrush MappingMode="Absolute" StartPoint="17.75,14" EndPoint="17.75,22">
+                        <GradientStop Offset="0" Color="#0FAFFF" />
+                        <GradientStop Offset="1" Color="#0067BF" />
+                      </LinearGradientBrush>
+                    </GeometryDrawing.Brush>
+                </GeometryDrawing>
+                <GeometryDrawing Geometry="F1 M2 19a3 3 0 0 0 2 2.83V14H2z">
+                    <GeometryDrawing.Brush>
+                      <LinearGradientBrush MappingMode="Absolute" StartPoint="3,14" EndPoint="3,21.83">
+                        <GradientStop Offset="0" Color="#0078D4" />
+                        <GradientStop Offset="1" Color="#2052CB" />
+                      </LinearGradientBrush>
+                    </GeometryDrawing.Brush>
+                </GeometryDrawing>
+                <GeometryDrawing Geometry="F1 M22 19a3 3 0 0 1-2 2.83V14h2z">
+                    <GeometryDrawing.Brush>
+                      <LinearGradientBrush MappingMode="Absolute" StartPoint="3,14" EndPoint="3,21.83">
+                        <GradientStop Offset="0" Color="#0078D4" />
+                        <GradientStop Offset="1" Color="#2052CB" />
+                      </LinearGradientBrush>
+                    </GeometryDrawing.Brush>
+                </GeometryDrawing>
+            </DrawingGroup>
+        </DrawingImage.Drawing>
+    </DrawingImage>
+    <DrawingImage x:Key="TrayIcon.Megaphone_16">
+        <DrawingImage.Drawing>
+            <DrawingGroup>
+                <GeometryDrawing Brush="Transparent" Geometry="M0,0 H16 V16 H0 Z" />
+                <GeometryDrawing Geometry="F0 M5 12a3 3 0 1 1 6 0 3 3 0 0 1-6 0m3-2a2 2 0 1 0 0 4 2 2 0 0 0 0-4">
+                    <GeometryDrawing.Brush>
+                      <LinearGradientBrush MappingMode="Absolute" StartPoint="12.29,18.86" EndPoint="9.7,12.51">
+                        <GradientStop Offset="0" Color="#43E5CA" />
+                        <GradientStop Offset="1" Color="#0C74A1" />
+                      </LinearGradientBrush>
+                    </GeometryDrawing.Brush>
+                </GeometryDrawing>
+                <GeometryDrawing Geometry="F0 M5 12a3 3 0 1 1 6 0 3 3 0 0 1-6 0m3-2a2 2 0 1 0 0 4 2 2 0 0 0 0-4">
+                    <GeometryDrawing.Brush>
+                      <LinearGradientBrush MappingMode="Absolute" Opacity="0.8" StartPoint="6.71,9.86" EndPoint="9.29,16.28">
+                        <GradientStop Offset="0.08" Color="#E362F8" />
+                        <GradientStop Offset="0.66" Color="#009966FF" />
+                      </LinearGradientBrush>
+                    </GeometryDrawing.Brush>
+                </GeometryDrawing>
+                <GeometryDrawing Geometry="F1 M2.81 13.6c.41.4 1.03.51 1.56.28l8.8-3.9a1.4 1.4 0 0 0 .42-2.26L8.26 2.41a1.4 1.4 0 0 0-2.27.43l-3.87 8.8a1.4 1.4 0 0 0 .29 1.55z">
+                    <GeometryDrawing.Brush>
+                      <LinearGradientBrush MappingMode="Absolute" StartPoint="2.43,4.25" EndPoint="10.71,12.85">
+                        <GradientStop Offset="0" Color="#43E5CA" />
+                        <GradientStop Offset="1" Color="#1384B1" />
+                      </LinearGradientBrush>
+                    </GeometryDrawing.Brush>
+                </GeometryDrawing>
+                <GeometryDrawing Geometry="F1 M2.81 13.6c.41.4 1.03.51 1.56.28l8.8-3.9a1.4 1.4 0 0 0 .42-2.26L8.26 2.41a1.4 1.4 0 0 0-2.27.43l-3.87 8.8a1.4 1.4 0 0 0 .29 1.55z">
+                    <GeometryDrawing.Brush>
+                      <LinearGradientBrush MappingMode="Absolute" Opacity="0.8" StartPoint="8,8.75" EndPoint="13.25,17.37">
+                        <GradientStop Offset="0" Color="#009966FF" />
+                        <GradientStop Offset="0.63" Color="#E362F8" />
+                      </LinearGradientBrush>
+                    </GeometryDrawing.Brush>
+                </GeometryDrawing>
+                <GeometryDrawing Geometry="F1 M10.87 1.01a.5.5 0 0 1 .37.61l-.25 1a.5.5 0 1 1-.97-.24l.24-1a.5.5 0 0 1 .61-.37m2.98 1.14c.2.2.2.5 0 .7l-1 1a.5.5 0 0 1-.7-.7l1-1c.2-.2.5-.2.7 0M14.5 5h-1a.5.5 0 0 0 0 1h1a.5.5 0 0 0 0-1">
+                    <GeometryDrawing.Brush>
+                      <RadialGradientBrush MappingMode="Absolute" Center="0,0" GradientOrigin="0,0" RadiusX="1" RadiusY="1">
+                        <RadialGradientBrush.Transform><MatrixTransform Matrix="10.769,-10.769,10.7765,10.7765,4.8014,11.1915" /></RadialGradientBrush.Transform>
+                        <GradientStop Offset="0.62" Color="#FB5937" />
+                        <GradientStop Offset="0.94" Color="#FFA43D" />
+                      </RadialGradientBrush>
+                    </GeometryDrawing.Brush>
+                </GeometryDrawing>
+            </DrawingGroup>
+        </DrawingImage.Drawing>
+    </DrawingImage>
+    <DrawingImage x:Key="TrayIcon.Megaphone_20">
+        <DrawingImage.Drawing>
+            <DrawingGroup>
+                <GeometryDrawing Brush="Transparent" Geometry="M0,0 H20 V20 H0 Z" />
+                <GeometryDrawing Geometry="F0 M6 15.5a3.5 3.5 0 1 1 7 0 3.5 3.5 0 0 1-7 0m3.5-2a2 2 0 1 0 0 4 2 2 0 0 0 0-4">
+                    <GeometryDrawing.Brush>
+                      <LinearGradientBrush MappingMode="Absolute" StartPoint="14.5,23.5" EndPoint="11.49,16.1">
+                        <GradientStop Offset="0" Color="#43E5CA" />
+                        <GradientStop Offset="1" Color="#0C74A1" />
+                      </LinearGradientBrush>
+                    </GeometryDrawing.Brush>
+                </GeometryDrawing>
+                <GeometryDrawing Geometry="F0 M6 15.5a3.5 3.5 0 1 1 7 0 3.5 3.5 0 0 1-7 0m3.5-2a2 2 0 1 0 0 4 2 2 0 0 0 0-4">
+                    <GeometryDrawing.Brush>
+                      <LinearGradientBrush MappingMode="Absolute" Opacity="0.8" StartPoint="8,13" EndPoint="11,20.5">
+                        <GradientStop Offset="0.08" Color="#E362F8" />
+                        <GradientStop Offset="0.66" Color="#009966FF" />
+                      </LinearGradientBrush>
+                    </GeometryDrawing.Brush>
+                </GeometryDrawing>
+                <GeometryDrawing Geometry="F1 M7.6 3.15a2 2 0 0 1 3.27-.52l6.58 6.98a2 2 0 0 1-.64 3.2L5.32 17.87a1.5 1.5 0 0 1-1.66-.3l-1.22-1.22a1.5 1.5 0 0 1-.3-1.7z">
+                    <GeometryDrawing.Brush>
+                      <LinearGradientBrush MappingMode="Absolute" StartPoint="2.57,5" EndPoint="13.61,16.48">
+                        <GradientStop Offset="0" Color="#43E5CA" />
+                        <GradientStop Offset="1" Color="#1384B1" />
+                      </LinearGradientBrush>
+                    </GeometryDrawing.Brush>
+                </GeometryDrawing>
+                <GeometryDrawing Geometry="F1 M7.6 3.15a2 2 0 0 1 3.27-.52l6.58 6.98a2 2 0 0 1-.64 3.2L5.32 17.87a1.5 1.5 0 0 1-1.66-.3l-1.22-1.22a1.5 1.5 0 0 1-.3-1.7z">
+                    <GeometryDrawing.Brush>
+                      <LinearGradientBrush MappingMode="Absolute" Opacity="0.8" StartPoint="10,11" EndPoint="17,22.5">
+                        <GradientStop Offset="0" Color="#009966FF" />
+                        <GradientStop Offset="0.63" Color="#E362F8" />
+                      </LinearGradientBrush>
+                    </GeometryDrawing.Brush>
+                </GeometryDrawing>
+                <GeometryDrawing Geometry="F1 M14.71 1.74a.75.75 0 0 0-1.42-.48l-.5 1.5a.75.75 0 1 0 1.42.48z">
+                    <GeometryDrawing.Brush>
+                      <RadialGradientBrush MappingMode="Absolute" Center="0,0" GradientOrigin="0,0" RadiusX="1" RadiusY="1">
+                        <RadialGradientBrush.Transform><MatrixTransform Matrix="14,-14,14.0098,14.0098,6,14" /></RadialGradientBrush.Transform>
+                        <GradientStop Offset="0.62" Color="#FB5937" />
+                        <GradientStop Offset="0.94" Color="#FFA43D" />
+                      </RadialGradientBrush>
+                    </GeometryDrawing.Brush>
+                </GeometryDrawing>
+                <GeometryDrawing Geometry="F1 M18.03 3.03a.75.75 0 0 0-1.06-1.06l-2 2a.75.75 0 0 0 1.06 1.06z">
+                    <GeometryDrawing.Brush>
+                      <RadialGradientBrush MappingMode="Absolute" Center="0,0" GradientOrigin="0,0" RadiusX="1" RadiusY="1">
+                        <RadialGradientBrush.Transform><MatrixTransform Matrix="14,-14,14.0098,14.0098,6,14" /></RadialGradientBrush.Transform>
+                        <GradientStop Offset="0.62" Color="#FB5937" />
+                        <GradientStop Offset="0.94" Color="#FFA43D" />
+                      </RadialGradientBrush>
+                    </GeometryDrawing.Brush>
+                </GeometryDrawing>
+                <GeometryDrawing Geometry="F1 M17 5.75a.75.75 0 0 0 0 1.5h1.5a.75.75 0 0 0 0-1.5z">
+                    <GeometryDrawing.Brush>
+                      <RadialGradientBrush MappingMode="Absolute" Center="0,0" GradientOrigin="0,0" RadiusX="1" RadiusY="1">
+                        <RadialGradientBrush.Transform><MatrixTransform Matrix="14,-14,14.0098,14.0098,6,14" /></RadialGradientBrush.Transform>
+                        <GradientStop Offset="0.62" Color="#FB5937" />
+                        <GradientStop Offset="0.94" Color="#FFA43D" />
+                      </RadialGradientBrush>
+                    </GeometryDrawing.Brush>
+                </GeometryDrawing>
+            </DrawingGroup>
+        </DrawingImage.Drawing>
+    </DrawingImage>
+    <DrawingImage x:Key="TrayIcon.Megaphone_24">
+        <DrawingImage.Drawing>
+            <DrawingGroup>
+                <GeometryDrawing Brush="Transparent" Geometry="M0,0 H24 V24 H0 Z" />
+                <GeometryDrawing Geometry="F0 M8 18a4 4 0 1 1 8 0 4 4 0 0 1-8 0m4-2.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5">
+                    <GeometryDrawing.Brush>
+                      <LinearGradientBrush MappingMode="Absolute" StartPoint="17.71,27.14" EndPoint="14.27,18.68">
+                        <GradientStop Offset="0" Color="#43E5CA" />
+                        <GradientStop Offset="1" Color="#0C74A1" />
+                      </LinearGradientBrush>
+                    </GeometryDrawing.Brush>
+                </GeometryDrawing>
+                <GeometryDrawing Geometry="F0 M8 18a4 4 0 1 1 8 0 4 4 0 0 1-8 0m4-2.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5">
+                    <GeometryDrawing.Brush>
+                      <LinearGradientBrush MappingMode="Absolute" Opacity="0.8" StartPoint="10.29,15.14" EndPoint="13.72,23.71">
+                        <GradientStop Offset="0.08" Color="#E362F8" />
+                        <GradientStop Offset="0.66" Color="#009966FF" />
+                      </LinearGradientBrush>
+                    </GeometryDrawing.Brush>
+                </GeometryDrawing>
+                <GeometryDrawing Geometry="F1 M9.08 4.32a2.33 2.33 0 0 1 3.8-.58l7 7.5c1.09 1.18.7 3.07-.76 3.72L6.97 20.34A1.8 1.8 0 0 1 5 20.01l-1.43-1.36a1.8 1.8 0 0 1-.4-2.1z">
+                    <GeometryDrawing.Brush>
+                      <LinearGradientBrush MappingMode="Absolute" StartPoint="3.63,6.28" EndPoint="15.7,18.83">
+                        <GradientStop Offset="0" Color="#43E5CA" />
+                        <GradientStop Offset="1" Color="#1384B1" />
+                      </LinearGradientBrush>
+                    </GeometryDrawing.Brush>
+                </GeometryDrawing>
+                <GeometryDrawing Geometry="F1 M9.08 4.32a2.33 2.33 0 0 1 3.8-.58l7 7.5c1.09 1.18.7 3.07-.76 3.72L6.97 20.34A1.8 1.8 0 0 1 5 20.01l-1.43-1.36a1.8 1.8 0 0 1-.4-2.1z">
+                    <GeometryDrawing.Brush>
+                      <LinearGradientBrush MappingMode="Absolute" Opacity="0.8" StartPoint="11.75,12.84" EndPoint="19.41,25.42">
+                        <GradientStop Offset="0" Color="#009966FF" />
+                        <GradientStop Offset="0.63" Color="#E362F8" />
+                      </LinearGradientBrush>
+                    </GeometryDrawing.Brush>
+                </GeometryDrawing>
+                <GeometryDrawing Geometry="F1 M17.21 2.24a.75.75 0 0 0-1.42-.48l-.75 2.25a.75.75 0 0 0 1.42.48zm4.57-.02c.3.3.3.77 0 1.06l-2.5 2.5a.75.75 0 1 1-1.06-1.06l2.5-2.5c.3-.3.77-.3 1.06 0M19 8.25c0-.41.34-.75.75-.75h2a.75.75 0 0 1 0 1.5h-2a.75.75 0 0 1-.75-.75">
+                    <GeometryDrawing.Brush>
+                      <RadialGradientBrush MappingMode="Absolute" Center="0,0" GradientOrigin="0,0" RadiusX="1" RadiusY="1">
+                        <RadialGradientBrush.Transform><MatrixTransform Matrix="16.1525,-16.6914,16.6941,16.1551,7.2105,17.0516" /></RadialGradientBrush.Transform>
+                        <GradientStop Offset="0.62" Color="#FB5937" />
+                        <GradientStop Offset="0.94" Color="#FFA43D" />
+                      </RadialGradientBrush>
+                    </GeometryDrawing.Brush>
+                </GeometryDrawing>
+            </DrawingGroup>
+        </DrawingImage.Drawing>
+    </DrawingImage>
+    <!--  Windows speaker (Fluent regular, the outline speaker of Windows 11): follows the volume and mute  -->
+    <Geometry x:Key="TrayIcon.Outline.Speaker0_16">F1 M8.69435 2.03934C8.87957 2.11749 8.99998 2.29898 8.99998 2.50001V13.5C8.99998 13.7014 8.87911 13.8832 8.69337 13.9611C8.50762 14.039 8.29326 13.9978 8.14957 13.8567L5.22314 10.9817H3.5C2.67157 10.9817 2 10.3101 2 9.48172V6.49273C2 5.66431 2.67157 4.99273 3.5 4.99273H5.22438L8.15109 2.14185C8.2951 2.00157 8.50912 1.96119 8.69435 2.03934ZM7.99998 3.68507L5.77654 5.85089C5.68318 5.94184 5.55799 5.99273 5.42766 5.99273H3.5C3.22386 5.99273 3 6.21659 3 6.49273V9.48172C3 9.75786 3.22386 9.98172 3.5 9.98172H5.42766C5.55873 9.98172 5.68456 10.0332 5.77806 10.125L7.99998 12.3079V3.68507Z</Geometry>
+    <Geometry x:Key="TrayIcon.Outline.Speaker1_16">F1 M8.69435 2.03934C8.87957 2.11749 8.99998 2.29898 8.99998 2.50001V13.5C8.99998 13.7014 8.87911 13.8832 8.69337 13.9611C8.50762 14.039 8.29326 13.9978 8.14957 13.8567L5.22314 10.9817H3.5C2.67157 10.9817 2 10.3101 2 9.48172V6.49273C2 5.66431 2.67157 4.99273 3.5 4.99273H5.22438L8.15109 2.14185C8.2951 2.00157 8.50912 1.96119 8.69435 2.03934ZM7.99998 3.68507L5.77654 5.85089C5.68318 5.94184 5.55799 5.99273 5.42766 5.99273H3.5C3.22386 5.99273 3 6.21659 3 6.49273V9.48172C3 9.75786 3.22386 9.98172 3.5 9.98172H5.42766C5.55873 9.98172 5.68456 10.0332 5.77806 10.125L7.99998 12.3079V3.68507ZM10.1113 5.18874C10.2832 4.97264 10.5977 4.93682 10.8138 5.10873L10.8147 5.1094L10.8156 5.11015L10.8177 5.11188L10.8231 5.11628L10.8381 5.12882C10.8499 5.13885 10.8652 5.15224 10.8835 5.16904C10.9201 5.20261 10.9689 5.2499 11.0257 5.31119C11.1392 5.43362 11.2857 5.61296 11.4306 5.85143C11.7222 6.33096 12.0043 7.04439 12.0043 7.99855C12.0043 8.95268 11.7222 9.66687 11.4309 10.1471C11.286 10.3859 11.1397 10.5657 11.0263 10.6884C10.9695 10.7498 10.9208 10.7973 10.8842 10.8309C10.8645 10.849 10.8444 10.8666 10.824 10.8838L10.8155 10.8907L10.8147 10.8914C10.8147 10.8914 10.3683 11.1337 10.112 10.8129C9.94042 10.5983 9.97432 10.2858 10.1871 10.1128L10.1887 10.1115L10.1879 10.1122L10.1896 10.1108L10.1887 10.1115C10.1916 10.109 10.1979 10.1036 10.207 10.0952C10.2252 10.0784 10.2547 10.05 10.2918 10.0098C10.3662 9.92923 10.4703 9.80248 10.5759 9.62847C10.7854 9.28301 11.0043 8.74609 11.0043 7.99855C11.0043 7.25106 10.7855 6.71522 10.5762 6.3709C10.4707 6.19744 10.3667 6.07121 10.2924 5.99105C10.2553 5.95104 10.2258 5.92278 10.2077 5.90613C10.1986 5.89781 10.1924 5.89242 10.1895 5.88995L10.1905 5.89071C9.97476 5.71873 9.93944 5.40472 10.1113 5.18874ZM10.1895 5.88995L10.1881 5.88874Z</Geometry>
+    <Geometry x:Key="TrayIcon.Outline.Speaker2_16">F1 M8.69435 2.03934C8.87957 2.11749 8.99998 2.29898 8.99998 2.50001V13.5C8.99998 13.7014 8.87911 13.8832 8.69337 13.9611C8.50762 14.039 8.29326 13.9978 8.14957 13.8567L5.22314 10.9817H3.5C2.67157 10.9817 2 10.3101 2 9.48172V6.49273C2 5.66431 2.67157 4.99273 3.5 4.99273H5.22438L8.15109 2.14185C8.2951 2.00157 8.50912 1.96119 8.69435 2.03934ZM7.99998 3.68507L5.77654 5.85089C5.68318 5.94184 5.55799 5.99273 5.42766 5.99273H3.5C3.22386 5.99273 3 6.21659 3 6.49273V9.48172C3 9.75786 3.22386 9.98172 3.5 9.98172H5.42766C5.55873 9.98172 5.68456 10.0332 5.77806 10.125L7.99998 12.3079V3.68507ZM10.1113 5.18874C10.2832 4.97264 10.5977 4.93682 10.8138 5.10873L10.8147 5.1094L10.8156 5.11015L10.8177 5.11188L10.8231 5.11628L10.8381 5.12882C10.8499 5.13885 10.8652 5.15224 10.8835 5.16904C10.9201 5.20261 10.9689 5.2499 11.0257 5.31119C11.1392 5.43362 11.2857 5.61296 11.4306 5.85143C11.7222 6.33096 12.0043 7.04439 12.0043 7.99855C12.0043 8.95268 11.7222 9.66687 11.4309 10.1471C11.286 10.3859 11.1397 10.5657 11.0263 10.6884C10.9695 10.7498 10.9208 10.7973 10.8842 10.8309C10.8645 10.849 10.8444 10.8666 10.824 10.8838L10.8155 10.8907L10.8147 10.8914C10.8147 10.8914 10.3683 11.1337 10.112 10.8129C9.94042 10.5983 9.97432 10.2858 10.1871 10.1128L10.1887 10.1115L10.1879 10.1122L10.1896 10.1108L10.1887 10.1115C10.1916 10.109 10.1979 10.1036 10.207 10.0952C10.2252 10.0784 10.2547 10.05 10.2918 10.0098C10.3662 9.92923 10.4703 9.80248 10.5759 9.62847C10.7854 9.28301 11.0043 8.74609 11.0043 7.99855C11.0043 7.25106 10.7855 6.71522 10.5762 6.3709C10.4707 6.19744 10.3667 6.07121 10.2924 5.99105C10.2553 5.95104 10.2258 5.92278 10.2077 5.90613C10.1986 5.89781 10.1924 5.89242 10.1895 5.88995L10.1905 5.89071C9.97476 5.71873 9.93944 5.40472 10.1113 5.18874ZM11.813 3.10886C11.597 2.93686 11.2825 2.97255 11.1104 3.18858C10.9385 3.40451 10.9746 3.71932 11.1904 3.89138L11.2014 3.9006C11.2123 3.90975 11.2298 3.92484 11.2531 3.94582C11.2998 3.98781 11.3693 4.05318 11.4542 4.14133C11.6242 4.31792 11.8541 4.58411 12.0845 4.93509C12.5449 5.63643 13.0033 6.66847 13.0033 8.00405C13.0033 9.33953 12.545 10.3694 12.0848 11.0685C11.8545 11.4184 11.6248 11.6835 11.4549 11.8593C11.3701 11.947 11.3006 12.0121 11.254 12.0538C11.2307 12.0747 11.2132 12.0897 11.2023 12.0988L11.1908 12.1083L11.1899 12.1091C10.9745 12.2808 10.9385 12.5945 11.1097 12.8105C11.2811 13.0269 11.5964 13.0628 11.8129 12.8913L11.8458 12.8642C11.8643 12.8487 11.8898 12.8268 11.9213 12.7986C11.9841 12.7423 12.071 12.6607 12.1739 12.5543C12.3793 12.3418 12.65 12.0286 12.9201 11.6183C13.4608 10.797 14.0033 9.57884 14.0033 8.00405C14.0033 6.42934 13.4608 5.20938 12.9204 4.38627C12.6504 3.97503 12.3798 3.66089 12.1745 3.4477C12.0718 3.34097 11.9849 3.25908 11.9221 3.20255C11.8907 3.17426 11.8652 3.15228 11.8467 3.13665L11.8243 3.11798L11.8172 3.11222L11.8148 3.11024L11.813 3.10886ZM10.1895 5.88995L10.1881 5.88874Z</Geometry>
+    <Geometry x:Key="TrayIcon.Outline.SpeakerMute_16">F1 M8.69435 2.03934C8.87957 2.11749 8.99998 2.29898 8.99998 2.50001V13.5C8.99998 13.7014 8.87911 13.8832 8.69337 13.9611C8.50762 14.039 8.29326 13.9978 8.14957 13.8567L5.22314 10.9817H3.5C2.67157 10.9817 2 10.3101 2 9.48172V6.49273C2 5.66431 2.67157 4.99273 3.5 4.99273H5.22438L8.15109 2.14185C8.2951 2.00157 8.50912 1.96119 8.69435 2.03934ZM7.99998 3.68507L5.77654 5.85089C5.68318 5.94184 5.55799 5.99273 5.42766 5.99273H3.5C3.22386 5.99273 3 6.21659 3 6.49273V9.48172C3 9.75786 3.22386 9.98172 3.5 9.98172H5.42766C5.55873 9.98172 5.68456 10.0332 5.77806 10.125L7.99998 12.3079V3.68507ZM10.1469 6.14646C10.3422 5.9512 10.6588 5.9512 10.854 6.14646L12.0005 7.29291L13.1469 6.14646C13.3422 5.9512 13.6588 5.9512 13.854 6.14646C14.0493 6.34172 14.0493 6.65831 13.854 6.85357L12.7076 8.00001L13.854 9.14646C14.0493 9.34172 14.0493 9.65831 13.854 9.85357C13.6588 10.0488 13.3422 10.0488 13.1469 9.85357L12.0005 8.70712L10.854 9.85357C10.6588 10.0488 10.3422 10.0488 10.1469 9.85357C9.95167 9.65831 9.95167 9.34172 10.1469 9.14646L11.2934 8.00001L10.1469 6.85357C9.95167 6.65831 9.95167 6.34172 10.1469 6.14646Z</Geometry>
+    <Geometry x:Key="TrayIcon.Outline.SpeakerOff_16">F1 M8.99949 9.7066L14.1464 14.8536C14.3417 15.0488 14.6583 15.0488 14.8536 14.8536C15.0488 14.6583 15.0488 14.3417 14.8536 14.1464L1.85355 1.14645C1.65829 0.951184 1.34171 0.951184 1.14645 1.14645C0.951184 1.34171 0.951184 1.65829 1.14645 1.85355L4.28561 4.99272H3.49951C2.67108 4.99272 1.99951 5.66429 1.99951 6.49272V9.48171C1.99951 10.3101 2.67108 10.9817 3.49951 10.9817H5.22265L8.14909 13.8567C8.29277 13.9978 8.50713 14.039 8.69288 13.9611C8.87862 13.8832 8.99949 13.7014 8.99949 13.5V9.7066ZM7.99949 8.70659V12.3079L5.77757 10.125C5.68407 10.0332 5.55824 9.98171 5.42717 9.98171H3.49951C3.22337 9.98171 2.99951 9.75785 2.99951 9.48171V6.49272C2.99951 6.21657 3.22337 5.99272 3.49951 5.99272H5.28561L7.99949 8.70659ZM7.99949 5.87826V3.68505L6.88849 4.76726L6.18132 4.06009L8.15061 2.14184C8.29461 2.00156 8.50863 1.96117 8.69386 2.03932C8.87908 2.11748 8.99949 2.29896 8.99949 2.5V6.87826L7.99949 5.87826ZM11.7089 9.58768L10.914 8.7928C10.969 8.56065 11.0038 8.29631 11.0038 7.99854C11.0038 7.25105 10.785 6.7152 10.5757 6.37089C10.4702 6.19743 10.3662 6.0712 10.2919 5.99104C10.2548 5.95103 10.2254 5.92276 10.2072 5.90611C10.1981 5.89779 10.1919 5.89241 10.189 5.88994L10.19 5.8907C9.97427 5.71871 9.93895 5.4047 10.1108 5.18873C10.2827 4.97263 10.5972 4.9368 10.8133 5.10872L10.8142 5.10939L10.8151 5.11014L10.8173 5.11187L10.8226 5.11626L10.8376 5.1288C10.8494 5.13883 10.8647 5.15223 10.883 5.16903C10.9196 5.2026 10.9684 5.24989 11.0252 5.31117C11.1387 5.4336 11.2852 5.61295 11.4302 5.85141C11.7217 6.33095 12.0038 7.04437 12.0038 7.99854C12.0038 8.63414 11.8786 9.16326 11.7089 9.58768ZM13.2258 11.1046L12.4813 10.36C12.776 9.73181 13.0028 8.94355 13.0028 8.00403C13.0028 6.66846 12.5445 5.63641 12.084 4.93508C11.8536 4.5841 11.6238 4.31791 11.4537 4.14131C11.3688 4.05316 11.2993 3.9878 11.2526 3.94581C11.2293 3.92483 11.2118 3.90973 11.201 3.90059L11.1899 3.89137C10.9742 3.71931 10.938 3.40449 11.11 3.18857C11.282 2.97253 11.5965 2.93684 11.8126 3.10885L11.8143 3.11023L11.8167 3.11221L11.8238 3.11796L11.8462 3.13664C11.8647 3.15226 11.8902 3.17425 11.9216 3.20253C11.9844 3.25907 12.0713 3.34095 12.1741 3.44769C12.3793 3.66087 12.6499 3.97501 12.9199 4.38625C13.4603 5.20936 14.0028 6.42933 14.0028 8.00403C14.0028 9.27807 13.6477 10.3187 13.2258 11.1046Z</Geometry>
+    <!--  Headphones with sound and sound wave (Fluent regular): monochrome, always the same  -->
+    <Geometry x:Key="TrayIcon.HeadphonesWave_16">F1 M8 1C11.866 1 15 4.13401 15 8V12.5C15 13.8807 13.8807 15 12.5 15C12.2239 15 12 14.7761 12 14.5V9.5C12 9.22386 12.2239 9 12.5 9H14V8C14 4.68629 11.3137 2 8 2C4.68629 2 2 4.68629 2 8V9H3.5C3.77614 9 4 9.22386 4 9.5V14.5C4 14.7761 3.77614 15 3.5 15C2.20566 15 1.14082 14.0164 1.0127 12.7559L1 12.5V8C1 4.13401 4.13401 1 8 1ZM8 7.5C8.27614 7.5 8.5 7.72386 8.5 8V14C8.5 14.2761 8.27614 14.5 8 14.5C7.72386 14.5 7.5 14.2761 7.5 14V8C7.5 7.72386 7.72386 7.5 8 7.5ZM2 12.5L2.00781 12.6533C2.06724 13.2387 2.46398 13.7223 3 13.9121V10H2V12.5ZM13 13.9121C13.5822 13.706 14 13.1528 14 12.5V10H13V13.9121ZM5.5 9C5.77614 9 6 9.22386 6 9.5V12.5C6 12.7761 5.77614 13 5.5 13C5.22386 13 5 12.7761 5 12.5V9.5C5 9.22386 5.22386 9 5.5 9ZM10.5 9C10.7761 9 11 9.22386 11 9.5V12.5C11 12.7761 10.7761 13 10.5 13C10.2239 13 10 12.7761 10 12.5V9.5C10 9.22386 10.2239 9 10.5 9Z</Geometry>
+    <Geometry x:Key="TrayIcon.SoundWave_16">F1 M8 2C4.68629 2 2 4.68629 2 8C2 11.3137 4.68629 14 8 14C11.3137 14 14 11.3137 14 8C14 4.68629 11.3137 2 8 2ZM1 8C1 4.13401 4.13401 1 8 1C11.866 1 15 4.13401 15 8C15 11.866 11.866 15 8 15C4.13401 15 1 11.866 1 8ZM6.5 5.5C6.77614 5.5 7 5.72386 7 6V10C7 10.2761 6.77614 10.5 6.5 10.5C6.22386 10.5 6 10.2761 6 10V6C6 5.72386 6.22386 5.5 6.5 5.5ZM12 6C12 5.72386 11.7761 5.5 11.5 5.5C11.2239 5.5 11 5.72386 11 6V10C11 10.2761 11.2239 10.5 11.5 10.5C11.7761 10.5 12 10.2761 12 10V6ZM4 7C4.27614 7 4.5 7.22386 4.5 7.5V8.5C4.5 8.77614 4.27614 9 4 9C3.72386 9 3.5 8.77614 3.5 8.5V7.5C3.5 7.22386 3.72386 7 4 7ZM9.5 7C9.5 6.72386 9.27614 6.5 9 6.5C8.72386 6.5 8.5 6.72386 8.5 7V9C8.5 9.27614 8.72386 9.5 9 9.5C9.27614 9.5 9.5 9.27614 9.5 9V7Z</Geometry>
+    <!--  Colored sliders (Fluent color "Options")  -->
+    <DrawingImage x:Key="TrayIcon.Sliders_16">
+        <DrawingImage.Drawing>
+            <DrawingGroup>
+                <GeometryDrawing Brush="Transparent" Geometry="M0,0 H16 V16 H0 Z" />
+                <GeometryDrawing Geometry="F1 M14 11.5C14 11.2239 13.7761 11 13.5 11H2.5L2.41012 11.0081C2.17688 11.0504 2 11.2546 2 11.5C2 11.7762 2.22386 12 2.5 12H13.5L13.5899 11.992C13.8231 11.9496 14 11.7455 14 11.5Z">
+                    <GeometryDrawing.Brush>
+                      <LinearGradientBrush MappingMode="Absolute" StartPoint="14.75,12.8" EndPoint="7.4209,-1.064">
+                        <GradientStop Offset="0" Color="#8C959B" />
+                        <GradientStop Offset="1" Color="#A3ACB5" />
+                      </LinearGradientBrush>
+                    </GeometryDrawing.Brush>
+                </GeometryDrawing>
+                <GeometryDrawing Geometry="F1 M14 11.5C14 11.2239 13.7761 11 13.5 11H2.5L2.41012 11.0081C2.17688 11.0504 2 11.2546 2 11.5C2 11.7762 2.22386 12 2.5 12H13.5L13.5899 11.992C13.8231 11.9496 14 11.7455 14 11.5Z">
+                    <GeometryDrawing.Brush>
+                      <RadialGradientBrush MappingMode="Absolute" Center="0,0" GradientOrigin="0,0" RadiusX="1" RadiusY="1">
+                        <RadialGradientBrush.Transform><MatrixTransform Matrix="3,0,0,2.3326,10,4.5" /></RadialGradientBrush.Transform>
+                        <GradientStop Offset="0.5486" Color="#70777D" />
+                        <GradientStop Offset="1" Color="#0070777D" />
+                      </RadialGradientBrush>
+                    </GeometryDrawing.Brush>
+                </GeometryDrawing>
+                <GeometryDrawing Geometry="F1 M14 11.5C14 11.2239 13.7761 11 13.5 11H2.5L2.41012 11.0081C2.17688 11.0504 2 11.2546 2 11.5C2 11.7762 2.22386 12 2.5 12H13.5L13.5899 11.992C13.8231 11.9496 14 11.7455 14 11.5Z">
+                    <GeometryDrawing.Brush>
+                      <RadialGradientBrush MappingMode="Absolute" Center="0,0" GradientOrigin="0,0" RadiusX="1" RadiusY="1">
+                        <RadialGradientBrush.Transform><MatrixTransform Matrix="3,0,0,2.3326,6,11.5" /></RadialGradientBrush.Transform>
+                        <GradientStop Offset="0.5486" Color="#70777D" />
+                        <GradientStop Offset="1" Color="#0070777D" />
+                      </RadialGradientBrush>
+                    </GeometryDrawing.Brush>
+                </GeometryDrawing>
+                <GeometryDrawing Geometry="F1 M14 4.50002C14 4.22388 13.7761 4.00002 13.5 4.00002H2.5L2.41012 4.00807C2.17688 4.05041 2 4.25456 2 4.50002C2 4.77616 2.22386 5.00002 2.5 5.00002H13.5L13.5899 4.99196C13.8231 4.94963 14 4.74548 14 4.50002Z">
+                    <GeometryDrawing.Brush>
+                      <LinearGradientBrush MappingMode="Absolute" StartPoint="14.75,12.8" EndPoint="7.4209,-1.064">
+                        <GradientStop Offset="0" Color="#8C959B" />
+                        <GradientStop Offset="1" Color="#A3ACB5" />
+                      </LinearGradientBrush>
+                    </GeometryDrawing.Brush>
+                </GeometryDrawing>
+                <GeometryDrawing Geometry="F1 M14 4.50002C14 4.22388 13.7761 4.00002 13.5 4.00002H2.5L2.41012 4.00807C2.17688 4.05041 2 4.25456 2 4.50002C2 4.77616 2.22386 5.00002 2.5 5.00002H13.5L13.5899 4.99196C13.8231 4.94963 14 4.74548 14 4.50002Z">
+                    <GeometryDrawing.Brush>
+                      <RadialGradientBrush MappingMode="Absolute" Center="0,0" GradientOrigin="0,0" RadiusX="1" RadiusY="1">
+                        <RadialGradientBrush.Transform><MatrixTransform Matrix="3,0,0,2.3326,10,4.5" /></RadialGradientBrush.Transform>
+                        <GradientStop Offset="0.5486" Color="#70777D" />
+                        <GradientStop Offset="1" Color="#0070777D" />
+                      </RadialGradientBrush>
+                    </GeometryDrawing.Brush>
+                </GeometryDrawing>
+                <GeometryDrawing Geometry="F1 M14 4.50002C14 4.22388 13.7761 4.00002 13.5 4.00002H2.5L2.41012 4.00807C2.17688 4.05041 2 4.25456 2 4.50002C2 4.77616 2.22386 5.00002 2.5 5.00002H13.5L13.5899 4.99196C13.8231 4.94963 14 4.74548 14 4.50002Z">
+                    <GeometryDrawing.Brush>
+                      <RadialGradientBrush MappingMode="Absolute" Center="0,0" GradientOrigin="0,0" RadiusX="1" RadiusY="1">
+                        <RadialGradientBrush.Transform><MatrixTransform Matrix="3,0,0,2.3326,6,11.5" /></RadialGradientBrush.Transform>
+                        <GradientStop Offset="0.5486" Color="#70777D" />
+                        <GradientStop Offset="1" Color="#0070777D" />
+                      </RadialGradientBrush>
+                    </GeometryDrawing.Brush>
+                </GeometryDrawing>
+                <GeometryDrawing Geometry="F1 M4,11.5 A2,2 0 1 0 8,11.5 A2,2 0 1 0 4,11.5 Z">
+                    <GeometryDrawing.Brush>
+                      <LinearGradientBrush MappingMode="Absolute" StartPoint="4.4,9.5" EndPoint="7.6,13.5">
+                        <GradientStop Offset="0" Color="#29B4FB" />
+                        <GradientStop Offset="1" Color="#2764E7" />
+                      </LinearGradientBrush>
+                    </GeometryDrawing.Brush>
+                </GeometryDrawing>
+                <GeometryDrawing Geometry="F1 M8,4.5 A2,2 0 1 0 12,4.5 A2,2 0 1 0 8,4.5 Z">
+                    <GeometryDrawing.Brush>
+                      <LinearGradientBrush MappingMode="Absolute" StartPoint="8.4,2.5" EndPoint="11.6,6.5">
+                        <GradientStop Offset="0" Color="#29B4FB" />
+                        <GradientStop Offset="1" Color="#2764E7" />
+                      </LinearGradientBrush>
+                    </GeometryDrawing.Brush>
+                </GeometryDrawing>
+            </DrawingGroup>
+        </DrawingImage.Drawing>
+    </DrawingImage>
+    <DrawingImage x:Key="TrayIcon.Sliders_20">
+        <DrawingImage.Drawing>
+            <DrawingGroup>
+                <GeometryDrawing Brush="Transparent" Geometry="M0,0 H20 V20 H0 Z" />
+                <GeometryDrawing Geometry="F1 M2 5.75C2 5.33579 2.33579 5 2.75 5H17.25C17.6642 5 18 5.33579 18 5.75C18 6.16421 17.6642 6.5 17.25 6.5H2.75C2.33579 6.5 2 6.16421 2 5.75Z">
+                    <GeometryDrawing.Brush>
+                      <LinearGradientBrush MappingMode="Absolute" StartPoint="19,16" EndPoint="10.1779,-1.8008">
+                        <GradientStop Offset="0" Color="#8C959B" />
+                        <GradientStop Offset="1" Color="#A3ACB5" />
+                      </LinearGradientBrush>
+                    </GeometryDrawing.Brush>
+                </GeometryDrawing>
+                <GeometryDrawing Geometry="F1 M2 5.75C2 5.33579 2.33579 5 2.75 5H17.25C17.6642 5 18 5.33579 18 5.75C18 6.16421 17.6642 6.5 17.25 6.5H2.75C2.33579 6.5 2 6.16421 2 5.75Z">
+                    <GeometryDrawing.Brush>
+                      <RadialGradientBrush MappingMode="Absolute" Center="0,0" GradientOrigin="0,0" RadiusX="1" RadiusY="1">
+                        <RadialGradientBrush.Transform><MatrixTransform Matrix="3.3333,-0.125,0.0911,2.4298,12.6667,5.625" /></RadialGradientBrush.Transform>
+                        <GradientStop Offset="0.5486" Color="#70777D" />
+                        <GradientStop Offset="1" Color="#0070777D" />
+                      </RadialGradientBrush>
+                    </GeometryDrawing.Brush>
+                </GeometryDrawing>
+                <GeometryDrawing Geometry="F1 M2 5.75C2 5.33579 2.33579 5 2.75 5H17.25C17.6642 5 18 5.33579 18 5.75C18 6.16421 17.6642 6.5 17.25 6.5H2.75C2.33579 6.5 2 6.16421 2 5.75Z">
+                    <GeometryDrawing.Brush>
+                      <RadialGradientBrush MappingMode="Absolute" Center="0,0" GradientOrigin="0,0" RadiusX="1" RadiusY="1">
+                        <RadialGradientBrush.Transform><MatrixTransform Matrix="3.5,0,0,2.5513,7.5,14" /></RadialGradientBrush.Transform>
+                        <GradientStop Offset="0.5486" Color="#70777D" />
+                        <GradientStop Offset="1" Color="#0070777D" />
+                      </RadialGradientBrush>
+                    </GeometryDrawing.Brush>
+                </GeometryDrawing>
+                <GeometryDrawing Geometry="F1 M2 14.25C2 13.8358 2.33579 13.5 2.75 13.5H17.25C17.6642 13.5 18 13.8358 18 14.25C18 14.6642 17.6642 15 17.25 15H2.75C2.33579 15 2 14.6642 2 14.25Z">
+                    <GeometryDrawing.Brush>
+                      <LinearGradientBrush MappingMode="Absolute" StartPoint="19,16" EndPoint="10.1779,-1.8008">
+                        <GradientStop Offset="0" Color="#8C959B" />
+                        <GradientStop Offset="1" Color="#A3ACB5" />
+                      </LinearGradientBrush>
+                    </GeometryDrawing.Brush>
+                </GeometryDrawing>
+                <GeometryDrawing Geometry="F1 M2 14.25C2 13.8358 2.33579 13.5 2.75 13.5H17.25C17.6642 13.5 18 13.8358 18 14.25C18 14.6642 17.6642 15 17.25 15H2.75C2.33579 15 2 14.6642 2 14.25Z">
+                    <GeometryDrawing.Brush>
+                      <RadialGradientBrush MappingMode="Absolute" Center="0,0" GradientOrigin="0,0" RadiusX="1" RadiusY="1">
+                        <RadialGradientBrush.Transform><MatrixTransform Matrix="3.3333,-0.125,0.0911,2.4298,12.6667,5.625" /></RadialGradientBrush.Transform>
+                        <GradientStop Offset="0.5486" Color="#70777D" />
+                        <GradientStop Offset="1" Color="#0070777D" />
+                      </RadialGradientBrush>
+                    </GeometryDrawing.Brush>
+                </GeometryDrawing>
+                <GeometryDrawing Geometry="F1 M2 14.25C2 13.8358 2.33579 13.5 2.75 13.5H17.25C17.6642 13.5 18 13.8358 18 14.25C18 14.6642 17.6642 15 17.25 15H2.75C2.33579 15 2 14.6642 2 14.25Z">
+                    <GeometryDrawing.Brush>
+                      <RadialGradientBrush MappingMode="Absolute" Center="0,0" GradientOrigin="0,0" RadiusX="1" RadiusY="1">
+                        <RadialGradientBrush.Transform><MatrixTransform Matrix="3.5,0,0,2.5513,7.5,14" /></RadialGradientBrush.Transform>
+                        <GradientStop Offset="0.5486" Color="#70777D" />
+                        <GradientStop Offset="1" Color="#0070777D" />
+                      </RadialGradientBrush>
+                    </GeometryDrawing.Brush>
+                </GeometryDrawing>
+                <GeometryDrawing Geometry="F1 M5,14.25 A2.5,2.5 0 1 0 10,14.25 A2.5,2.5 0 1 0 5,14.25 Z">
+                    <GeometryDrawing.Brush>
+                      <LinearGradientBrush MappingMode="Absolute" StartPoint="5.5,11.75" EndPoint="9.5,16.75">
+                        <GradientStop Offset="0" Color="#29B4FB" />
+                        <GradientStop Offset="1" Color="#2764E7" />
+                      </LinearGradientBrush>
+                    </GeometryDrawing.Brush>
+                </GeometryDrawing>
+                <GeometryDrawing Geometry="F1 M10,5.75 A2.5,2.5 0 1 0 15,5.75 A2.5,2.5 0 1 0 10,5.75 Z">
+                    <GeometryDrawing.Brush>
+                      <LinearGradientBrush MappingMode="Absolute" StartPoint="10.5,3.25" EndPoint="14.5,8.25">
+                        <GradientStop Offset="0" Color="#29B4FB" />
+                        <GradientStop Offset="1" Color="#2764E7" />
+                      </LinearGradientBrush>
+                    </GeometryDrawing.Brush>
+                </GeometryDrawing>
+            </DrawingGroup>
+        </DrawingImage.Drawing>
+    </DrawingImage>
+    <DrawingImage x:Key="TrayIcon.Sliders_24">
+        <DrawingImage.Drawing>
+            <DrawingGroup>
+                <GeometryDrawing Brush="Transparent" Geometry="M0,0 H24 V24 H0 Z" />
+                <GeometryDrawing Geometry="F1 M22 16.75C22 16.3358 21.6642 16 21.25 16H2.75L2.64823 16.0068C2.28215 16.0565 2 16.3703 2 16.75C2 17.1642 2.33579 17.5 2.75 17.5H21.25L21.3518 17.4932C21.7178 17.4435 22 17.1297 22 16.75Z">
+                    <GeometryDrawing.Brush>
+                      <LinearGradientBrush MappingMode="Absolute" StartPoint="23.25,18.6" EndPoint="14.3126,-1.8925">
+                        <GradientStop Offset="0" Color="#8C959B" />
+                        <GradientStop Offset="1" Color="#A3ACB5" />
+                      </LinearGradientBrush>
+                    </GeometryDrawing.Brush>
+                </GeometryDrawing>
+                <GeometryDrawing Geometry="F1 M22 16.75C22 16.3358 21.6642 16 21.25 16H2.75L2.64823 16.0068C2.28215 16.0565 2 16.3703 2 16.75C2 17.1642 2.33579 17.5 2.75 17.5H21.25L21.3518 17.4932C21.7178 17.4435 22 17.1297 22 16.75Z">
+                    <GeometryDrawing.Brush>
+                      <RadialGradientBrush MappingMode="Absolute" Center="0,0" GradientOrigin="0,0" RadiusX="1" RadiusY="1">
+                        <RadialGradientBrush.Transform><MatrixTransform Matrix="4.6667,-0.1875,0.1203,2.9935,15.3333,7.1875" /></RadialGradientBrush.Transform>
+                        <GradientStop Offset="0.5486" Color="#70777D" />
+                        <GradientStop Offset="1" Color="#0070777D" />
+                      </RadialGradientBrush>
+                    </GeometryDrawing.Brush>
+                </GeometryDrawing>
+                <GeometryDrawing Geometry="F1 M22 16.75C22 16.3358 21.6642 16 21.25 16H2.75L2.64823 16.0068C2.28215 16.0565 2 16.3703 2 16.75C2 17.1642 2.33579 17.5 2.75 17.5H21.25L21.3518 17.4932C21.7178 17.4435 22 17.1297 22 16.75Z">
+                    <GeometryDrawing.Brush>
+                      <RadialGradientBrush MappingMode="Absolute" Center="0,0" GradientOrigin="0,0" RadiusX="1" RadiusY="1">
+                        <RadialGradientBrush.Transform><MatrixTransform Matrix="4.8333,-0.3125,0.2004,3.1004,8.6667,16.8125" /></RadialGradientBrush.Transform>
+                        <GradientStop Offset="0.5486" Color="#70777D" />
+                        <GradientStop Offset="1" Color="#0070777D" />
+                      </RadialGradientBrush>
+                    </GeometryDrawing.Brush>
+                </GeometryDrawing>
+                <GeometryDrawing Geometry="F1 M22 7.25C22 6.83579 21.6642 6.5 21.25 6.5H2.75L2.64823 6.50685C2.28215 6.55651 2 6.8703 2 7.25C2 7.66421 2.33579 8 2.75 8H21.25L21.3518 7.99315C21.7178 7.94349 22 7.6297 22 7.25Z">
+                    <GeometryDrawing.Brush>
+                      <LinearGradientBrush MappingMode="Absolute" StartPoint="23.25,18.6" EndPoint="14.3126,-1.8925">
+                        <GradientStop Offset="0" Color="#8C959B" />
+                        <GradientStop Offset="1" Color="#A3ACB5" />
+                      </LinearGradientBrush>
+                    </GeometryDrawing.Brush>
+                </GeometryDrawing>
+                <GeometryDrawing Geometry="F1 M22 7.25C22 6.83579 21.6642 6.5 21.25 6.5H2.75L2.64823 6.50685C2.28215 6.55651 2 6.8703 2 7.25C2 7.66421 2.33579 8 2.75 8H21.25L21.3518 7.99315C21.7178 7.94349 22 7.6297 22 7.25Z">
+                    <GeometryDrawing.Brush>
+                      <RadialGradientBrush MappingMode="Absolute" Center="0,0" GradientOrigin="0,0" RadiusX="1" RadiusY="1">
+                        <RadialGradientBrush.Transform><MatrixTransform Matrix="4.6667,-0.1875,0.1203,2.9935,15.3333,7.1875" /></RadialGradientBrush.Transform>
+                        <GradientStop Offset="0.5486" Color="#70777D" />
+                        <GradientStop Offset="1" Color="#0070777D" />
+                      </RadialGradientBrush>
+                    </GeometryDrawing.Brush>
+                </GeometryDrawing>
+                <GeometryDrawing Geometry="F1 M22 7.25C22 6.83579 21.6642 6.5 21.25 6.5H2.75L2.64823 6.50685C2.28215 6.55651 2 6.8703 2 7.25C2 7.66421 2.33579 8 2.75 8H21.25L21.3518 7.99315C21.7178 7.94349 22 7.6297 22 7.25Z">
+                    <GeometryDrawing.Brush>
+                      <RadialGradientBrush MappingMode="Absolute" Center="0,0" GradientOrigin="0,0" RadiusX="1" RadiusY="1">
+                        <RadialGradientBrush.Transform><MatrixTransform Matrix="4.8333,-0.3125,0.2004,3.1004,8.6667,16.8125" /></RadialGradientBrush.Transform>
+                        <GradientStop Offset="0.5486" Color="#70777D" />
+                        <GradientStop Offset="1" Color="#0070777D" />
+                      </RadialGradientBrush>
+                    </GeometryDrawing.Brush>
+                </GeometryDrawing>
+                <GeometryDrawing Geometry="F1 M12 16.75C12 18.5449 10.545 20 8.75004 20C6.95512 20 5.50004 18.5449 5.50004 16.75C5.50004 14.9551 6.95512 13.5 8.75004 13.5C10.545 13.5 12 14.9551 12 16.75Z">
+                    <GeometryDrawing.Brush>
+                      <LinearGradientBrush MappingMode="Absolute" StartPoint="6.15,13.5" EndPoint="11.35,20">
+                        <GradientStop Offset="0" Color="#29B4FB" />
+                        <GradientStop Offset="1" Color="#2764E7" />
+                      </LinearGradientBrush>
+                    </GeometryDrawing.Brush>
+                </GeometryDrawing>
+                <GeometryDrawing Geometry="F1 M18.5 7.25C18.5 9.04493 17.0449 10.5 15.25 10.5C13.4551 10.5 12 9.04493 12 7.25C12 5.45507 13.4551 4 15.25 4C17.0449 4 18.5 5.45507 18.5 7.25Z">
+                    <GeometryDrawing.Brush>
+                      <LinearGradientBrush MappingMode="Absolute" StartPoint="12.65,4" EndPoint="17.85,10.5">
+                        <GradientStop Offset="0" Color="#29B4FB" />
+                        <GradientStop Offset="1" Color="#2764E7" />
+                      </LinearGradientBrush>
+                    </GeometryDrawing.Brush>
+                </GeometryDrawing>
+            </DrawingGroup>
+        </DrawingImage.Drawing>
+    </DrawingImage>
+    <!--  Preview of the legacy tray icon in Settings: the EarTrumpet logo outline (the tray itself uses Assets\Icon-*.ico)  -->
+    <Geometry x:Key="TrayIcon.LegacyPreview">F 1 M 64.1,24.9 C 63.3,31.7 58.6,46.4 53.9,51 55.1,48.7 55.7,46.1 55.6,43.3 55.3,35.4 48.8,28.8 40.8,28.5 32,28.1 24.8,35.2 24.8,43.9 24.8,47.2 25.9,50.3 27.7,52.9 17.8,48.3 10,41.2 9.3,40.7 8.1,40.3 6.1,43.6 6.8,44.8 59.8,89.8 81.5,34.4 82.2,32.8 75.2,31.4 74.8,25.5 64.1,24.9 Z M 38.7,31.9 C 46.6,30.9 53.3,37.6 52.3,45.5 51.6,50.9 47.3,55.3 41.9,55.9 34,56.9 27.3,50.2 28.3,42.3 28.9,37 33.3,32.6 38.7,31.9 Z</Geometry>
+</ResourceDictionary>

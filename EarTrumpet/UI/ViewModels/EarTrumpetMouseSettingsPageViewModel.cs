@@ -23,5 +23,11 @@ public class EarTrumpetMouseSettingsPageViewModel : SettingsPageViewModel
         _settings = settings;
         Title = Properties.Resources.MouseSettingsPageText;
         Glyph = "\xE962";
+
+        SearchTerms =
+        [
+            new(Properties.Resources.SettingsUseScrollWheelInTray),
+            new(Properties.Resources.SettingsUseGlobalMouseWheelHook),
+        ];
     }
 }
