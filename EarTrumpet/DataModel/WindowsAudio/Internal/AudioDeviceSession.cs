@@ -148,7 +148,7 @@ internal class AudioDeviceSession : BindableBase, IAudioSessionEvents, IAudioDev
     private readonly Dispatcher _dispatcher;
     private readonly IAppInfo _appInfo;
     private readonly AudioDeviceSessionChannelCollection _channels;
-    private float _volume;
+    private float _volume; // Always linear (0..1), as Windows keeps app volumes; converted to dB when read on the log scale.
     private AudioSessionState _state;
     private bool _isMuted;
     private bool _isDisconnected;
@@ -252,7 +252,8 @@ internal class AudioDeviceSession : BindableBase, IAudioSessionEvents, IAudioDev
     }
 
     public float GetVolumeScalar() => _volume;
-    public float GetVolumeLogarithmic() => _volume.LinearToLog();
+    // Silence (0) would be -infinity dB: show the bottom of the scale instead.
+    public float GetVolumeLogarithmic() => Math.Max(_volume.LinearToLog(), App.Settings.LogarithmicVolumeMinDb);
 
     public void SetVolumeScalar(float value)
     {
@@ -265,9 +266,12 @@ internal class AudioDeviceSession : BindableBase, IAudioSessionEvents, IAudioDev
     public void SetVolumeLogarithmic(float value)
     {
         value = value.Bound(App.Settings.LogarithmicVolumeMinDb, 0);
-        // We must convert manually here because sessions use linear volume.
-        _simpleVolume.SetMasterVolume(value.LogToLinear(), Guid.Empty);
-        _volume = value;
+        // We must convert manually here because sessions use linear volume. Keep the linear value too: storing the dB
+        // value made the next read take the log of a negative number, so the slider jumped to the end and its number
+        // showed NaN until Windows reported the new volume (original EarTrumpet issue #1859).
+        var linear = value.LogToLinear();
+        _simpleVolume.SetMasterVolume(linear, Guid.Empty);
+        _volume = linear;
         IsMuted = value <= App.Settings.LogarithmicVolumeMinDb;
     }
 

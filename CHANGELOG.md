@@ -1,5 +1,10 @@
 # Changelog
 
+## 3.0.1 — EarTrumpet Next
+- Fixed app volume sliders jumping to the end and showing NaN for a moment while being dragged on the logarithmic scale (also reported for the original EarTrumpet as File-New-Project/EarTrumpet#1859)
+- An app at zero volume shows the bottom of the logarithmic scale instead of -∞
+- Fixed the channel (balance) sliders of a device getting a wrong level on the logarithmic scale after the volume changed
+
 ## 3.0.0 — EarTrumpet Next (modified build by OLD_THE_CAT)
 - Renamed to EarTrumpet Next: window titles, the About page, the tray tooltip and the file's properties (the file is still EarTrumpet.exe, so the startup shortcut and portable folders keep working)
 - English and Russian only, chosen in Settings > Appearance > Language: Same as Windows (the default: Russian on a Russian Windows, English on any other), Русский or English. It applies after a restart, which the Restart button under the list does. The original's other translations are left out of the build, as they don't cover the new settings; the download has 269 files instead of 508

@@ -50,8 +50,22 @@ internal class AudioDeviceChannel : BindableBase, INotifyPropertyChanged, IAudio
         }
     }
 
+    // The notification carries scalar levels (0..1); on the log scale the level is kept in dB, so ask for that instead.
     internal void OnNotify(float newLevel)
     {
+        if (App.Settings.UseLogarithmicVolume)
+        {
+            try
+            {
+                _deviceVolume.GetChannelVolumeLevel(_index, out newLevel);
+            }
+            catch (Exception ex)
+            {
+                System.Diagnostics.Trace.WriteLine($"AudioDeviceChannel OnNotify: {ex.Message}");
+                return;
+            }
+        }
+
         if (newLevel != _level)
         {
             _level = newLevel;
