@@ -64,9 +64,9 @@ internal class AudioTriggerManager
             return;
         }
 
-        ProcessDefaultChanged(newDefault);
-
+        var previous = _defaultPlaybackDevice;
         _defaultPlaybackDevice = newDefault;
+        ProcessDefaultChanged(previous, newDefault);
     }
 
     private void RecordingMgr_DefaultChanged(object sender, IAudioDevice newDefault)
@@ -76,23 +76,28 @@ internal class AudioTriggerManager
             return;
         }
 
-        ProcessDefaultChanged(newDefault);
-
+        var previous = _defaultRecordingDevice;
         _defaultRecordingDevice = newDefault;
+        ProcessDefaultChanged(previous, newDefault);
     }
 
-    private void ProcessDefaultChanged(IAudioDevice newDefault)
+    // previous: the default device of the same kind before (a microphone was compared with the playback device).
+    private void ProcessDefaultChanged(IAudioDevice previous, IAudioDevice newDefault)
     {
-        foreach (var trigger in _deviceTriggers)
+        // Windows reports the same default device again at times: nothing changed, nothing to do.
+        if (previous?.Id == newDefault.Id)
         {
-            if (trigger.Device.Id == _defaultPlaybackDevice?.Id &&
-                trigger.Option == AudioDeviceEventKind.LeavingDefault)
+            return;
+        }
+
+        foreach (var trigger in _deviceTriggers.ToArray())
+        {
+            if (trigger.Option == AudioDeviceEventKind.LeavingDefault && trigger.Device != null && trigger.Device.Matches(previous))
             {
                 Triggered?.Invoke(trigger);
             }
 
-            if (trigger.Device.Id == newDefault.Id &&
-                trigger.Option == AudioDeviceEventKind.BecomingDefault)
+            if (trigger.Option == AudioDeviceEventKind.BecomingDefault && trigger.Device != null && trigger.Device.Matches(newDefault))
             {
                 Triggered?.Invoke(trigger);
             }
@@ -101,12 +106,12 @@ internal class AudioTriggerManager
 
     private void OnDeviceAddOrRemove(IAudioDevice device, AudioDeviceEventKind option)
     {
-        foreach (var trigger in _deviceTriggers)
+        foreach (var trigger in _deviceTriggers.ToArray())
         {
             if (trigger.Option == option)
             {
                 // Default device: not supported
-                if (trigger.Device.Id == device.Id)
+                if (trigger.Device != null && trigger.Device.Matches(device))
                 {
                     Triggered?.Invoke(trigger);
                 }
@@ -114,17 +119,19 @@ internal class AudioTriggerManager
         }
     }
 
+    // An app trigger's device: none picked = the default playback device; else the picked one (by id, or by name).
+    private bool IsTriggerDevice(AppEventTrigger trigger, IAudioDevice device) =>
+        trigger.Device?.Id == null ? device == _playbackManager.DeviceManager.Default : trigger.Device.Matches(device);
+
     private void OnAppAddOrRemove(IAudioDeviceSession app, AudioAppEventKind option)
     {
-        foreach (var trigger in _appTriggers)
+        foreach (var trigger in _appTriggers.ToArray())
         {
             if (trigger.Option == option)
             {
-                var device = app.Parent;
-                if ((trigger.Device?.Id == null && device == _playbackManager.DeviceManager.Default) ||
-                     trigger.Device?.Id == device.Id)
+                if (IsTriggerDevice(trigger, app.Parent))
                 {
-                    if (trigger.App.Id == AppRef.EveryAppId || trigger.App.Id == app.AppId)
+                    if (trigger.App?.Id == AppRef.EveryAppId || trigger.App?.Id == app.AppId)
                     {
                         Triggered?.Invoke(trigger);
                     }
@@ -135,12 +142,11 @@ internal class AudioTriggerManager
 
     private void OnAppPropertyChanged(IAudioDeviceSession app, string propertyName)
     {
-        foreach (var trigger in _appTriggers)
+        foreach (var trigger in _appTriggers.ToArray())
         {
-            var device = app.Parent;
-            if ((trigger.Device?.Id == null && device == _playbackManager.DeviceManager.Default) || trigger.Device?.Id == device.Id)
+            if (IsTriggerDevice(trigger, app.Parent))
             {
-                if (trigger.App.Id == app.AppId)
+                if (trigger.App?.Id == app.AppId)
                 {
                     switch (trigger.Option)
                     {

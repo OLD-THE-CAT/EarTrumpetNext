@@ -6,9 +6,9 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Diagnostics;
-using System.Globalization;
 using System.Linq;
 using System.Windows.Data;
+using Windows.Win32.Media.Audio;
 
 namespace EarTrumpet.UI.ViewModels;
 
@@ -43,11 +43,12 @@ public class DeviceViewModel : AudioSessionViewModel, IDeviceViewModel
             : "";
 
     public string DisplayName => _device.DisplayName;
-    public string AccessibleName => IsMuted ? Properties.Resources.AppOrDeviceMutedFormatAccessibleText.Replace("{Name}", DisplayName) :
-        Properties.Resources.AppOrDeviceFormatAccessibleText.Replace("{Name}", DisplayName).Replace("{Volume}", Volume.ToString(CultureInfo.CurrentCulture));
+    public string AccessibleName => FormatAccessibleName(DisplayName);
     public string DeviceDescription => ((IAudioDeviceWindowsAudio)_device).DeviceDescription;
     public string EnumeratorName => ((IAudioDeviceWindowsAudio)_device).EnumeratorName;
     public string InterfaceName => ((IAudioDeviceWindowsAudio)_device).InterfaceName;
+    // Speakers, headphones, headset or a display (the tray icon "By device type").
+    public AudioDeviceType DeviceType => (_device as IAudioDeviceWindowsAudio)?.DeviceType ?? AudioDeviceType.Speakers;
     public ObservableCollection<IAppItemViewModel> Apps { get; }
 
     // A microphone (recording device): its apps show the crossed-out microphone when muted, not the speaker.
@@ -293,7 +294,18 @@ public class DeviceViewModel : AudioSessionViewModel, IDeviceViewModel
         }
     }
 
-    public void MakeDefaultDevice() => _deviceManager.Default = _device;
+    // A pick in the tray icon's menu: the default device (Windows' multimedia role) and, with Settings > Community
+    // settings > "Also change the communications device" on, the default communications device too. The second is set
+    // even when the device already is the default one, so picking it again brings calls over to it as well.
+    public void MakeDefaultDevice()
+    {
+        _deviceManager.Default = _device;
+
+        if (App.Settings.ChangeCommunicationsDeviceWithDefault && _deviceManager is IAudioDeviceManagerWindowsAudio manager)
+        {
+            manager.SetDefaultDevice(_device, ERole.eCommunications);
+        }
+    }
     public void IncrementVolume(float delta) => Volume += delta;
     public override string ToString() => AccessibleName;
 }

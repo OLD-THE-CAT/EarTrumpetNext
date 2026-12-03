@@ -37,6 +37,22 @@ public class AudioSessionViewModel : BindableBase
     public string Id => _stream.Id;
     public ICommand ToggleMute { get; }
 
+    // What screen readers say for an app or device: "Muted - Name", or the volume and the name. On the logarithmic scale
+    // Volume is in dB, so it says dB with one decimal (as the tray tooltip) instead of calling raw dB a percentage.
+    protected string FormatAccessibleName(string displayName)
+    {
+        if (IsMuted)
+        {
+            return Properties.Resources.AppOrDeviceMutedFormatAccessibleText.Replace("{Name}", displayName);
+        }
+
+        return App.Settings.UseLogarithmicVolume
+            ? Properties.Resources.AppOrDeviceDbFormatAccessibleText.Replace("{Name}", displayName)
+                .Replace("{Volume}", Volume.ToString("0.0", System.Globalization.CultureInfo.CurrentCulture))
+            : Properties.Resources.AppOrDeviceFormatAccessibleText.Replace("{Name}", displayName)
+                .Replace("{Volume}", Volume.ToString(System.Globalization.CultureInfo.CurrentCulture));
+    }
+
     // Tooltip of the mute button (the app or device icon): what a click does.
     public string ToggleMuteText => IsMuted ? Properties.Resources.UnmuteToolTip : Properties.Resources.MuteToolTip;
     public bool IsMuted

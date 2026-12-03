@@ -1,4 +1,5 @@
-﻿using EarTrumpet.Extensions;
+﻿using EarTrumpet.DataModel;
+using EarTrumpet.Extensions;
 using EarTrumpet.UI.Helpers;
 using EarTrumpet.UI.ViewModels;
 using EarTrumpet.Actions.ViewModel;
@@ -88,9 +89,10 @@ public class LinkedTextBlock : TextBlock
             Popup.Loaded += Popup_Loaded;
         }
 
-        ReadLinksAndText(FormatText, (text, isLink) =>
+        // The text as written, spaces included: it used to drop the character before each link and add a space after
+        // every piece, so "{Volume}{Unit}" showed "50  %".
+        foreach (var (text, isLink) in PartViewModel.ParseLinkText(FormatText ?? ""))
         {
-            text = text.Trim();
             if (!isLink)
             {
                 var run = new Run(text)
@@ -102,7 +104,15 @@ public class LinkedTextBlock : TextBlock
             else
             {
                 var resolvedPropertyObject = DataItem.GetType().GetProperty(text).GetValue(DataItem, null);
-                var link = new Hyperlink(new Run(resolvedPropertyObject.ToString()))
+                // No value yet (no device to pick from): an empty link, as before.
+                var value = resolvedPropertyObject?.ToString() ?? "";
+                // Right to left (Arabic, Hebrew): a Latin name ending in a bracket shows it on the wrong side,
+                // "(Headphones (USB Audio"; the left-to-right mark after it keeps the bracket in place.
+                if (SystemSettings.IsRTL && value.Any(c => c is >= 'A' and <= 'Z' or >= 'a' and <= 'z'))
+                {
+                    value += "\u200E";
+                }
+                var link = new Hyperlink(new Run(value))
                 {
                     NavigateUri = new Uri("about:none"),
                     Style = HyperlinkStyle
@@ -137,6 +147,8 @@ public class LinkedTextBlock : TextBlock
                             if (ee.Key == Key.Escape)
                             {
                                 Popup.IsOpen = false;
+                                // Only closes: the hotkey box would take Esc as "clear the hotkey" (Backspace clears it).
+                                ee.Handled = true;
                             }
                         };
                         Popup.Opacity = 0;
@@ -149,15 +161,15 @@ public class LinkedTextBlock : TextBlock
                             Popup.Opacity = 1;
                             Popup.HorizontalOffset = -1 * (Popup.Child.RenderSize.Width / dpiX) / 2;
                             Popup.VerticalOffset = -1 * (Popup.Child.RenderSize.Height / dpiY) / 2;
-                            Keyboard.Focus(Popup.Child.FindVisualChild<Control>());
+                            // Into the first thing to use (the hotkey box, the text box, the first device), not the frame around it.
+                            Popup.Child.MoveFocus(new TraversalRequest(FocusNavigationDirection.First));
                         }),
                         System.Windows.Threading.DispatcherPriority.DataBind, null);
                     }
                 };
                 this.Inlines.Add(link);
             }
-            this.Inlines.Add(new Run(" "));
-        });
+        }
     }
 
     private void Popup_Loaded(object sender, RoutedEventArgs e)
@@ -185,29 +197,4 @@ public class LinkedTextBlock : TextBlock
         }).ToList();
     }
 
-    private static void ReadLinksAndText(string text, Action<string, bool> callback)
-    {
-        var ptr = 0;
-        for (var i = 0; i < text.Length; i++)
-        {
-            if (text[i] == '{')
-            {
-                if (i > 0)
-                {
-                    callback(text.Substring(ptr, i - 1 - ptr), false);
-                }
-                ptr = i + 1;
-            }
-            else if (text[i] == '}')
-            {
-                callback(text.Substring(ptr, i - ptr), true);
-                ptr = i + 1;
-            }
-        }
-
-        if (ptr < text.Length - 1)
-        {
-            callback(text.Substring(ptr, text.Length - ptr), false);
-        }
-    }
 }

@@ -1,6 +1,7 @@
 ﻿using EarTrumpet.UI.Helpers;
 using EarTrumpet.Interop.Helpers;
 using System;
+using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Collections.Specialized;
 using System.Diagnostics;
@@ -45,6 +46,7 @@ public class FlyoutViewModel : BindableBase, IPopupHostViewModel, IFlyoutViewMod
     private DeviceCollectionViewModel _recordingViewModel;
     private bool _closedDuringOpen;
     private MouseHook _mh;
+    private readonly MouseWheelAccumulator _mouseHookWheel = new();
     private Rect _winRect;
 
     public FlyoutViewModel(DeviceCollectionViewModel mainViewModel, Action returnFocusToTray, AppSettings settings, Func<DeviceCollectionViewModel> getRecordingViewModel = null)
@@ -97,6 +99,11 @@ public class FlyoutViewModel : BindableBase, IPopupHostViewModel, IFlyoutViewMod
     private void OnHiddenFlyoutItemsChanged()
     {
         foreach (var device in _mainViewModel.AllDevices)
+        {
+            device.RefreshFlyoutApps();
+        }
+        // The microphones shown stay in the list now (RebuildRecordingDevices), so refresh their apps here too.
+        foreach (var device in RecordingDevices)
         {
             device.RefreshFlyoutApps();
         }
@@ -341,27 +348,45 @@ public class FlyoutViewModel : BindableBase, IPopupHostViewModel, IFlyoutViewMod
 
     private void OnDefaultRecordingDeviceChanged(object sender, DeviceViewModel e) => RebuildRecordingDevices();
 
+    // Brings RecordingDevices to the microphones that should show, in place: removes, inserts and moves only what
+    // changed, like Devices. Clearing it and adding the same devices back made UI Automation (screen readers) keep the
+    // old, detached content of each microphone: no slider, and its apps "off screen" (WPF reuses the item's automation
+    // peer with its cached children).
     private void RebuildRecordingDevices()
     {
-        foreach (var device in RecordingDevices)
-        {
-            device.Apps.CollectionChanged -= Apps_CollectionChanged;
-        }
-        RecordingDevices.Clear();
-
+        var wanted = new List<DeviceViewModel>();
         if (_recordingViewModel != null)
         {
             var defaultDevice = _recordingViewModel.Default;
-            var devices = IsExpanded
+            wanted = IsExpanded
                 ? _recordingViewModel.AllDevices.Where(d => !IsHiddenInFlyout(d, defaultDevice)).OrderBy(d => d == defaultDevice ? 0 : 1).ToList()
                 : _recordingViewModel.AllDevices.Where(d => d == defaultDevice).ToList();
-            foreach (var device in devices)
+        }
+
+        for (var i = RecordingDevices.Count - 1; i >= 0; i--)
+        {
+            if (!wanted.Contains(RecordingDevices[i]))
+            {
+                RecordingDevices[i].Apps.CollectionChanged -= Apps_CollectionChanged;
+                RecordingDevices.RemoveAt(i);
+            }
+        }
+
+        for (var i = 0; i < wanted.Count; i++)
+        {
+            var device = wanted[i];
+            var index = RecordingDevices.IndexOf(device);
+            if (index < 0)
             {
                 // The microphones' apps were not listed while the section was off, so their filter may be out of date.
                 device.RefreshFlyoutApps();
                 device.IsDisplayNameVisible = true;
                 device.Apps.CollectionChanged += Apps_CollectionChanged;
-                RecordingDevices.Add(device);
+                RecordingDevices.Insert(i, device);
+            }
+            else if (index != i)
+            {
+                RecordingDevices.Move(index, i);
             }
         }
 
@@ -479,7 +504,12 @@ public class FlyoutViewModel : BindableBase, IPopupHostViewModel, IFlyoutViewMod
         {
             if (!_winRect.Contains(new Point(e.X, e.Y)))
             {
-                existing.IncrementVolume(Math.Sign(e.Delta) * 2);
+                var notches = _mouseHookWheel.AddDelta(e.Delta);
+                if (notches != 0)
+                {
+                    existing.IncrementVolume(notches * VolumeStep.OfVolume(isRecording: false));
+                }
+                // Swallowed even before it adds up to a notch, so the window under the cursor doesn't scroll instead.
                 return -1;
             }
         }
@@ -534,12 +564,54 @@ public class FlyoutViewModel : BindableBase, IPopupHostViewModel, IFlyoutViewMod
         {
             return;
         }
+
+        // Another window taken to the front while an app is dragged (a keyboard shortcut): closed once the drag is over,
+        // not under the drag.
+        if (IsDraggingApp)
+        {
+            _closeAfterDrag = true;
+            return;
+        }
         BeginClose(InputType.Command);
+    }
+
+    private bool _isDraggingApp;
+    private bool _closeAfterDrag;
+
+    public bool IsDraggingApp
+    {
+        get => _isDraggingApp;
+        set
+        {
+            _isDraggingApp = value;
+            if (!value && _closeAfterDrag)
+            {
+                _closeAfterDrag = false;
+                BeginClose(InputType.Command);
+            }
+        }
+    }
+
+    // An app dropped on another device in the volume window: the same as picking it in the app's Move menu, for speakers
+    // and microphones alike. Dropped on the default device, it goes back to "Default" in that menu (follows the default
+    // device), as in the mixer.
+    public void MoveApp(IAppItemViewModel app, DeviceViewModel device)
+    {
+        var parent = IsRecordingItem(device) ? _recordingViewModel : _mainViewModel;
+        var target = device == parent.Default ? null : device;
+        Trace.WriteLine($"FlyoutViewModel MoveApp {app.ExeName} to {(target == null ? "default device" : target.DisplayName)}");
+        Dialog.IsVisible = false;
+        parent.MoveAppToDevice(app, target);
     }
 
     public void OnPreviewKeyDown(object sender, KeyEventArgs e)
     {
-        if (e.Key == Key.Escape)
+        if (e.Key == Key.Escape && IsDraggingApp)
+        {
+            // Esc cancels the drag (DoDragDrop sees it): the window stays open.
+            e.Handled = true;
+        }
+        else if (e.Key == Key.Escape)
         {
             if (Dialog.IsVisible)
             {

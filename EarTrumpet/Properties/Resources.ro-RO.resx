@@ -136,7 +136,7 @@
     <value>Se pare că nu ai nici un dispozitiv de redare.</value>
   </data>
   <data name="NoDeviceTrayText" xml:space="preserve">
-    <value>EarTrumpet: Nu există dispozitive de redare</value>
+    <value>EarTrumpet Next: Nu există dispozitive de redare</value>
   </data>
   <data name="PlaybackDevicesText" xml:space="preserve">
     <value>Dispozitive de redare</value>
@@ -238,7 +238,7 @@
     <value>Configurați comenzi rapide și obțineți ajutor</value>
   </data>
   <data name="SettingsTitle" xml:space="preserve">
-    <value>Setări EarTrumpet</value>
+    <value>Setări EarTrumpet Next</value>
   </data>
   <data name="ShortcutsPageText" xml:space="preserve">
     <value>Comenzi rapide</value>
@@ -277,7 +277,7 @@
     <value>Închide</value>
   </data>
   <data name="WelcomeDialogHeaderText" xml:space="preserve">
-    <value>Bine ai venit la EarTrumpet</value>
+    <value>Bun venit la EarTrumpet Next</value>
   </data>
   <data name="CriticalFailureDialogHeaderText" xml:space="preserve">
     <value>EarTrumpet nu a putut porni</value>
@@ -306,7 +306,7 @@ Deschide [https://eartrumpet.app/jmp/fixfonts] acum?</value>
     <value>Adaugă acţiune</value>
   </data>
   <data name="AddConditionText" xml:space="preserve">
-    <value>Adauga conditie</value>
+    <value>Adaugă condiție</value>
   </data>
   <data name="AddonDescriptionText" xml:space="preserve">
     <value>Configurați tastele rapide și automatizarea</value>
@@ -345,7 +345,7 @@ Deschide [https://eartrumpet.app/jmp/fixfonts] acum?</value>
     <value>devine implicit</value>
   </data>
   <data name="AudioDeviceEventKind_LeavingDefault" xml:space="preserve">
-    <value>părăsește implicit</value>
+    <value>nu mai este implicit</value>
   </data>
   <data name="AudioDeviceEventKind_Removed" xml:space="preserve">
     <value>se elimină</value>
@@ -366,19 +366,19 @@ Deschide [https://eartrumpet.app/jmp/fixfonts] acum?</value>
     <value>şi</value>
   </data>
   <data name="ConditionsHelpText" xml:space="preserve">
-    <value>Configurarea unui filtru este opțională, dar vă permite să construiți acțiuni mai avansate. Toate condițiile trebuie să fie adevărate înainte ca acțiunile să fie efectuate.</value>
+    <value>Opțional. Acțiunea se execută doar dacă sunt îndeplinite toate aceste condiții.</value>
   </data>
   <data name="ConditionVerbText" xml:space="preserve">
-    <value>Filtru avansat</value>
+    <value>Doar dacă</value>
   </data>
   <data name="ContextMenuTrigger_AddText" xml:space="preserve">
-    <value>Folosesc acest element din meniul contextual al acţiunii</value>
+    <value>Aleg această acțiune din meniul pictogramei din tava de sistem</value>
   </data>
   <data name="ContextMenuTrigger_LinkText" xml:space="preserve">
-    <value>Folosesc acest element din meniul contextual al acţiunii</value>
+    <value>Aleg această acțiune din meniul pictogramei din tava de sistem</value>
   </data>
   <data name="DefaultDeviceCondition_AddText" xml:space="preserve">
-    <value>Dacă dispozitivul de redare implicit este sau nu</value>
+    <value>Dacă un dispozitiv este sau nu dispozitivul implicit</value>
   </data>
   <data name="DefaultDeviceCondition_LinkText" xml:space="preserve">
     <value>{Device} {Option} dispozitivul implicit</value>
@@ -396,7 +396,7 @@ Deschide [https://eartrumpet.app/jmp/fixfonts] acum?</value>
     <value>se termină</value>
   </data>
   <data name="EarTrumpetEventKind_Startup" xml:space="preserve">
-    <value>începe</value>
+    <value>pornește</value>
   </data>
   <data name="EditText" xml:space="preserve">
     <value>Editează</value>
@@ -405,10 +405,10 @@ Deschide [https://eartrumpet.app/jmp/fixfonts] acum?</value>
     <value>Acțiuni EarTrumpet XML</value>
   </data>
   <data name="EventTrigger_AddText" xml:space="preserve">
-    <value>EarTrumpet începe sau se termină</value>
+    <value>EarTrumpet pornește sau se termină</value>
   </data>
   <data name="EventTrigger_LinkText" xml:space="preserve">
-    <value> EarTrumpet {Option}</value>
+    <value>EarTrumpet {Option}</value>
   </data>
   <data name="EveryAppText" xml:space="preserve">
     <value>Orice aplicație</value>
@@ -423,13 +423,13 @@ Deschide [https://eartrumpet.app/jmp/fixfonts] acum?</value>
     <value>Aplicația din prim-plan</value>
   </data>
   <data name="HotkeyTrigger_AddText" xml:space="preserve">
-    <value>S-a tastat o tastă rapidă</value>
+    <value>Se apasă o tastă rapidă</value>
   </data>
   <data name="HotkeyTrigger_EmptyText" xml:space="preserve">
     <value>(alegeți o tastă rapidă)</value>
   </data>
   <data name="HotkeyTrigger_LinkText" xml:space="preserve">
-    <value>{Hotkey} este tastată</value>
+    <value>Se apasă {Hotkey}</value>
   </data>
   <data name="ImportAndExportTitle" xml:space="preserve">
     <value>Import și export</value>
@@ -438,16 +438,16 @@ Deschide [https://eartrumpet.app/jmp/fixfonts] acum?</value>
     <value>Importați</value>
   </data>
   <data name="ImportHelpText" xml:space="preserve">
-    <value>Restaurați o copie a acțiunilor dvs. dintr-un fișier.</value>
+    <value>Adăugați acțiuni dintr-un fișier. O acțiune care există deja aici este înlocuită cu copia ei din fișier.</value>
   </data>
   <data name="MuteKind_Mute" xml:space="preserve">
-    <value>Dezactivează sunet</value>
+    <value>Dezactivează sunetul</value>
   </data>
   <data name="MuteKind_ToggleMute" xml:space="preserve">
     <value>Activează/dezactivează sunetul</value>
   </data>
   <data name="MuteKind_Unmute" xml:space="preserve">
-    <value>Activați sunetul</value>
+    <value>Activează sunetul</value>
   </data>
   <data name="MyActionsText" xml:space="preserve">
     <value>Acțiuni</value>
@@ -468,7 +468,7 @@ Deschide [https://eartrumpet.app/jmp/fixfonts] acum?</value>
     <value>(introduceți un nume de proces)</value>
   </data>
   <data name="ProcessCondition_LinkText" xml:space="preserve">
-    <value>Când {Text} {Option}</value>
+    <value>Procesul {Text} {Option}</value>
   </data>
   <data name="ProcessCondition_PromptText" xml:space="preserve">
     <value>Nume proces (de ex. notepad)</value>
@@ -492,13 +492,13 @@ Deschide [https://eartrumpet.app/jmp/fixfonts] acum?</value>
     <value>(introduceți un nume de proces)</value>
   </data>
   <data name="ProcessTrigger_LinkText" xml:space="preserve">
-    <value>Când {Text} {Option}</value>
+    <value>Procesul {Text} {Option}</value>
   </data>
   <data name="ProcessTrigger_PromptText" xml:space="preserve">
     <value>Nume proces (de ex. notepad)</value>
   </data>
   <data name="RecordingDeviceGroupText" xml:space="preserve">
-    <value>Se înregistrează</value>
+    <value>Înregistrare</value>
   </data>
   <data name="RemoveText" xml:space="preserve">
     <value>Eliminare</value>
@@ -510,28 +510,28 @@ Deschide [https://eartrumpet.app/jmp/fixfonts] acum?</value>
     <value>Dezactivați sau activați sunetul unei aplicații</value>
   </data>
   <data name="SetAppMuteAction_LinkText" xml:space="preserve">
-    <value>{Option} {App} pe {Device}</value>
+    <value>{Option}: {App} pe {Device}</value>
   </data>
   <data name="SetAppVolumeAction_AddText" xml:space="preserve">
     <value>Setați volumul unei aplicații</value>
   </data>
   <data name="SetAppVolumeAction_LinkText" xml:space="preserve">
-    <value>{Option} {App} volum la {Volume}&#x200B;{Unit} pe {Device}</value>
+    <value>{Option} volumul pentru {App} la {Volume}&#x200B;{Unit} pe {Device}</value>
   </data>
   <data name="SetAppVolumeAction_LinkTextIncrement" xml:space="preserve">
-    <value>{Option} {App} volum de {Volume}&#x200B;{Unit} pe {Device}</value>
+    <value>{Option} volumul pentru {App} cu {Volume}&#x200B;{Unit} pe {Device}</value>
   </data>
   <data name="SetDefaultDeviceAction_AddText" xml:space="preserve">
-    <value>Setați dispozitivul implicit de redare</value>
+    <value>Setați dispozitivul implicit</value>
   </data>
   <data name="SetDefaultDeviceAction_LinkText" xml:space="preserve">
-    <value>Setează {Device} ca implicit pentru redare</value>
+    <value>Setează {Device} ca dispozitiv implicit</value>
   </data>
   <data name="SetDeviceMuteAction_AddText" xml:space="preserve">
     <value>Dezactivați sau activați sunetul unui dispozitiv</value>
   </data>
   <data name="SetDeviceMuteAction_LinkText" xml:space="preserve">
-    <value>{Option} {Device}</value>
+    <value>{Option}: {Device}</value>
   </data>
   <data name="SetDeviceMuteAction_LinkTextToggle" xml:space="preserve">
     <value>{Option} pe {Device}</value>
@@ -540,10 +540,10 @@ Deschide [https://eartrumpet.app/jmp/fixfonts] acum?</value>
     <value>Setaţi volumul dispozitivului</value>
   </data>
   <data name="SetDeviceVolumeAction_LinkText" xml:space="preserve">
-    <value>{Option} {Device} volum la {Volume}&#x200B;{Unit}</value>
+    <value>{Option} volumul pentru {Device} la {Volume}&#x200B;{Unit}</value>
   </data>
   <data name="SetDeviceVolumeAction_LinkTextIncrement" xml:space="preserve">
-    <value>{Option} {Device} volum de {Volume}&#x200B;{Unit}</value>
+    <value>{Option} volumul pentru {Device} cu {Volume}&#x200B;{Unit}</value>
   </data>
   <data name="SetVariableAction_AddText" xml:space="preserve">
     <value>Setaţi o variabilă locală</value>
@@ -558,10 +558,10 @@ Deschide [https://eartrumpet.app/jmp/fixfonts] acum?</value>
     <value>Introduceți un nume de variabilă (de ex. isInGameMode)</value>
   </data>
   <data name="SetVolumeKind_Decrement" xml:space="preserve">
-    <value>Decrementare</value>
+    <value>Reduce</value>
   </data>
   <data name="SetVolumeKind_Increment" xml:space="preserve">
-    <value>Incrementare</value>
+    <value>Mărește</value>
   </data>
   <data name="SetVolumeKind_Set" xml:space="preserve">
     <value>Setează</value>
@@ -658,5 +658,388 @@ Deschide [https://eartrumpet.app/jmp/fixfonts] acum?</value>
   </data>
   <data name="SettingsUseGlobalMouseWheelHook" xml:space="preserve">
     <value>Utilizați rotița de derulare pentru a schimba volumul cât timp este deschis flyout-ul</value>
+  </data>
+  <data name="MissingPoliciesDialogHeaderText" xml:space="preserve">
+    <value>EarTrumpet Next</value>
+  </data>
+  <data name="MissingPoliciesHelpText" xml:space="preserve">
+    <value>În Windows lipsesc intrări de registry care împiedică pornirea automată a EarTrumpet.
+
+Deschideți [https://eartrumpet.app/jmp/fixstartup] pentru a rezolva problema?</value>
+  </data>
+  <data name="CommunitySettingsPageText" xml:space="preserve">
+    <value>Setări din comunitate</value>
+  </data>
+  <data name="SettingsUseLogarithmicVolume" xml:space="preserve">
+    <value>Folosește scara de volum logaritmică</value>
+  </data>
+  <data name="SettingsShowFullMixerWindowOnStartup" xml:space="preserve">
+    <value>Afișează fereastra completă a mixerului la pornire</value>
+  </data>
+  <data name="SettingsLogarithmicScaleMinimum" xml:space="preserve">
+    <value>Minimul scării logaritmice</value>
+  </data>
+  <data name="VolumeUnit_Percentage" xml:space="preserve">
+    <value>%</value>
+  </data>
+  <data name="VolumeUnit_Decibel" xml:space="preserve">
+    <value>dB</value>
+  </data>
+  <data name="AppearanceSettingsPageText" xml:space="preserve">
+    <value>Aspect</value>
+  </data>
+  <data name="SettingsLayoutDensityText" xml:space="preserve">
+    <value>Dimensiunea ferestrei de volum și a mixerului</value>
+  </data>
+  <data name="SettingsLayoutDensityStandard" xml:space="preserve">
+    <value>Standard</value>
+  </data>
+  <data name="SettingsLayoutDensityCompact" xml:space="preserve">
+    <value>Compact</value>
+  </data>
+  <data name="SettingsLayoutDensityVeryCompact" xml:space="preserve">
+    <value>Foarte compact</value>
+  </data>
+  <data name="SettingsVisualStyleText" xml:space="preserve">
+    <value>Stil</value>
+  </data>
+  <data name="SettingsVisualStyleClassic" xml:space="preserve">
+    <value>Windows 10</value>
+  </data>
+  <data name="SettingsVisualStyleModern" xml:space="preserve">
+    <value>Windows 11</value>
+  </data>
+  <data name="SettingsSliderThumbRing" xml:space="preserve">
+    <value>Inel în jurul butonului glisorului</value>
+  </data>
+  <data name="SettingsRunAtStartup" xml:space="preserve">
+    <value>Pornește EarTrumpet odată cu Windows</value>
+  </data>
+  <data name="SettingsWindowBackdropText" xml:space="preserve">
+    <value>Fundalul ferestrei</value>
+  </data>
+  <data name="SettingsWindowBackdropDescription" xml:space="preserve">
+    <value>Materialul Windows 11 din spatele ferestrei de volum, al mixerului și al setărilor</value>
+  </data>
+  <data name="SettingsWindowBackdropUnsupportedText" xml:space="preserve">
+    <value>Necesită Windows 11 versiunea 22H2 sau o versiune ulterioară, deci se folosește un fundal solid</value>
+  </data>
+  <data name="SettingsWindowBackdropNone" xml:space="preserve">
+    <value>Solid</value>
+  </data>
+  <data name="SettingsWindowBackdropMica" xml:space="preserve">
+    <value>Mica</value>
+  </data>
+  <data name="SettingsWindowBackdropMicaAlt" xml:space="preserve">
+    <value>Mica Alt</value>
+  </data>
+  <data name="SettingsWindowBackdropAcrylic" xml:space="preserve">
+    <value>Acrilic</value>
+  </data>
+  <data name="SettingsVisualStyleDescription" xml:space="preserve">
+    <value>Aspectul ferestrei de volum și al mixerului</value>
+  </data>
+  <data name="SettingsLayoutDensityDescription" xml:space="preserve">
+    <value>Înălțimea rândurilor și spațierea în fereastra de volum și în mixer</value>
+  </data>
+  <data name="AboutModifiedByText" xml:space="preserve">
+    <value>Modificat de {0}</value>
+  </data>
+  <data name="AboutModifiedByLabel" xml:space="preserve">
+    <value>Modificat de</value>
+  </data>
+  <data name="AboutLinksText" xml:space="preserve">
+    <value>Linkuri asociate</value>
+  </data>
+  <data name="SettingsHotkeyHintText" xml:space="preserve">
+    <value>Faceți clic pe un câmp și apăsați o combinație de taste. Backspace sau Esc elimină comanda rapidă.</value>
+  </data>
+  <data name="SettingsUseLegacyEarTrumpetIconDescription" xml:space="preserve">
+    <value>Pictograma din zona de notificare din versiunile anterioare EarTrumpet</value>
+  </data>
+  <data name="SettingsShowRecordingDevicesText" xml:space="preserve">
+    <value>Afișează microfoanele în fereastra de volum</value>
+  </data>
+  <data name="SettingsShowRecordingDevicesDescription" xml:space="preserve">
+    <value>Dispozitivele de înregistrare și aplicațiile care le folosesc</value>
+  </data>
+  <data name="DefaultRecordingDeviceText" xml:space="preserve">
+    <value>Folosește întotdeauna dispozitivul de înregistrare implicit</value>
+  </data>
+  <data name="SettingsAppThemeText" xml:space="preserve">
+    <value>Temă</value>
+  </data>
+  <data name="SettingsAppThemeDescription" xml:space="preserve">
+    <value>Culorile ferestrelor, ale ferestrei de volum și ale meniurilor EarTrumpet</value>
+  </data>
+  <data name="SettingsAppThemeSystem" xml:space="preserve">
+    <value>Utilizați setarea de sistem</value>
+  </data>
+  <data name="SettingsAppThemeLight" xml:space="preserve">
+    <value>Luminoasă</value>
+  </data>
+  <data name="SettingsAppThemeDark" xml:space="preserve">
+    <value>Întunecată</value>
+  </data>
+  <data name="SettingsWindowsSettingsHeader" xml:space="preserve">
+    <value>Setări Windows</value>
+  </data>
+  <data name="SettingsWindowsSoundText" xml:space="preserve">
+    <value>Setări de sunet</value>
+  </data>
+  <data name="SettingsWindowsMixerText" xml:space="preserve">
+    <value>Mixer de volum</value>
+  </data>
+  <data name="SettingsWindowsAppVolumeText" xml:space="preserve">
+    <value>Volumul aplicațiilor</value>
+  </data>
+  <data name="SettingsTrayIconText" xml:space="preserve">
+    <value>Pictogramă în zona de notificare</value>
+  </data>
+  <data name="SettingsTrayIconDescription" xml:space="preserve">
+    <value>Difuzoarele arată volumul și sunetul dezactivat; „După tipul dispozitivului” arată căști, o cască cu microfon sau un monitor când sunetul merge acolo; celelalte pictograme rămân la fel</value>
+  </data>
+  <data name="SettingsTrayIconSystem" xml:space="preserve">
+    <value>Difuzor Windows</value>
+  </data>
+  <data name="SettingsTrayIconFilledSpeaker" xml:space="preserve">
+    <value>Difuzor plin</value>
+  </data>
+  <data name="SettingsTrayIconLegacy" xml:space="preserve">
+    <value>Pictograma clasică EarTrumpet</value>
+  </data>
+  <data name="SettingsTrayIconHeadphones" xml:space="preserve">
+    <value>Căști colorate</value>
+  </data>
+  <data name="SettingsTrayIconMegaphone" xml:space="preserve">
+    <value>Megafon colorat</value>
+  </data>
+  <data name="SettingsTrayIconHeadphonesWave" xml:space="preserve">
+    <value>Căști cu sunet</value>
+  </data>
+  <data name="SettingsTrayIconSoundWave" xml:space="preserve">
+    <value>Undă sonoră</value>
+  </data>
+  <data name="SettingsTrayIconSliders" xml:space="preserve">
+    <value>Glisoare colorate</value>
+  </data>
+  <data name="SettingsSliderHoverStyleText" xml:space="preserve">
+    <value>Evidențierea glisorului la trecerea mouse-ului</value>
+  </data>
+  <data name="SettingsSliderHoverStyleDescription" xml:space="preserve">
+    <value>Arată ce glisor modifică rotița mouse-ului</value>
+  </data>
+  <data name="SettingsSliderHoverStyleThickRail" xml:space="preserve">
+    <value>Bară mai groasă</value>
+  </data>
+  <data name="SettingsSliderHoverStyleHighlight" xml:space="preserve">
+    <value>Fundal evidențiat</value>
+  </data>
+  <data name="SettingsSliderHoverStyleAccentRail" xml:space="preserve">
+    <value>Bară colorată</value>
+  </data>
+  <data name="SettingsSliderHoverStyleDot" xml:space="preserve">
+    <value>Doar butonul</value>
+  </data>
+  <data name="SettingsColorMutedSlidersText" xml:space="preserve">
+    <value>Glisor de volum roșu când sunetul este dezactivat</value>
+  </data>
+  <data name="SettingsColorMutedSlidersDescription" xml:space="preserve">
+    <value>Glisorul unui dispozitiv sau al unei aplicații fără sunet devine roșu, ca pictograma sa, în loc să se estompeze doar</value>
+  </data>
+  <data name="SettingsRecordingDevicesSeparateColumnText" xml:space="preserve">
+    <value>Microfoane într-o coloană separată</value>
+  </data>
+  <data name="SettingsRecordingDevicesSeparateColumnDescription" xml:space="preserve">
+    <value>Fereastra de volum în două coloane: dispozitivele de redare în stânga, dispozitivele de înregistrare în dreapta</value>
+  </data>
+  <data name="MuteToolTip" xml:space="preserve">
+    <value>Dezactivare sunet</value>
+  </data>
+  <data name="UnmuteToolTip" xml:space="preserve">
+    <value>Activare sunet</value>
+  </data>
+  <data name="HideInFlyoutButtonText" xml:space="preserve">
+    <value>Ascunde din fereastra de volum</value>
+  </data>
+  <data name="SettingsHiddenItemsPageText" xml:space="preserve">
+    <value>Elemente ascunse</value>
+  </data>
+  <data name="SettingsHiddenItemsDescription" xml:space="preserve">
+    <value>Dispozitivele și aplicațiile ascunse nu apar în fereastra de volum, dar mixerul le afișează în continuare. Dispozitivul implicit este afișat întotdeauna. Pentru a ascunde un dispozitiv sau o aplicație, faceți clic dreapta pe el în fereastra de volum și selectați ochiul tăiat.</value>
+  </data>
+  <data name="SettingsHiddenItemsEmptyText" xml:space="preserve">
+    <value>Nimic nu este ascuns</value>
+  </data>
+  <data name="SettingsHiddenItemShowButton" xml:space="preserve">
+    <value>Afișare</value>
+  </data>
+  <data name="SettingsHiddenItemPlaybackDevice" xml:space="preserve">
+    <value>Dispozitiv de redare</value>
+  </data>
+  <data name="SettingsHiddenItemRecordingDevice" xml:space="preserve">
+    <value>Microfon</value>
+  </data>
+  <data name="SettingsHiddenItemApp" xml:space="preserve">
+    <value>Aplicație</value>
+  </data>
+  <data name="SettingsLanguageText" xml:space="preserve">
+    <value>Limbă</value>
+  </data>
+  <data name="SettingsLanguageDescription" xml:space="preserve">
+    <value>Limba ferestrelor și a meniurilor EarTrumpet Next</value>
+  </data>
+  <data name="SettingsLanguageAuto" xml:space="preserve">
+    <value>Ca în Windows</value>
+  </data>
+  <data name="SettingsLanguageRestartText" xml:space="preserve">
+    <value>Noua limbă se aplică după repornirea EarTrumpet Next</value>
+  </data>
+  <data name="SettingsLanguageRestartButton" xml:space="preserve">
+    <value>Repornire</value>
+  </data>
+  <data name="WelcomeSubtitle" xml:space="preserve">
+    <value>EarTrumpet Next este deja în zona de notificare. Faceți clic pe pictograma sa pentru volumul fiecărei aplicații sau clic dreapta pentru mixer și setări.</value>
+  </data>
+  <data name="WelcomeStartButton" xml:space="preserve">
+    <value>Începeți</value>
+  </data>
+  <data name="WelcomePreviousSlide" xml:space="preserve">
+    <value>Înapoi</value>
+  </data>
+  <data name="WelcomeNextSlide" xml:space="preserve">
+    <value>Înainte</value>
+  </data>
+  <data name="WelcomeSlide1Title" xml:space="preserve">
+    <value>Volumul fiecărei aplicații</value>
+  </data>
+  <data name="WelcomeSlide1Text" xml:space="preserve">
+    <value>Dispozitive și aplicații, fiecare cu propriul glisor și indicator de nivel, în stilul Windows 11.</value>
+  </data>
+  <data name="WelcomeSlide2Title" xml:space="preserve">
+    <value>Temă luminoasă și întunecată</value>
+  </data>
+  <data name="WelcomeSlide2Text" xml:space="preserve">
+    <value>Urmează Windows sau alegeți una în Setări &gt; Aspect.</value>
+  </data>
+  <data name="WelcomeSlide3Title" xml:space="preserve">
+    <value>Microfoane</value>
+  </data>
+  <data name="WelcomeSlide3Text" xml:space="preserve">
+    <value>Microfoanele și aplicațiile care le folosesc, sub difuzoare sau într-o coloană separată.</value>
+  </data>
+  <data name="WelcomeSlide4Title" xml:space="preserve">
+    <value>Mixer de volum</value>
+  </data>
+  <data name="WelcomeSlide4Text" xml:space="preserve">
+    <value>Toate dispozitivele unul lângă altul. Deschideți-l din meniul pictogramei din tava de sistem.</value>
+  </data>
+  <data name="WelcomeSlide5Title" xml:space="preserve">
+    <value>Personalizați-l</value>
+  </data>
+  <data name="WelcomeSlide5Text" xml:space="preserve">
+    <value>Mica, dimensiune, limbă, pictograma din tava de sistem, evidențierea glisoarelor, dispozitive și aplicații ascunse și multe altele.</value>
+  </data>
+  <data name="WelcomeSlide6Title" xml:space="preserve">
+    <value>Stilul Windows 10</value>
+  </data>
+  <data name="WelcomeSlide6Text" xml:space="preserve">
+    <value>Preferați aspectul clasic EarTrumpet? Activați-l în Setări &gt; Aspect.</value>
+  </data>
+  <data name="SettingsPlaybackVolumeStepText" xml:space="preserve">
+    <value>Pasul volumului pentru sunet</value>
+  </data>
+  <data name="SettingsPlaybackVolumeStepDescription" xml:space="preserve">
+    <value>Difuzoare, căști și aplicațiile lor: o treaptă a rotiței mouse-ului sau o apăsare a comenzilor rapide de volum, de la 1 la 100%</value>
+  </data>
+  <data name="SettingsRecordingVolumeStepText" xml:space="preserve">
+    <value>Pasul volumului pentru microfoane</value>
+  </data>
+  <data name="SettingsRecordingVolumeStepDescription" xml:space="preserve">
+    <value>Microfoanele și aplicațiile care le folosesc: o treaptă a rotiței mouse-ului, de la 1 la 100%</value>
+  </data>
+  <data name="AppOrDeviceDbFormatAccessibleText" xml:space="preserve">
+    <value>"{Volume} dB volum - {Name}"</value>
+  </data>
+  <data name="MoveMenuNotConnectedDeviceFormat" xml:space="preserve">
+    <value>{0} (neconectat)</value>
+  </data>
+  <data name="MoveMenuUnknownDeviceText" xml:space="preserve">
+    <value>Dispozitiv necunoscut</value>
+  </data>
+  <data name="DefaultMicrophoneMenuText" xml:space="preserve">
+    <value>Microfon implicit</value>
+  </data>
+  <data name="DefaultOutputDeviceMenuText" xml:space="preserve">
+    <value>Dispozitiv de ieșire implicit</value>
+  </data>
+  <data name="ContextMenuNoRecordingDevices" xml:space="preserve">
+    <value>Nu au fost găsite dispozitive de înregistrare</value>
+  </data>
+  <data name="TrayMenuMixerText" xml:space="preserve">
+    <value>Mixer de volum</value>
+  </data>
+  <data name="TrayMenuSettingsText" xml:space="preserve">
+    <value>Setări</value>
+  </data>
+  <data name="SettingsShowWindowsLegacyMenuText" xml:space="preserve">
+    <value>Afișează „Moştenire Windows” în meniul pictogramei din tava de sistem</value>
+  </data>
+  <data name="SettingsShowWindowsLegacyMenuDescription" xml:space="preserve">
+    <value>Un submeniu cu ferestrele de sunet vechi din Windows: mixerul de volum vechi, dispozitive, sunete</value>
+  </data>
+  <data name="SettingsChangeCommunicationsDeviceText" xml:space="preserve">
+    <value>Schimbă și dispozitivul de comunicații</value>
+  </data>
+  <data name="SettingsChangeCommunicationsDeviceDescription" xml:space="preserve">
+    <value>Un dispozitiv ales din meniul pictogramei din tava de sistem devine și dispozitivul de comunicații implicit, pentru apeluri în Discord, Teams, Zoom (difuzoare și microfoane)</value>
+  </data>
+  <data name="ActionsPageDescription" xml:space="preserve">
+    <value>Taste rapide și automatizare: când se întâmplă ceva, EarTrumpet face ce ați setat — schimbă dispozitivul implicit, modifică volumul sau dezactivează sunetul unui dispozitiv sau al unei aplicații.</value>
+  </data>
+  <data name="ActionsEmptyText" xml:space="preserve">
+    <value>Încă nu există acțiuni</value>
+  </data>
+  <data name="ActionsEmptyDescription" xml:space="preserve">
+    <value>Creați una cu „Acțiune nouă”, de exemplu o tastă rapidă care comută între căști și difuzoare.</value>
+  </data>
+  <data name="ActionNameText" xml:space="preserve">
+    <value>Nume</value>
+  </data>
+  <data name="ActionSummaryEmptyText" xml:space="preserve">
+    <value>Încă nu este configurată</value>
+  </data>
+  <data name="ImportFailedTitle" xml:space="preserve">
+    <value>Nu s-a putut importa</value>
+  </data>
+  <data name="ImportFailedText" xml:space="preserve">
+    <value>Acest fișier nu este un fișier de acțiuni EarTrumpet sau este deteriorat.</value>
+  </data>
+  <data name="ImportFailedButtonText" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="ExportButtonText" xml:space="preserve">
+    <value>Exportare…</value>
+  </data>
+  <data name="ImportButtonText" xml:space="preserve">
+    <value>Importare…</value>
+  </data>
+  <data name="ActionsHotkeyPromptText" xml:space="preserve">
+    <value>Apăsați tastele, de exemplu Ctrl+Alt+1</value>
+  </data>
+  <data name="ActionsVolumeText" xml:space="preserve">
+    <value>Volum</value>
+  </data>
+  <data name="SettingsNewAppVolumeText" xml:space="preserve">
+    <value>Volumul aplicațiilor noi</value>
+  </data>
+  <data name="SettingsNewAppVolumeDescription" xml:space="preserve">
+    <value>O aplicație pe care EarTrumpet o vede pentru prima dată pornește cu acest volum în loc de 100%. Aplicațiile pe care le cunoaște deja își păstrează volumul pe care Windows îl reține pentru ele.</value>
+  </data>
+  <data name="SettingsNewAppVolumeLevelText" xml:space="preserve">
+    <value>Volumul de pornire</value>
+  </data>
+  <data name="SettingsTrayIconByDeviceType" xml:space="preserve">
+    <value>După tipul dispozitivului</value>
   </data>
 </root>

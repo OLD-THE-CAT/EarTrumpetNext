@@ -28,6 +28,11 @@ public partial class DeviceView : UserControl
     public static readonly DependencyProperty IsInFlyoutProperty =
         DependencyProperty.Register("IsInFlyout", typeof(bool), typeof(DeviceView), new PropertyMetadata(false, (d, __) => ((DeviceView)d).UpdateAppListSource()));
 
+    // Mixer: an app is being dragged over this device and would move here if dropped (set by FullWindow).
+    public bool IsDropTarget { get { return (bool)GetValue(IsDropTargetProperty); } set { SetValue(IsDropTargetProperty, value); } }
+    public static readonly DependencyProperty IsDropTargetProperty =
+        DependencyProperty.Register("IsDropTarget", typeof(bool), typeof(DeviceView), new PropertyMetadata(false));
+
     public DeviceView()
     {
         InitializeComponent();

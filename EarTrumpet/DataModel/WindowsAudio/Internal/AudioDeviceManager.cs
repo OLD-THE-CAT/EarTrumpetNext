@@ -12,6 +12,7 @@ using System.Threading.Tasks;
 using System.Windows.Threading;
 using Windows.Win32;
 using Windows.Win32.Media.Audio;
+using Windows.Win32.System.Com;
 using Windows.Win32.UI.Shell.PropertiesSystem;
 
 namespace EarTrumpet.DataModel.WindowsAudio.Internal;
@@ -309,6 +310,33 @@ internal class AudioDeviceManager : IMMNotificationClient, IAudioDeviceManager, 
             return _policyConfigService.GetDefaultEndPoint(processId);
         }
         return null;
+    }
+
+    // GetDevice also finds endpoints that are unplugged, not present or disabled, not only the active ones in the list.
+    public string GetDeviceDisplayName(string id)
+    {
+        if (string.IsNullOrWhiteSpace(id))
+        {
+            return null;
+        }
+
+        if (TryFind(id, out var known))
+        {
+            return known.DisplayName;
+        }
+
+        try
+        {
+            _enumerator.GetDevice(id, out var device);
+            device.OpenPropertyStore(STGM.STGM_READ, out var propStore);
+            var name = propStore.GetValue<string>(PInvoke.PKEY_Device_FriendlyName);
+            return string.IsNullOrWhiteSpace(name) ? null : name;
+        }
+        catch (Exception ex)
+        {
+            TraceLine($"GetDeviceDisplayName {id}: {ex.Message}");
+            return null;
+        }
     }
 
     public void AddFilter(Func<ObservableCollection<IAudioDevice>, ObservableCollection<IAudioDevice>> filter)

@@ -28,7 +28,7 @@ public partial class SettingsWindow : Window
         SourceInitialized += (sender, __) =>
         {
             this.Cloak();
-            this.EnableRoundedCornersIfApplicable();
+            this.SetRoundedCornersIfApplicable();
             ApplyBackdrop();
 
             if (App.Settings.SettingsWindowPlacement != null)

@@ -3,7 +3,10 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:Event="clr-namespace:EarTrumpet.Extensions.EventBinding"
         xmlns:Theme="clr-namespace:EarTrumpet.UI.Themes"
+        xmlns:act="clr-namespace:EarTrumpet.Actions.ViewModel"
+        xmlns:actctl="clr-namespace:EarTrumpet.Actions.Controls"
         xmlns:b="clr-namespace:EarTrumpet.UI.Behaviors"
+        xmlns:ctl="clr-namespace:EarTrumpet.UI.Controls"
         xmlns:bcl="clr-namespace:System;assembly=mscorlib"
         xmlns:conv="clr-namespace:EarTrumpet.UI.Converters"
         xmlns:resx="clr-namespace:EarTrumpet.Properties"
@@ -245,6 +248,9 @@
             <Setter Property="FontSize" Value="14" />
             <Setter Property="VerticalAlignment" Value="Center" />
             <Setter Property="Theme:Brush.Foreground" Value="W11TextPrimary" />
+            <!--  Screen readers: named after the settings card it sits in (see W11SettingsCard)  -->
+            <Setter Property="AutomationProperties.Name" Value="{Binding Header, RelativeSource={RelativeSource AncestorType={x:Type HeaderedContentControl}}}" />
+            <Setter Property="AutomationProperties.HelpText" Value="{Binding (AutomationProperties.HelpText), RelativeSource={RelativeSource AncestorType={x:Type HeaderedContentControl}}}" />
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="{x:Type CheckBox}">
@@ -351,6 +357,9 @@
         <Style x:Key="W11ComboBox" TargetType="{x:Type ComboBox}">
             <Setter Property="OverridesDefaultStyle" Value="True" />
             <Setter Property="IsEditable" Value="False" />
+            <!--  Screen readers: named after the settings card it sits in (see W11SettingsCard)  -->
+            <Setter Property="AutomationProperties.Name" Value="{Binding Header, RelativeSource={RelativeSource AncestorType={x:Type HeaderedContentControl}}}" />
+            <Setter Property="AutomationProperties.HelpText" Value="{Binding (AutomationProperties.HelpText), RelativeSource={RelativeSource AncestorType={x:Type HeaderedContentControl}}}" />
             <Setter Property="IsTabStop" Value="True" />
             <Setter Property="Focusable" Value="True" />
             <Setter Property="MinWidth" Value="200" />
@@ -684,6 +693,7 @@
                BasedOn="{StaticResource {x:Type ComboBox}}"
                TargetType="{x:Type ComboBox}">
             <Setter Property="Height" Value="32" />
+            <Setter Property="AutomationProperties.Name" Value="{x:Static resx:Resources.FindASettingText}" />
             <Setter Property="ItemContainerStyle" Value="{StaticResource W11SearchItem}" />
             <Setter Property="Template">
                 <Setter.Value>
@@ -692,6 +702,7 @@
                             <TextBox x:Name="PART_EditableTextBox"
                                      HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
                                      VerticalContentAlignment="Center"
+                                     AutomationProperties.Name="{x:Static resx:Resources.FindASettingText}"
                                      IsReadOnly="{Binding IsReadOnly, RelativeSource={RelativeSource TemplatedParent}}"
                                      Style="{StaticResource W11SearchTextBox}" />
                             <Popup x:Name="PART_Popup"
@@ -754,8 +765,11 @@
         <Style BasedOn="{StaticResource W11ScrollBarStyle}" TargetType="{x:Type ScrollBar}" />
 
         <!--
-            Settings cards. Header = title, AutomationProperties.HelpText = description (also read by screen readers),
+            Settings cards. Header = title, AutomationProperties.HelpText = description,
             Tag = Segoe Fluent Icons glyph, Content = the control on the right.
+            The card itself is not seen by screen readers: the control on the right takes the card's Header as its
+            AutomationProperties.Name and the description as its HelpText (W11ToggleSwitch, W11ComboBox and the
+            HotkeyViewModel template do this; set them by hand on any other control).
         -->
         <Style x:Key="W11CardBorder" TargetType="{x:Type Border}">
             <Setter Property="Margin" Value="0,0,0,4" />
@@ -1123,9 +1137,48 @@
                                                 Header="{x:Static resx:Resources.SettingsLanguageText}"
                                                 Style="{StaticResource W11SettingsGroupHeader}"
                                                 Tag="{StaticResource FluentIcon.LocalLanguage_20}">
+                            <!--  Each language with its code in a frame ("DE"), as Windows shows the input language on the
+                                  taskbar (not a flag: a language is not a country); "Same as Windows" with a globe  -->
                             <ComboBox ItemsSource="{Binding LanguageOptions}"
                                       SelectedIndex="{Binding LanguageIndex, Mode=TwoWay}"
-                                      Style="{StaticResource W11ComboBox}" />
+                                      Style="{StaticResource W11ComboBox}">
+                                <ComboBox.ItemTemplate>
+                                    <DataTemplate>
+                                        <StackPanel Orientation="Horizontal">
+                                            <Grid Width="24"
+                                                  Height="16"
+                                                  Margin="0,0,10,0"
+                                                  VerticalAlignment="Center">
+                                                <Border x:Name="Badge"
+                                                        Theme:Brush.BorderBrush="W11TextSecondary"
+                                                        BorderThickness="1"
+                                                        CornerRadius="3">
+                                                    <TextBlock HorizontalAlignment="Center"
+                                                               VerticalAlignment="Center"
+                                                               FontSize="10"
+                                                               FontWeight="SemiBold"
+                                                               Text="{Binding Code}"
+                                                               Theme:Brush.Foreground="W11TextPrimary" />
+                                                </Border>
+                                                <Path x:Name="Globe"
+                                                      Width="16"
+                                                      Height="16"
+                                                      Data="{StaticResource FluentIcon.Globe_16}"
+                                                      Stretch="Uniform"
+                                                      Visibility="Collapsed"
+                                                      Theme:Brush.Fill="W11TextPrimary" />
+                                            </Grid>
+                                            <TextBlock VerticalAlignment="Center" Text="{Binding Name}" />
+                                        </StackPanel>
+                                        <DataTemplate.Triggers>
+                                            <DataTrigger Binding="{Binding Code}" Value="{x:Null}">
+                                                <Setter TargetName="Badge" Property="Visibility" Value="Collapsed" />
+                                                <Setter TargetName="Globe" Property="Visibility" Value="Visible" />
+                                            </DataTrigger>
+                                        </DataTemplate.Triggers>
+                                    </DataTemplate>
+                                </ComboBox.ItemTemplate>
+                            </ComboBox>
                         </HeaderedContentControl>
                         <HeaderedContentControl Header="{x:Static resx:Resources.SettingsLanguageRestartText}"
                                                 Style="{StaticResource W11SettingsSubRow}"
@@ -1247,6 +1300,48 @@
                                         Tag="{StaticResource FluentIcon.DesktopCursor_20}">
                     <CheckBox IsChecked="{Binding UseGlobalMouseWheelHook, Mode=TwoWay}" Style="{StaticResource W11ToggleSwitch}" />
                 </HeaderedContentControl>
+                <!--
+                    Volume step of one wheel notch (and of the volume hotkeys), typed in percent: playback and microphones
+                    separately (VolumeStep). The box is named after its card for screen readers, as W11ComboBox does.
+                -->
+                <HeaderedContentControl AutomationProperties.HelpText="{x:Static resx:Resources.SettingsPlaybackVolumeStepDescription}"
+                                        Header="{x:Static resx:Resources.SettingsPlaybackVolumeStepText}"
+                                        Style="{StaticResource W11SettingsCard}"
+                                        Tag="{StaticResource FluentIcon.Speaker2_20}">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBox Width="96"
+                                 MinWidth="0"
+                                 AutomationProperties.HelpText="{Binding (AutomationProperties.HelpText), RelativeSource={RelativeSource AncestorType={x:Type HeaderedContentControl}}}"
+                                 AutomationProperties.Name="{Binding Header, RelativeSource={RelativeSource AncestorType={x:Type HeaderedContentControl}}}"
+                                 b:TextBoxEx.DigitsOnly="True"
+                                 LostKeyboardFocus="{Event:Binding OnVolumeStepLostFocus}"
+                                 MaxLength="3"
+                                 Text="{Binding PlaybackVolumeStepText, UpdateSourceTrigger=PropertyChanged}" />
+                        <TextBlock Margin="8,0,0,0"
+                                   VerticalAlignment="Center"
+                                   Style="{StaticResource W11BodyText}"
+                                   Text="%" />
+                    </StackPanel>
+                </HeaderedContentControl>
+                <HeaderedContentControl AutomationProperties.HelpText="{x:Static resx:Resources.SettingsRecordingVolumeStepDescription}"
+                                        Header="{x:Static resx:Resources.SettingsRecordingVolumeStepText}"
+                                        Style="{StaticResource W11SettingsCard}"
+                                        Tag="{StaticResource FluentIcon.Mic_20}">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBox Width="96"
+                                 MinWidth="0"
+                                 AutomationProperties.HelpText="{Binding (AutomationProperties.HelpText), RelativeSource={RelativeSource AncestorType={x:Type HeaderedContentControl}}}"
+                                 AutomationProperties.Name="{Binding Header, RelativeSource={RelativeSource AncestorType={x:Type HeaderedContentControl}}}"
+                                 b:TextBoxEx.DigitsOnly="True"
+                                 LostKeyboardFocus="{Event:Binding OnVolumeStepLostFocus}"
+                                 MaxLength="3"
+                                 Text="{Binding RecordingVolumeStepText, UpdateSourceTrigger=PropertyChanged}" />
+                        <TextBlock Margin="8,0,0,0"
+                                   VerticalAlignment="Center"
+                                   Style="{StaticResource W11BodyText}"
+                                   Text="%" />
+                    </StackPanel>
+                </HeaderedContentControl>
             </StackPanel>
         </DataTemplate>
 
@@ -1280,6 +1375,7 @@
                                     NegateConverter flips the slider so that left is -12 and right is -96.
                                 -->
                                 <Slider Width="160"
+                                        AutomationProperties.Name="{x:Static resx:Resources.SettingsLogarithmicScaleMinimum}"
                                         IsSnapToTickEnabled="True"
                                         Maximum="96"
                                         Minimum="12"
@@ -1295,6 +1391,48 @@
                                         Tag="{StaticResource FluentIcon.WindowNew_20}">
                     <CheckBox IsChecked="{Binding ShowFullMixerWindowOnStartup, Mode=TwoWay}" Style="{StaticResource W11ToggleSwitch}" />
                 </HeaderedContentControl>
+                <!--  The "Windows Legacy" submenu of the tray icon's menu (on by default)  -->
+                <HeaderedContentControl AutomationProperties.HelpText="{x:Static resx:Resources.SettingsShowWindowsLegacyMenuDescription}"
+                                        Header="{x:Static resx:Resources.SettingsShowWindowsLegacyMenuText}"
+                                        Style="{StaticResource W11SettingsCard}"
+                                        Tag="{StaticResource FluentIcon.WindowWrench_20}">
+                    <CheckBox IsChecked="{Binding ShowWindowsLegacyMenu, Mode=TwoWay}" Style="{StaticResource W11ToggleSwitch}" />
+                </HeaderedContentControl>
+                <!--  A pick in the tray icon's device submenus also sets the default communications device (off by default)  -->
+                <HeaderedContentControl AutomationProperties.HelpText="{x:Static resx:Resources.SettingsChangeCommunicationsDeviceDescription}"
+                                        Header="{x:Static resx:Resources.SettingsChangeCommunicationsDeviceText}"
+                                        Style="{StaticResource W11SettingsCard}"
+                                        Tag="{StaticResource FluentIcon.Call_20}">
+                    <CheckBox IsChecked="{Binding ChangeCommunicationsDeviceWithDefault, Mode=TwoWay}" Style="{StaticResource W11ToggleSwitch}" />
+                </HeaderedContentControl>
+                <!--  Volume of new apps (NewAppVolume): off by default; the level is typed in percent, like the volume step  -->
+                <Border Style="{StaticResource W11CardBorder}">
+                    <StackPanel>
+                        <HeaderedContentControl AutomationProperties.HelpText="{x:Static resx:Resources.SettingsNewAppVolumeDescription}"
+                                                Header="{x:Static resx:Resources.SettingsNewAppVolumeText}"
+                                                Style="{StaticResource W11SettingsGroupHeader}"
+                                                Tag="{StaticResource FluentIcon.AppGeneric_20}">
+                            <CheckBox IsChecked="{Binding NewAppVolumeEnabled, Mode=TwoWay}" Style="{StaticResource W11ToggleSwitch}" />
+                        </HeaderedContentControl>
+                        <HeaderedContentControl Header="{x:Static resx:Resources.SettingsNewAppVolumeLevelText}"
+                                                IsEnabled="{Binding NewAppVolumeEnabled}"
+                                                Style="{StaticResource W11SettingsSubRow}">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBox Width="96"
+                                         MinWidth="0"
+                                         AutomationProperties.Name="{Binding Header, RelativeSource={RelativeSource AncestorType={x:Type HeaderedContentControl}}}"
+                                         b:TextBoxEx.DigitsOnly="True"
+                                         LostKeyboardFocus="{Event:Binding OnNewAppVolumeLevelLostFocus}"
+                                         MaxLength="3"
+                                         Text="{Binding NewAppVolumeLevelText, UpdateSourceTrigger=PropertyChanged}" />
+                                <TextBlock Margin="8,0,0,0"
+                                           VerticalAlignment="Center"
+                                           Style="{StaticResource W11BodyText}"
+                                           Text="%" />
+                            </StackPanel>
+                        </HeaderedContentControl>
+                    </StackPanel>
+                </Border>
                 <Border Style="{StaticResource W11CardBorder}">
                     <StackPanel>
                         <HeaderedContentControl AutomationProperties.HelpText="{x:Static resx:Resources.SettingsShowRecordingDevicesDescription}"
@@ -1423,6 +1561,638 @@
                             Command="{Binding Uninstall}"
                             Content="{x:Static resx:Resources.AddonUninstallButtonText}" />
                 </HeaderedContentControl>
+            </StackPanel>
+        </DataTemplate>
+
+        <!--
+            Actions (the built-in add-on, Addons/EarTrumpet.Actions): the list of actions and the page of one action.
+            Kept here rather than in the add-on's AddonResources.xaml so they use the window's Windows 11 styles; the
+            pickers open in a Popup that is part of this tree for the same reason (LinkedTextBlock.Popup).
+        -->
+        <!--  A card that opens a page of this window: the chevron points right, not out of the window (W11ActionCard)  -->
+        <Style x:Key="W11NavigationCard"
+               BasedOn="{StaticResource W11ActionCard}"
+               TargetType="{x:Type Button}">
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type Button}">
+                        <Border Padding="{TemplateBinding Padding}"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="1"
+                                CornerRadius="4"
+                                SnapsToDevicePixels="True">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <Path Width="20"
+                                      Height="20"
+                                      Margin="2,0,18,0"
+                                      Data="{Binding Tag, RelativeSource={RelativeSource TemplatedParent}}"
+                                      Style="{StaticResource W11PathIcon}" />
+                                <ContentPresenter Grid.Column="1" VerticalAlignment="Center" />
+                                <Path Grid.Column="2"
+                                      Width="16"
+                                      Height="16"
+                                      Margin="16,0,2,0"
+                                      Data="{StaticResource FluentIcon.ChevronRight_16}"
+                                      Style="{StaticResource W11PathIcon}"
+                                      Theme:Brush.Fill="W11TextSecondary" />
+                            </Grid>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <!--  The first part of a page title "Actions > name": leads back, brighter on hover  -->
+        <Style x:Key="W11BreadcrumbButton" TargetType="{x:Type Button}">
+            <Setter Property="FocusVisualStyle" Value="{StaticResource W11FocusVisual}" />
+            <Setter Property="Theme:Brush.Foreground" Value="W11TextSecondary" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type Button}">
+                        <Border Background="Transparent">
+                            <ContentPresenter />
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Theme:Brush.Foreground" Value="W11TextPrimary" />
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+        <!--  "Add an event / a condition / an action": a button that opens a menu  -->
+        <Style x:Key="ActionsAddButton"
+               BasedOn="{StaticResource {x:Type Button}}"
+               TargetType="{x:Type Button}">
+            <Setter Property="Margin" Value="0,4,0,0" />
+        </Style>
+        <!--  Text and links of a part ("Make {device} the default device"): the links open a menu or a picker  -->
+        <Style x:Key="ActionsRunStyle" TargetType="{x:Type Run}">
+            <Setter Property="Theme:Brush.Foreground" Value="W11TextPrimary" />
+        </Style>
+        <Style x:Key="ActionsLinkStyle"
+               BasedOn="{StaticResource {x:Type Hyperlink}}"
+               TargetType="{x:Type Hyperlink}">
+            <Setter Property="TextDecorations" Value="{x:Null}" />
+            <Setter Property="Theme:Brush.Foreground" Value="W11AccentText" />
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="TextDecorations" Value="Underline" />
+                    <Setter Property="Theme:Brush.Foreground" Value="W11AccentText" />
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+        <!--  Lists in the pickers (devices, apps)  -->
+        <Style x:Key="ActionsPickerItem" TargetType="{x:Type ListViewItem}">
+            <Setter Property="OverridesDefaultStyle" Value="True" />
+            <Setter Property="SnapsToDevicePixels" Value="True" />
+            <Setter Property="Margin" Value="0,1" />
+            <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+            <Setter Property="FocusVisualStyle" Value="{StaticResource W11InnerFocusVisual}" />
+            <Setter Property="AutomationProperties.Name" Value="{Binding DisplayName}" />
+            <Setter Property="Theme:Brush.Foreground" Value="W11TextPrimary" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type ListViewItem}">
+                        <Border x:Name="Bd"
+                                Padding="8,6"
+                                Background="Transparent"
+                                CornerRadius="4">
+                            <ContentPresenter VerticalAlignment="Center" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Bd" Property="Theme:Brush.Background" Value="W11SubtleHover" />
+                            </Trigger>
+                            <Trigger Property="IsKeyboardFocused" Value="True">
+                                <Setter TargetName="Bd" Property="Theme:Brush.Background" Value="W11SubtleHover" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="ActionsPickerList" TargetType="{x:Type ListView}">
+            <Setter Property="OverridesDefaultStyle" Value="True" />
+            <!--  The picker puts the focus on its first item (Enter picks it, arrows move), not on the list itself  -->
+            <Setter Property="Focusable" Value="False" />
+            <Setter Property="MaxHeight" Value="320" />
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="ItemContainerStyle" Value="{StaticResource ActionsPickerItem}" />
+            <Setter Property="ScrollViewer.CanContentScroll" Value="False" />
+            <Setter Property="ScrollViewer.HorizontalScrollBarVisibility" Value="Disabled" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type ListView}">
+                        <ScrollViewer Focusable="False"
+                                      HorizontalScrollBarVisibility="Disabled"
+                                      VerticalScrollBarVisibility="Auto">
+                            <ItemsPresenter />
+                        </ScrollViewer>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="ActionsPickerTitle"
+               BasedOn="{StaticResource W11BodyText}"
+               TargetType="{x:Type TextBlock}">
+            <Setter Property="Margin" Value="8,6,8,6" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+        </Style>
+
+        <!--  Settings > Actions: New action, the actions (each opens its page), import and export  -->
+        <DataTemplate DataType="{x:Type act:ActionsOverviewPageViewModel}">
+            <StackPanel>
+                <TextBlock Margin="1,0,0,16"
+                           Style="{StaticResource W11BodyText}"
+                           Text="{x:Static resx:Resources.ActionsPageDescription}"
+                           Theme:Brush.Foreground="W11TextSecondary" />
+                <Button Margin="0,0,0,12"
+                        AutomationProperties.Name="{x:Static resx:Resources.NewActionText}"
+                        Command="{Binding New}"
+                        Style="{StaticResource W11AccentButton}">
+                    <StackPanel Orientation="Horizontal">
+                        <Path Width="16"
+                              Height="16"
+                              Margin="0,0,8,0"
+                              Data="{StaticResource FluentIcon.Add_16}"
+                              Style="{StaticResource W11PathIcon}"
+                              Theme:Brush.Fill="W11TextOnAccent" />
+                        <TextBlock Text="{x:Static resx:Resources.NewActionText}" />
+                    </StackPanel>
+                </Button>
+                <!--  No actions yet: a card of plain text, so screen readers read it (a W11SettingsCard's texts are hidden from them)  -->
+                <Border MinHeight="46" Padding="16,10">
+                    <Border.Style>
+                        <Style BasedOn="{StaticResource W11CardBorder}" TargetType="{x:Type Border}">
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding HasActions}" Value="True">
+                                    <Setter Property="Visibility" Value="Collapsed" />
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Border.Style>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <Path Width="20"
+                              Height="20"
+                              Margin="2,0,18,0"
+                              Data="{StaticResource FluentIcon.Flash_20}"
+                              Style="{StaticResource W11PathIcon}" />
+                        <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                            <TextBlock Style="{StaticResource W11BodyText}" Text="{x:Static resx:Resources.ActionsEmptyText}" />
+                            <TextBlock Style="{StaticResource W11CaptionText}" Text="{x:Static resx:Resources.ActionsEmptyDescription}" />
+                        </StackPanel>
+                    </Grid>
+                </Border>
+                <ItemsControl Focusable="False"
+                              IsTabStop="False"
+                              ItemsSource="{Binding Items}">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate DataType="{x:Type act:ActionListItemViewModel}">
+                            <Button AutomationProperties.HelpText="{Binding Summary}"
+                                    AutomationProperties.Name="{Binding DisplayName}"
+                                    Command="{Binding Open}"
+                                    Style="{StaticResource W11NavigationCard}"
+                                    Tag="{StaticResource FluentIcon.Flash_20}">
+                                <StackPanel>
+                                    <TextBlock Style="{StaticResource W11BodyText}"
+                                               Text="{Binding DisplayName}"
+                                               TextTrimming="CharacterEllipsis"
+                                               TextWrapping="NoWrap" />
+                                    <TextBlock Style="{StaticResource W11CaptionText}"
+                                               Text="{Binding Summary}"
+                                               TextTrimming="CharacterEllipsis"
+                                               TextWrapping="NoWrap" />
+                                </StackPanel>
+                            </Button>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+                <TextBlock Style="{StaticResource W11SectionHeader}" Text="{x:Static resx:Resources.ImportAndExportTitle}" />
+                <HeaderedContentControl AutomationProperties.HelpText="{x:Static resx:Resources.ExportHelpText}"
+                                        Header="{x:Static resx:Resources.ExportHeaderText}"
+                                        Style="{StaticResource W11SettingsCard}"
+                                        Tag="{StaticResource FluentIcon.ArrowExportLtr_20}">
+                    <Button Margin="0"
+                            AutomationProperties.HelpText="{x:Static resx:Resources.ExportHelpText}"
+                            Command="{Binding Export}"
+                            Content="{x:Static resx:Resources.ExportButtonText}"
+                            IsEnabled="{Binding HasActions}" />
+                </HeaderedContentControl>
+                <HeaderedContentControl AutomationProperties.HelpText="{x:Static resx:Resources.ImportHelpText}"
+                                        Header="{x:Static resx:Resources.ImportHeaderText}"
+                                        Style="{StaticResource W11SettingsCard}"
+                                        Tag="{StaticResource FluentIcon.ArrowImport_20}">
+                    <Button Margin="0"
+                            AutomationProperties.HelpText="{x:Static resx:Resources.ImportHelpText}"
+                            Command="{Binding Import}"
+                            Content="{x:Static resx:Resources.ImportButtonText}" />
+                </HeaderedContentControl>
+            </StackPanel>
+        </DataTemplate>
+
+        <!--  The title of an action's page: "Actions > name", the first part leads back to the list  -->
+        <DataTemplate DataType="{x:Type act:EarTrumpetActionPageHeaderViewModel}">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <Button AutomationProperties.Name="{Binding ParentTitle}"
+                        Command="{Binding GoBack}"
+                        Style="{StaticResource W11BreadcrumbButton}">
+                    <TextBlock Style="{StaticResource W11PageTitle}"
+                               Text="{Binding ParentTitle}"
+                               Theme:Brush.Foreground="{Binding (Theme:Brush.Foreground), RelativeSource={RelativeSource AncestorType=Button}}" />
+                </Button>
+                <Path Grid.Column="1"
+                      Width="16"
+                      Height="16"
+                      Margin="12,6,12,0"
+                      Data="{StaticResource FluentIcon.ChevronRight_16}"
+                      Style="{StaticResource W11PathIcon}"
+                      Theme:Brush.Fill="W11TextSecondary" />
+                <TextBlock Grid.Column="2"
+                           Style="{StaticResource W11PageTitle}"
+                           Text="{Binding DisplayName}"
+                           TextTrimming="CharacterEllipsis" />
+            </Grid>
+        </DataTemplate>
+
+        <!--
+            One part of an action, as a sentence on a card: its links open a menu (options) or a picker (device, app,
+            volume, hotkey, text) in PartPopup. The joining word ("or", "and") sits above every part but the first.
+        -->
+        <DataTemplate x:Key="ActionPartTemplate" DataType="{x:Type act:PartViewModel}">
+            <StackPanel>
+                <TextBlock x:Name="JoiningWord"
+                           Margin="17,0,0,4"
+                           Style="{StaticResource W11CaptionText}"
+                           Text="{Binding AdditionalText}" />
+                <Border MinHeight="48"
+                        Padding="16,4,6,4"
+                        Style="{StaticResource W11CardBorder}">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <actctl:LinkedTextBlock Margin="0,6"
+                                                VerticalAlignment="Center"
+                                                DataItem="{Binding}"
+                                                FontSize="14"
+                                                FormatText="{Binding LinkText}"
+                                                HyperlinkStyle="{StaticResource ActionsLinkStyle}"
+                                                Popup="{Binding ElementName=PartPopup}"
+                                                RunStyle="{StaticResource ActionsRunStyle}"
+                                                TextWrapping="Wrap">
+                            <actctl:LinkedTextBlock.ContextMenu2>
+                                <ContextMenu Theme:Options.Source="App"
+                                             ItemContainerTemplateSelector="{StaticResource MenuSelector}"
+                                             Placement="Mouse"
+                                             UsesItemContainerTemplate="True" />
+                            </actctl:LinkedTextBlock.ContextMenu2>
+                        </actctl:LinkedTextBlock>
+                        <Button Grid.Column="1"
+                                Width="32"
+                                Height="32"
+                                MinWidth="0"
+                                MinHeight="0"
+                                Margin="8,0,0,0"
+                                Padding="0"
+                                VerticalAlignment="Center"
+                                AutomationProperties.Name="{x:Static resx:Resources.RemoveButtonAccessibleName}"
+                                Command="{Binding Remove}"
+                                Style="{StaticResource W11SubtleButton}"
+                                ToolTipService.ToolTip="{x:Static resx:Resources.RemoveButtonAccessibleName}">
+                            <Path Width="16"
+                                  Height="16"
+                                  Data="{StaticResource FluentIcon.Delete_16}"
+                                  Style="{StaticResource W11PathIcon}" />
+                        </Button>
+                        <Popup x:Name="PartPopup"
+                               AllowsTransparency="True"
+                               Focusable="False"
+                               Placement="Mouse"
+                               PopupAnimation="None"
+                               StaysOpen="False">
+                            <Grid Margin="{StaticResource ModernPopupShadowMargin}" Theme:Options.Source="App">
+                                <Border CornerRadius="8" Theme:Brush.Background="W11FlyoutBackground">
+                                    <Border.Effect>
+                                        <DropShadowEffect BlurRadius="24"
+                                                          Direction="270"
+                                                          Opacity="0.25"
+                                                          RenderingBias="Performance"
+                                                          ShadowDepth="6" />
+                                    </Border.Effect>
+                                </Border>
+                                <Border Width="320"
+                                        Padding="4"
+                                        BorderThickness="1"
+                                        CornerRadius="8"
+                                        Theme:Brush.Background="W11FlyoutBackground"
+                                        Theme:Brush.BorderBrush="W11FlyoutStroke">
+                                    <ContentControl Content="{Binding}"
+                                                    Focusable="False"
+                                                    IsTabStop="False" />
+                                </Border>
+                            </Grid>
+                        </Popup>
+                    </Grid>
+                </Border>
+            </StackPanel>
+            <DataTemplate.Triggers>
+                <DataTrigger Binding="{Binding AdditionalText}" Value="{x:Null}">
+                    <Setter TargetName="JoiningWord" Property="Visibility" Value="Collapsed" />
+                </DataTrigger>
+            </DataTemplate.Triggers>
+        </DataTemplate>
+
+        <!--  The page of one action: name, When, Only if, Do; saved as it is edited  -->
+        <DataTemplate DataType="{x:Type act:EarTrumpetActionViewModel}">
+            <StackPanel>
+                <HeaderedContentControl Header="{x:Static resx:Resources.ActionNameText}"
+                                        Style="{StaticResource W11SettingsCard}"
+                                        Tag="{StaticResource FluentIcon.Flash_20}">
+                    <TextBox Width="280"
+                             AutomationProperties.Name="{Binding Header, RelativeSource={RelativeSource AncestorType={x:Type HeaderedContentControl}}}"
+                             Text="{Binding DisplayName, UpdateSourceTrigger=PropertyChanged}" />
+                </HeaderedContentControl>
+
+                <TextBlock Style="{StaticResource W11SectionHeader}" Text="{x:Static resx:Resources.TriggerVerbText}" />
+                <ItemsControl Focusable="False"
+                              IsTabStop="False"
+                              ItemTemplate="{StaticResource ActionPartTemplate}"
+                              ItemsSource="{Binding Triggers}" />
+                <actctl:MenuButton AutomationProperties.Name="{x:Static resx:Resources.AddTriggerText}"
+                                   PreviewMouseRightButtonUp="{Event:HandledBinding}"
+                                   Style="{StaticResource ActionsAddButton}">
+                    <StackPanel Orientation="Horizontal">
+                        <Path Width="16"
+                              Height="16"
+                              Margin="0,0,8,0"
+                              Data="{StaticResource FluentIcon.Add_16}"
+                              Style="{StaticResource W11PathIcon}" />
+                        <TextBlock Text="{x:Static resx:Resources.AddTriggerText}" />
+                    </StackPanel>
+                    <actctl:MenuButton.ContextMenu>
+                        <ContextMenu Theme:Options.Source="App"
+                                     ItemContainerTemplateSelector="{StaticResource MenuSelector}"
+                                     ItemsSource="{Binding NewTriggers}"
+                                     UsesItemContainerTemplate="True" />
+                    </actctl:MenuButton.ContextMenu>
+                </actctl:MenuButton>
+
+                <TextBlock Style="{StaticResource W11SectionHeader}" Text="{x:Static resx:Resources.ConditionVerbText}" />
+                <TextBlock Margin="1,-4,0,8"
+                           Style="{StaticResource W11CaptionText}"
+                           Text="{x:Static resx:Resources.ConditionsHelpText}" />
+                <ItemsControl Focusable="False"
+                              IsTabStop="False"
+                              ItemTemplate="{StaticResource ActionPartTemplate}"
+                              ItemsSource="{Binding Conditions}" />
+                <actctl:MenuButton AutomationProperties.Name="{x:Static resx:Resources.AddConditionText}"
+                                   PreviewMouseRightButtonUp="{Event:HandledBinding}"
+                                   Style="{StaticResource ActionsAddButton}">
+                    <StackPanel Orientation="Horizontal">
+                        <Path Width="16"
+                              Height="16"
+                              Margin="0,0,8,0"
+                              Data="{StaticResource FluentIcon.Add_16}"
+                              Style="{StaticResource W11PathIcon}" />
+                        <TextBlock Text="{x:Static resx:Resources.AddConditionText}" />
+                    </StackPanel>
+                    <actctl:MenuButton.ContextMenu>
+                        <ContextMenu Theme:Options.Source="App"
+                                     ItemContainerTemplateSelector="{StaticResource MenuSelector}"
+                                     ItemsSource="{Binding NewConditions}"
+                                     UsesItemContainerTemplate="True" />
+                    </actctl:MenuButton.ContextMenu>
+                </actctl:MenuButton>
+
+                <TextBlock Style="{StaticResource W11SectionHeader}" Text="{x:Static resx:Resources.ActionVerbText}" />
+                <ItemsControl Focusable="False"
+                              IsTabStop="False"
+                              ItemTemplate="{StaticResource ActionPartTemplate}"
+                              ItemsSource="{Binding Actions}" />
+                <actctl:MenuButton AutomationProperties.Name="{x:Static resx:Resources.AddActionText}"
+                                   PreviewMouseRightButtonUp="{Event:HandledBinding}"
+                                   Style="{StaticResource ActionsAddButton}">
+                    <StackPanel Orientation="Horizontal">
+                        <Path Width="16"
+                              Height="16"
+                              Margin="0,0,8,0"
+                              Data="{StaticResource FluentIcon.Add_16}"
+                              Style="{StaticResource W11PathIcon}" />
+                        <TextBlock Text="{x:Static resx:Resources.AddActionText}" />
+                    </StackPanel>
+                    <actctl:MenuButton.ContextMenu>
+                        <ContextMenu Theme:Options.Source="App"
+                                     ItemContainerTemplateSelector="{StaticResource MenuSelector}"
+                                     ItemsSource="{Binding NewActions}"
+                                     UsesItemContainerTemplate="True" />
+                    </actctl:MenuButton.ContextMenu>
+                </actctl:MenuButton>
+
+                <HeaderedContentControl Margin="0,32,0,0"
+                                        AutomationProperties.HelpText="{x:Static resx:Resources.RemoveActionDescriptionText}"
+                                        Header="{x:Static resx:Resources.RemoveActionHeadingText}"
+                                        Style="{StaticResource W11SettingsCard}"
+                                        Tag="{StaticResource FluentIcon.Delete_20}">
+                    <Button Margin="0"
+                            AutomationProperties.HelpText="{x:Static resx:Resources.RemoveActionDescriptionText}"
+                            AutomationProperties.Name="{x:Static resx:Resources.RemoveActionButtonText}"
+                            Command="{Binding Delete}"
+                            Content="{x:Static resx:Resources.DeleteActionDialogYesText}" />
+                </HeaderedContentControl>
+            </StackPanel>
+        </DataTemplate>
+
+        <!--  Pickers, in PartPopup  -->
+        <DataTemplate DataType="{x:Type act:DeviceListViewModel}">
+            <StackPanel>
+                <StackPanel.Resources>
+                    <CollectionViewSource x:Key="Devices"
+                                          IsLiveGroupingRequested="True"
+                                          Source="{Binding All}">
+                        <CollectionViewSource.GroupDescriptions>
+                            <PropertyGroupDescription PropertyName="GroupName" />
+                        </CollectionViewSource.GroupDescriptions>
+                    </CollectionViewSource>
+                </StackPanel.Resources>
+                <TextBlock Style="{StaticResource ActionsPickerTitle}" Text="{x:Static resx:Resources.ChooseADeviceTitle}" />
+                <ctl:ListView AutomationProperties.Name="{x:Static resx:Resources.ChooseADeviceTitle}"
+                              ItemInvoked="{Event:Binding OnInvoked}"
+                              ItemsSource="{Binding Source={StaticResource Devices}}"
+                              Style="{StaticResource ActionsPickerList}">
+                    <ListView.GroupStyle>
+                        <GroupStyle>
+                            <GroupStyle.HeaderTemplate>
+                                <DataTemplate>
+                                    <TextBlock x:Name="GroupHeader"
+                                               Margin="8,8,8,2"
+                                               FontSize="12"
+                                               FontWeight="SemiBold"
+                                               Text="{Binding Name}"
+                                               Theme:Brush.Foreground="W11TextSecondary" />
+                                    <DataTemplate.Triggers>
+                                        <DataTrigger Binding="{Binding Name}" Value="{x:Null}">
+                                            <Setter TargetName="GroupHeader" Property="Visibility" Value="Collapsed" />
+                                        </DataTrigger>
+                                    </DataTemplate.Triggers>
+                                </DataTemplate>
+                            </GroupStyle.HeaderTemplate>
+                        </GroupStyle>
+                    </ListView.GroupStyle>
+                </ctl:ListView>
+            </StackPanel>
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type act:DeviceViewModel}">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <ctl:ImageEx Width="24"
+                             Height="24"
+                             Margin="0,0,12,0"
+                             VerticalAlignment="Center"
+                             SourceEx="{Binding}" />
+                <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                    <TextBlock Style="{StaticResource W11BodyText}"
+                               Text="{Binding DeviceDescription}"
+                               TextTrimming="CharacterEllipsis"
+                               TextWrapping="NoWrap" />
+                    <TextBlock Style="{StaticResource W11CaptionText}"
+                               Text="{Binding InterfaceName}"
+                               TextTrimming="CharacterEllipsis"
+                               TextWrapping="NoWrap" />
+                </StackPanel>
+            </Grid>
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type act:DefaultPlaybackDeviceViewModel}">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <Path Width="20"
+                      Height="20"
+                      Margin="2,0,14,0"
+                      Data="{StaticResource FluentIcon.Speaker2_20}"
+                      Style="{StaticResource W11PathIcon}" />
+                <TextBlock Grid.Column="1"
+                           VerticalAlignment="Center"
+                           Style="{StaticResource W11BodyText}"
+                           Text="{Binding DisplayName}" />
+            </Grid>
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type act:AppListViewModel}">
+            <StackPanel>
+                <TextBlock Style="{StaticResource ActionsPickerTitle}" Text="{x:Static resx:Resources.ChooseAnAppTitle}" />
+                <ctl:ListView AutomationProperties.Name="{x:Static resx:Resources.ChooseAnAppTitle}"
+                              ItemInvoked="{Event:Binding OnInvoked}"
+                              ItemsSource="{Binding All}"
+                              Style="{StaticResource ActionsPickerList}" />
+                <TextBlock Margin="8,6,8,6"
+                           Style="{StaticResource W11CaptionText}"
+                           Text="{x:Static resx:Resources.ChooseAnAppHelpText}" />
+            </StackPanel>
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type act:ForegroundAppViewModel}">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <Path Width="20"
+                      Height="20"
+                      Margin="2,0,14,0"
+                      Data="{StaticResource FluentIcon.AppGeneric_20}"
+                      Style="{StaticResource W11PathIcon}" />
+                <TextBlock Grid.Column="1"
+                           VerticalAlignment="Center"
+                           Style="{StaticResource W11BodyText}"
+                           Text="{x:Static resx:Resources.ForegroundAppText}" />
+            </Grid>
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type act:EveryAppViewModel}">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <TextBlock Width="20"
+                           Margin="2,0,14,0"
+                           Style="{StaticResource W11Icon}"
+                           Text="&#xE71D;" />
+                <TextBlock Grid.Column="1"
+                           VerticalAlignment="Center"
+                           Style="{StaticResource W11BodyText}"
+                           Text="{x:Static resx:Resources.EveryAppText}" />
+            </Grid>
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type act:VolumeViewModel}">
+            <Grid Margin="8,8,8,8">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <ctl:VolumeSlider VerticalAlignment="Center"
+                                  AutomationProperties.Name="{x:Static resx:Resources.ActionsVolumeText}"
+                                  Maximum="{Binding Maximum, Mode=OneWay}"
+                                  Minimum="{Binding Minimum, Mode=OneWay}"
+                                  Style="{StaticResource {x:Type Slider}}"
+                                  UseCustomRange="True"
+                                  Value="{Binding Volume, Mode=TwoWay}" />
+                <TextBlock Grid.Column="1"
+                           MinWidth="40"
+                           Margin="12,0,0,0"
+                           VerticalAlignment="Center"
+                           Style="{StaticResource W11BodyText}"
+                           Text="{Binding Volume, Mode=OneWay}"
+                           TextAlignment="Right" />
+            </Grid>
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type act:HotkeyViewModel}">
+            <!--  The hotkey box takes its name for screen readers from this header (see the HotkeyViewModel template)  -->
+            <HeaderedContentControl Margin="8,6,8,8"
+                                    Focusable="False"
+                                    Header="{x:Static resx:Resources.ActionsHotkeyPromptText}"
+                                    IsTabStop="False">
+                <HeaderedContentControl.Template>
+                    <ControlTemplate TargetType="{x:Type HeaderedContentControl}">
+                        <StackPanel>
+                            <TextBlock Margin="0,0,0,8"
+                                       Style="{StaticResource W11BodyText}"
+                                       Text="{Binding Header, RelativeSource={RelativeSource TemplatedParent}}" />
+                            <ContentPresenter />
+                        </StackPanel>
+                    </ControlTemplate>
+                </HeaderedContentControl.Template>
+                <ContentControl Content="{Binding Hotkey}"
+                                Focusable="False"
+                                IsTabStop="False" />
+            </HeaderedContentControl>
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type act:TextViewModel}">
+            <StackPanel Margin="8,6,8,8">
+                <TextBlock Margin="0,0,0,8"
+                           Style="{StaticResource W11BodyText}"
+                           Text="{Binding PromptText}" />
+                <TextBox AutomationProperties.Name="{Binding PromptText}" Text="{Binding Text, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
             </StackPanel>
         </DataTemplate>
     </Window.Resources>
@@ -1682,16 +2452,36 @@
                                 <ColumnDefinition Width="8" />
                                 <ColumnDefinition Width="*" />
                             </Grid.ColumnDefinitions>
+                            <!--  A message with one button (no Button2Text): the button takes the whole row  -->
                             <Button Margin="0"
                                     HorizontalAlignment="Stretch"
                                     Command="{Binding Dialog.Button1Command}"
-                                    Content="{Binding Dialog.Button1Text}"
-                                    Style="{StaticResource W11AccentButton}" />
+                                    Content="{Binding Dialog.Button1Text}">
+                                <Button.Style>
+                                    <Style BasedOn="{StaticResource W11AccentButton}" TargetType="{x:Type Button}">
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding Dialog.Button2Text}" Value="{x:Null}">
+                                                <Setter Property="Grid.ColumnSpan" Value="3" />
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </Button.Style>
+                            </Button>
                             <Button Grid.Column="2"
                                     Margin="0"
                                     HorizontalAlignment="Stretch"
                                     Command="{Binding Dialog.Button2Command}"
-                                    Content="{Binding Dialog.Button2Text}" />
+                                    Content="{Binding Dialog.Button2Text}">
+                                <Button.Style>
+                                    <Style BasedOn="{StaticResource {x:Type Button}}" TargetType="{x:Type Button}">
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding Dialog.Button2Text}" Value="{x:Null}">
+                                                <Setter Property="Visibility" Value="Collapsed" />
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </Button.Style>
+                            </Button>
                         </Grid>
                     </Border>
                 </Grid>

@@ -33,6 +33,7 @@ public class AudioDevice : BindableBase, IAudioEndpointVolumeCallback, IAudioDev
     private string _enumeratorName;
     private string _interfaceName;
     private string _deviceDescription;
+    private AudioDeviceType _deviceType;
     private float _volume;
     private bool _isMuted;
     private bool _isRegistered;
@@ -228,6 +229,7 @@ public class AudioDevice : BindableBase, IAudioEndpointVolumeCallback, IAudioDev
     public string EnumeratorName => _enumeratorName;
     public string InterfaceName => _interfaceName;
     public string DeviceDescription => _deviceDescription;
+    public AudioDeviceType DeviceType => _deviceType;
 
     public IAudioDeviceManager Parent
     {
@@ -319,6 +321,33 @@ public class AudioDevice : BindableBase, IAudioEndpointVolumeCallback, IAudioDev
         catch (Exception ex)
         {
             Trace.WriteLine(ex);
+        }
+
+        _deviceType = ReadDeviceType();
+    }
+
+    // EndpointFormFactor: 3 headphones, 5 headset, 6 handset, 9 a display's speakers (HDMI, DisplayPort); the rest
+    // (speakers, line out, S/PDIF, remote, unknown) are speakers. Read apart: a device without it is still a device.
+    private AudioDeviceType ReadDeviceType()
+    {
+        try
+        {
+            _device.OpenPropertyStore(STGM.STGM_READ, out var propStore);
+            propStore.GetValue(PInvoke.PKEY_AudioEndpoint_FormFactor, out var pv);
+            var formFactor = pv.Anonymous.Anonymous.Anonymous.uintVal;
+            PInvoke.PropVariantClear(ref pv);
+            return formFactor switch
+            {
+                3 => AudioDeviceType.Headphones,
+                5 or 6 => AudioDeviceType.Headset,
+                9 => AudioDeviceType.Display,
+                _ => AudioDeviceType.Speakers,
+            };
+        }
+        catch (Exception ex)
+        {
+            Trace.WriteLine($"AudioDevice ReadDeviceType {_id}: {ex.Message}");
+            return AudioDeviceType.Speakers;
         }
     }
 

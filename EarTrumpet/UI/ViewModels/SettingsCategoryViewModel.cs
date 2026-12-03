@@ -13,6 +13,9 @@ public class SettingsCategoryViewModel : BindableBase
     public string Id { get; protected set; }
     public bool IsAd { get; protected set; }
 
+    // EarTrumpet's own pages and the built-in Actions add-on: listed together in the navigation pane, with About last.
+    public bool IsBuiltIn { get; protected set; }
+
     public SettingsPageViewModel Selected
     {
         get => _selected;
@@ -72,6 +75,7 @@ public class SettingsCategoryViewModel : BindableBase
         Glyph = glyph;
         Description = description;
         Id = id;
+        IsBuiltIn = id == null;
         Pages = new ObservableCollection<SettingsPageViewModel>(pages);
     }
 

@@ -136,7 +136,7 @@
     <value>Herhangi bir oynatma aygıtınız yok gibi görünüyor.</value>
   </data>
   <data name="NoDeviceTrayText" xml:space="preserve">
-    <value>EarTrumpet: Oynatma aygıtı bulunamadı</value>
+    <value>EarTrumpet Next: Oynatma aygıtı bulunamadı</value>
   </data>
   <data name="PlaybackDevicesText" xml:space="preserve">
     <value>Oynatma aygıtları</value>
@@ -238,7 +238,7 @@
     <value>Kısayolları yapılandırın ve yardım alın</value>
   </data>
   <data name="SettingsTitle" xml:space="preserve">
-    <value>EarTrumpet Ayarları</value>
+    <value>EarTrumpet Next Ayarları</value>
   </data>
   <data name="ShortcutsPageText" xml:space="preserve">
     <value>Kısayollar</value>
@@ -277,7 +277,7 @@
     <value>Kapat</value>
   </data>
   <data name="WelcomeDialogHeaderText" xml:space="preserve">
-    <value>EarTrumpet'a hoş geldiniz</value>
+    <value>EarTrumpet Next'e hoş geldiniz</value>
   </data>
   <data name="CriticalFailureDialogHeaderText" xml:space="preserve">
     <value>EarTrumpet başlatılamadı</value>
@@ -288,7 +288,7 @@
 [https://eartrumpet.app/jmp/fixfonts] açmak ister misiniz?</value>
   </data>
   <data name="MissingPoliciesDialogHeaderText" xml:space="preserve">
-    <value>EarTrumpet</value>
+    <value>EarTrumpet Next</value>
   </data>
   <data name="MissingPoliciesHelpText" xml:space="preserve">
     <value>EarTrumpet'ın otomatik olarak açılabilmesi için gereken Windows kayıt defteri girdileri eksik.
@@ -326,7 +326,7 @@
     <value>Bir uygulama oturumu eklenir, kaldırılır, ses çıkarmaya başlarsa, ...</value>
   </data>
   <data name="AppEventTrigger_LinkText" xml:space="preserve">
-    <value>{Device} aygıtında {App} uygulamasını {Option}</value>
+    <value>{Device} aygıtında {App} uygulaması {Option}</value>
   </data>
   <data name="AudioAppEventKind_Added" xml:space="preserve">
     <value>eklendiğinde</value>
@@ -359,43 +359,43 @@
     <value>kaldırıldığında</value>
   </data>
   <data name="BoolValue_False" xml:space="preserve">
-    <value>hayır</value>
+    <value>yanlış</value>
   </data>
   <data name="BoolValue_True" xml:space="preserve">
-    <value>evet</value>
+    <value>doğru</value>
   </data>
   <data name="ComparisonBoolKind_Is" xml:space="preserve">
-    <value>şöyleyse</value>
+    <value>ise</value>
   </data>
   <data name="ComparisonBoolKind_IsNot" xml:space="preserve">
-    <value>şöyle değilse</value>
+    <value>değilse</value>
   </data>
   <data name="ConditionAdditionalText" xml:space="preserve">
     <value>ve</value>
   </data>
   <data name="ConditionsHelpText" xml:space="preserve">
-    <value>Bir filtre ayarlamak isteğe bağlıdır fakat daha gelişmiş eylemler yapmanıza olanak sağlar. Eylemler başlatılmadan önce tüm koşullar doğru olmalı.</value>
+    <value>İsteğe bağlı. Eylem yalnızca bu koşulların tümü karşılandığında çalışır.</value>
   </data>
   <data name="ConditionVerbText" xml:space="preserve">
-    <value>Gelişmiş Filtre</value>
+    <value>Yalnızca şu koşullarda</value>
   </data>
   <data name="ContextMenuTrigger_AddText" xml:space="preserve">
-    <value>Ben bu eylemin bağlam menüsünü kullandığımda</value>
+    <value>Bu eylemi sistem tepsisi simgesinin menüsünden seçtiğimde</value>
   </data>
   <data name="ContextMenuTrigger_LinkText" xml:space="preserve">
-    <value>Ben bu eylemin bağlam menüsünü kullandığımda</value>
+    <value>Bu eylemi sistem tepsisi simgesinin menüsünden seçtiğimde</value>
   </data>
   <data name="DefaultDeviceCondition_AddText" xml:space="preserve">
-    <value>Eğer varsayılan kayıttan yürütme aygıtı şöyle ise/değilse</value>
+    <value>Bir aygıt varsayılan aygıtsa veya değilse</value>
   </data>
   <data name="DefaultDeviceCondition_LinkText" xml:space="preserve">
-    <value>{Device}{Option} varsayılan cihaz</value>
+    <value>{Device} varsayılan aygıt {Option}</value>
   </data>
   <data name="DefaultPlaybackDeviceText" xml:space="preserve">
     <value>Varsayılan kayıttan yürütme aygıtı</value>
   </data>
   <data name="DeviceEventTrigger_AddText" xml:space="preserve">
-    <value>Bir ses aygıtı eklendiğinde, kaldırılıldığında, varsayılan olarak ayarlandığında, ...</value>
+    <value>Bir ses aygıtı eklendiğinde, kaldırıldığında, varsayılan olarak ayarlandığında, ...</value>
   </data>
   <data name="DeviceEventTrigger_LinkText" xml:space="preserve">
     <value>{Device} {Option}</value>
@@ -416,7 +416,7 @@
     <value>EarTrumpet başlayınca veya durunca</value>
   </data>
   <data name="EventTrigger_LinkText" xml:space="preserve">
-    <value> EarTrumpet {Option}</value>
+    <value>EarTrumpet {Option}</value>
   </data>
   <data name="EveryAppText" xml:space="preserve">
     <value>Her uygulama</value>
@@ -431,13 +431,13 @@
     <value>Ön plandaki uygulama</value>
   </data>
   <data name="HotkeyTrigger_AddText" xml:space="preserve">
-    <value>Bir kısayola basıldığında</value>
+    <value>Bir kısayol tuşuna basıldığında</value>
   </data>
   <data name="HotkeyTrigger_EmptyText" xml:space="preserve">
     <value>(bir kısayol tuşu seçin)</value>
   </data>
   <data name="HotkeyTrigger_LinkText" xml:space="preserve">
-    <value>{Hotkey} yazıldı</value>
+    <value>{Hotkey} kısayoluna basıldığında</value>
   </data>
   <data name="ImportAndExportTitle" xml:space="preserve">
     <value>İçe/dışa aktar</value>
@@ -446,13 +446,13 @@
     <value>İçe aktar</value>
   </data>
   <data name="ImportHelpText" xml:space="preserve">
-    <value>Eylemlerinizin kopyasını bir dosyadan yükleyin.</value>
+    <value>Bir dosyadan eylem ekleyin. Burada zaten bulunan bir eylem, dosyadaki kopyasıyla değiştirilir.</value>
   </data>
   <data name="MuteKind_Mute" xml:space="preserve">
     <value>Sustur</value>
   </data>
   <data name="MuteKind_ToggleMute" xml:space="preserve">
-    <value>Susturmayı tetikle</value>
+    <value>Sesi aç/kapat</value>
   </data>
   <data name="MuteKind_Unmute" xml:space="preserve">
     <value>Sesini aç</value>
@@ -476,7 +476,7 @@
     <value>(bir işlem ismi girin)</value>
   </data>
   <data name="ProcessCondition_LinkText" xml:space="preserve">
-    <value>Eğer {Text} {Option} ise</value>
+    <value>{Text} işlemi {Option}</value>
   </data>
   <data name="ProcessCondition_PromptText" xml:space="preserve">
     <value>İşlem ismi (örn. notepad)</value>
@@ -500,7 +500,7 @@
     <value>(bir işlem ismi girin)</value>
   </data>
   <data name="ProcessTrigger_LinkText" xml:space="preserve">
-    <value>Eğer {Text} {Option} ise</value>
+    <value>{Text} işlemi {Option}</value>
   </data>
   <data name="ProcessTrigger_PromptText" xml:space="preserve">
     <value>İşlem ismi (örn. notepad)</value>
@@ -518,7 +518,7 @@
     <value>Bir uygulamayı sustur veya sesini aç</value>
   </data>
   <data name="SetAppMuteAction_LinkText" xml:space="preserve">
-    <value>{Device} aygıtında {Option} {App}</value>
+    <value>{Option}: {Device} aygıtında {App}</value>
   </data>
   <data name="SetAppVolumeAction_AddText" xml:space="preserve">
     <value>Bir uygulamanın sesini ayarla</value>
@@ -530,16 +530,16 @@
     <value>{App} ses yüksekliğini {Device} aygıtında {Volume}&#x200B;{Unit} kadar {Option}</value>
   </data>
   <data name="SetDefaultDeviceAction_AddText" xml:space="preserve">
-    <value>Varsayılan kayıttan yürütme aygıtını ayarla</value>
+    <value>Varsayılan aygıtı ayarla</value>
   </data>
   <data name="SetDefaultDeviceAction_LinkText" xml:space="preserve">
-    <value>{Device} aygıtını kayıttan yürütme aygıtı olarak ayarla</value>
+    <value>{Device} aygıtını varsayılan aygıt yap</value>
   </data>
   <data name="SetDeviceMuteAction_AddText" xml:space="preserve">
-    <value>Bir uygulamayı sustur veya sesini aç</value>
+    <value>Bir aygıtı sustur veya sesini aç</value>
   </data>
   <data name="SetDeviceMuteAction_LinkText" xml:space="preserve">
-    <value>{Device} {Option}</value>
+    <value>{Option}: {Device}</value>
   </data>
   <data name="SetDeviceMuteAction_LinkTextToggle" xml:space="preserve">
     <value>{Device} aygıtında {Option}</value>
@@ -560,16 +560,16 @@
     <value>(değişken adı ayarlayın)</value>
   </data>
   <data name="SetVariableAction_LinkText" xml:space="preserve">
-    <value>{Text} değişkeni: {Option}</value>
+    <value>{Text} değişkenini {Option} olarak ayarla</value>
   </data>
   <data name="SetVariableAction_PromptText" xml:space="preserve">
     <value>Bir değişken adı girin (örn. oyunModunda)</value>
   </data>
   <data name="SetVolumeKind_Decrement" xml:space="preserve">
-    <value>Azaltma</value>
+    <value>Azalt</value>
   </data>
   <data name="SetVolumeKind_Increment" xml:space="preserve">
-    <value>Yükseltme</value>
+    <value>Yükselt</value>
   </data>
   <data name="SetVolumeKind_Set" xml:space="preserve">
     <value>Ayarla</value>
@@ -587,7 +587,7 @@
     <value>(bir değişken adı girin)</value>
   </data>
   <data name="VariableCondition_LinkText" xml:space="preserve">
-    <value>{Text} değişkeni: {Option}</value>
+    <value>{Text} değişkeni {Option} ise</value>
   </data>
   <data name="VariableCondition_PromptText" xml:space="preserve">
     <value>Bir değişken adı girin (örn. oyunModunda)</value>
@@ -675,5 +675,371 @@
   </data>
   <data name="SettingsShowFullMixerWindowOnStartup" xml:space="preserve">
     <value>Başlangıçta tam karıştırıcı penceresini göster</value>
+  </data>
+  <data name="SettingsLogarithmicScaleMinimum" xml:space="preserve">
+    <value>Logaritmik ölçek alt sınırı</value>
+  </data>
+  <data name="VolumeUnit_Percentage" xml:space="preserve">
+    <value>%</value>
+  </data>
+  <data name="VolumeUnit_Decibel" xml:space="preserve">
+    <value>dB</value>
+  </data>
+  <data name="AppearanceSettingsPageText" xml:space="preserve">
+    <value>Görünüm</value>
+  </data>
+  <data name="SettingsLayoutDensityText" xml:space="preserve">
+    <value>Ses penceresi ve karıştırıcı boyutu</value>
+  </data>
+  <data name="SettingsLayoutDensityStandard" xml:space="preserve">
+    <value>Standart</value>
+  </data>
+  <data name="SettingsLayoutDensityCompact" xml:space="preserve">
+    <value>Kompakt</value>
+  </data>
+  <data name="SettingsLayoutDensityVeryCompact" xml:space="preserve">
+    <value>Çok kompakt</value>
+  </data>
+  <data name="SettingsVisualStyleText" xml:space="preserve">
+    <value>Stil</value>
+  </data>
+  <data name="SettingsVisualStyleClassic" xml:space="preserve">
+    <value>Windows 10</value>
+  </data>
+  <data name="SettingsVisualStyleModern" xml:space="preserve">
+    <value>Windows 11</value>
+  </data>
+  <data name="SettingsSliderThumbRing" xml:space="preserve">
+    <value>Kaydırıcı topuzunun çevresinde halka</value>
+  </data>
+  <data name="SettingsRunAtStartup" xml:space="preserve">
+    <value>EarTrumpet'ı Windows ile başlat</value>
+  </data>
+  <data name="SettingsWindowBackdropText" xml:space="preserve">
+    <value>Pencere arka planı</value>
+  </data>
+  <data name="SettingsWindowBackdropDescription" xml:space="preserve">
+    <value>Ses penceresinin, karıştırıcının ve ayarların arkasındaki Windows 11 malzemesi</value>
+  </data>
+  <data name="SettingsWindowBackdropUnsupportedText" xml:space="preserve">
+    <value>Windows 11 sürüm 22H2 veya üstü gerektiğinden düz arka plan kullanılıyor</value>
+  </data>
+  <data name="SettingsWindowBackdropNone" xml:space="preserve">
+    <value>Düz</value>
+  </data>
+  <data name="SettingsWindowBackdropMica" xml:space="preserve">
+    <value>Mica</value>
+  </data>
+  <data name="SettingsWindowBackdropMicaAlt" xml:space="preserve">
+    <value>Mica Alt</value>
+  </data>
+  <data name="SettingsWindowBackdropAcrylic" xml:space="preserve">
+    <value>Akrilik</value>
+  </data>
+  <data name="SettingsVisualStyleDescription" xml:space="preserve">
+    <value>Açılır pencerenin ve karıştırıcının görünümü</value>
+  </data>
+  <data name="SettingsLayoutDensityDescription" xml:space="preserve">
+    <value>Açılır pencerede ve karıştırıcıda satır yüksekliği ve aralıklar</value>
+  </data>
+  <data name="AboutModifiedByText" xml:space="preserve">
+    <value>Değiştiren: {0}</value>
+  </data>
+  <data name="AboutModifiedByLabel" xml:space="preserve">
+    <value>Değiştiren</value>
+  </data>
+  <data name="AboutLinksText" xml:space="preserve">
+    <value>İlgili bağlantılar</value>
+  </data>
+  <data name="SettingsHotkeyHintText" xml:space="preserve">
+    <value>Bir alana tıklayıp bir tuş birleşimine basın. Backspace veya Esc kısayolu kaldırır.</value>
+  </data>
+  <data name="SettingsUseLegacyEarTrumpetIconDescription" xml:space="preserve">
+    <value>Önceki EarTrumpet sürümlerindeki bildirim alanı simgesi</value>
+  </data>
+  <data name="SettingsShowRecordingDevicesText" xml:space="preserve">
+    <value>Mikrofonları ses penceresinde göster</value>
+  </data>
+  <data name="SettingsShowRecordingDevicesDescription" xml:space="preserve">
+    <value>Kayıt aygıtları ve bunları kullanan uygulamalar</value>
+  </data>
+  <data name="DefaultRecordingDeviceText" xml:space="preserve">
+    <value>Her zaman varsayılan kayıt aygıtını kullan</value>
+  </data>
+  <data name="SettingsAppThemeText" xml:space="preserve">
+    <value>Tema</value>
+  </data>
+  <data name="SettingsAppThemeDescription" xml:space="preserve">
+    <value>EarTrumpet pencerelerinin, açılır penceresinin ve menülerinin renkleri</value>
+  </data>
+  <data name="SettingsAppThemeSystem" xml:space="preserve">
+    <value>Sistem ayarını kullan</value>
+  </data>
+  <data name="SettingsAppThemeLight" xml:space="preserve">
+    <value>Açık</value>
+  </data>
+  <data name="SettingsAppThemeDark" xml:space="preserve">
+    <value>Koyu</value>
+  </data>
+  <data name="SettingsWindowsSettingsHeader" xml:space="preserve">
+    <value>Windows ayarları</value>
+  </data>
+  <data name="SettingsWindowsSoundText" xml:space="preserve">
+    <value>Ses ayarları</value>
+  </data>
+  <data name="SettingsWindowsMixerText" xml:space="preserve">
+    <value>Ses karıştırıcısı</value>
+  </data>
+  <data name="SettingsWindowsAppVolumeText" xml:space="preserve">
+    <value>Uygulama ses seviyesi</value>
+  </data>
+  <data name="SettingsTrayIconText" xml:space="preserve">
+    <value>Bildirim alanı simgesi</value>
+  </data>
+  <data name="SettingsTrayIconDescription" xml:space="preserve">
+    <value>Hoparlörler ses seviyesini ve sesin kapalı olduğunu gösterir; “Aygıt türüne göre”, ses oraya gittiğinde kulaklık, mikrofonlu kulaklık veya ekran gösterir; diğer simgeler değişmez</value>
+  </data>
+  <data name="SettingsTrayIconSystem" xml:space="preserve">
+    <value>Windows hoparlörü</value>
+  </data>
+  <data name="SettingsTrayIconFilledSpeaker" xml:space="preserve">
+    <value>Dolgulu hoparlör</value>
+  </data>
+  <data name="SettingsTrayIconLegacy" xml:space="preserve">
+    <value>Klasik EarTrumpet simgesi</value>
+  </data>
+  <data name="SettingsTrayIconHeadphones" xml:space="preserve">
+    <value>Renkli kulaklık</value>
+  </data>
+  <data name="SettingsTrayIconMegaphone" xml:space="preserve">
+    <value>Renkli megafon</value>
+  </data>
+  <data name="SettingsTrayIconHeadphonesWave" xml:space="preserve">
+    <value>Sesli kulaklık</value>
+  </data>
+  <data name="SettingsTrayIconSoundWave" xml:space="preserve">
+    <value>Ses dalgası</value>
+  </data>
+  <data name="SettingsTrayIconSliders" xml:space="preserve">
+    <value>Renkli kaydırıcılar</value>
+  </data>
+  <data name="SettingsSliderHoverStyleText" xml:space="preserve">
+    <value>Üzerine gelindiğinde kaydırıcı vurgusu</value>
+  </data>
+  <data name="SettingsSliderHoverStyleDescription" xml:space="preserve">
+    <value>Fare tekerleğinin hangi kaydırıcıyı değiştirdiğini gösterir</value>
+  </data>
+  <data name="SettingsSliderHoverStyleThickRail" xml:space="preserve">
+    <value>Daha kalın çubuk</value>
+  </data>
+  <data name="SettingsSliderHoverStyleHighlight" xml:space="preserve">
+    <value>Arka plan vurgusu</value>
+  </data>
+  <data name="SettingsSliderHoverStyleAccentRail" xml:space="preserve">
+    <value>Renkli çubuk</value>
+  </data>
+  <data name="SettingsSliderHoverStyleDot" xml:space="preserve">
+    <value>Yalnızca topuz</value>
+  </data>
+  <data name="SettingsColorMutedSlidersText" xml:space="preserve">
+    <value>Ses kapalıyken kırmızı ses kaydırıcısı</value>
+  </data>
+  <data name="SettingsColorMutedSlidersDescription" xml:space="preserve">
+    <value>Sesi kapalı bir aygıtın veya uygulamanın kaydırıcısı, yalnızca soluklaşmak yerine simgesi gibi kırmızı olur</value>
+  </data>
+  <data name="SettingsRecordingDevicesSeparateColumnText" xml:space="preserve">
+    <value>Mikrofonlar ayrı sütunda</value>
+  </data>
+  <data name="SettingsRecordingDevicesSeparateColumnDescription" xml:space="preserve">
+    <value>Ses penceresi iki sütunda: solda oynatma aygıtları, sağda kayıt aygıtları</value>
+  </data>
+  <data name="MuteToolTip" xml:space="preserve">
+    <value>Sesi kapat</value>
+  </data>
+  <data name="UnmuteToolTip" xml:space="preserve">
+    <value>Sesi aç</value>
+  </data>
+  <data name="HideInFlyoutButtonText" xml:space="preserve">
+    <value>Ses penceresinde gizle</value>
+  </data>
+  <data name="SettingsHiddenItemsPageText" xml:space="preserve">
+    <value>Gizli öğeler</value>
+  </data>
+  <data name="SettingsHiddenItemsDescription" xml:space="preserve">
+    <value>Gizli aygıtlar ve uygulamalar ses penceresinde görünmez, ancak karıştırıcı bunları göstermeye devam eder. Varsayılan aygıt her zaman gösterilir. Bir aygıtı veya uygulamayı gizlemek için ses penceresinde ona sağ tıklayın ve üstü çizili gözü seçin.</value>
+  </data>
+  <data name="SettingsHiddenItemsEmptyText" xml:space="preserve">
+    <value>Gizli bir şey yok</value>
+  </data>
+  <data name="SettingsHiddenItemShowButton" xml:space="preserve">
+    <value>Göster</value>
+  </data>
+  <data name="SettingsHiddenItemPlaybackDevice" xml:space="preserve">
+    <value>Oynatma aygıtı</value>
+  </data>
+  <data name="SettingsHiddenItemRecordingDevice" xml:space="preserve">
+    <value>Mikrofon</value>
+  </data>
+  <data name="SettingsHiddenItemApp" xml:space="preserve">
+    <value>Uygulama</value>
+  </data>
+  <data name="SettingsLanguageText" xml:space="preserve">
+    <value>Dil</value>
+  </data>
+  <data name="SettingsLanguageDescription" xml:space="preserve">
+    <value>EarTrumpet Next pencerelerinin ve menülerinin dili</value>
+  </data>
+  <data name="SettingsLanguageAuto" xml:space="preserve">
+    <value>Windows ile aynı</value>
+  </data>
+  <data name="SettingsLanguageRestartText" xml:space="preserve">
+    <value>Yeni dil, EarTrumpet Next yeniden başlatıldıktan sonra kullanılır</value>
+  </data>
+  <data name="SettingsLanguageRestartButton" xml:space="preserve">
+    <value>Yeniden başlat</value>
+  </data>
+  <data name="WelcomeSubtitle" xml:space="preserve">
+    <value>EarTrumpet Next zaten bildirim alanında. Her uygulamanın ses seviyesi için simgesine tıklayın; karıştırıcı ve ayarlar için simgeye sağ tıklayın.</value>
+  </data>
+  <data name="WelcomeStartButton" xml:space="preserve">
+    <value>Başlayın</value>
+  </data>
+  <data name="WelcomePreviousSlide" xml:space="preserve">
+    <value>Önceki</value>
+  </data>
+  <data name="WelcomeNextSlide" xml:space="preserve">
+    <value>Sonraki</value>
+  </data>
+  <data name="WelcomeSlide1Title" xml:space="preserve">
+    <value>Her uygulamanın ses seviyesi</value>
+  </data>
+  <data name="WelcomeSlide1Text" xml:space="preserve">
+    <value>Aygıtlar ve uygulamalar, her biri kendi kaydırıcısı ve seviye göstergesiyle, Windows 11 stilinde.</value>
+  </data>
+  <data name="WelcomeSlide2Title" xml:space="preserve">
+    <value>Açık ve koyu</value>
+  </data>
+  <data name="WelcomeSlide2Text" xml:space="preserve">
+    <value>Windows'u izler veya “Ayarlar &gt; Görünüm” bölümünden birini seçebilirsiniz.</value>
+  </data>
+  <data name="WelcomeSlide3Title" xml:space="preserve">
+    <value>Mikrofonlar</value>
+  </data>
+  <data name="WelcomeSlide3Text" xml:space="preserve">
+    <value>Mikrofonlar ve bunları kullanan uygulamalar, hoparlörlerin altında veya kendi sütunlarında.</value>
+  </data>
+  <data name="WelcomeSlide4Title" xml:space="preserve">
+    <value>Ses karıştırıcısı</value>
+  </data>
+  <data name="WelcomeSlide4Text" xml:space="preserve">
+    <value>Tüm aygıtlar yan yana. Sistem tepsisi simgesinin menüsünden açın.</value>
+  </data>
+  <data name="WelcomeSlide5Title" xml:space="preserve">
+    <value>Kendinize göre ayarlayın</value>
+  </data>
+  <data name="WelcomeSlide5Text" xml:space="preserve">
+    <value>Mica, boyut, dil, sistem tepsisi simgesi, kaydırıcı vurgusu, gizli aygıtlar ve uygulamalar ve daha fazlası.</value>
+  </data>
+  <data name="WelcomeSlide6Title" xml:space="preserve">
+    <value>Windows 10 stili</value>
+  </data>
+  <data name="WelcomeSlide6Text" xml:space="preserve">
+    <value>Klasik EarTrumpet görünümünü mü tercih edersiniz? “Ayarlar &gt; Görünüm” bölümünden ona geçin.</value>
+  </data>
+  <data name="SettingsPlaybackVolumeStepText" xml:space="preserve">
+    <value>Oynatma için ses seviyesi adımı</value>
+  </data>
+  <data name="SettingsPlaybackVolumeStepDescription" xml:space="preserve">
+    <value>Hoparlörler, kulaklıklar ve uygulamaları: fare tekerleğinin bir çentiği veya ses kısayollarına bir basış, %1 ile %100 arası</value>
+  </data>
+  <data name="SettingsRecordingVolumeStepText" xml:space="preserve">
+    <value>Mikrofonlar için ses seviyesi adımı</value>
+  </data>
+  <data name="SettingsRecordingVolumeStepDescription" xml:space="preserve">
+    <value>Mikrofonlar ve bunları kullanan uygulamalar: fare tekerleğinin bir çentiği, %1 ile %100 arası</value>
+  </data>
+  <data name="AppOrDeviceDbFormatAccessibleText" xml:space="preserve">
+    <value>"{Volume} dB Ses seviyesi - {Name}"</value>
+  </data>
+  <data name="MoveMenuNotConnectedDeviceFormat" xml:space="preserve">
+    <value>{0} (bağlı değil)</value>
+  </data>
+  <data name="MoveMenuUnknownDeviceText" xml:space="preserve">
+    <value>Bilinmeyen aygıt</value>
+  </data>
+  <data name="DefaultMicrophoneMenuText" xml:space="preserve">
+    <value>Varsayılan mikrofon</value>
+  </data>
+  <data name="DefaultOutputDeviceMenuText" xml:space="preserve">
+    <value>Varsayılan çıkış aygıtı</value>
+  </data>
+  <data name="ContextMenuNoRecordingDevices" xml:space="preserve">
+    <value>Kayıt aygıtı bulunamadı</value>
+  </data>
+  <data name="TrayMenuMixerText" xml:space="preserve">
+    <value>Ses karıştırıcısı</value>
+  </data>
+  <data name="TrayMenuSettingsText" xml:space="preserve">
+    <value>Ayarlar</value>
+  </data>
+  <data name="SettingsShowWindowsLegacyMenuText" xml:space="preserve">
+    <value>Simge menüsünde “Windows ses ayarları” öğesini göster</value>
+  </data>
+  <data name="SettingsShowWindowsLegacyMenuDescription" xml:space="preserve">
+    <value>Windows'un eski ses pencerelerini içeren bir alt menü: eski ses karıştırıcısı, aygıtlar, sesler</value>
+  </data>
+  <data name="SettingsChangeCommunicationsDeviceText" xml:space="preserve">
+    <value>İletişim aygıtını da değiştir</value>
+  </data>
+  <data name="SettingsChangeCommunicationsDeviceDescription" xml:space="preserve">
+    <value>Simge menüsünde seçilen aygıt, Discord, Teams, Zoom aramaları için varsayılan iletişim aygıtı da olur (hoparlörler ve mikrofonlar)</value>
+  </data>
+  <data name="ActionsPageDescription" xml:space="preserve">
+    <value>Kısayol tuşları ve otomasyon: bir şey olduğunda EarTrumpet ayarladığınız şeyi yapar — varsayılan aygıtı değiştirir, ses seviyesini değiştirir ya da bir aygıtın veya uygulamanın sesini kapatır.</value>
+  </data>
+  <data name="ActionsEmptyText" xml:space="preserve">
+    <value>Henüz eylem yok</value>
+  </data>
+  <data name="ActionsEmptyDescription" xml:space="preserve">
+    <value>“Yeni eylem” ile bir tane oluşturun; örneğin kulaklık ile hoparlörler arasında geçiş yapan bir kısayol tuşu.</value>
+  </data>
+  <data name="ActionNameText" xml:space="preserve">
+    <value>Ad</value>
+  </data>
+  <data name="ActionSummaryEmptyText" xml:space="preserve">
+    <value>Henüz ayarlanmadı</value>
+  </data>
+  <data name="ImportFailedTitle" xml:space="preserve">
+    <value>İçe aktarılamadı</value>
+  </data>
+  <data name="ImportFailedText" xml:space="preserve">
+    <value>Bu dosya bir EarTrumpet eylem dosyası değil veya bozuk.</value>
+  </data>
+  <data name="ImportFailedButtonText" xml:space="preserve">
+    <value>Tamam</value>
+  </data>
+  <data name="ExportButtonText" xml:space="preserve">
+    <value>Dışa aktar…</value>
+  </data>
+  <data name="ImportButtonText" xml:space="preserve">
+    <value>İçe aktar…</value>
+  </data>
+  <data name="ActionsHotkeyPromptText" xml:space="preserve">
+    <value>Tuşlara basın, örneğin Ctrl+Alt+1</value>
+  </data>
+  <data name="ActionsVolumeText" xml:space="preserve">
+    <value>Ses seviyesi</value>
+  </data>
+  <data name="SettingsNewAppVolumeText" xml:space="preserve">
+    <value>Yeni uygulamaların ses seviyesi</value>
+  </data>
+  <data name="SettingsNewAppVolumeDescription" xml:space="preserve">
+    <value>EarTrumpet'ın ilk kez gördüğü bir uygulama %100 yerine bu ses seviyesiyle başlar. Zaten tanıdığı uygulamalar, Windows'un onlar için hatırladığı ses seviyesini korur.</value>
+  </data>
+  <data name="SettingsNewAppVolumeLevelText" xml:space="preserve">
+    <value>Başlangıç ses seviyesi</value>
+  </data>
+  <data name="SettingsTrayIconByDeviceType" xml:space="preserve">
+    <value>Aygıt türüne göre</value>
   </data>
 </root>

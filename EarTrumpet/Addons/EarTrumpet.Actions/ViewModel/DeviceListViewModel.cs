@@ -24,7 +24,7 @@ public class DeviceListViewModel : BindableBase
 
     public void OnInvoked(object sender, DeviceViewModelBase vivewModel)
     {
-        _part.Device = new Device { Id = vivewModel.Id, Kind = vivewModel.Kind };
+        _part.Device = MakeDevice(vivewModel);
         RaisePropertyChanged("");  // Signal change so ToString will be called.
 
         var popup = ((DependencyObject)sender).FindVisualParent<Popup>();
@@ -39,20 +39,28 @@ public class DeviceListViewModel : BindableBase
         All = [];
         GetDevices(flags);
 
-        if (_part.Device == null)
+        if (_part.Device == null && All.Count > 0)
         {
-            _part.Device = new Device { Id = All[0].Id, Kind = All[0].Kind };
+            _part.Device = MakeDevice(All[0]);
         }
     }
 
+    // The name is kept with the id: Windows may give the device a new id later (Device.Find).
+    private static Device MakeDevice(DeviceViewModelBase viewModel) =>
+        new() { Id = viewModel.Id, Kind = viewModel.Kind, Name = viewModel.Id == null ? null : viewModel.DisplayName };
+
     public override string ToString()
     {
-        var existing = All.FirstOrDefault(d => d.Id == _part.Device?.Id);
+        var device = _part.Device;
+        var existing = All.FirstOrDefault(d => d.Id == device?.Id) ??
+            (string.IsNullOrEmpty(device?.Name) ? null : All.FirstOrDefault(d => d.Id != null && d.DisplayName == device.Name));
         if (existing != null)
         {
             return existing.DisplayName;
         }
-        return _part.Device?.Id;
+
+        // Not connected now: its name when it was picked (actions saved before kept only the id).
+        return string.IsNullOrEmpty(device?.Name) ? device?.Id : device.Name;
     }
 
     private void GetDevices(DeviceListKind flags)

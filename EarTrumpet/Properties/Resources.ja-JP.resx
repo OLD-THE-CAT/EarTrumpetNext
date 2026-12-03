@@ -136,7 +136,7 @@
     <value>再生デバイスが接続されてないようです。</value>
   </data>
   <data name="NoDeviceTrayText" xml:space="preserve">
-    <value>EarTrumpet: 再生デバイスなし</value>
+    <value>EarTrumpet Next: 再生デバイスなし</value>
   </data>
   <data name="PlaybackDevicesText" xml:space="preserve">
     <value>再生デバイス</value>
@@ -208,7 +208,7 @@
     <value>サウンド設定</value>
   </data>
   <data name="WindowsLegacyMenuText" xml:space="preserve">
-    <value>Windows の機能</value>
+    <value>従来の Windows メニュー</value>
   </data>
   <data name="AboutThisAddonText" xml:space="preserve">
     <value>アドオン {Name} について</value>
@@ -238,7 +238,7 @@
     <value>ショートカットの設定やヘルプ</value>
   </data>
   <data name="SettingsTitle" xml:space="preserve">
-    <value>EarTrumpet 設定</value>
+    <value>EarTrumpet Next 設定</value>
   </data>
   <data name="ShortcutsPageText" xml:space="preserve">
     <value>ショートカット</value>
@@ -277,7 +277,7 @@
     <value>閉じる</value>
   </data>
   <data name="WelcomeDialogHeaderText" xml:space="preserve">
-    <value>EarTrumpet へようこそ</value>
+    <value>EarTrumpet Next へようこそ</value>
   </data>
   <data name="CriticalFailureDialogHeaderText" xml:space="preserve">
     <value>EarTrumpetの起動に失敗しました</value>
@@ -288,7 +288,7 @@
 修正情報のWebページ [https://eartrumpet.app/jmp/fixfonts] を開きますか？</value>
   </data>
   <data name="MissingPoliciesDialogHeaderText" xml:space="preserve">
-    <value>EarTrumpet</value>
+    <value>EarTrumpet Next</value>
   </data>
   <data name="MissingPoliciesHelpText" xml:space="preserve">
     <value>EarTrumpetが自動起動しないようにするWindowsのレジストリへの登録がありません
@@ -326,7 +326,7 @@
     <value>アプリセッションの追加、削除、音声再生の開始時...</value>
   </data>
   <data name="AppEventTrigger_LinkText" xml:space="preserve">
-    <value>{Device} 上 {App} {Option}</value>
+    <value>{Device} 上の {App} の{Option}</value>
   </data>
   <data name="AudioAppEventKind_Added" xml:space="preserve">
     <value>追加時</value>
@@ -341,13 +341,13 @@
     <value>音声の再生時</value>
   </data>
   <data name="AudioAppEventKind_Removed" xml:space="preserve">
-    <value>削除された時</value>
+    <value>削除時</value>
   </data>
   <data name="AudioAppEventKind_Unmuted" xml:space="preserve">
     <value>ミュート解除時</value>
   </data>
   <data name="AudioDeviceEventKind_Added" xml:space="preserve">
-    <value>追加時</value>
+    <value>追加された時</value>
   </data>
   <data name="AudioDeviceEventKind_BecomingDefault" xml:space="preserve">
     <value>既定になった時</value>
@@ -356,7 +356,7 @@
     <value>既定でなくなった時</value>
   </data>
   <data name="AudioDeviceEventKind_Removed" xml:space="preserve">
-    <value>削除時</value>
+    <value>削除された時</value>
   </data>
   <data name="BoolValue_False" xml:space="preserve">
     <value>いいえ</value>
@@ -365,31 +365,31 @@
     <value>はい</value>
   </data>
   <data name="ComparisonBoolKind_Is" xml:space="preserve">
-    <value>が</value>
+    <value>である</value>
   </data>
   <data name="ComparisonBoolKind_IsNot" xml:space="preserve">
-    <value>が以下ではない</value>
+    <value>ではない</value>
   </data>
   <data name="ConditionAdditionalText" xml:space="preserve">
     <value>かつ</value>
   </data>
   <data name="ConditionsHelpText" xml:space="preserve">
-    <value>フィルターの追加はなくても構いませんが、設定すればより複雑な動作が可能です。動作の実行前に、すべての条件が「はい」になる必要があります。</value>
+    <value>省略可能。これらの条件がすべて満たされたときにのみ、動作が実行されます。</value>
   </data>
   <data name="ConditionVerbText" xml:space="preserve">
-    <value>高度なフィルター</value>
+    <value>次の場合のみ</value>
   </data>
   <data name="ContextMenuTrigger_AddText" xml:space="preserve">
-    <value>この動作の右クリックメニュー項目を使用</value>
+    <value>トレイ アイコンのメニューでこの動作を選択したとき</value>
   </data>
   <data name="ContextMenuTrigger_LinkText" xml:space="preserve">
-    <value>この動作の右クリックメニュー項目を使用</value>
+    <value>トレイ アイコンのメニューでこの動作を選択したとき</value>
   </data>
   <data name="DefaultDeviceCondition_AddText" xml:space="preserve">
-    <value>既定の再生デバイスか、そうでないか</value>
+    <value>デバイスが既定のデバイスかどうか</value>
   </data>
   <data name="DefaultDeviceCondition_LinkText" xml:space="preserve">
-    <value>{Device} {Option} 既定のデバイス</value>
+    <value>{Device} が既定のデバイス{Option}</value>
   </data>
   <data name="DefaultPlaybackDeviceText" xml:space="preserve">
     <value>既定の再生デバイス</value>
@@ -398,7 +398,7 @@
     <value>オーディオデバイスの追加、削除、既定に設定された時...</value>
   </data>
   <data name="DeviceEventTrigger_LinkText" xml:space="preserve">
-    <value>{Device} {Option}</value>
+    <value>{Device} が{Option}</value>
   </data>
   <data name="EarTrumpetEventKind_Shutdown" xml:space="preserve">
     <value>終了時</value>
@@ -416,7 +416,7 @@
     <value>EarTrumpet の開始または終了時</value>
   </data>
   <data name="EventTrigger_LinkText" xml:space="preserve">
-    <value> EarTrumpet {Option}</value>
+    <value>EarTrumpet の{Option}</value>
   </data>
   <data name="EveryAppText" xml:space="preserve">
     <value>すべてのアプリ</value>
@@ -431,13 +431,13 @@
     <value>前面のアプリ</value>
   </data>
   <data name="HotkeyTrigger_AddText" xml:space="preserve">
-    <value>ホットキー入力時</value>
+    <value>ホットキーが押されたとき</value>
   </data>
   <data name="HotkeyTrigger_EmptyText" xml:space="preserve">
     <value>(ホットキーを選択)</value>
   </data>
   <data name="HotkeyTrigger_LinkText" xml:space="preserve">
-    <value>{Hotkey} 入力時</value>
+    <value>{Hotkey} が押されたとき</value>
   </data>
   <data name="ImportAndExportTitle" xml:space="preserve">
     <value>インポートとエクスポート</value>
@@ -446,7 +446,7 @@
     <value>インポート</value>
   </data>
   <data name="ImportHelpText" xml:space="preserve">
-    <value>動作をファイルから復元する。</value>
+    <value>ファイルから動作を追加します。既にある動作は、ファイル内の同じ動作に置き換えられます。</value>
   </data>
   <data name="MuteKind_Mute" xml:space="preserve">
     <value>ミュート</value>
@@ -476,7 +476,7 @@
     <value>(プロセス名を入力)</value>
   </data>
   <data name="ProcessCondition_LinkText" xml:space="preserve">
-    <value>{Text} {Option}</value>
+    <value>プロセス {Text} が{Option}</value>
   </data>
   <data name="ProcessCondition_PromptText" xml:space="preserve">
     <value>プロセス名 (例 notepad)</value>
@@ -488,10 +488,10 @@
     <value>終了時</value>
   </data>
   <data name="ProcessStateKind_NotRunning" xml:space="preserve">
-    <value>が実行中ではない</value>
+    <value>実行中ではない</value>
   </data>
   <data name="ProcessStateKind_Running" xml:space="preserve">
-    <value>が実行中</value>
+    <value>実行中</value>
   </data>
   <data name="ProcessTrigger_AddText" xml:space="preserve">
     <value>プロセスの開始または終了時</value>
@@ -500,7 +500,7 @@
     <value>(プロセス名を入力)</value>
   </data>
   <data name="ProcessTrigger_LinkText" xml:space="preserve">
-    <value>{Text} {Option}</value>
+    <value>プロセス {Text} の{Option}</value>
   </data>
   <data name="ProcessTrigger_PromptText" xml:space="preserve">
     <value>プロセス名 (例 notepad)</value>
@@ -518,40 +518,40 @@
     <value>アプリのミュートまたはミュート解除</value>
   </data>
   <data name="SetAppMuteAction_LinkText" xml:space="preserve">
-    <value>{Device} 上 {Option} {App}</value>
+    <value>{Device} 上の {App} の{Option}</value>
   </data>
   <data name="SetAppVolumeAction_AddText" xml:space="preserve">
     <value>アプリの音量を設定</value>
   </data>
   <data name="SetAppVolumeAction_LinkText" xml:space="preserve">
-    <value>{Device} 上 {Option} {App} の音量を {Volume}&#x200B;{Unit} へ</value>
+    <value>{Device} 上の {App} の音量を {Volume}&#x200B;{Unit} に{Option}</value>
   </data>
   <data name="SetAppVolumeAction_LinkTextIncrement" xml:space="preserve">
-    <value>{Device} {Option} {App} の音量を {Volume}&#x200B;{Unit} で調整</value>
+    <value>{Device} 上の {App} の音量を {Volume}&#x200B;{Unit} {Option}</value>
   </data>
   <data name="SetDefaultDeviceAction_AddText" xml:space="preserve">
-    <value>既定の再生デバイスを設定</value>
+    <value>既定のデバイスを設定</value>
   </data>
   <data name="SetDefaultDeviceAction_LinkText" xml:space="preserve">
-    <value>{Device}を既定の再生デバイスに設定</value>
+    <value>{Device} を既定のデバイスに設定</value>
   </data>
   <data name="SetDeviceMuteAction_AddText" xml:space="preserve">
     <value>デバイスのミュートまたはミュート解除</value>
   </data>
   <data name="SetDeviceMuteAction_LinkText" xml:space="preserve">
-    <value>{Option} {Device}</value>
+    <value>{Device} の{Option}</value>
   </data>
   <data name="SetDeviceMuteAction_LinkTextToggle" xml:space="preserve">
-    <value>{Device} 上 {Option}</value>
+    <value>{Device} の{Option}</value>
   </data>
   <data name="SetDeviceVolumeAction_AddText" xml:space="preserve">
     <value>デバイスの音量を設定</value>
   </data>
   <data name="SetDeviceVolumeAction_LinkText" xml:space="preserve">
-    <value>{Option} {Device} の音量を {Volume}&#x200B;{Unit} へ</value>
+    <value>{Device} の音量を {Volume}&#x200B;{Unit} に{Option}</value>
   </data>
   <data name="SetDeviceVolumeAction_LinkTextIncrement" xml:space="preserve">
-    <value>{Option} {Device} ボリュームを {Volume}&#x200B;{Unit} へ</value>
+    <value>{Device} の音量を {Volume}&#x200B;{Unit} {Option}</value>
   </data>
   <data name="SetVariableAction_AddText" xml:space="preserve">
     <value>ローカル変数を設定</value>
@@ -611,7 +611,7 @@
     <value>キャンセル</value>
   </data>
   <data name="DeleteActionDialogText" xml:space="preserve">
-    <value>この操作を削除しますか ?</value>
+    <value>この動作を削除しますか?</value>
   </data>
   <data name="DeleteActionDialogTitle" xml:space="preserve">
     <value>削除</value>
@@ -632,13 +632,13 @@
     <value>移動する</value>
   </data>
   <data name="RemoveActionButtonText" xml:space="preserve">
-    <value>この操作を削除</value>
+    <value>この動作を削除</value>
   </data>
   <data name="RemoveActionDescriptionText" xml:space="preserve">
     <value>この操作は元に戻せません。</value>
   </data>
   <data name="RemoveActionHeadingText" xml:space="preserve">
-    <value>操作の削除</value>
+    <value>動作の削除</value>
   </data>
   <data name="RemoveButtonAccessibleName" xml:space="preserve">
     <value>削除</value>
@@ -675,5 +675,371 @@
   </data>
   <data name="SettingsShowFullMixerWindowOnStartup" xml:space="preserve">
     <value>起動時に完全なミキサーウィンドウを表示</value>
+  </data>
+  <data name="SettingsLogarithmicScaleMinimum" xml:space="preserve">
+    <value>対数スケールの下限</value>
+  </data>
+  <data name="VolumeUnit_Percentage" xml:space="preserve">
+    <value>%</value>
+  </data>
+  <data name="VolumeUnit_Decibel" xml:space="preserve">
+    <value>dB</value>
+  </data>
+  <data name="AppearanceSettingsPageText" xml:space="preserve">
+    <value>外観</value>
+  </data>
+  <data name="SettingsLayoutDensityText" xml:space="preserve">
+    <value>ポップアップとミキサーのサイズ</value>
+  </data>
+  <data name="SettingsLayoutDensityStandard" xml:space="preserve">
+    <value>標準</value>
+  </data>
+  <data name="SettingsLayoutDensityCompact" xml:space="preserve">
+    <value>コンパクト</value>
+  </data>
+  <data name="SettingsLayoutDensityVeryCompact" xml:space="preserve">
+    <value>非常にコンパクト</value>
+  </data>
+  <data name="SettingsVisualStyleText" xml:space="preserve">
+    <value>スタイル</value>
+  </data>
+  <data name="SettingsVisualStyleClassic" xml:space="preserve">
+    <value>Windows 10</value>
+  </data>
+  <data name="SettingsVisualStyleModern" xml:space="preserve">
+    <value>Windows 11</value>
+  </data>
+  <data name="SettingsSliderThumbRing" xml:space="preserve">
+    <value>スライダーのつまみを囲むリング</value>
+  </data>
+  <data name="SettingsRunAtStartup" xml:space="preserve">
+    <value>Windows の起動時に EarTrumpet を起動</value>
+  </data>
+  <data name="SettingsWindowBackdropText" xml:space="preserve">
+    <value>ウィンドウの背景</value>
+  </data>
+  <data name="SettingsWindowBackdropDescription" xml:space="preserve">
+    <value>音量ウィンドウ、ミキサー、設定の背景に使う Windows 11 の素材</value>
+  </data>
+  <data name="SettingsWindowBackdropUnsupportedText" xml:space="preserve">
+    <value>Windows 11 バージョン 22H2 以降が必要なため、単色の背景を使用しています</value>
+  </data>
+  <data name="SettingsWindowBackdropNone" xml:space="preserve">
+    <value>単色</value>
+  </data>
+  <data name="SettingsWindowBackdropMica" xml:space="preserve">
+    <value>Mica</value>
+  </data>
+  <data name="SettingsWindowBackdropMicaAlt" xml:space="preserve">
+    <value>Mica Alt</value>
+  </data>
+  <data name="SettingsWindowBackdropAcrylic" xml:space="preserve">
+    <value>アクリル</value>
+  </data>
+  <data name="SettingsVisualStyleDescription" xml:space="preserve">
+    <value>ポップアップとミキサーの外観</value>
+  </data>
+  <data name="SettingsLayoutDensityDescription" xml:space="preserve">
+    <value>ポップアップとミキサーの行の高さと間隔</value>
+  </data>
+  <data name="AboutModifiedByText" xml:space="preserve">
+    <value>改良者: {0}</value>
+  </data>
+  <data name="AboutModifiedByLabel" xml:space="preserve">
+    <value>改良者</value>
+  </data>
+  <data name="AboutLinksText" xml:space="preserve">
+    <value>関連リンク</value>
+  </data>
+  <data name="SettingsHotkeyHintText" xml:space="preserve">
+    <value>フィールドをクリックして、キーの組み合わせを押します。Backspace または Esc でショートカットを削除します。</value>
+  </data>
+  <data name="SettingsUseLegacyEarTrumpetIconDescription" xml:space="preserve">
+    <value>以前のバージョンの EarTrumpet の通知領域アイコン</value>
+  </data>
+  <data name="SettingsShowRecordingDevicesText" xml:space="preserve">
+    <value>音量ウィンドウにマイクを表示</value>
+  </data>
+  <data name="SettingsShowRecordingDevicesDescription" xml:space="preserve">
+    <value>録音デバイスと、それを使用しているアプリ</value>
+  </data>
+  <data name="DefaultRecordingDeviceText" xml:space="preserve">
+    <value>常に既定の録音デバイスを使用</value>
+  </data>
+  <data name="SettingsAppThemeText" xml:space="preserve">
+    <value>テーマ</value>
+  </data>
+  <data name="SettingsAppThemeDescription" xml:space="preserve">
+    <value>EarTrumpet のウィンドウ、ポップアップ、メニューの色</value>
+  </data>
+  <data name="SettingsAppThemeSystem" xml:space="preserve">
+    <value>システム設定を使用</value>
+  </data>
+  <data name="SettingsAppThemeLight" xml:space="preserve">
+    <value>ライト</value>
+  </data>
+  <data name="SettingsAppThemeDark" xml:space="preserve">
+    <value>ダーク</value>
+  </data>
+  <data name="SettingsWindowsSettingsHeader" xml:space="preserve">
+    <value>Windows の設定</value>
+  </data>
+  <data name="SettingsWindowsSoundText" xml:space="preserve">
+    <value>サウンド設定</value>
+  </data>
+  <data name="SettingsWindowsMixerText" xml:space="preserve">
+    <value>音量ミキサー</value>
+  </data>
+  <data name="SettingsWindowsAppVolumeText" xml:space="preserve">
+    <value>アプリの音量</value>
+  </data>
+  <data name="SettingsTrayIconText" xml:space="preserve">
+    <value>通知領域のアイコン</value>
+  </data>
+  <data name="SettingsTrayIconDescription" xml:space="preserve">
+    <value>スピーカーは音量とミュートを表示します。「デバイスの種類別」は、音声の出力先がヘッドホン、ヘッドセット、ディスプレイのときにそのアイコンを表示します。その他のアイコンは変わりません</value>
+  </data>
+  <data name="SettingsTrayIconSystem" xml:space="preserve">
+    <value>Windows のスピーカー</value>
+  </data>
+  <data name="SettingsTrayIconFilledSpeaker" xml:space="preserve">
+    <value>塗りつぶしのスピーカー</value>
+  </data>
+  <data name="SettingsTrayIconLegacy" xml:space="preserve">
+    <value>従来の EarTrumpet アイコン</value>
+  </data>
+  <data name="SettingsTrayIconHeadphones" xml:space="preserve">
+    <value>カラーのヘッドホン</value>
+  </data>
+  <data name="SettingsTrayIconMegaphone" xml:space="preserve">
+    <value>カラーのメガホン</value>
+  </data>
+  <data name="SettingsTrayIconHeadphonesWave" xml:space="preserve">
+    <value>音の出ているヘッドホン</value>
+  </data>
+  <data name="SettingsTrayIconSoundWave" xml:space="preserve">
+    <value>音波</value>
+  </data>
+  <data name="SettingsTrayIconSliders" xml:space="preserve">
+    <value>カラーのスライダー</value>
+  </data>
+  <data name="SettingsSliderHoverStyleText" xml:space="preserve">
+    <value>ポイント時のスライダーの強調表示</value>
+  </data>
+  <data name="SettingsSliderHoverStyleDescription" xml:space="preserve">
+    <value>マウス ホイールで変更されるスライダーを示します</value>
+  </data>
+  <data name="SettingsSliderHoverStyleThickRail" xml:space="preserve">
+    <value>太いレール</value>
+  </data>
+  <data name="SettingsSliderHoverStyleHighlight" xml:space="preserve">
+    <value>背景の強調表示</value>
+  </data>
+  <data name="SettingsSliderHoverStyleAccentRail" xml:space="preserve">
+    <value>カラーのレール</value>
+  </data>
+  <data name="SettingsSliderHoverStyleDot" xml:space="preserve">
+    <value>つまみのみ</value>
+  </data>
+  <data name="SettingsColorMutedSlidersText" xml:space="preserve">
+    <value>ミュート時に音量スライダーを赤で表示</value>
+  </data>
+  <data name="SettingsColorMutedSlidersDescription" xml:space="preserve">
+    <value>ミュートしたデバイスやアプリのスライダーが、薄くなるだけでなく、アイコンと同じように赤くなります</value>
+  </data>
+  <data name="SettingsRecordingDevicesSeparateColumnText" xml:space="preserve">
+    <value>マイクを別の列に表示</value>
+  </data>
+  <data name="SettingsRecordingDevicesSeparateColumnDescription" xml:space="preserve">
+    <value>音量ウィンドウを 2 列で表示: 左に再生デバイス、右に録音デバイス</value>
+  </data>
+  <data name="MuteToolTip" xml:space="preserve">
+    <value>ミュート</value>
+  </data>
+  <data name="UnmuteToolTip" xml:space="preserve">
+    <value>ミュート解除</value>
+  </data>
+  <data name="HideInFlyoutButtonText" xml:space="preserve">
+    <value>音量ウィンドウに表示しない</value>
+  </data>
+  <data name="SettingsHiddenItemsPageText" xml:space="preserve">
+    <value>非表示の項目</value>
+  </data>
+  <data name="SettingsHiddenItemsDescription" xml:space="preserve">
+    <value>非表示にしたデバイスとアプリは音量ウィンドウに表示されませんが、ミキサーには引き続き表示されます。既定のデバイスは常に表示されます。デバイスやアプリを非表示にするには、音量ウィンドウでそれを右クリックし、斜線の入った目のアイコンを選択します。</value>
+  </data>
+  <data name="SettingsHiddenItemsEmptyText" xml:space="preserve">
+    <value>非表示の項目はありません</value>
+  </data>
+  <data name="SettingsHiddenItemShowButton" xml:space="preserve">
+    <value>表示</value>
+  </data>
+  <data name="SettingsHiddenItemPlaybackDevice" xml:space="preserve">
+    <value>再生デバイス</value>
+  </data>
+  <data name="SettingsHiddenItemRecordingDevice" xml:space="preserve">
+    <value>マイク</value>
+  </data>
+  <data name="SettingsHiddenItemApp" xml:space="preserve">
+    <value>アプリ</value>
+  </data>
+  <data name="SettingsLanguageText" xml:space="preserve">
+    <value>言語</value>
+  </data>
+  <data name="SettingsLanguageDescription" xml:space="preserve">
+    <value>EarTrumpet Next のウィンドウとメニューの言語</value>
+  </data>
+  <data name="SettingsLanguageAuto" xml:space="preserve">
+    <value>Windows と同じ</value>
+  </data>
+  <data name="SettingsLanguageRestartText" xml:space="preserve">
+    <value>新しい言語は EarTrumpet Next の再起動後に適用されます</value>
+  </data>
+  <data name="SettingsLanguageRestartButton" xml:space="preserve">
+    <value>再起動</value>
+  </data>
+  <data name="WelcomeSubtitle" xml:space="preserve">
+    <value>EarTrumpet Next は既に通知領域にあります。アイコンをクリックするとアプリごとの音量が、右クリックするとミキサーと設定が開きます。</value>
+  </data>
+  <data name="WelcomeStartButton" xml:space="preserve">
+    <value>開始</value>
+  </data>
+  <data name="WelcomePreviousSlide" xml:space="preserve">
+    <value>前へ</value>
+  </data>
+  <data name="WelcomeNextSlide" xml:space="preserve">
+    <value>次へ</value>
+  </data>
+  <data name="WelcomeSlide1Title" xml:space="preserve">
+    <value>アプリごとの音量</value>
+  </data>
+  <data name="WelcomeSlide1Text" xml:space="preserve">
+    <value>デバイスとアプリそれぞれに専用のスライダーとレベル メーターを、Windows 11 のスタイルで表示します。</value>
+  </data>
+  <data name="WelcomeSlide2Title" xml:space="preserve">
+    <value>ライトとダーク</value>
+  </data>
+  <data name="WelcomeSlide2Text" xml:space="preserve">
+    <value>Windows に合わせるか、「設定 &gt; 外観」で選択できます。</value>
+  </data>
+  <data name="WelcomeSlide3Title" xml:space="preserve">
+    <value>マイク</value>
+  </data>
+  <data name="WelcomeSlide3Text" xml:space="preserve">
+    <value>マイクとそれを使用しているアプリを、スピーカーの下または専用の列に表示します。</value>
+  </data>
+  <data name="WelcomeSlide4Title" xml:space="preserve">
+    <value>音量ミキサー</value>
+  </data>
+  <data name="WelcomeSlide4Text" xml:space="preserve">
+    <value>すべてのデバイスを並べて表示します。トレイ アイコンのメニューから開けます。</value>
+  </data>
+  <data name="WelcomeSlide5Title" xml:space="preserve">
+    <value>自分好みに設定</value>
+  </data>
+  <data name="WelcomeSlide5Text" xml:space="preserve">
+    <value>Mica、サイズ、言語、トレイ アイコン、スライダーの強調表示、非表示のデバイスとアプリなど。</value>
+  </data>
+  <data name="WelcomeSlide6Title" xml:space="preserve">
+    <value>Windows 10 スタイル</value>
+  </data>
+  <data name="WelcomeSlide6Text" xml:space="preserve">
+    <value>従来の EarTrumpet の外観がお好みですか？「設定 &gt; 外観」で切り替えられます。</value>
+  </data>
+  <data name="SettingsPlaybackVolumeStepText" xml:space="preserve">
+    <value>サウンドの音量調整幅</value>
+  </data>
+  <data name="SettingsPlaybackVolumeStepDescription" xml:space="preserve">
+    <value>スピーカー、ヘッドホンとそのアプリ: マウス ホイール 1 目盛りまたは音量ショートカット 1 回あたり、1～100%</value>
+  </data>
+  <data name="SettingsRecordingVolumeStepText" xml:space="preserve">
+    <value>マイクの音量調整幅</value>
+  </data>
+  <data name="SettingsRecordingVolumeStepDescription" xml:space="preserve">
+    <value>マイクとそれを使用しているアプリ: マウス ホイール 1 目盛りあたり、1～100%</value>
+  </data>
+  <data name="AppOrDeviceDbFormatAccessibleText" xml:space="preserve">
+    <value>音量 {Volume} dB - {Name}</value>
+  </data>
+  <data name="MoveMenuNotConnectedDeviceFormat" xml:space="preserve">
+    <value>{0} (未接続)</value>
+  </data>
+  <data name="MoveMenuUnknownDeviceText" xml:space="preserve">
+    <value>不明なデバイス</value>
+  </data>
+  <data name="DefaultMicrophoneMenuText" xml:space="preserve">
+    <value>既定のマイク</value>
+  </data>
+  <data name="DefaultOutputDeviceMenuText" xml:space="preserve">
+    <value>既定の出力デバイス</value>
+  </data>
+  <data name="ContextMenuNoRecordingDevices" xml:space="preserve">
+    <value>録音デバイスが見つかりません</value>
+  </data>
+  <data name="TrayMenuMixerText" xml:space="preserve">
+    <value>音量ミキサー</value>
+  </data>
+  <data name="TrayMenuSettingsText" xml:space="preserve">
+    <value>設定</value>
+  </data>
+  <data name="SettingsShowWindowsLegacyMenuText" xml:space="preserve">
+    <value>トレイ アイコンのメニューに「従来の Windows メニュー」を表示</value>
+  </data>
+  <data name="SettingsShowWindowsLegacyMenuDescription" xml:space="preserve">
+    <value>Windows の旧式のサウンド ウィンドウを開くサブメニュー: 旧式の音量ミキサー、デバイス、サウンド</value>
+  </data>
+  <data name="SettingsChangeCommunicationsDeviceText" xml:space="preserve">
+    <value>通信デバイスも変更</value>
+  </data>
+  <data name="SettingsChangeCommunicationsDeviceDescription" xml:space="preserve">
+    <value>トレイ アイコンのメニューで選択したデバイスを、Discord、Teams、Zoom での通話に使う既定の通信デバイスにも設定します (スピーカーとマイク)</value>
+  </data>
+  <data name="ActionsPageDescription" xml:space="preserve">
+    <value>ホットキーと自動化: 何かが起きたときに、EarTrumpet が設定どおりの操作を実行します。既定のデバイスの切り替え、音量の変更、デバイスやアプリのミュートなどです。</value>
+  </data>
+  <data name="ActionsEmptyText" xml:space="preserve">
+    <value>動作はまだありません</value>
+  </data>
+  <data name="ActionsEmptyDescription" xml:space="preserve">
+    <value>「新しい動作」で作成できます。たとえば、ヘッドホンとスピーカーを切り替えるホットキーなどです。</value>
+  </data>
+  <data name="ActionNameText" xml:space="preserve">
+    <value>名前</value>
+  </data>
+  <data name="ActionSummaryEmptyText" xml:space="preserve">
+    <value>未設定</value>
+  </data>
+  <data name="ImportFailedTitle" xml:space="preserve">
+    <value>インポートできませんでした</value>
+  </data>
+  <data name="ImportFailedText" xml:space="preserve">
+    <value>このファイルは EarTrumpet の動作ファイルではないか、破損しています。</value>
+  </data>
+  <data name="ImportFailedButtonText" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="ExportButtonText" xml:space="preserve">
+    <value>エクスポート…</value>
+  </data>
+  <data name="ImportButtonText" xml:space="preserve">
+    <value>インポート…</value>
+  </data>
+  <data name="ActionsHotkeyPromptText" xml:space="preserve">
+    <value>キーを押してください (例: Ctrl+Alt+1)</value>
+  </data>
+  <data name="ActionsVolumeText" xml:space="preserve">
+    <value>音量</value>
+  </data>
+  <data name="SettingsNewAppVolumeText" xml:space="preserve">
+    <value>新しいアプリの音量</value>
+  </data>
+  <data name="SettingsNewAppVolumeDescription" xml:space="preserve">
+    <value>EarTrumpet が初めて検出したアプリは、100% ではなくこの音量で始まります。既に認識しているアプリは、Windows が記憶している音量のままです。</value>
+  </data>
+  <data name="SettingsNewAppVolumeLevelText" xml:space="preserve">
+    <value>開始時の音量</value>
+  </data>
+  <data name="SettingsTrayIconByDeviceType" xml:space="preserve">
+    <value>デバイスの種類別</value>
   </data>
 </root>

@@ -985,6 +985,15 @@
                                           Content="{TemplateBinding Tag}"
                                           ContentTemplate="{StaticResource ModernGlyphIconTemplate}"
                                           Visibility="Hidden" />
+                        <!--  Icon (ContextMenuItem.Icon, a 20 px FluentIcon geometry) in the check mark's column  -->
+                        <Path x:Name="IconPath"
+                              Width="20"
+                              Height="20"
+                              HorizontalAlignment="Center"
+                              VerticalAlignment="Center"
+                              Data="{Binding Icon, RelativeSource={RelativeSource TemplatedParent}}"
+                              Fill="{TemplateBinding Foreground}"
+                              SnapsToDevicePixels="False" />
                         <ContentPresenter Grid.Column="1"
                                           Margin="0,0,16,0"
                                           VerticalAlignment="Center"
@@ -1031,8 +1040,12 @@
                     </Grid>
                 </Border>
                 <ControlTemplate.Triggers>
+                    <Trigger Property="Icon" Value="{x:Null}">
+                        <Setter TargetName="IconPath" Property="Visibility" Value="Collapsed" />
+                    </Trigger>
                     <Trigger Property="IsChecked" Value="True">
                         <Setter TargetName="CheckMark" Property="Visibility" Value="Visible" />
+                        <Setter TargetName="IconPath" Property="Visibility" Value="Collapsed" />
                     </Trigger>
                     <Trigger Property="Role" Value="SubmenuHeader">
                         <Setter TargetName="SubmenuChevron" Property="Visibility" Value="Visible" />
@@ -1145,6 +1158,35 @@
 
             <!--  Windows 11 window parts shared by the settings and mixer windows  -->
             <FontFamily x:Key="W11IconFont">Segoe Fluent Icons, Segoe MDL2 Assets</FontFamily>
+            <!--
+                Speaker and microphone of a device, the muted mark on an app: Segoe MDL2 Assets in the Windows 10 style,
+                Segoe Fluent Icons in the Windows 11 style (the icons Windows 11 itself shows, at the same code points).
+                In the Windows 11 style the text itself is hidden and a GlyphOutline next to it (VolumeGlyphOutlineStyle) draws the
+                glyph as a shape: drawn as text, WPF makes these thin strokes lighter and more angular than Windows 11 does.
+                The hidden text keeps its place and Ideal layout, so the outline lands exactly where the text would be.
+            -->
+            <Style x:Key="VolumeGlyphTextBlockStyle" BasedOn="{StaticResource GlyphTextBlockStyle}" TargetType="{x:Type TextBlock}">
+                <Style.Triggers>
+                    <DataTrigger Binding="{Binding Source={StaticResource ThemeManager}, Path=IsModernStyle}" Value="True">
+                        <Setter Property="FontFamily" Value="{StaticResource W11IconFont}" />
+                        <Setter Property="TextOptions.TextFormattingMode" Value="Ideal" />
+                        <Setter Property="Visibility" Value="Hidden" />
+                    </DataTrigger>
+                </Style.Triggers>
+            </Style>
+            <Style x:Key="VolumeGlyphOutlineStyle" TargetType="{x:Type ctl:GlyphOutline}">
+                <Setter Property="FontFamily" Value="{StaticResource W11IconFont}" />
+                <Setter Property="HorizontalAlignment" Value="Left" />
+                <Setter Property="VerticalAlignment" Value="Top" />
+                <Setter Property="FlowDirection" Value="LeftToRight" />
+                <Setter Property="SnapsToDevicePixels" Value="False" />
+                <Setter Property="Visibility" Value="Collapsed" />
+                <Style.Triggers>
+                    <DataTrigger Binding="{Binding Source={StaticResource ThemeManager}, Path=IsModernStyle}" Value="True">
+                        <Setter Property="Visibility" Value="Visible" />
+                    </DataTrigger>
+                </Style.Triggers>
+            </Style>
             <!--  Title bar buttons (46x32 like other Windows 11 apps)  -->
             <Style x:Key="W11CaptionButton" TargetType="{x:Type Button}">
                 <Setter Property="WindowChrome.IsHitTestVisibleInChrome" Value="True" />
@@ -1409,6 +1451,15 @@
                                                    Text="{TemplateBinding Tag}"
                                                    Visibility="Hidden" />
                                     </Border>
+                                    <!--  Icon (ContextMenuItem.Icon, a 20 px FluentIcon geometry) in the check mark's column  -->
+                                    <Path x:Name="IconPath"
+                                          Width="20"
+                                          Height="20"
+                                          HorizontalAlignment="Center"
+                                          VerticalAlignment="Center"
+                                          Data="{Binding Icon, RelativeSource={RelativeSource TemplatedParent}}"
+                                          Fill="{TemplateBinding Foreground}"
+                                          SnapsToDevicePixels="False" />
                                     <ContentPresenter x:Name="HeaderHost"
                                                       Grid.Column="1"
                                                       Margin="0,0,8,0"
@@ -1456,8 +1507,12 @@
                             </Border>
                             <ControlTemplate.Triggers>
                                 <Trigger Property="ButtonBase.Command" Value="{x:Null}" />
+                                <Trigger Property="Icon" Value="{x:Null}">
+                                    <Setter TargetName="IconPath" Property="Visibility" Value="Collapsed" />
+                                </Trigger>
                                 <Trigger Property="IsChecked" Value="True">
                                     <Setter TargetName="CheckMark" Property="Visibility" Value="Visible" />
+                                    <Setter TargetName="IconPath" Property="Visibility" Value="Collapsed" />
                                 </Trigger>
                                 <Trigger Property="IsHighlighted" Value="True">
                                     <Setter Property="Theme:Brush.Foreground" Value="Theme={Theme}BaseHigh, HighContrast=HighlightText" />
@@ -1492,6 +1547,7 @@
             <DataTemplate x:Key="ContextMenuItemTemplate">
                 <MenuItem Command="{Binding Command}"
                           Header="{Binding DisplayName}"
+                          Icon="{Binding Icon}"
                           IsCheckable="{Binding IsChecked}"
                           IsChecked="{Binding IsChecked}"
                           IsEnabled="{Binding IsEnabled}"
@@ -1500,6 +1556,7 @@
             <HierarchicalDataTemplate x:Key="ContextMenuSubItemTemplate" ItemsSource="{Binding Children}">
                 <MenuItem Command="{Binding Command}"
                           Header="{Binding DisplayName}"
+                          Icon="{Binding Icon}"
                           ItemContainerTemplateSelector="{Binding RelativeSource={RelativeSource AncestorType={x:Type ContextMenu}}, Path=ItemContainerTemplateSelector}"
                           ItemsSource="{Binding Children}"
                           UsesItemContainerTemplate="True" />
@@ -2902,8 +2959,11 @@
                     </ItemsControl>
                 </ContentControl>
             </DataTemplate>
+            <!--  Screen readers: in a settings card the field is named after the card; the hint says how to use it  -->
             <DataTemplate DataType="{x:Type vm:HotkeyViewModel}">
-                <TextBox GotKeyboardFocus="{Event:Binding OnGotFocus}"
+                <TextBox AutomationProperties.HelpText="{x:Static resx:Resources.SettingsHotkeyHintText}"
+                         AutomationProperties.Name="{Binding Header, RelativeSource={RelativeSource AncestorType={x:Type HeaderedContentControl}}}"
+                         GotKeyboardFocus="{Event:Binding OnGotFocus}"
                          LostKeyboardFocus="{Event:Binding OnLostFocus}"
                          PreviewKeyDown="{Event:Binding OnPreviewKeyDown}"
                          Text="{Binding HotkeyText, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />

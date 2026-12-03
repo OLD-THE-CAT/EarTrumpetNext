@@ -136,7 +136,7 @@
     <value>Det ser ikke ud til at du har nogen afspilningsenheder.</value>
   </data>
   <data name="NoDeviceTrayText" xml:space="preserve">
-    <value>EarTrumpet: Ingen afspilningsenheder</value>
+    <value>EarTrumpet Next: Ingen afspilningsenheder</value>
   </data>
   <data name="PlaybackDevicesText" xml:space="preserve">
     <value>Afspilningsenheder</value>
@@ -238,7 +238,7 @@
     <value>Konfigurer genveje og få hjælp</value>
   </data>
   <data name="SettingsTitle" xml:space="preserve">
-    <value>EarTrumpet Indstillinger</value>
+    <value>EarTrumpet Next-indstillinger</value>
   </data>
   <data name="ShortcutsPageText" xml:space="preserve">
     <value>Genveje</value>
@@ -277,7 +277,7 @@
     <value>Luk</value>
   </data>
   <data name="WelcomeDialogHeaderText" xml:space="preserve">
-    <value>Velkommen til EarTrumpet</value>
+    <value>Velkommen til EarTrumpet Next</value>
   </data>
   <data name="CriticalFailureDialogHeaderText" xml:space="preserve">
     <value>EarTrumpet kunne ikke startes</value>
@@ -336,7 +336,7 @@
     <value>er fjernet</value>
   </data>
   <data name="AudioAppEventKind_Unmuted" xml:space="preserve">
-    <value>er slået til</value>
+    <value>er ikke længere lydløs</value>
   </data>
   <data name="AudioDeviceEventKind_Added" xml:space="preserve">
     <value>er tilføjet</value>
@@ -345,7 +345,7 @@
     <value>bliver standard</value>
   </data>
   <data name="AudioDeviceEventKind_LeavingDefault" xml:space="preserve">
-    <value>forlader standard</value>
+    <value>er ikke længere standard</value>
   </data>
   <data name="AudioDeviceEventKind_Removed" xml:space="preserve">
     <value>er fjernet</value>
@@ -366,25 +366,25 @@
     <value>og</value>
   </data>
   <data name="ConditionsHelpText" xml:space="preserve">
-    <value>Indstilling af et filter er valgfrit, men lader dig konstruere mere avancerede handlinger. Alle betingelser skal være sande før handlinger udføres.</value>
+    <value>Valgfrit. Handlingen udføres kun, når alle disse betingelser er opfyldt.</value>
   </data>
   <data name="ConditionVerbText" xml:space="preserve">
-    <value>Avanceret filtre</value>
+    <value>Kun hvis</value>
   </data>
   <data name="ContextMenuTrigger_AddText" xml:space="preserve">
-    <value>Jeg bruger denne handlings kontekstmenu element</value>
+    <value>Jeg vælger denne handling i menuen for ikonet i meddelelsesområdet</value>
   </data>
   <data name="ContextMenuTrigger_LinkText" xml:space="preserve">
-    <value>Jeg bruger denne handlings kontekstmenu element</value>
+    <value>Jeg vælger denne handling i menuen for ikonet i meddelelsesområdet</value>
   </data>
   <data name="DefaultDeviceCondition_AddText" xml:space="preserve">
-    <value>Hvis standardafspilningsenheden er eller ikke er</value>
+    <value>Hvis en enhed er eller ikke er standardenheden</value>
   </data>
   <data name="DefaultDeviceCondition_LinkText" xml:space="preserve">
     <value>{Device} {Option} standardenheden</value>
   </data>
   <data name="DefaultPlaybackDeviceText" xml:space="preserve">
-    <value>Standard afspilningshastighed</value>
+    <value>Standardafspilningsenhed</value>
   </data>
   <data name="DeviceEventTrigger_AddText" xml:space="preserve">
     <value>En lydenhed er tilføjet, fjernet, sat som standard, ...</value>
@@ -393,7 +393,7 @@
     <value>{Device} {Option}</value>
   </data>
   <data name="EarTrumpetEventKind_Shutdown" xml:space="preserve">
-    <value>afslutter</value>
+    <value>slutter</value>
   </data>
   <data name="EarTrumpetEventKind_Startup" xml:space="preserve">
     <value>begynder</value>
@@ -408,7 +408,7 @@
     <value>EarTrumpet starter eller slutter</value>
   </data>
   <data name="EventTrigger_LinkText" xml:space="preserve">
-    <value> EarTrumpet {Option}</value>
+    <value>EarTrumpet {Option}</value>
   </data>
   <data name="EveryAppText" xml:space="preserve">
     <value>Enhver app</value>
@@ -423,13 +423,13 @@
     <value>Forgrundsapp</value>
   </data>
   <data name="HotkeyTrigger_AddText" xml:space="preserve">
-    <value>En genvejstast er indtastet</value>
+    <value>Der trykkes på en genvejstast</value>
   </data>
   <data name="HotkeyTrigger_EmptyText" xml:space="preserve">
     <value>(vælg en genvejstast)</value>
   </data>
   <data name="HotkeyTrigger_LinkText" xml:space="preserve">
-    <value>{Hotkey} er skrevet</value>
+    <value>Der trykkes på {Hotkey}</value>
   </data>
   <data name="ImportAndExportTitle" xml:space="preserve">
     <value>Importer og eksporter</value>
@@ -438,10 +438,10 @@
     <value>Import</value>
   </data>
   <data name="ImportHelpText" xml:space="preserve">
-    <value>Gendan en kopi af dine handlinger fra en fil.</value>
+    <value>Tilføj handlinger fra en fil. En handling, der allerede findes her, erstattes af kopien fra filen.</value>
   </data>
   <data name="MuteKind_Mute" xml:space="preserve">
-    <value>Lydløs</value>
+    <value>Slå lyd fra</value>
   </data>
   <data name="MuteKind_ToggleMute" xml:space="preserve">
     <value>Slå lyd til/fra</value>
@@ -468,7 +468,7 @@
     <value>(angiv et procesnavn)</value>
   </data>
   <data name="ProcessCondition_LinkText" xml:space="preserve">
-    <value>Når {Text} {Option}</value>
+    <value>Processen {Text} {Option}</value>
   </data>
   <data name="ProcessCondition_PromptText" xml:space="preserve">
     <value>Procesnavn (f.eks. notepad)</value>
@@ -492,13 +492,13 @@
     <value>(angiv et procesnavn)</value>
   </data>
   <data name="ProcessTrigger_LinkText" xml:space="preserve">
-    <value>Når {Text} {Option}</value>
+    <value>Processen {Text} {Option}</value>
   </data>
   <data name="ProcessTrigger_PromptText" xml:space="preserve">
     <value>Procesnavn (f.eks. notepad)</value>
   </data>
   <data name="RecordingDeviceGroupText" xml:space="preserve">
-    <value>Optager</value>
+    <value>Optagelse</value>
   </data>
   <data name="RemoveText" xml:space="preserve">
     <value>Fjern</value>
@@ -510,40 +510,40 @@
     <value>Slå lyden fra/til for en app</value>
   </data>
   <data name="SetAppMuteAction_LinkText" xml:space="preserve">
-    <value>{Option} {App} på {Device}</value>
+    <value>{Option} for {App} på {Device}</value>
   </data>
   <data name="SetAppVolumeAction_AddText" xml:space="preserve">
     <value>Indstil lydstyrken for en app</value>
   </data>
   <data name="SetAppVolumeAction_LinkText" xml:space="preserve">
-    <value>{Option} {App} lydstyrke til {Volume}&#x200B;{Unit} på {Device}</value>
+    <value>{Option} lydstyrken for {App} til {Volume}&#x200B;{Unit} på {Device}</value>
   </data>
   <data name="SetAppVolumeAction_LinkTextIncrement" xml:space="preserve">
-    <value>{Option} {App} lydstyrke med {Volume}&#x200B;{Unit} på {Device}</value>
+    <value>{Option} lydstyrken for {App} med {Volume}&#x200B;{Unit} på {Device}</value>
   </data>
   <data name="SetDefaultDeviceAction_AddText" xml:space="preserve">
-    <value>Indstil standard afspilningsenhed</value>
+    <value>Angiv standardenheden</value>
   </data>
   <data name="SetDefaultDeviceAction_LinkText" xml:space="preserve">
-    <value>Sæt {Device} som standard afspilningsenhed</value>
+    <value>Gør {Device} til standardenhed</value>
   </data>
   <data name="SetDeviceMuteAction_AddText" xml:space="preserve">
     <value>Slå lyden til/fra for enhed</value>
   </data>
   <data name="SetDeviceMuteAction_LinkText" xml:space="preserve">
-    <value>{Option} {Device}</value>
+    <value>{Option} for {Device}</value>
   </data>
   <data name="SetDeviceMuteAction_LinkTextToggle" xml:space="preserve">
-    <value>{Option} på {Device}</value>
+    <value>{Option} for {Device}</value>
   </data>
   <data name="SetDeviceVolumeAction_AddText" xml:space="preserve">
     <value>Indstil en enheds lydstyrke</value>
   </data>
   <data name="SetDeviceVolumeAction_LinkText" xml:space="preserve">
-    <value>{Option} {Device} lydstyrke til {Volume}&#x200B;{Unit}</value>
+    <value>{Option} lydstyrken for {Device} til {Volume}&#x200B;{Unit}</value>
   </data>
   <data name="SetDeviceVolumeAction_LinkTextIncrement" xml:space="preserve">
-    <value>{Option} {Device} lydstyrke med {Volume}&#x200B;{Unit}</value>
+    <value>{Option} lydstyrken for {Device} med {Volume}&#x200B;{Unit}</value>
   </data>
   <data name="SetVariableAction_AddText" xml:space="preserve">
     <value>Angiv lokal variabel</value>
@@ -561,7 +561,7 @@
     <value>Formindsk</value>
   </data>
   <data name="SetVolumeKind_Increment" xml:space="preserve">
-    <value>Forøgelse</value>
+    <value>Forøg</value>
   </data>
   <data name="SetVolumeKind_Set" xml:space="preserve">
     <value>Angiv</value>
@@ -643,5 +643,403 @@
   </data>
   <data name="SettingsAbsoluteVolumeUpText" xml:space="preserve">
     <value>Forøg lydstyrken for alle enheder</value>
+  </data>
+  <data name="MissingPoliciesDialogHeaderText" xml:space="preserve">
+    <value>EarTrumpet Next</value>
+  </data>
+  <data name="MissingPoliciesHelpText" xml:space="preserve">
+    <value>Windows mangler poster i registreringsdatabasen, som forhindrer EarTrumpet i at starte automatisk.
+
+Åbn [https://eartrumpet.app/jmp/fixstartup] for at løse problemet?</value>
+  </data>
+  <data name="OpenAppsVolume_Windows10_Text" xml:space="preserve">
+    <value>App-lydstyrke og enhedsindstillinger</value>
+  </data>
+  <data name="OpenAppsVolume_Windows11_Text" xml:space="preserve">
+    <value>Lydstyrkemixer (Windows-indstillinger)</value>
+  </data>
+  <data name="MouseSettingsPageText" xml:space="preserve">
+    <value>Museindstillinger</value>
+  </data>
+  <data name="SettingsUseScrollWheelInTray" xml:space="preserve">
+    <value>Brug rullehjulet til at ændre lydstyrken, når markøren er over EarTrumpet-ikonet</value>
+  </data>
+  <data name="SettingsUseGlobalMouseWheelHook" xml:space="preserve">
+    <value>Brug rullehjulet til at ændre lydstyrken, mens lydstyrkevinduet er åbent</value>
+  </data>
+  <data name="CommunitySettingsPageText" xml:space="preserve">
+    <value>Fællesskabsindstillinger</value>
+  </data>
+  <data name="SettingsUseLogarithmicVolume" xml:space="preserve">
+    <value>Brug logaritmisk lydstyrkeskala</value>
+  </data>
+  <data name="SettingsShowFullMixerWindowOnStartup" xml:space="preserve">
+    <value>Vis hele mixervinduet ved start</value>
+  </data>
+  <data name="SettingsLogarithmicScaleMinimum" xml:space="preserve">
+    <value>Minimum for logaritmisk skala</value>
+  </data>
+  <data name="VolumeUnit_Percentage" xml:space="preserve">
+    <value>%</value>
+  </data>
+  <data name="VolumeUnit_Decibel" xml:space="preserve">
+    <value>dB</value>
+  </data>
+  <data name="AppearanceSettingsPageText" xml:space="preserve">
+    <value>Udseende</value>
+  </data>
+  <data name="SettingsLayoutDensityText" xml:space="preserve">
+    <value>Størrelse på lydstyrkevindue og mixer</value>
+  </data>
+  <data name="SettingsLayoutDensityStandard" xml:space="preserve">
+    <value>Standard</value>
+  </data>
+  <data name="SettingsLayoutDensityCompact" xml:space="preserve">
+    <value>Kompakt</value>
+  </data>
+  <data name="SettingsLayoutDensityVeryCompact" xml:space="preserve">
+    <value>Meget kompakt</value>
+  </data>
+  <data name="SettingsVisualStyleText" xml:space="preserve">
+    <value>Stil</value>
+  </data>
+  <data name="SettingsVisualStyleClassic" xml:space="preserve">
+    <value>Windows 10</value>
+  </data>
+  <data name="SettingsVisualStyleModern" xml:space="preserve">
+    <value>Windows 11</value>
+  </data>
+  <data name="SettingsSliderThumbRing" xml:space="preserve">
+    <value>Ring om skyderens knap</value>
+  </data>
+  <data name="SettingsRunAtStartup" xml:space="preserve">
+    <value>Start EarTrumpet sammen med Windows</value>
+  </data>
+  <data name="SettingsWindowBackdropText" xml:space="preserve">
+    <value>Vinduesbaggrund</value>
+  </data>
+  <data name="SettingsWindowBackdropDescription" xml:space="preserve">
+    <value>Windows 11-materiale bag lydstyrkevinduet, mixeren og indstillingerne</value>
+  </data>
+  <data name="SettingsWindowBackdropUnsupportedText" xml:space="preserve">
+    <value>Kræver Windows 11 version 22H2 eller nyere, så der bruges en ensfarvet baggrund</value>
+  </data>
+  <data name="SettingsWindowBackdropNone" xml:space="preserve">
+    <value>Ensfarvet</value>
+  </data>
+  <data name="SettingsWindowBackdropMica" xml:space="preserve">
+    <value>Mica</value>
+  </data>
+  <data name="SettingsWindowBackdropMicaAlt" xml:space="preserve">
+    <value>Mica Alt</value>
+  </data>
+  <data name="SettingsWindowBackdropAcrylic" xml:space="preserve">
+    <value>Akryl</value>
+  </data>
+  <data name="SettingsVisualStyleDescription" xml:space="preserve">
+    <value>Udseendet af lydstyrkevinduet og mixeren</value>
+  </data>
+  <data name="SettingsLayoutDensityDescription" xml:space="preserve">
+    <value>Rækkehøjde og afstand i lydstyrkevinduet og mixeren</value>
+  </data>
+  <data name="AboutModifiedByText" xml:space="preserve">
+    <value>Tilpasset af {0}</value>
+  </data>
+  <data name="AboutModifiedByLabel" xml:space="preserve">
+    <value>Tilpasset af</value>
+  </data>
+  <data name="AboutLinksText" xml:space="preserve">
+    <value>Relaterede links</value>
+  </data>
+  <data name="SettingsHotkeyHintText" xml:space="preserve">
+    <value>Klik på et felt, og tryk på en tastekombination. Backspace eller Esc fjerner genvejen.</value>
+  </data>
+  <data name="SettingsUseLegacyEarTrumpetIconDescription" xml:space="preserve">
+    <value>Ikon i meddelelsesområdet fra tidligere EarTrumpet-versioner</value>
+  </data>
+  <data name="SettingsShowRecordingDevicesText" xml:space="preserve">
+    <value>Vis mikrofoner i lydstyrkevinduet</value>
+  </data>
+  <data name="SettingsShowRecordingDevicesDescription" xml:space="preserve">
+    <value>Optagelsesenheder og de apps, der bruger dem</value>
+  </data>
+  <data name="DefaultRecordingDeviceText" xml:space="preserve">
+    <value>Brug altid standardenheden til optagelse</value>
+  </data>
+  <data name="SettingsAppThemeText" xml:space="preserve">
+    <value>Tema</value>
+  </data>
+  <data name="SettingsAppThemeDescription" xml:space="preserve">
+    <value>Farver på EarTrumpets vinduer, lydstyrkevindue og menuer</value>
+  </data>
+  <data name="SettingsAppThemeSystem" xml:space="preserve">
+    <value>Brug systemindstilling</value>
+  </data>
+  <data name="SettingsAppThemeLight" xml:space="preserve">
+    <value>Lys</value>
+  </data>
+  <data name="SettingsAppThemeDark" xml:space="preserve">
+    <value>Mørk</value>
+  </data>
+  <data name="SettingsWindowsSettingsHeader" xml:space="preserve">
+    <value>Windows-indstillinger</value>
+  </data>
+  <data name="SettingsWindowsSoundText" xml:space="preserve">
+    <value>Lydindstillinger</value>
+  </data>
+  <data name="SettingsWindowsMixerText" xml:space="preserve">
+    <value>Lydstyrkemixer</value>
+  </data>
+  <data name="SettingsWindowsAppVolumeText" xml:space="preserve">
+    <value>App-lydstyrke</value>
+  </data>
+  <data name="SettingsTrayIconText" xml:space="preserve">
+    <value>Ikon i meddelelsesområdet</value>
+  </data>
+  <data name="SettingsTrayIconDescription" xml:space="preserve">
+    <value>Højttalerne viser lydstyrke og lydløs; "Efter enhedstype" viser hovedtelefoner, headset eller skærm, når lyden går dertil; de andre ikoner forbliver uændrede</value>
+  </data>
+  <data name="SettingsTrayIconSystem" xml:space="preserve">
+    <value>Windows-højttaler</value>
+  </data>
+  <data name="SettingsTrayIconFilledSpeaker" xml:space="preserve">
+    <value>Udfyldt højttaler</value>
+  </data>
+  <data name="SettingsTrayIconLegacy" xml:space="preserve">
+    <value>Klassisk EarTrumpet-ikon</value>
+  </data>
+  <data name="SettingsTrayIconHeadphones" xml:space="preserve">
+    <value>Farvede hovedtelefoner</value>
+  </data>
+  <data name="SettingsTrayIconMegaphone" xml:space="preserve">
+    <value>Farvet megafon</value>
+  </data>
+  <data name="SettingsTrayIconHeadphonesWave" xml:space="preserve">
+    <value>Hovedtelefoner med lyd</value>
+  </data>
+  <data name="SettingsTrayIconSoundWave" xml:space="preserve">
+    <value>Lydbølge</value>
+  </data>
+  <data name="SettingsTrayIconSliders" xml:space="preserve">
+    <value>Farvede skydere</value>
+  </data>
+  <data name="SettingsSliderHoverStyleText" xml:space="preserve">
+    <value>Fremhæv skyderen under markøren</value>
+  </data>
+  <data name="SettingsSliderHoverStyleDescription" xml:space="preserve">
+    <value>Viser, hvilken skyder musehjulet ændrer</value>
+  </data>
+  <data name="SettingsSliderHoverStyleThickRail" xml:space="preserve">
+    <value>Tykkere bjælke</value>
+  </data>
+  <data name="SettingsSliderHoverStyleHighlight" xml:space="preserve">
+    <value>Fremhævet baggrund</value>
+  </data>
+  <data name="SettingsSliderHoverStyleAccentRail" xml:space="preserve">
+    <value>Farvet bjælke</value>
+  </data>
+  <data name="SettingsSliderHoverStyleDot" xml:space="preserve">
+    <value>Kun knap</value>
+  </data>
+  <data name="SettingsColorMutedSlidersText" xml:space="preserve">
+    <value>Rød lydstyrkeskyder ved lydløs</value>
+  </data>
+  <data name="SettingsColorMutedSlidersDescription" xml:space="preserve">
+    <value>Skyderen for en lydløs enhed eller app bliver rød som dens ikon i stedet for kun at blive nedtonet</value>
+  </data>
+  <data name="SettingsRecordingDevicesSeparateColumnText" xml:space="preserve">
+    <value>Mikrofoner i en separat kolonne</value>
+  </data>
+  <data name="SettingsRecordingDevicesSeparateColumnDescription" xml:space="preserve">
+    <value>Lydstyrkevinduet i to kolonner: afspilningsenheder til venstre, optagelsesenheder til højre</value>
+  </data>
+  <data name="MuteToolTip" xml:space="preserve">
+    <value>Slå lyden fra</value>
+  </data>
+  <data name="UnmuteToolTip" xml:space="preserve">
+    <value>Slå lyden til</value>
+  </data>
+  <data name="HideInFlyoutButtonText" xml:space="preserve">
+    <value>Skjul i lydstyrkevinduet</value>
+  </data>
+  <data name="SettingsHiddenItemsPageText" xml:space="preserve">
+    <value>Skjulte elementer</value>
+  </data>
+  <data name="SettingsHiddenItemsDescription" xml:space="preserve">
+    <value>Skjulte enheder og apps vises ikke i lydstyrkevinduet, men mixeren viser dem stadig. Standardenheden vises altid. Hvis du vil skjule en enhed eller app, skal du højreklikke på den i lydstyrkevinduet og vælge det overstregede øje.</value>
+  </data>
+  <data name="SettingsHiddenItemsEmptyText" xml:space="preserve">
+    <value>Intet er skjult</value>
+  </data>
+  <data name="SettingsHiddenItemShowButton" xml:space="preserve">
+    <value>Vis</value>
+  </data>
+  <data name="SettingsHiddenItemPlaybackDevice" xml:space="preserve">
+    <value>Afspilningsenhed</value>
+  </data>
+  <data name="SettingsHiddenItemRecordingDevice" xml:space="preserve">
+    <value>Mikrofon</value>
+  </data>
+  <data name="SettingsHiddenItemApp" xml:space="preserve">
+    <value>App</value>
+  </data>
+  <data name="SettingsLanguageText" xml:space="preserve">
+    <value>Sprog</value>
+  </data>
+  <data name="SettingsLanguageDescription" xml:space="preserve">
+    <value>Sprog i EarTrumpet Nexts vinduer og menuer</value>
+  </data>
+  <data name="SettingsLanguageAuto" xml:space="preserve">
+    <value>Samme som Windows</value>
+  </data>
+  <data name="SettingsLanguageRestartText" xml:space="preserve">
+    <value>Det nye sprog bruges, når EarTrumpet Next er genstartet</value>
+  </data>
+  <data name="SettingsLanguageRestartButton" xml:space="preserve">
+    <value>Genstart</value>
+  </data>
+  <data name="WelcomeSubtitle" xml:space="preserve">
+    <value>EarTrumpet Next er allerede i meddelelsesområdet. Klik på ikonet for at se lydstyrken for hver app, eller højreklik på det for at åbne mixeren og indstillingerne.</value>
+  </data>
+  <data name="WelcomeStartButton" xml:space="preserve">
+    <value>Kom i gang</value>
+  </data>
+  <data name="WelcomePreviousSlide" xml:space="preserve">
+    <value>Forrige</value>
+  </data>
+  <data name="WelcomeNextSlide" xml:space="preserve">
+    <value>Næste</value>
+  </data>
+  <data name="WelcomeSlide1Title" xml:space="preserve">
+    <value>Lydstyrke for hver app</value>
+  </data>
+  <data name="WelcomeSlide1Text" xml:space="preserve">
+    <value>Enheder og apps, hver med sin egen skyder og niveaumåler, i Windows 11-stil.</value>
+  </data>
+  <data name="WelcomeSlide2Title" xml:space="preserve">
+    <value>Lyst og mørkt</value>
+  </data>
+  <data name="WelcomeSlide2Text" xml:space="preserve">
+    <value>Følger Windows, eller vælg selv under Indstillinger &gt; Udseende.</value>
+  </data>
+  <data name="WelcomeSlide3Title" xml:space="preserve">
+    <value>Mikrofoner</value>
+  </data>
+  <data name="WelcomeSlide3Text" xml:space="preserve">
+    <value>Mikrofoner og de apps, der bruger dem, under højttalerne eller i deres egen kolonne.</value>
+  </data>
+  <data name="WelcomeSlide4Title" xml:space="preserve">
+    <value>Lydstyrkemixer</value>
+  </data>
+  <data name="WelcomeSlide4Text" xml:space="preserve">
+    <value>Alle enheder side om side. Åbn den fra menuen for ikonet i meddelelsesområdet.</value>
+  </data>
+  <data name="WelcomeSlide5Title" xml:space="preserve">
+    <value>Gør det til dit eget</value>
+  </data>
+  <data name="WelcomeSlide5Text" xml:space="preserve">
+    <value>Mica, størrelse, sprog, ikon i meddelelsesområdet, fremhævning af skydere, skjulte enheder og apps og meget mere.</value>
+  </data>
+  <data name="WelcomeSlide6Title" xml:space="preserve">
+    <value>Windows 10-stil</value>
+  </data>
+  <data name="WelcomeSlide6Text" xml:space="preserve">
+    <value>Foretrækker du det klassiske EarTrumpet-udseende? Skift til det under Indstillinger &gt; Udseende.</value>
+  </data>
+  <data name="SettingsPlaybackVolumeStepText" xml:space="preserve">
+    <value>Lydstyrketrin for lyd</value>
+  </data>
+  <data name="SettingsPlaybackVolumeStepDescription" xml:space="preserve">
+    <value>Højttalere, hovedtelefoner og deres apps: ét hak på musehjulet eller ét tryk på lydstyrkegenvejene, 1 til 100 %</value>
+  </data>
+  <data name="SettingsRecordingVolumeStepText" xml:space="preserve">
+    <value>Lydstyrketrin for mikrofoner</value>
+  </data>
+  <data name="SettingsRecordingVolumeStepDescription" xml:space="preserve">
+    <value>Mikrofoner og de apps, der bruger dem: ét hak på musehjulet, 1 til 100 %</value>
+  </data>
+  <data name="AppOrDeviceDbFormatAccessibleText" xml:space="preserve">
+    <value>"{Volume} dB lydstyrke - {Name}"</value>
+  </data>
+  <data name="MoveMenuNotConnectedDeviceFormat" xml:space="preserve">
+    <value>{0} (ikke tilsluttet)</value>
+  </data>
+  <data name="MoveMenuUnknownDeviceText" xml:space="preserve">
+    <value>Ukendt enhed</value>
+  </data>
+  <data name="DefaultMicrophoneMenuText" xml:space="preserve">
+    <value>Standardmikrofon</value>
+  </data>
+  <data name="DefaultOutputDeviceMenuText" xml:space="preserve">
+    <value>Standardoutputenhed</value>
+  </data>
+  <data name="ContextMenuNoRecordingDevices" xml:space="preserve">
+    <value>Ingen optagelsesenheder fundet</value>
+  </data>
+  <data name="TrayMenuMixerText" xml:space="preserve">
+    <value>Lydstyrkemixer</value>
+  </data>
+  <data name="TrayMenuSettingsText" xml:space="preserve">
+    <value>Indstillinger</value>
+  </data>
+  <data name="SettingsShowWindowsLegacyMenuText" xml:space="preserve">
+    <value>Vis "Windows Legacy" i menuen for ikonet i meddelelsesområdet</value>
+  </data>
+  <data name="SettingsShowWindowsLegacyMenuDescription" xml:space="preserve">
+    <value>En undermenu med de gamle lydvinduer i Windows: den gamle lydstyrkemixer, enheder, lyde</value>
+  </data>
+  <data name="SettingsChangeCommunicationsDeviceText" xml:space="preserve">
+    <value>Skift også kommunikationsenheden</value>
+  </data>
+  <data name="SettingsChangeCommunicationsDeviceDescription" xml:space="preserve">
+    <value>En enhed, der vælges i menuen for ikonet i meddelelsesområdet, bliver også standardkommunikationsenhed til opkald i Discord, Teams, Zoom (højttalere og mikrofoner)</value>
+  </data>
+  <data name="ActionsPageDescription" xml:space="preserve">
+    <value>Genvejstaster og automatisering: når noget sker, gør EarTrumpet det, du har angivet – skifter standardenheden, ændrer lydstyrken eller slår lyden fra for en enhed eller app.</value>
+  </data>
+  <data name="ActionsEmptyText" xml:space="preserve">
+    <value>Ingen handlinger endnu</value>
+  </data>
+  <data name="ActionsEmptyDescription" xml:space="preserve">
+    <value>Opret en med "Ny handling", for eksempel en genvejstast, der skifter mellem dine hovedtelefoner og højttalere.</value>
+  </data>
+  <data name="ActionNameText" xml:space="preserve">
+    <value>Navn</value>
+  </data>
+  <data name="ActionSummaryEmptyText" xml:space="preserve">
+    <value>Ikke konfigureret endnu</value>
+  </data>
+  <data name="ImportFailedTitle" xml:space="preserve">
+    <value>Kunne ikke importere</value>
+  </data>
+  <data name="ImportFailedText" xml:space="preserve">
+    <value>Denne fil er ikke en EarTrumpet-handlingsfil, eller den er beskadiget.</value>
+  </data>
+  <data name="ImportFailedButtonText" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="ExportButtonText" xml:space="preserve">
+    <value>Eksportér…</value>
+  </data>
+  <data name="ImportButtonText" xml:space="preserve">
+    <value>Importér…</value>
+  </data>
+  <data name="ActionsHotkeyPromptText" xml:space="preserve">
+    <value>Tryk på tasterne, for eksempel Ctrl+Alt+1</value>
+  </data>
+  <data name="ActionsVolumeText" xml:space="preserve">
+    <value>Lydstyrke</value>
+  </data>
+  <data name="SettingsNewAppVolumeText" xml:space="preserve">
+    <value>Lydstyrke for nye apps</value>
+  </data>
+  <data name="SettingsNewAppVolumeDescription" xml:space="preserve">
+    <value>En app, som EarTrumpet ser for første gang, starter med denne lydstyrke i stedet for 100 %. Apps, den allerede kender, beholder den lydstyrke, Windows husker for dem.</value>
+  </data>
+  <data name="SettingsNewAppVolumeLevelText" xml:space="preserve">
+    <value>Startlydstyrke</value>
+  </data>
+  <data name="SettingsTrayIconByDeviceType" xml:space="preserve">
+    <value>Efter enhedstype</value>
   </data>
 </root>

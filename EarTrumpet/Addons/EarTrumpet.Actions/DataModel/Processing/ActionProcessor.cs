@@ -23,20 +23,17 @@ internal class ActionProcessor
         }
         else if (a is SetDefaultDeviceAction setDefaultDeviceAction)
         {
-            var mgr = WindowsAudioFactory.Create((AudioDeviceKind)System.Enum.Parse(typeof(AudioDeviceKind), setDefaultDeviceAction.Device.Kind));
+            var mgr = WindowsAudioFactory.Create(GetKind(setDefaultDeviceAction.Device));
 
-            var dev = mgr.Devices.FirstOrDefault(d => d.Id == setDefaultDeviceAction.Device.Id);
-            if (dev != null)
+            var dev = setDefaultDeviceAction.Device?.Id == null ? null : setDefaultDeviceAction.Device.Find(mgr);
+            if (dev != null && dev.Id != mgr.Default?.Id)
             {
                 mgr.Default = dev;
             }
         }
         else if (a is SetAppVolumeAction setAppVolumeAction)
         {
-            var mgr = WindowsAudioFactory.Create((AudioDeviceKind)System.Enum.Parse(typeof(AudioDeviceKind), ((SetAppVolumeAction)a).Device.Kind));
-
-            var device = (setAppVolumeAction.Device?.Id == null) ?
-                mgr.Default : mgr.Devices.FirstOrDefault(d => d.Id == setAppVolumeAction.Device.Id);
+            var device = FindDevice(setAppVolumeAction.Device);
             if (device != null)
             {
                 if (setAppVolumeAction.App.Id == AppRef.ForegroundAppId)
@@ -58,10 +55,7 @@ internal class ActionProcessor
         }
         else if (a is SetAppMuteAction setAppMuteAction)
         {
-            var mgr = WindowsAudioFactory.Create((AudioDeviceKind)System.Enum.Parse(typeof(AudioDeviceKind), ((SetAppMuteAction)a).Device.Kind));
-
-            var device = (setAppMuteAction.Device?.Id == null) ?
-                mgr.Default : mgr.Devices.FirstOrDefault(d => d.Id == setAppMuteAction.Device.Id);
+            var device = FindDevice(setAppMuteAction.Device);
             if (device != null)
             {
                 if (setAppMuteAction.App.Id == AppRef.ForegroundAppId)
@@ -83,10 +77,7 @@ internal class ActionProcessor
         }
         else if (a is SetDeviceVolumeAction setDeviceVolumeAction)
         {
-            var mgr = WindowsAudioFactory.Create((AudioDeviceKind)System.Enum.Parse(typeof(AudioDeviceKind), ((SetDeviceVolumeAction)a).Device.Kind));
-
-            var device = (setDeviceVolumeAction.Device?.Id == null) ?
-                mgr.Default : mgr.Devices.FirstOrDefault(d => d.Id == setDeviceVolumeAction.Device.Id);
+            var device = FindDevice(setDeviceVolumeAction.Device);
             if (device != null)
             {
                 DoAudioAction(setDeviceVolumeAction.Option, device, setDeviceVolumeAction);
@@ -94,10 +85,7 @@ internal class ActionProcessor
         }
         else if (a is SetDeviceMuteAction setDeviceMuteAction)
         {
-            var mgr = WindowsAudioFactory.Create((AudioDeviceKind)System.Enum.Parse(typeof(AudioDeviceKind), ((SetDeviceMuteAction)a).Device.Kind));
-
-            var device = (setDeviceMuteAction.Device?.Id == null) ?
-                mgr.Default : mgr.Devices.FirstOrDefault(d => d.Id == setDeviceMuteAction.Device.Id);
+            var device = FindDevice(setDeviceMuteAction.Device);
             if (device != null)
             {
                 DoAudioAction(setDeviceMuteAction.Option, device);
@@ -108,6 +96,18 @@ internal class ActionProcessor
             throw new NotImplementedException();
         }
     }
+
+    // The device a part works on: the default one when none was picked ("Default playback device"), else the picked one,
+    // by its id or, if Windows gave it a new id, by its name (Device.Find).
+    private static IAudioDevice FindDevice(Device device)
+    {
+        var mgr = WindowsAudioFactory.Create(GetKind(device));
+        return device?.Id == null ? mgr.Default : device.Find(mgr);
+    }
+
+    // Playback or recording; playback when the part has no device yet.
+    internal static AudioDeviceKind GetKind(Device device) =>
+        System.Enum.TryParse<AudioDeviceKind>(device?.Kind, out var kind) ? kind : AudioDeviceKind.Playback;
 
     private static IAudioDeviceSession FindForegroundApp(ObservableCollection<IAudioDeviceSession> groups)
     {

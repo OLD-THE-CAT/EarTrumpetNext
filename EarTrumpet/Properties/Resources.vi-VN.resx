@@ -136,7 +136,7 @@
     <value>Có vẻ như bạn không có thiết bị phát lại nào cả.</value>
   </data>
   <data name="NoDeviceTrayText" xml:space="preserve">
-    <value>EarTrumpet: Không có thiết bị phát lại</value>
+    <value>EarTrumpet Next: Không có thiết bị phát lại</value>
   </data>
   <data name="PlaybackDevicesText" xml:space="preserve">
     <value>Thiết bị phát lại</value>
@@ -238,7 +238,7 @@
     <value>Cấu hình phím tắt và nhận trợ giúp</value>
   </data>
   <data name="SettingsTitle" xml:space="preserve">
-    <value>Cài đặt EarTrumpet</value>
+    <value>Cài đặt EarTrumpet Next</value>
   </data>
   <data name="ShortcutsPageText" xml:space="preserve">
     <value>Phím tắt</value>
@@ -277,7 +277,7 @@
     <value>Đóng</value>
   </data>
   <data name="WelcomeDialogHeaderText" xml:space="preserve">
-    <value>Chào mừng bạn đến với EarTrumpet</value>
+    <value>Chào mừng bạn đến với EarTrumpet Next</value>
   </data>
   <data name="CriticalFailureDialogHeaderText" xml:space="preserve">
     <value>EarTrumpet không thể khởi chạy</value>
@@ -300,7 +300,7 @@ Mở [https://eartrumpet.app/jmp/fixfonts] ngay?</value>
     <value>và</value>
   </data>
   <data name="ActionVerbText" xml:space="preserve">
-    <value>Thực hiện khi</value>
+    <value>Thực hiện</value>
   </data>
   <data name="AddActionText" xml:space="preserve">
     <value>Thêm hành động</value>
@@ -327,10 +327,10 @@ Mở [https://eartrumpet.app/jmp/fixfonts] ngay?</value>
     <value>bị tắt tiếng</value>
   </data>
   <data name="AudioAppEventKind_NotPlayingSound" xml:space="preserve">
-    <value>dừng phát âm</value>
+    <value>dừng phát âm thanh</value>
   </data>
   <data name="AudioAppEventKind_PlayingSound" xml:space="preserve">
-    <value>bắt đầu phát âm</value>
+    <value>bắt đầu phát âm thanh</value>
   </data>
   <data name="AudioAppEventKind_Removed" xml:space="preserve">
     <value>bị gỡ ra</value>
@@ -345,7 +345,7 @@ Mở [https://eartrumpet.app/jmp/fixfonts] ngay?</value>
     <value>trở thành mặc định</value>
   </data>
   <data name="AudioDeviceEventKind_LeavingDefault" xml:space="preserve">
-    <value>không trở thành mặc định</value>
+    <value>không còn là mặc định</value>
   </data>
   <data name="AudioDeviceEventKind_Removed" xml:space="preserve">
     <value>bị gỡ ra</value>
@@ -366,19 +366,19 @@ Mở [https://eartrumpet.app/jmp/fixfonts] ngay?</value>
     <value>và</value>
   </data>
   <data name="ConditionsHelpText" xml:space="preserve">
-    <value>Bạn không cần thiết phải cấu hình bộ lọc nhưng nó cho phép thiết lập nhiều hành động nâng cao hơn. Tất cả các điều kiện phải là đúng trước khi các hành động có thể được thực hiện.</value>
+    <value>Không bắt buộc. Hành động chỉ chạy khi tất cả các điều kiện này được đáp ứng.</value>
   </data>
   <data name="ConditionVerbText" xml:space="preserve">
-    <value>Bộ lọc nâng cao</value>
+    <value>Chỉ khi</value>
   </data>
   <data name="ContextMenuTrigger_AddText" xml:space="preserve">
-    <value>Tôi sử dụng mục trình đơn ngữ cảnh của hành động này</value>
+    <value>Hành động này được chọn trong menu biểu tượng trên khay hệ thống</value>
   </data>
   <data name="ContextMenuTrigger_LinkText" xml:space="preserve">
-    <value>Tôi sử dụng mục trình đơn ngữ cảnh của hành động này</value>
+    <value>Hành động này được chọn trong menu biểu tượng trên khay hệ thống</value>
   </data>
   <data name="DefaultDeviceCondition_AddText" xml:space="preserve">
-    <value>Nếu thiết bị phát lại mặc định là hoặc không phải là</value>
+    <value>Nếu một thiết bị là hoặc không phải là thiết bị mặc định</value>
   </data>
   <data name="DefaultDeviceCondition_LinkText" xml:space="preserve">
     <value>{Device} {Option} thiết bị mặc định</value>
@@ -408,7 +408,7 @@ Mở [https://eartrumpet.app/jmp/fixfonts] ngay?</value>
     <value>EarTrumpet khởi chạy hoặc thoát ra</value>
   </data>
   <data name="EventTrigger_LinkText" xml:space="preserve">
-    <value> EarTrumpet {Option}</value>
+    <value>EarTrumpet {Option}</value>
   </data>
   <data name="EveryAppText" xml:space="preserve">
     <value>Mỗi ứng dụng</value>
@@ -420,7 +420,7 @@ Mở [https://eartrumpet.app/jmp/fixfonts] ngay?</value>
     <value>Lưu một bản sao của các hành động của bạn thành một tệp.</value>
   </data>
   <data name="ForegroundAppText" xml:space="preserve">
-    <value>Ứng dụng ở đằng trước</value>
+    <value>Ứng dụng đang hoạt động</value>
   </data>
   <data name="HotkeyTrigger_AddText" xml:space="preserve">
     <value>Một phím nóng được nhấn</value>
@@ -438,7 +438,7 @@ Mở [https://eartrumpet.app/jmp/fixfonts] ngay?</value>
     <value>Nhập</value>
   </data>
   <data name="ImportHelpText" xml:space="preserve">
-    <value>Khôi phục bản sao của các hành động của bạn từ một tệp.</value>
+    <value>Thêm hành động từ một tệp. Hành động đã có ở đây sẽ được thay bằng bản sao của nó từ tệp.</value>
   </data>
   <data name="MuteKind_Mute" xml:space="preserve">
     <value>Tắt tiếng</value>
@@ -468,7 +468,7 @@ Mở [https://eartrumpet.app/jmp/fixfonts] ngay?</value>
     <value>(nhập tên tiến trình)</value>
   </data>
   <data name="ProcessCondition_LinkText" xml:space="preserve">
-    <value>Khi {Text} {Option}</value>
+    <value>Tiến trình {Text} {Option}</value>
   </data>
   <data name="ProcessCondition_PromptText" xml:space="preserve">
     <value>Tên tiến trình (Ví dụ: notepad)</value>
@@ -492,7 +492,7 @@ Mở [https://eartrumpet.app/jmp/fixfonts] ngay?</value>
     <value>(nhập tên tiến trình)</value>
   </data>
   <data name="ProcessTrigger_LinkText" xml:space="preserve">
-    <value>Khi {Text} {Option}</value>
+    <value>Tiến trình {Text} {Option}</value>
   </data>
   <data name="ProcessTrigger_PromptText" xml:space="preserve">
     <value>Tên tiến trình (Ví dụ: notepad)</value>
@@ -510,22 +510,22 @@ Mở [https://eartrumpet.app/jmp/fixfonts] ngay?</value>
     <value>Bật hoặc tắt âm ứng dụng</value>
   </data>
   <data name="SetAppMuteAction_LinkText" xml:space="preserve">
-    <value>{App} {Option} ở {Device}</value>
+    <value>{Option} {App} ở {Device}</value>
   </data>
   <data name="SetAppVolumeAction_AddText" xml:space="preserve">
     <value>Đặt âm lượng của ứng dụng</value>
   </data>
   <data name="SetAppVolumeAction_LinkText" xml:space="preserve">
-    <value>{Option} âm lượng của {App} thành {Volume}&#x200B;{Unit} ở thiết bị {Device}</value>
+    <value>{Option} âm lượng của {App} thành {Volume}&#x200B;{Unit} ở {Device}</value>
   </data>
   <data name="SetAppVolumeAction_LinkTextIncrement" xml:space="preserve">
-    <value>{Option} âm lượng của {App} thành {Volume}&#x200B;{Unit} ở thiết bị {Device}</value>
+    <value>{Option} {Volume}&#x200B;{Unit} âm lượng của {App} ở {Device}</value>
   </data>
   <data name="SetDefaultDeviceAction_AddText" xml:space="preserve">
-    <value>Đặt thiết bị phát lại mặc định</value>
+    <value>Đặt thiết bị mặc định</value>
   </data>
   <data name="SetDefaultDeviceAction_LinkText" xml:space="preserve">
-    <value>Đặt {Device} làm thiết bị phát lại mặc định</value>
+    <value>Đặt {Device} làm thiết bị mặc định</value>
   </data>
   <data name="SetDeviceMuteAction_AddText" xml:space="preserve">
     <value>Bật hoặc tắt âm thiết bị</value>
@@ -537,13 +537,13 @@ Mở [https://eartrumpet.app/jmp/fixfonts] ngay?</value>
     <value>{Option} ở {Device}</value>
   </data>
   <data name="SetDeviceVolumeAction_AddText" xml:space="preserve">
-    <value>Đật âm lượng cho thiết bị</value>
+    <value>Đặt âm lượng cho thiết bị</value>
   </data>
   <data name="SetDeviceVolumeAction_LinkText" xml:space="preserve">
     <value>{Option} âm lượng của {Device} thành {Volume}&#x200B;{Unit}</value>
   </data>
   <data name="SetDeviceVolumeAction_LinkTextIncrement" xml:space="preserve">
-    <value>{Option} âm lượng của {Device} thành {Volume}&#x200B;{Unit}</value>
+    <value>{Option} {Volume}&#x200B;{Unit} âm lượng của {Device}</value>
   </data>
   <data name="SetVariableAction_AddText" xml:space="preserve">
     <value>Đặt biến cục bộ</value>
@@ -667,5 +667,379 @@ Mở [https://eartrumpet.app/jmp/fixfonts] ngay?</value>
   </data>
   <data name="SettingsShowFullMixerWindowOnStartup" xml:space="preserve">
     <value>Hiển thị trình phối âm khi thiết bị khởi động</value>
+  </data>
+  <data name="MissingPoliciesDialogHeaderText" xml:space="preserve">
+    <value>EarTrumpet Next</value>
+  </data>
+  <data name="MissingPoliciesHelpText" xml:space="preserve">
+    <value>Windows thiếu các mục trong sổ đăng ký nên EarTrumpet không thể tự động khởi chạy.
+
+Mở [https://eartrumpet.app/jmp/fixstartup] để khắc phục sự cố này?</value>
+  </data>
+  <data name="SettingsLogarithmicScaleMinimum" xml:space="preserve">
+    <value>Giá trị tối thiểu của thang đo logarit</value>
+  </data>
+  <data name="VolumeUnit_Percentage" xml:space="preserve">
+    <value>%</value>
+  </data>
+  <data name="VolumeUnit_Decibel" xml:space="preserve">
+    <value>dB</value>
+  </data>
+  <data name="AppearanceSettingsPageText" xml:space="preserve">
+    <value>Giao diện</value>
+  </data>
+  <data name="SettingsLayoutDensityText" xml:space="preserve">
+    <value>Kích thước cửa sổ âm lượng và trình phối âm</value>
+  </data>
+  <data name="SettingsLayoutDensityStandard" xml:space="preserve">
+    <value>Tiêu chuẩn</value>
+  </data>
+  <data name="SettingsLayoutDensityCompact" xml:space="preserve">
+    <value>Thu gọn</value>
+  </data>
+  <data name="SettingsLayoutDensityVeryCompact" xml:space="preserve">
+    <value>Rất thu gọn</value>
+  </data>
+  <data name="SettingsVisualStyleText" xml:space="preserve">
+    <value>Kiểu</value>
+  </data>
+  <data name="SettingsVisualStyleClassic" xml:space="preserve">
+    <value>Windows 10</value>
+  </data>
+  <data name="SettingsVisualStyleModern" xml:space="preserve">
+    <value>Windows 11</value>
+  </data>
+  <data name="SettingsSliderThumbRing" xml:space="preserve">
+    <value>Vòng quanh núm thanh trượt</value>
+  </data>
+  <data name="SettingsRunAtStartup" xml:space="preserve">
+    <value>Khởi động EarTrumpet cùng Windows</value>
+  </data>
+  <data name="SettingsWindowBackdropText" xml:space="preserve">
+    <value>Nền cửa sổ</value>
+  </data>
+  <data name="SettingsWindowBackdropDescription" xml:space="preserve">
+    <value>Chất liệu Windows 11 phía sau cửa sổ âm lượng, trình phối âm và cài đặt</value>
+  </data>
+  <data name="SettingsWindowBackdropUnsupportedText" xml:space="preserve">
+    <value>Cần Windows 11 phiên bản 22H2 trở lên nên đang dùng nền đơn sắc</value>
+  </data>
+  <data name="SettingsWindowBackdropNone" xml:space="preserve">
+    <value>Đơn sắc</value>
+  </data>
+  <data name="SettingsWindowBackdropMica" xml:space="preserve">
+    <value>Mica</value>
+  </data>
+  <data name="SettingsWindowBackdropMicaAlt" xml:space="preserve">
+    <value>Mica Alt</value>
+  </data>
+  <data name="SettingsWindowBackdropAcrylic" xml:space="preserve">
+    <value>Acrylic</value>
+  </data>
+  <data name="SettingsVisualStyleDescription" xml:space="preserve">
+    <value>Diện mạo của cửa sổ âm lượng và trình phối âm</value>
+  </data>
+  <data name="SettingsLayoutDensityDescription" xml:space="preserve">
+    <value>Chiều cao hàng và khoảng cách trong cửa sổ âm lượng và trình phối âm</value>
+  </data>
+  <data name="AboutModifiedByText" xml:space="preserve">
+    <value>Chỉnh sửa bởi {0}</value>
+  </data>
+  <data name="AboutModifiedByLabel" xml:space="preserve">
+    <value>Chỉnh sửa bởi</value>
+  </data>
+  <data name="AboutLinksText" xml:space="preserve">
+    <value>Liên kết liên quan</value>
+  </data>
+  <data name="SettingsHotkeyHintText" xml:space="preserve">
+    <value>Bấm vào một ô và nhấn tổ hợp phím. Backspace hoặc Esc sẽ xóa phím tắt.</value>
+  </data>
+  <data name="SettingsUseLegacyEarTrumpetIconDescription" xml:space="preserve">
+    <value>Biểu tượng vùng thông báo từ các phiên bản EarTrumpet trước đây</value>
+  </data>
+  <data name="SettingsShowRecordingDevicesText" xml:space="preserve">
+    <value>Hiển thị micrô trong cửa sổ âm lượng</value>
+  </data>
+  <data name="SettingsShowRecordingDevicesDescription" xml:space="preserve">
+    <value>Thiết bị thu âm và các ứng dụng sử dụng chúng</value>
+  </data>
+  <data name="DefaultRecordingDeviceText" xml:space="preserve">
+    <value>Luôn dùng thiết bị thu âm mặc định</value>
+  </data>
+  <data name="SettingsAppThemeText" xml:space="preserve">
+    <value>Chủ đề</value>
+  </data>
+  <data name="SettingsAppThemeDescription" xml:space="preserve">
+    <value>Màu của các cửa sổ, cửa sổ âm lượng và menu của EarTrumpet</value>
+  </data>
+  <data name="SettingsAppThemeSystem" xml:space="preserve">
+    <value>Dùng cài đặt hệ thống</value>
+  </data>
+  <data name="SettingsAppThemeLight" xml:space="preserve">
+    <value>Sáng</value>
+  </data>
+  <data name="SettingsAppThemeDark" xml:space="preserve">
+    <value>Tối</value>
+  </data>
+  <data name="SettingsWindowsSettingsHeader" xml:space="preserve">
+    <value>Cài đặt Windows</value>
+  </data>
+  <data name="SettingsWindowsSoundText" xml:space="preserve">
+    <value>Cài đặt âm thanh</value>
+  </data>
+  <data name="SettingsWindowsMixerText" xml:space="preserve">
+    <value>Trình phối âm</value>
+  </data>
+  <data name="SettingsWindowsAppVolumeText" xml:space="preserve">
+    <value>Âm lượng ứng dụng</value>
+  </data>
+  <data name="SettingsTrayIconText" xml:space="preserve">
+    <value>Biểu tượng vùng thông báo</value>
+  </data>
+  <data name="SettingsTrayIconDescription" xml:space="preserve">
+    <value>Biểu tượng loa hiển thị âm lượng và trạng thái tắt tiếng; “Theo loại thiết bị” hiển thị tai nghe, tai nghe có micrô hoặc màn hình khi âm thanh phát ra ở đó; các biểu tượng khác giữ nguyên</value>
+  </data>
+  <data name="SettingsTrayIconSystem" xml:space="preserve">
+    <value>Loa Windows</value>
+  </data>
+  <data name="SettingsTrayIconFilledSpeaker" xml:space="preserve">
+    <value>Loa tô đặc</value>
+  </data>
+  <data name="SettingsTrayIconLegacy" xml:space="preserve">
+    <value>Biểu tượng EarTrumpet cổ điển</value>
+  </data>
+  <data name="SettingsTrayIconHeadphones" xml:space="preserve">
+    <value>Tai nghe màu</value>
+  </data>
+  <data name="SettingsTrayIconMegaphone" xml:space="preserve">
+    <value>Loa phóng thanh màu</value>
+  </data>
+  <data name="SettingsTrayIconHeadphonesWave" xml:space="preserve">
+    <value>Tai nghe có âm thanh</value>
+  </data>
+  <data name="SettingsTrayIconSoundWave" xml:space="preserve">
+    <value>Sóng âm</value>
+  </data>
+  <data name="SettingsTrayIconSliders" xml:space="preserve">
+    <value>Thanh trượt màu</value>
+  </data>
+  <data name="SettingsSliderHoverStyleText" xml:space="preserve">
+    <value>Làm nổi bật thanh trượt khi di chuột</value>
+  </data>
+  <data name="SettingsSliderHoverStyleDescription" xml:space="preserve">
+    <value>Cho biết bánh xe chuột đang thay đổi thanh trượt nào</value>
+  </data>
+  <data name="SettingsSliderHoverStyleThickRail" xml:space="preserve">
+    <value>Rãnh dày hơn</value>
+  </data>
+  <data name="SettingsSliderHoverStyleHighlight" xml:space="preserve">
+    <value>Tô sáng nền</value>
+  </data>
+  <data name="SettingsSliderHoverStyleAccentRail" xml:space="preserve">
+    <value>Rãnh có màu</value>
+  </data>
+  <data name="SettingsSliderHoverStyleDot" xml:space="preserve">
+    <value>Chỉ núm</value>
+  </data>
+  <data name="SettingsColorMutedSlidersText" xml:space="preserve">
+    <value>Thanh trượt âm lượng màu đỏ khi tắt tiếng</value>
+  </data>
+  <data name="SettingsColorMutedSlidersDescription" xml:space="preserve">
+    <value>Thanh trượt của thiết bị hoặc ứng dụng bị tắt tiếng chuyển sang màu đỏ giống biểu tượng của nó, thay vì chỉ mờ đi</value>
+  </data>
+  <data name="SettingsRecordingDevicesSeparateColumnText" xml:space="preserve">
+    <value>Micrô trong cột riêng</value>
+  </data>
+  <data name="SettingsRecordingDevicesSeparateColumnDescription" xml:space="preserve">
+    <value>Cửa sổ âm lượng hai cột: thiết bị phát lại bên trái, thiết bị thu âm bên phải</value>
+  </data>
+  <data name="MuteToolTip" xml:space="preserve">
+    <value>Tắt tiếng</value>
+  </data>
+  <data name="UnmuteToolTip" xml:space="preserve">
+    <value>Bỏ tắt tiếng</value>
+  </data>
+  <data name="HideInFlyoutButtonText" xml:space="preserve">
+    <value>Ẩn khỏi cửa sổ âm lượng</value>
+  </data>
+  <data name="SettingsHiddenItemsPageText" xml:space="preserve">
+    <value>Mục bị ẩn</value>
+  </data>
+  <data name="SettingsHiddenItemsDescription" xml:space="preserve">
+    <value>Thiết bị và ứng dụng bị ẩn không xuất hiện trong cửa sổ âm lượng nhưng vẫn hiển thị trong trình phối âm. Thiết bị mặc định luôn được hiển thị. Để ẩn một thiết bị hoặc ứng dụng, hãy bấm chuột phải vào nó trong cửa sổ âm lượng và chọn biểu tượng con mắt bị gạch chéo.</value>
+  </data>
+  <data name="SettingsHiddenItemsEmptyText" xml:space="preserve">
+    <value>Không có gì bị ẩn</value>
+  </data>
+  <data name="SettingsHiddenItemShowButton" xml:space="preserve">
+    <value>Hiện</value>
+  </data>
+  <data name="SettingsHiddenItemPlaybackDevice" xml:space="preserve">
+    <value>Thiết bị phát lại</value>
+  </data>
+  <data name="SettingsHiddenItemRecordingDevice" xml:space="preserve">
+    <value>Micrô</value>
+  </data>
+  <data name="SettingsHiddenItemApp" xml:space="preserve">
+    <value>Ứng dụng</value>
+  </data>
+  <data name="SettingsLanguageText" xml:space="preserve">
+    <value>Ngôn ngữ</value>
+  </data>
+  <data name="SettingsLanguageDescription" xml:space="preserve">
+    <value>Ngôn ngữ của các cửa sổ và menu EarTrumpet Next</value>
+  </data>
+  <data name="SettingsLanguageAuto" xml:space="preserve">
+    <value>Giống Windows</value>
+  </data>
+  <data name="SettingsLanguageRestartText" xml:space="preserve">
+    <value>Ngôn ngữ mới sẽ được dùng sau khi EarTrumpet Next khởi động lại</value>
+  </data>
+  <data name="SettingsLanguageRestartButton" xml:space="preserve">
+    <value>Khởi động lại</value>
+  </data>
+  <data name="WelcomeSubtitle" xml:space="preserve">
+    <value>EarTrumpet Next đã có trong vùng thông báo. Bấm vào biểu tượng để chỉnh âm lượng của từng ứng dụng, hoặc bấm chuột phải để mở trình phối âm và cài đặt.</value>
+  </data>
+  <data name="WelcomeStartButton" xml:space="preserve">
+    <value>Bắt đầu</value>
+  </data>
+  <data name="WelcomePreviousSlide" xml:space="preserve">
+    <value>Quay lại</value>
+  </data>
+  <data name="WelcomeNextSlide" xml:space="preserve">
+    <value>Tiếp theo</value>
+  </data>
+  <data name="WelcomeSlide1Title" xml:space="preserve">
+    <value>Âm lượng của từng ứng dụng</value>
+  </data>
+  <data name="WelcomeSlide1Text" xml:space="preserve">
+    <value>Thiết bị và ứng dụng, mỗi mục có thanh trượt và đồng hồ đo mức riêng, theo phong cách Windows 11.</value>
+  </data>
+  <data name="WelcomeSlide2Title" xml:space="preserve">
+    <value>Sáng và tối</value>
+  </data>
+  <data name="WelcomeSlide2Text" xml:space="preserve">
+    <value>Theo Windows, hoặc tự chọn trong Cài đặt &gt; Giao diện.</value>
+  </data>
+  <data name="WelcomeSlide3Title" xml:space="preserve">
+    <value>Micrô</value>
+  </data>
+  <data name="WelcomeSlide3Text" xml:space="preserve">
+    <value>Micrô và các ứng dụng đang dùng chúng, bên dưới loa hoặc trong một cột riêng.</value>
+  </data>
+  <data name="WelcomeSlide4Title" xml:space="preserve">
+    <value>Trình phối âm</value>
+  </data>
+  <data name="WelcomeSlide4Text" xml:space="preserve">
+    <value>Tất cả thiết bị cạnh nhau. Mở từ menu biểu tượng trên khay hệ thống.</value>
+  </data>
+  <data name="WelcomeSlide5Title" xml:space="preserve">
+    <value>Tùy chỉnh theo ý bạn</value>
+  </data>
+  <data name="WelcomeSlide5Text" xml:space="preserve">
+    <value>Mica, kích thước, ngôn ngữ, biểu tượng trên khay hệ thống, làm nổi bật thanh trượt, thiết bị và ứng dụng bị ẩn, và nhiều hơn nữa.</value>
+  </data>
+  <data name="WelcomeSlide6Title" xml:space="preserve">
+    <value>Kiểu Windows 10</value>
+  </data>
+  <data name="WelcomeSlide6Text" xml:space="preserve">
+    <value>Thích giao diện EarTrumpet cổ điển? Hãy chuyển sang trong Cài đặt &gt; Giao diện.</value>
+  </data>
+  <data name="SettingsPlaybackVolumeStepText" xml:space="preserve">
+    <value>Bước âm lượng phát lại</value>
+  </data>
+  <data name="SettingsPlaybackVolumeStepDescription" xml:space="preserve">
+    <value>Loa, tai nghe và ứng dụng của chúng: một nấc bánh xe chuột hoặc một lần nhấn phím tắt âm lượng, từ 1 đến 100%</value>
+  </data>
+  <data name="SettingsRecordingVolumeStepText" xml:space="preserve">
+    <value>Bước âm lượng cho micrô</value>
+  </data>
+  <data name="SettingsRecordingVolumeStepDescription" xml:space="preserve">
+    <value>Micrô và các ứng dụng đang dùng chúng: một nấc bánh xe chuột, từ 1 đến 100%</value>
+  </data>
+  <data name="AppOrDeviceDbFormatAccessibleText" xml:space="preserve">
+    <value>"Âm lượng {Volume} dB - {Name}"</value>
+  </data>
+  <data name="MoveMenuNotConnectedDeviceFormat" xml:space="preserve">
+    <value>{0} (chưa kết nối)</value>
+  </data>
+  <data name="MoveMenuUnknownDeviceText" xml:space="preserve">
+    <value>Thiết bị không xác định</value>
+  </data>
+  <data name="DefaultMicrophoneMenuText" xml:space="preserve">
+    <value>Micrô mặc định</value>
+  </data>
+  <data name="DefaultOutputDeviceMenuText" xml:space="preserve">
+    <value>Thiết bị đầu ra mặc định</value>
+  </data>
+  <data name="ContextMenuNoRecordingDevices" xml:space="preserve">
+    <value>Không tìm thấy thiết bị thu âm nào</value>
+  </data>
+  <data name="TrayMenuMixerText" xml:space="preserve">
+    <value>Trình phối âm</value>
+  </data>
+  <data name="TrayMenuSettingsText" xml:space="preserve">
+    <value>Cài đặt</value>
+  </data>
+  <data name="SettingsShowWindowsLegacyMenuText" xml:space="preserve">
+    <value>Hiển thị “Cài đặt cũ của Windows” trong menu biểu tượng trên khay hệ thống</value>
+  </data>
+  <data name="SettingsShowWindowsLegacyMenuDescription" xml:space="preserve">
+    <value>Menu con với các cửa sổ âm thanh cũ của Windows: trình phối âm cũ, thiết bị, âm thanh</value>
+  </data>
+  <data name="SettingsChangeCommunicationsDeviceText" xml:space="preserve">
+    <value>Đồng thời đổi thiết bị liên lạc</value>
+  </data>
+  <data name="SettingsChangeCommunicationsDeviceDescription" xml:space="preserve">
+    <value>Thiết bị được chọn trong menu biểu tượng trên khay hệ thống cũng trở thành thiết bị liên lạc mặc định, dùng cho cuộc gọi trong Discord, Teams, Zoom (loa và micrô)</value>
+  </data>
+  <data name="ActionsPageDescription" xml:space="preserve">
+    <value>Phím nóng và tự động hóa: khi có điều gì xảy ra, EarTrumpet sẽ làm điều bạn đã thiết lập — chuyển thiết bị mặc định, thay đổi âm lượng hoặc tắt tiếng một thiết bị hay ứng dụng.</value>
+  </data>
+  <data name="ActionsEmptyText" xml:space="preserve">
+    <value>Chưa có hành động nào</value>
+  </data>
+  <data name="ActionsEmptyDescription" xml:space="preserve">
+    <value>Tạo một hành động bằng “Hành động mới”, ví dụ một phím nóng để chuyển đổi giữa tai nghe và loa.</value>
+  </data>
+  <data name="ActionNameText" xml:space="preserve">
+    <value>Tên</value>
+  </data>
+  <data name="ActionSummaryEmptyText" xml:space="preserve">
+    <value>Chưa thiết lập</value>
+  </data>
+  <data name="ImportFailedTitle" xml:space="preserve">
+    <value>Không thể nhập</value>
+  </data>
+  <data name="ImportFailedText" xml:space="preserve">
+    <value>Tệp này không phải là tệp hành động của EarTrumpet hoặc đã bị hỏng.</value>
+  </data>
+  <data name="ImportFailedButtonText" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="ExportButtonText" xml:space="preserve">
+    <value>Xuất…</value>
+  </data>
+  <data name="ImportButtonText" xml:space="preserve">
+    <value>Nhập…</value>
+  </data>
+  <data name="ActionsHotkeyPromptText" xml:space="preserve">
+    <value>Nhấn tổ hợp phím, ví dụ Ctrl+Alt+1</value>
+  </data>
+  <data name="ActionsVolumeText" xml:space="preserve">
+    <value>Âm lượng</value>
+  </data>
+  <data name="SettingsNewAppVolumeText" xml:space="preserve">
+    <value>Âm lượng của ứng dụng mới</value>
+  </data>
+  <data name="SettingsNewAppVolumeDescription" xml:space="preserve">
+    <value>Ứng dụng mà EarTrumpet thấy lần đầu sẽ bắt đầu ở mức âm lượng này thay vì 100%. Các ứng dụng đã biết giữ nguyên âm lượng mà Windows ghi nhớ cho chúng.</value>
+  </data>
+  <data name="SettingsNewAppVolumeLevelText" xml:space="preserve">
+    <value>Mức âm lượng ban đầu</value>
+  </data>
+  <data name="SettingsTrayIconByDeviceType" xml:space="preserve">
+    <value>Theo loại thiết bị</value>
   </data>
 </root>

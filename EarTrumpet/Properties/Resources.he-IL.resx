@@ -136,7 +136,7 @@
     <value>נראה שאין לך שום מכשירי השמעה.</value>
   </data>
   <data name="NoDeviceTrayText" xml:space="preserve">
-    <value>EarTrumpet: אין מכשרי השמעה</value>
+    <value>EarTrumpet Next: אין מכשירי השמעה</value>
   </data>
   <data name="PlaybackDevicesText" xml:space="preserve">
     <value>מכשירי השמעה</value>
@@ -238,7 +238,7 @@
     <value>הגדר קיצורי דרך וקבל עזרה</value>
   </data>
   <data name="SettingsTitle" xml:space="preserve">
-    <value>הגדרות EarTrumpet</value>
+    <value>הגדרות EarTrumpet Next</value>
   </data>
   <data name="ShortcutsPageText" xml:space="preserve">
     <value>קיצורי דרך</value>
@@ -277,7 +277,7 @@
     <value>סגור</value>
   </data>
   <data name="WelcomeDialogHeaderText" xml:space="preserve">
-    <value>ברוך הבא ל- EarTrumpet</value>
+    <value>ברוך הבא ל-EarTrumpet Next</value>
   </data>
   <data name="CriticalFailureDialogHeaderText" xml:space="preserve">
     <value>EarTrumpet לא הצליח להתחיל</value>
@@ -288,7 +288,7 @@
 פתח את [https://eartrumpet.app/jmp/fixfonts] עכשיו?</value>
   </data>
   <data name="MissingPoliciesDialogHeaderText" xml:space="preserve">
-    <value>EarTrumpet</value>
+    <value>EarTrumpet Next</value>
   </data>
   <data name="MissingPoliciesHelpText" xml:space="preserve">
     <value>חסרים למערכת ההפעלה ערכי רישום המונעים מ-EarTrumpet להפעיל אוטומטית. 
@@ -323,16 +323,16 @@
     <value>הוסף טריגר</value>
   </data>
   <data name="AppEventTrigger_AddText" xml:space="preserve">
-    <value>תהליך של אפליקציה נוסף, הוסר, מתחיל לנגן צליל, ...</value>
+    <value>אפליקציה נוספה, הוסרה, התחילה לנגן צליל, ...</value>
   </data>
   <data name="AppEventTrigger_LinkText" xml:space="preserve">
     <value>{App} {Option} על {Device}</value>
   </data>
   <data name="AudioAppEventKind_Added" xml:space="preserve">
-    <value>כאשר נוסף</value>
+    <value>נוסף</value>
   </data>
   <data name="AudioAppEventKind_Muted" xml:space="preserve">
-    <value>כאשר הושתק</value>
+    <value>הושתק</value>
   </data>
   <data name="AudioAppEventKind_NotPlayingSound" xml:space="preserve">
     <value>הפסיק לנגן צליל</value>
@@ -341,22 +341,22 @@
     <value>התחיל לנגן צליל</value>
   </data>
   <data name="AudioAppEventKind_Removed" xml:space="preserve">
-    <value>כאשר הוסר</value>
+    <value>הוסר</value>
   </data>
   <data name="AudioAppEventKind_Unmuted" xml:space="preserve">
-    <value>כאשר Unmuted</value>
+    <value>יצא מהשתקה</value>
   </data>
   <data name="AudioDeviceEventKind_Added" xml:space="preserve">
-    <value>כאשר נוסף</value>
+    <value>נוסף</value>
   </data>
   <data name="AudioDeviceEventKind_BecomingDefault" xml:space="preserve">
     <value>נהיה ברירת המחדל</value>
   </data>
   <data name="AudioDeviceEventKind_LeavingDefault" xml:space="preserve">
-    <value>עוזב את ברירת המחדל</value>
+    <value>הפסיק להיות ברירת המחדל</value>
   </data>
   <data name="AudioDeviceEventKind_Removed" xml:space="preserve">
-    <value>כאשר הוסר</value>
+    <value>הוסר</value>
   </data>
   <data name="BoolValue_False" xml:space="preserve">
     <value>(לא נכון) false</value>
@@ -374,28 +374,28 @@
     <value>וגם</value>
   </data>
   <data name="ConditionsHelpText" xml:space="preserve">
-    <value>להגדיר פילטר זה אופציונלי אבל נותן לך לבנות פעולות יותר מתקדמות. כל התנאים חייבים להיות נכונים (true) לפני שפעולות מתבצעות.</value>
+    <value>אופציונלי. הפעולה מתבצעת רק כאשר כל התנאים האלה מתקיימים.</value>
   </data>
   <data name="ConditionVerbText" xml:space="preserve">
-    <value>פילטר מתקדם</value>
+    <value>רק אם</value>
   </data>
   <data name="ContextMenuTrigger_AddText" xml:space="preserve">
-    <value>אני משתמש בפריט שבתפריט הפעולות הזה</value>
+    <value>הפעולה הזאת נבחרה בתפריט של סמל המגש</value>
   </data>
   <data name="ContextMenuTrigger_LinkText" xml:space="preserve">
-    <value>אני משתמש בפריט שבתפריט הפעולות הזה</value>
+    <value>הפעולה הזאת נבחרה בתפריט של סמל המגש</value>
   </data>
   <data name="DefaultDeviceCondition_AddText" xml:space="preserve">
-    <value>אם מכשיר ההשמעה שהוא ברירת המחדל הוא כן או לא</value>
+    <value>אם מכשיר הוא או אינו מכשיר ברירת המחדל</value>
   </data>
   <data name="DefaultDeviceCondition_LinkText" xml:space="preserve">
-    <value>{Device} {Option} מכשיר ההשמעה ברירת המחדל</value>
+    <value>{Device} {Option} מכשיר ברירת המחדל</value>
   </data>
   <data name="DefaultPlaybackDeviceText" xml:space="preserve">
     <value>מכשיר ההשמעה ברירת המחדל</value>
   </data>
   <data name="DeviceEventTrigger_AddText" xml:space="preserve">
-    <value>מכשיר השמעה נוסף, הוסר, הוגדר כברירת מחדל...</value>
+    <value>מכשיר שמע נוסף, הוסר, הוגדר כברירת מחדל, ...</value>
   </data>
   <data name="DeviceEventTrigger_LinkText" xml:space="preserve">
     <value>{Device} {Option}</value>
@@ -416,7 +416,7 @@
     <value>EarTrumpet התחיל או סיים</value>
   </data>
   <data name="EventTrigger_LinkText" xml:space="preserve">
-    <value> EarTrumpet {Option}</value>
+    <value>EarTrumpet {Option}</value>
   </data>
   <data name="EveryAppText" xml:space="preserve">
     <value>כל אפליקציה</value>
@@ -428,10 +428,10 @@
     <value>שמור העתק של הפעולות שלך לקובץ.</value>
   </data>
   <data name="ForegroundAppText" xml:space="preserve">
-    <value>אפליקציית רקע</value>
+    <value>האפליקציה הפעילה</value>
   </data>
   <data name="HotkeyTrigger_AddText" xml:space="preserve">
-    <value>כפתור נלחץ</value>
+    <value>נלחץ קיצור דרך</value>
   </data>
   <data name="HotkeyTrigger_EmptyText" xml:space="preserve">
     <value>(בחר קיצור דרך)</value>
@@ -446,7 +446,7 @@
     <value>ייבוא</value>
   </data>
   <data name="ImportHelpText" xml:space="preserve">
-    <value>שחזר העתק של הפעולות שלך מקובץ.</value>
+    <value>הוסף פעולות מקובץ. פעולה שכבר קיימת כאן תוחלף בעותק שלה מהקובץ.</value>
   </data>
   <data name="MuteKind_Mute" xml:space="preserve">
     <value>השתק</value>
@@ -476,7 +476,7 @@
     <value>(הכנס שם תהליך)</value>
   </data>
   <data name="ProcessCondition_LinkText" xml:space="preserve">
-    <value>כאשר {Text} {Option}</value>
+    <value>התהליך {Text} {Option}</value>
   </data>
   <data name="ProcessCondition_PromptText" xml:space="preserve">
     <value>שם תהליך (לדוג' notepad)</value>
@@ -488,10 +488,10 @@
     <value>נגמר</value>
   </data>
   <data name="ProcessStateKind_NotRunning" xml:space="preserve">
-    <value>לא מצליח לרוץ</value>
+    <value>לא פועל</value>
   </data>
   <data name="ProcessStateKind_Running" xml:space="preserve">
-    <value>הצליח לרוץ</value>
+    <value>פועל</value>
   </data>
   <data name="ProcessTrigger_AddText" xml:space="preserve">
     <value>תהליך התחיל או הסתיים</value>
@@ -500,13 +500,13 @@
     <value>(הכנס שם תהליך)</value>
   </data>
   <data name="ProcessTrigger_LinkText" xml:space="preserve">
-    <value>כאשר {Text} {Option}</value>
+    <value>התהליך {Text} {Option}</value>
   </data>
   <data name="ProcessTrigger_PromptText" xml:space="preserve">
     <value>שם תהליך (לדוג' notepad)</value>
   </data>
   <data name="RecordingDeviceGroupText" xml:space="preserve">
-    <value>מקליט</value>
+    <value>הקלטה</value>
   </data>
   <data name="RemoveText" xml:space="preserve">
     <value>הסר</value>
@@ -524,16 +524,16 @@
     <value>הגדר את עוצמת השמע של אפליקציה</value>
   </data>
   <data name="SetAppVolumeAction_LinkText" xml:space="preserve">
-    <value>{Option} {App} עוצמה ל{Unit}{Volume} על {Device}</value>
+    <value>{Option} את עוצמת הקול של {App} ל-{Volume}&#x200B;{Unit} על {Device}</value>
   </data>
   <data name="SetAppVolumeAction_LinkTextIncrement" xml:space="preserve">
-    <value>{Option} {App} עוצמה על ידי{Unit}{Volume} על {Device}</value>
+    <value>{Option} את עוצמת הקול של {App} ב-{Volume}&#x200B;{Unit} על {Device}</value>
   </data>
   <data name="SetDefaultDeviceAction_AddText" xml:space="preserve">
-    <value>הגדר את מכשיר ההשמעה ברירת המחדל</value>
+    <value>הגדר את מכשיר ברירת המחדל</value>
   </data>
   <data name="SetDefaultDeviceAction_LinkText" xml:space="preserve">
-    <value>הגדר את {Device} בתור מכשיר ההשמעה ברירת המחדל</value>
+    <value>הגדר את {Device} כמכשיר ברירת המחדל</value>
   </data>
   <data name="SetDeviceMuteAction_AddText" xml:space="preserve">
     <value>השתק או בטל השתקה למכשיר</value>
@@ -548,10 +548,10 @@
     <value>הגדר עוצמת קול למכשיר</value>
   </data>
   <data name="SetDeviceVolumeAction_LinkText" xml:space="preserve">
-    <value>{Option} {Device} עוצמת קול ל{Unit}{Volume}</value>
+    <value>{Option} את עוצמת הקול של {Device} ל-{Volume}&#x200B;{Unit}</value>
   </data>
   <data name="SetDeviceVolumeAction_LinkTextIncrement" xml:space="preserve">
-    <value>{Option} {Device} עוצמת קול על ידי {Unit}{Volume}</value>
+    <value>{Option} את עוצמת הקול של {Device} ב-{Volume}&#x200B;{Unit}</value>
   </data>
   <data name="SetVariableAction_AddText" xml:space="preserve">
     <value>הגדר משתנה מקומי (לוקאלי)</value>
@@ -566,10 +566,10 @@
     <value>הכנס שם משתנה (לדוג' isInGameMode)</value>
   </data>
   <data name="SetVolumeKind_Decrement" xml:space="preserve">
-    <value>הפחתה</value>
+    <value>הנמך</value>
   </data>
   <data name="SetVolumeKind_Increment" xml:space="preserve">
-    <value>גידול</value>
+    <value>הגבר</value>
   </data>
   <data name="SetVolumeKind_Set" xml:space="preserve">
     <value>הגדר</value>
@@ -675,5 +675,371 @@
   </data>
   <data name="SettingsShowFullMixerWindowOnStartup" xml:space="preserve">
     <value>הצג את חלון המיקסר המלא בעת הפעלה</value>
+  </data>
+  <data name="SettingsLogarithmicScaleMinimum" xml:space="preserve">
+    <value>מינימום של קנה המידה הלוגריתמי</value>
+  </data>
+  <data name="VolumeUnit_Percentage" xml:space="preserve">
+    <value>%</value>
+  </data>
+  <data name="VolumeUnit_Decibel" xml:space="preserve">
+    <value>dB</value>
+  </data>
+  <data name="AppearanceSettingsPageText" xml:space="preserve">
+    <value>מראה</value>
+  </data>
+  <data name="SettingsLayoutDensityText" xml:space="preserve">
+    <value>גודל חלון עוצמת הקול והמערבל</value>
+  </data>
+  <data name="SettingsLayoutDensityStandard" xml:space="preserve">
+    <value>רגיל</value>
+  </data>
+  <data name="SettingsLayoutDensityCompact" xml:space="preserve">
+    <value>דחוס</value>
+  </data>
+  <data name="SettingsLayoutDensityVeryCompact" xml:space="preserve">
+    <value>דחוס מאוד</value>
+  </data>
+  <data name="SettingsVisualStyleText" xml:space="preserve">
+    <value>סגנון</value>
+  </data>
+  <data name="SettingsVisualStyleClassic" xml:space="preserve">
+    <value>Windows 10</value>
+  </data>
+  <data name="SettingsVisualStyleModern" xml:space="preserve">
+    <value>Windows 11</value>
+  </data>
+  <data name="SettingsSliderThumbRing" xml:space="preserve">
+    <value>טבעת סביב הידית של המחוון</value>
+  </data>
+  <data name="SettingsRunAtStartup" xml:space="preserve">
+    <value>הפעל את EarTrumpet עם הפעלת Windows</value>
+  </data>
+  <data name="SettingsWindowBackdropText" xml:space="preserve">
+    <value>רקע החלון</value>
+  </data>
+  <data name="SettingsWindowBackdropDescription" xml:space="preserve">
+    <value>חומר של Windows 11 מאחורי חלון עוצמת הקול, המערבל וההגדרות</value>
+  </data>
+  <data name="SettingsWindowBackdropUnsupportedText" xml:space="preserve">
+    <value>נדרש Windows 11 גרסה 22H2 ואילך, לכן נעשה שימוש ברקע אחיד</value>
+  </data>
+  <data name="SettingsWindowBackdropNone" xml:space="preserve">
+    <value>אחיד</value>
+  </data>
+  <data name="SettingsWindowBackdropMica" xml:space="preserve">
+    <value>Mica</value>
+  </data>
+  <data name="SettingsWindowBackdropMicaAlt" xml:space="preserve">
+    <value>Mica Alt</value>
+  </data>
+  <data name="SettingsWindowBackdropAcrylic" xml:space="preserve">
+    <value>אקריליק</value>
+  </data>
+  <data name="SettingsVisualStyleDescription" xml:space="preserve">
+    <value>המראה של חלון עוצמת הקול והמערבל</value>
+  </data>
+  <data name="SettingsLayoutDensityDescription" xml:space="preserve">
+    <value>גובה השורות והמרווחים בחלון עוצמת הקול ובמערבל</value>
+  </data>
+  <data name="AboutModifiedByText" xml:space="preserve">
+    <value>שונה על ידי {0}</value>
+  </data>
+  <data name="AboutModifiedByLabel" xml:space="preserve">
+    <value>שונה על ידי</value>
+  </data>
+  <data name="AboutLinksText" xml:space="preserve">
+    <value>קישורים קשורים</value>
+  </data>
+  <data name="SettingsHotkeyHintText" xml:space="preserve">
+    <value>לחץ על שדה והקש צירוף מקשים. Backspace או Esc מסירים את קיצור הדרך.</value>
+  </data>
+  <data name="SettingsUseLegacyEarTrumpetIconDescription" xml:space="preserve">
+    <value>סמל אזור ההודעות מגרסאות קודמות של EarTrumpet</value>
+  </data>
+  <data name="SettingsShowRecordingDevicesText" xml:space="preserve">
+    <value>הצג מיקרופונים בחלון עוצמת הקול</value>
+  </data>
+  <data name="SettingsShowRecordingDevicesDescription" xml:space="preserve">
+    <value>מכשירי הקלטה והאפליקציות שמשתמשות בהם</value>
+  </data>
+  <data name="DefaultRecordingDeviceText" xml:space="preserve">
+    <value>תמיד השתמש במכשיר ההקלטה של ברירת המחדל</value>
+  </data>
+  <data name="SettingsAppThemeText" xml:space="preserve">
+    <value>ערכת נושא</value>
+  </data>
+  <data name="SettingsAppThemeDescription" xml:space="preserve">
+    <value>הצבעים של החלונות, חלון עוצמת הקול והתפריטים של EarTrumpet</value>
+  </data>
+  <data name="SettingsAppThemeSystem" xml:space="preserve">
+    <value>השתמש בהגדרת המערכת</value>
+  </data>
+  <data name="SettingsAppThemeLight" xml:space="preserve">
+    <value>בהיר</value>
+  </data>
+  <data name="SettingsAppThemeDark" xml:space="preserve">
+    <value>כהה</value>
+  </data>
+  <data name="SettingsWindowsSettingsHeader" xml:space="preserve">
+    <value>הגדרות Windows</value>
+  </data>
+  <data name="SettingsWindowsSoundText" xml:space="preserve">
+    <value>הגדרות צלילים</value>
+  </data>
+  <data name="SettingsWindowsMixerText" xml:space="preserve">
+    <value>מערבל עוצמה</value>
+  </data>
+  <data name="SettingsWindowsAppVolumeText" xml:space="preserve">
+    <value>עוצמת הקול של אפליקציות</value>
+  </data>
+  <data name="SettingsTrayIconText" xml:space="preserve">
+    <value>סמל אזור ההודעות</value>
+  </data>
+  <data name="SettingsTrayIconDescription" xml:space="preserve">
+    <value>סמלי הרמקול מציגים את עוצמת הקול ואת ההשתקה; "לפי סוג המכשיר" מציג אוזניות, אוזניות עם מיקרופון או מסך כשהקול מנותב אליהם; שאר הסמלים אינם משתנים</value>
+  </data>
+  <data name="SettingsTrayIconSystem" xml:space="preserve">
+    <value>רמקול של Windows</value>
+  </data>
+  <data name="SettingsTrayIconFilledSpeaker" xml:space="preserve">
+    <value>רמקול מלא</value>
+  </data>
+  <data name="SettingsTrayIconLegacy" xml:space="preserve">
+    <value>סמל EarTrumpet הקלאסי</value>
+  </data>
+  <data name="SettingsTrayIconHeadphones" xml:space="preserve">
+    <value>אוזניות צבעוניות</value>
+  </data>
+  <data name="SettingsTrayIconMegaphone" xml:space="preserve">
+    <value>מגפון צבעוני</value>
+  </data>
+  <data name="SettingsTrayIconHeadphonesWave" xml:space="preserve">
+    <value>אוזניות עם צליל</value>
+  </data>
+  <data name="SettingsTrayIconSoundWave" xml:space="preserve">
+    <value>גל קול</value>
+  </data>
+  <data name="SettingsTrayIconSliders" xml:space="preserve">
+    <value>מחוונים צבעוניים</value>
+  </data>
+  <data name="SettingsSliderHoverStyleText" xml:space="preserve">
+    <value>הדגשת המחוון בריחוף</value>
+  </data>
+  <data name="SettingsSliderHoverStyleDescription" xml:space="preserve">
+    <value>מראה איזה מחוון גלגל העכבר משנה</value>
+  </data>
+  <data name="SettingsSliderHoverStyleThickRail" xml:space="preserve">
+    <value>מסילה עבה יותר</value>
+  </data>
+  <data name="SettingsSliderHoverStyleHighlight" xml:space="preserve">
+    <value>הדגשת הרקע</value>
+  </data>
+  <data name="SettingsSliderHoverStyleAccentRail" xml:space="preserve">
+    <value>מסילה צבעונית</value>
+  </data>
+  <data name="SettingsSliderHoverStyleDot" xml:space="preserve">
+    <value>ידית בלבד</value>
+  </data>
+  <data name="SettingsColorMutedSlidersText" xml:space="preserve">
+    <value>מחוון עוצמה אדום בהשתקה</value>
+  </data>
+  <data name="SettingsColorMutedSlidersDescription" xml:space="preserve">
+    <value>המחוון של מכשיר או אפליקציה מושתקים הופך לאדום, כמו הסמל שלהם, במקום רק להתעמעם</value>
+  </data>
+  <data name="SettingsRecordingDevicesSeparateColumnText" xml:space="preserve">
+    <value>מיקרופונים בעמודה נפרדת</value>
+  </data>
+  <data name="SettingsRecordingDevicesSeparateColumnDescription" xml:space="preserve">
+    <value>חלון עוצמת הקול בשתי עמודות: מכשירי השמעה מימין, מכשירי הקלטה משמאל</value>
+  </data>
+  <data name="MuteToolTip" xml:space="preserve">
+    <value>השתק</value>
+  </data>
+  <data name="UnmuteToolTip" xml:space="preserve">
+    <value>בטל השתקה</value>
+  </data>
+  <data name="HideInFlyoutButtonText" xml:space="preserve">
+    <value>הסתר מחלון עוצמת הקול</value>
+  </data>
+  <data name="SettingsHiddenItemsPageText" xml:space="preserve">
+    <value>פריטים מוסתרים</value>
+  </data>
+  <data name="SettingsHiddenItemsDescription" xml:space="preserve">
+    <value>מכשירים ואפליקציות מוסתרים אינם מופיעים בחלון עוצמת הקול, אבל המערבל עדיין מציג אותם. מכשיר ברירת המחדל מוצג תמיד. כדי להסתיר מכשיר או אפליקציה, לחץ עליהם באמצעות לחצן העכבר הימני בחלון עוצמת הקול ובחר בעין המחוקה.</value>
+  </data>
+  <data name="SettingsHiddenItemsEmptyText" xml:space="preserve">
+    <value>שום דבר לא מוסתר</value>
+  </data>
+  <data name="SettingsHiddenItemShowButton" xml:space="preserve">
+    <value>הצג</value>
+  </data>
+  <data name="SettingsHiddenItemPlaybackDevice" xml:space="preserve">
+    <value>מכשיר השמעה</value>
+  </data>
+  <data name="SettingsHiddenItemRecordingDevice" xml:space="preserve">
+    <value>מיקרופון</value>
+  </data>
+  <data name="SettingsHiddenItemApp" xml:space="preserve">
+    <value>אפליקציה</value>
+  </data>
+  <data name="SettingsLanguageText" xml:space="preserve">
+    <value>שפה</value>
+  </data>
+  <data name="SettingsLanguageDescription" xml:space="preserve">
+    <value>השפה של החלונות והתפריטים של EarTrumpet Next</value>
+  </data>
+  <data name="SettingsLanguageAuto" xml:space="preserve">
+    <value>כמו ב-Windows</value>
+  </data>
+  <data name="SettingsLanguageRestartText" xml:space="preserve">
+    <value>השפה החדשה תופעל לאחר הפעלה מחדש של EarTrumpet Next</value>
+  </data>
+  <data name="SettingsLanguageRestartButton" xml:space="preserve">
+    <value>הפעל מחדש</value>
+  </data>
+  <data name="WelcomeSubtitle" xml:space="preserve">
+    <value>EarTrumpet Next כבר נמצא באזור ההודעות. לחץ על הסמל שלו כדי לשלוט בעוצמת הקול של כל אפליקציה, או לחץ עליו באמצעות לחצן העכבר הימני כדי לפתוח את המערבל ואת ההגדרות.</value>
+  </data>
+  <data name="WelcomeStartButton" xml:space="preserve">
+    <value>התחל</value>
+  </data>
+  <data name="WelcomePreviousSlide" xml:space="preserve">
+    <value>הקודם</value>
+  </data>
+  <data name="WelcomeNextSlide" xml:space="preserve">
+    <value>הבא</value>
+  </data>
+  <data name="WelcomeSlide1Title" xml:space="preserve">
+    <value>עוצמת קול לכל אפליקציה</value>
+  </data>
+  <data name="WelcomeSlide1Text" xml:space="preserve">
+    <value>מכשירים ואפליקציות, לכל אחד מחוון ומד רמה משלו, בסגנון Windows 11.</value>
+  </data>
+  <data name="WelcomeSlide2Title" xml:space="preserve">
+    <value>בהיר וכהה</value>
+  </data>
+  <data name="WelcomeSlide2Text" xml:space="preserve">
+    <value>בהתאם ל-Windows, או לבחירתך בהגדרות &gt; מראה.</value>
+  </data>
+  <data name="WelcomeSlide3Title" xml:space="preserve">
+    <value>מיקרופונים</value>
+  </data>
+  <data name="WelcomeSlide3Text" xml:space="preserve">
+    <value>מיקרופונים והאפליקציות שמשתמשות בהם, מתחת לרמקולים או בעמודה משלהם.</value>
+  </data>
+  <data name="WelcomeSlide4Title" xml:space="preserve">
+    <value>מערבל עוצמה</value>
+  </data>
+  <data name="WelcomeSlide4Text" xml:space="preserve">
+    <value>כל המכשירים זה לצד זה. פתח אותו מהתפריט של סמל המגש.</value>
+  </data>
+  <data name="WelcomeSlide5Title" xml:space="preserve">
+    <value>התאם אותו לעצמך</value>
+  </data>
+  <data name="WelcomeSlide5Text" xml:space="preserve">
+    <value>Mica, גודל, שפה, סמל המגש, הדגשת המחוונים, מכשירים ואפליקציות מוסתרים ועוד.</value>
+  </data>
+  <data name="WelcomeSlide6Title" xml:space="preserve">
+    <value>סגנון Windows 10</value>
+  </data>
+  <data name="WelcomeSlide6Text" xml:space="preserve">
+    <value>מעדיף את המראה הקלאסי של EarTrumpet? אפשר לעבור אליו בהגדרות &gt; מראה.</value>
+  </data>
+  <data name="SettingsPlaybackVolumeStepText" xml:space="preserve">
+    <value>צעד עוצמת הקול להשמעה</value>
+  </data>
+  <data name="SettingsPlaybackVolumeStepDescription" xml:space="preserve">
+    <value>רמקולים, אוזניות והאפליקציות שלהם: נקישה אחת של גלגל העכבר או לחיצה אחת על קיצורי עוצמת הקול, מ-1 עד 100%</value>
+  </data>
+  <data name="SettingsRecordingVolumeStepText" xml:space="preserve">
+    <value>צעד עוצמת הקול למיקרופונים</value>
+  </data>
+  <data name="SettingsRecordingVolumeStepDescription" xml:space="preserve">
+    <value>מיקרופונים והאפליקציות שמשתמשות בהם: נקישה אחת של גלגל העכבר, מ-1 עד 100%</value>
+  </data>
+  <data name="AppOrDeviceDbFormatAccessibleText" xml:space="preserve">
+    <value>"עוצמה {Volume} dB - {Name}"</value>
+  </data>
+  <data name="MoveMenuNotConnectedDeviceFormat" xml:space="preserve">
+    <value>{0} (לא מחובר)</value>
+  </data>
+  <data name="MoveMenuUnknownDeviceText" xml:space="preserve">
+    <value>מכשיר לא ידוע</value>
+  </data>
+  <data name="DefaultMicrophoneMenuText" xml:space="preserve">
+    <value>מיקרופון ברירת מחדל</value>
+  </data>
+  <data name="DefaultOutputDeviceMenuText" xml:space="preserve">
+    <value>מכשיר פלט ברירת מחדל</value>
+  </data>
+  <data name="ContextMenuNoRecordingDevices" xml:space="preserve">
+    <value>לא נמצאו מכשירי הקלטה</value>
+  </data>
+  <data name="TrayMenuMixerText" xml:space="preserve">
+    <value>מערבל עוצמה</value>
+  </data>
+  <data name="TrayMenuSettingsText" xml:space="preserve">
+    <value>הגדרות</value>
+  </data>
+  <data name="SettingsShowWindowsLegacyMenuText" xml:space="preserve">
+    <value>הצג את "Windows המקורי" בתפריט של סמל המגש</value>
+  </data>
+  <data name="SettingsShowWindowsLegacyMenuDescription" xml:space="preserve">
+    <value>תפריט משנה עם חלונות הקול הישנים של Windows: מערבל העוצמה הישן, מכשירים, צלילים</value>
+  </data>
+  <data name="SettingsChangeCommunicationsDeviceText" xml:space="preserve">
+    <value>שנה גם את מכשיר התקשורת</value>
+  </data>
+  <data name="SettingsChangeCommunicationsDeviceDescription" xml:space="preserve">
+    <value>מכשיר שנבחר בתפריט של סמל המגש הופך גם למכשיר התקשורת של ברירת המחדל, לשיחות ב-Discord, ב-Teams וב-Zoom (רמקולים ומיקרופונים)</value>
+  </data>
+  <data name="ActionsPageDescription" xml:space="preserve">
+    <value>קיצורי דרך ואוטומציה: כשמשהו קורה, EarTrumpet עושה את מה שהגדרת — מחליף את מכשיר ברירת המחדל, משנה את עוצמת הקול או משתיק מכשיר או אפליקציה.</value>
+  </data>
+  <data name="ActionsEmptyText" xml:space="preserve">
+    <value>אין עדיין פעולות</value>
+  </data>
+  <data name="ActionsEmptyDescription" xml:space="preserve">
+    <value>צור פעולה באמצעות "פעולה חדשה", למשל קיצור דרך שמחליף בין האוזניות לרמקולים.</value>
+  </data>
+  <data name="ActionNameText" xml:space="preserve">
+    <value>שם</value>
+  </data>
+  <data name="ActionSummaryEmptyText" xml:space="preserve">
+    <value>עדיין לא הוגדר</value>
+  </data>
+  <data name="ImportFailedTitle" xml:space="preserve">
+    <value>לא ניתן לייבא</value>
+  </data>
+  <data name="ImportFailedText" xml:space="preserve">
+    <value>קובץ זה אינו קובץ פעולות של EarTrumpet, או שהוא פגום.</value>
+  </data>
+  <data name="ImportFailedButtonText" xml:space="preserve">
+    <value>אישור</value>
+  </data>
+  <data name="ExportButtonText" xml:space="preserve">
+    <value>ייצא…</value>
+  </data>
+  <data name="ImportButtonText" xml:space="preserve">
+    <value>ייבא…</value>
+  </data>
+  <data name="ActionsHotkeyPromptText" xml:space="preserve">
+    <value>הקש על המקשים, לדוגמה Ctrl+Alt+1</value>
+  </data>
+  <data name="ActionsVolumeText" xml:space="preserve">
+    <value>עוצמת קול</value>
+  </data>
+  <data name="SettingsNewAppVolumeText" xml:space="preserve">
+    <value>עוצמת הקול של אפליקציות חדשות</value>
+  </data>
+  <data name="SettingsNewAppVolumeDescription" xml:space="preserve">
+    <value>אפליקציה ש-EarTrumpet רואה בפעם הראשונה מתחילה בעוצמה זו במקום 100%. אפליקציות שהוא כבר מכיר שומרות על עוצמת הקול ש-Windows זוכר עבורן.</value>
+  </data>
+  <data name="SettingsNewAppVolumeLevelText" xml:space="preserve">
+    <value>העוצמה שבה הן מתחילות</value>
+  </data>
+  <data name="SettingsTrayIconByDeviceType" xml:space="preserve">
+    <value>לפי סוג המכשיר</value>
   </data>
 </root>

@@ -7,14 +7,21 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
 using System.Windows.Input;
+using System.Windows.Threading;
 
 namespace EarTrumpet.Actions.ViewModel;
 
+// The page of one action (Settings > Actions > the action): its name, "When", "Only if" and "Do". Saved as it is edited,
+// half a second after the last change and when the page is left, as in Windows 11 Settings; the original had Save and
+// Edit buttons and asked about unsaved changes on leaving.
 public class EarTrumpetActionViewModel : SettingsPageViewModel
 {
-    public ToolbarItemViewModel[] Toolbar { get; private set; }
-    public ICommand Delete => new RelayCommand(() => _parent.Delete(this));
+    public ICommand Delete { get; }
+    public ICommand GoBack { get; }
     public Guid Id => _action.Id;
+
+    // Not saved yet (a new action nobody changed): leaving it adds nothing to the list.
+    public bool IsNew { get; private set; }
 
     public string DisplayName
     {
@@ -25,142 +32,93 @@ public class EarTrumpetActionViewModel : SettingsPageViewModel
             {
                 _action.DisplayName = value;
                 RaisePropertyChanged(nameof(DisplayName));
-                Title = DisplayName;
-
-                IsWorkSaved = false;
-                IsPersisted = true;
+                Title = ShownName;
+                ScheduleSave();
             }
         }
     }
 
-    private bool _isEditClicked;
-    public bool IsEditClicked
-    {
-        get => _isEditClicked;
-        set
-        {
-            if (_isEditClicked != value)
-            {
-                _isEditClicked = value;
-                RaisePropertyChanged(nameof(IsEditClicked));
-
-                // Immediately unset the value so we can go again.
-                _isEditClicked = false;
-                RaisePropertyChanged(nameof(IsEditClicked));
-            }
-        }
-    }
-
-    private bool _isWorkSaved;
-    public bool IsWorkSaved
-    {
-        get => _isWorkSaved;
-        set
-        {
-            if (_isWorkSaved != value)
-            {
-                _isWorkSaved = value;
-                RaisePropertyChanged(nameof(IsWorkSaved));
-            }
-        }
-    }
+    private string ShownName => string.IsNullOrWhiteSpace(DisplayName) ? Properties.Resources.NewActionText : DisplayName;
 
     public List<ContextMenuItem> NewTriggers => [.. PartViewModelFactory.Create<BaseTrigger>().Select(t => MakeItem(t)).OrderBy(t => t.DisplayName)];
     public List<ContextMenuItem> NewConditions => [.. PartViewModelFactory.Create<BaseCondition>().Select(t => MakeItem(t)).OrderBy(t => t.DisplayName)];
     public List<ContextMenuItem> NewActions => [.. PartViewModelFactory.Create<BaseAction>().Select(t => MakeItem(t)).OrderBy(t => t.DisplayName)];
 
-    public ObservableCollection<PartViewModel> Triggers { get; private set; }
-    public ObservableCollection<PartViewModel> Conditions { get; private set; }
-    public ObservableCollection<PartViewModel> Actions { get; private set; }
-    public bool IsPersisted { get; set; } = true;
+    public ObservableCollection<PartViewModel> Triggers { get; }
+    public ObservableCollection<PartViewModel> Conditions { get; }
+    public ObservableCollection<PartViewModel> Actions { get; }
 
-    private EarTrumpetAction _action;
-    private ActionsCategoryViewModel _parent;
+    private readonly EarTrumpetAction _action;
+    private readonly ActionsCategoryViewModel _parent;
+    private readonly DispatcherTimer _saveTimer;
+    private bool _isDirty;
+    private bool _isDiscarded;
 
-    public EarTrumpetActionViewModel(ActionsCategoryViewModel parent, EarTrumpetAction action) : base("Saved Actions")
+    public EarTrumpetActionViewModel(ActionsCategoryViewModel parent, EarTrumpetAction action, bool isNew) : base(null)
     {
         _parent = parent;
-        Reset(action);
-        Header = new EarTrumpetActionPageHeaderViewModel(this);
-        Toolbar =
-        [
-            new() {
-                 Command = new RelayCommand(() =>
-                 {
-                     IsEditClicked = true;
-                 }),
-                 DisplayName = Properties.Resources.ToolbarEditText,
-                 Glyph = "\xE70F",
-                 GlyphFontSize = 15,
-            },
-            new() {
-                 Command = new RelayCommand(() =>
-                 {
-                     IsPersisted = true;
-                     _parent.Save(this);
-                 }),
-                 DisplayName = Properties.Resources.ToolbarSaveText,
-                 Id = "Save",
-                 Glyph = "\xE105",
-                 GlyphFontSize = 15,
-            },
-        ];
-
-        Glyph = "\xE1CE";
-        Title = DisplayName;
-    }
-
-    public void Reset(EarTrumpetAction action)
-    {
         _action = action;
+        IsNew = isNew;
+        NavigationParent = parent.Overview;
+        Glyph = "\xE945";
+        Title = ShownName;
 
-        Title = DisplayName;
         Triggers = new ObservableCollection<PartViewModel>(action.Triggers.Select(t => CreatePartViewModel(t)));
         Conditions = new ObservableCollection<PartViewModel>(action.Conditions.Select(t => CreatePartViewModel(t)));
         Actions = new ObservableCollection<PartViewModel>(action.Actions.Select(t => CreatePartViewModel(t)));
+        foreach (var list in new[] { Triggers, Conditions, Actions })
+        {
+            UpdateJoiningWords(list);
+            list.CollectionChanged += Parts_CollectionChanged;
+        }
 
-        Triggers.CollectionChanged += Parts_CollectionChanged;
-        Conditions.CollectionChanged += Parts_CollectionChanged;
-        Actions.CollectionChanged += Parts_CollectionChanged;
+        _saveTimer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(500) };
+        _saveTimer.Tick += (_, __) => SaveNow();
 
-        Parts_CollectionChanged(Triggers, null);
-        Parts_CollectionChanged(Conditions, null);
-        Parts_CollectionChanged(Actions, null);
-        RaisePropertyChanged(nameof(Triggers));
-        RaisePropertyChanged(nameof(Conditions));
-        RaisePropertyChanged(nameof(Actions));
-        RaisePropertyChanged(nameof(DisplayName));
-        IsWorkSaved = true;
+        Delete = new RelayCommand(() => _parent.Delete(this));
+        GoBack = new RelayCommand(_parent.ShowOverview);
+        Header = new EarTrumpetActionPageHeaderViewModel(this);
     }
 
+    private void ScheduleSave()
+    {
+        if (_isDiscarded)
+        {
+            return;
+        }
+
+        _isDirty = true;
+        _saveTimer.Stop();
+        _saveTimer.Start();
+    }
+
+    public void SaveNow()
+    {
+        _saveTimer.Stop();
+        if (_isDirty && !_isDiscarded)
+        {
+            _isDirty = false;
+            _parent.Save(this);
+            IsNew = false;
+        }
+    }
+
+    // Deleted: nothing of it is saved any more.
+    public void Discard()
+    {
+        _isDiscarded = true;
+        _isDirty = false;
+        _saveTimer.Stop();
+    }
 
     public override bool NavigatingFrom(NavigationCookie cookie)
     {
-        if (!IsWorkSaved && IsPersisted)
-        {
-            _parent.ShowDialog(Properties.Resources.LeavingPageDialogTitle, Properties.Resources.LeavingPageDialogText, Properties.Resources.LeavingPageDialogYesText, () =>
-            {
-                _parent.CompleteNavigation(cookie);
-
-                var existing = EarTrumpetActionsAddon.Current.Actions.FirstOrDefault(a => a.Id == Id);
-                if (existing == null)
-                {
-                    _parent.Delete(this, true);
-                }
-                else
-                {
-                    Reset(existing);
-                }
-                
-            }, Properties.Resources.LeavingPageDialogNoText, () => { });
-            return false;
-        }
+        SaveNow();
         return base.NavigatingFrom(cookie);
     }
 
     public EarTrumpetAction GetAction()
     {
-        _action.DisplayName = DisplayName;
         _action.Triggers = new ObservableCollection<BaseTrigger>(Triggers.Select(t => (BaseTrigger)t.Part));
         _action.Conditions = new ObservableCollection<BaseCondition>(Conditions.Select(t => (BaseCondition)t.Part));
         _action.Actions = new ObservableCollection<BaseAction>(Actions.Select(t => (BaseAction)t.Part));
@@ -169,14 +127,17 @@ public class EarTrumpetActionViewModel : SettingsPageViewModel
 
     private void Parts_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
     {
-        var col = (ObservableCollection<PartViewModel>)sender;
+        UpdateJoiningWords((ObservableCollection<PartViewModel>)sender);
+        ScheduleSave();
+    }
 
-        for (var i = 0; i < col.Count; i++)
+    // "or" between the triggers, "and" between the conditions and the actions: shown above each part but the first.
+    private static void UpdateJoiningWords(ObservableCollection<PartViewModel> parts)
+    {
+        for (var i = 0; i < parts.Count; i++)
         {
-            col[i].IsShowingAdditionalText = i != 0;
+            parts[i].IsShowingAdditionalText = i != 0;
         }
-        IsWorkSaved = false;
-        IsPersisted = true;
     }
 
     private ContextMenuItem MakeItem(PartViewModel part)
@@ -201,7 +162,14 @@ public class EarTrumpetActionViewModel : SettingsPageViewModel
 
     private void InitializeViewModel(PartViewModel part)
     {
-        part.PropertyChanged += (_, __) => IsWorkSaved = false;
+        part.PropertyChanged += (_, e) =>
+        {
+            // The joining word above a part is not a change of the action.
+            if (e.PropertyName != nameof(PartViewModel.AdditionalText))
+            {
+                ScheduleSave();
+            }
+        };
         part.Remove = new RelayCommand(() => GetListFromPart(part).Remove(part));
     }
 

@@ -77,12 +77,24 @@ internal class SettingsViewModel : BindableBase, ISettingsViewModel
         }
     }
 
+    // The page shown, or for a page that isn't listed (an action opened from Actions) the listed page it was opened from.
     public SettingsNavigationItemViewModel SelectedNavigationItem
     {
-        get => _selected == null ? null : NavigationItems.FirstOrDefault(item => item.Category == _selected && item.Page == _selected.Selected);
+        get
+        {
+            var page = _selected?.Selected;
+            if (page == null)
+            {
+                return null;
+            }
+
+            return NavigationItems.FirstOrDefault(item => item.Category == _selected && item.Page == page) ??
+                NavigationItems.FirstOrDefault(item => item.Category == _selected && item.Page == page.NavigationParent);
+        }
         set
         {
-            if (value != null)
+            // The same item again (it stays selected while an action is open): not a navigation.
+            if (value != null && value != SelectedNavigationItem)
             {
                 NavigateTo(value.Category, value.Page);
             }
@@ -121,24 +133,29 @@ internal class SettingsViewModel : BindableBase, ISettingsViewModel
     private void RebuildNavigationItems()
     {
         var categoriesWithPages = Categories.Where(c => !c.IsAd && c.Pages.Count > 0).ToList();
-        // With a single category (no add-ons) its name would only repeat the window title, so pages are listed flat.
-        var showCategoryTitles = categoriesWithPages.Count > 1;
+        var builtIn = categoriesWithPages.Where(c => c.IsBuiltIn).ToList();
+        var addons = categoriesWithPages.Where(c => !c.IsBuiltIn).ToList();
+        // Without installed add-ons a group name would only repeat the window title, so EarTrumpet's pages are listed
+        // flat; with them, EarTrumpet's pages (the built-in Actions too) are one group and each add-on another.
+        var showCategoryTitles = addons.Count > 0;
+        var builtInTitle = builtIn.FirstOrDefault()?.Title;
 
         NavigationItems.Clear();
-        foreach (var category in categoriesWithPages)
+
+        // EarTrumpet's own pages and Actions, with About last.
+        var builtInPages = builtIn.SelectMany(category => category.Pages.Select(page => (category, page)))
+            .OrderBy(item => item.page is EarTrumpetAboutPageViewModel ? 1 : 0);
+        foreach (var (category, page) in builtInPages)
+        {
+            var groupTitle = showCategoryTitles ? builtInTitle : page.GroupName;
+            NavigationItems.Add(new SettingsNavigationItemViewModel(category, page, groupTitle));
+        }
+
+        foreach (var category in addons)
         {
             foreach (var page in category.Pages)
             {
-                string groupTitle;
-                if (showCategoryTitles)
-                {
-                    groupTitle = page.GroupName == null ? category.Title : $"{category.Title} · {page.GroupName}";
-                }
-                else
-                {
-                    groupTitle = page.GroupName;
-                }
-
+                var groupTitle = page.GroupName == null ? category.Title : $"{category.Title} · {page.GroupName}";
                 NavigationItems.Add(new SettingsNavigationItemViewModel(category, page, groupTitle));
             }
         }
@@ -232,12 +249,13 @@ internal class SettingsViewModel : BindableBase, ISettingsViewModel
             Button1Command = new RelayCommand(() =>
             {
                 Dialog = null;
-                btn1Clicked();
+                btn1Clicked?.Invoke();
             }),
+            // btn2 null: a message with one button (the second is hidden).
             Button2Command = new RelayCommand(() =>
             {
                 Dialog = null;
-                btn2Clicked();
+                btn2Clicked?.Invoke();
             })
         };
     }

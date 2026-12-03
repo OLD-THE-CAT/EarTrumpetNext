@@ -1,7 +1,7 @@
 assembly-versioning-scheme: MajorMinorPatchTag
 # EarTrumpet Next, modified build by OLD_THE_CAT: Windows 11 style settings, menus and popups, Mica, microphones,
 # hidden devices and apps, and more.
-next-version: 3.0.1
+next-version: 3.1.0
 branches:
   feature:
     mode: ContinuousDeployment

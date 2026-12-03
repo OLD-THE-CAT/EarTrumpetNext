@@ -136,7 +136,7 @@
     <value>Izgleda da nemate uređaje za reprodukciju.</value>
   </data>
   <data name="NoDeviceTrayText" xml:space="preserve">
-    <value>EarTrumpet: Nema uređaja za reprodukciju</value>
+    <value>EarTrumpet Next: Nema uređaja za reprodukciju</value>
   </data>
   <data name="PlaybackDevicesText" xml:space="preserve">
     <value>Uređaji za reprodukciju</value>
@@ -208,7 +208,7 @@
     <value>Postavke zvuka</value>
   </data>
   <data name="WindowsLegacyMenuText" xml:space="preserve">
-    <value>Postavke Windowsa</value>
+    <value>Stari izbornik Windowsa</value>
   </data>
   <data name="AboutThisAddonText" xml:space="preserve">
     <value>O dodatku {Name}</value>
@@ -238,7 +238,7 @@
     <value>Konfiguriraj postavke i potraži pomoć</value>
   </data>
   <data name="SettingsTitle" xml:space="preserve">
-    <value>Postavke EarTrumpeta</value>
+    <value>Postavke programa EarTrumpet Next</value>
   </data>
   <data name="ShortcutsPageText" xml:space="preserve">
     <value>Prečaci</value>
@@ -277,7 +277,7 @@
     <value>Zatvori</value>
   </data>
   <data name="WelcomeDialogHeaderText" xml:space="preserve">
-    <value>Dobrodošli u EarTrumpet</value>
+    <value>Dobrodošli u EarTrumpet Next</value>
   </data>
   <data name="CriticalFailureDialogHeaderText" xml:space="preserve">
     <value>EarTrumpet se nije uspio pokrenuti</value>
@@ -288,7 +288,7 @@
 Otvoriti [https://eartrumpet.app/jmp/fixfonts]?</value>
   </data>
   <data name="MissingPoliciesDialogHeaderText" xml:space="preserve">
-    <value>EarTrumpet</value>
+    <value>EarTrumpet Next</value>
   </data>
   <data name="MissingPoliciesHelpText" xml:space="preserve">
     <value>U Windows Registry nedostaju unosi koji sprječavaju EarTrumpet u automatskom pokretanju.
@@ -308,7 +308,7 @@ Otvorite [https://eartrumpet.app/jmp/fixstartup] za rješavanje problema?</value
     <value>i</value>
   </data>
   <data name="ActionVerbText" xml:space="preserve">
-    <value>Čini</value>
+    <value>Učini</value>
   </data>
   <data name="AddActionText" xml:space="preserve">
     <value>Dodaj akciju</value>
@@ -326,13 +326,13 @@ Otvorite [https://eartrumpet.app/jmp/fixstartup] za rješavanje problema?</value
     <value>Sesija aplikacije je dodana, uklonjena, započinje reproducirati zvuk, ...</value>
   </data>
   <data name="AppEventTrigger_LinkText" xml:space="preserve">
-    <value>{App} {Option} na {Device}</value>
+    <value>Aplikacija {App} {Option} na uređaju {Device}</value>
   </data>
   <data name="AudioAppEventKind_Added" xml:space="preserve">
-    <value>je dodano</value>
+    <value>je dodana</value>
   </data>
   <data name="AudioAppEventKind_Muted" xml:space="preserve">
-    <value>je isključen zvuk</value>
+    <value>ima isključen zvuk</value>
   </data>
   <data name="AudioAppEventKind_NotPlayingSound" xml:space="preserve">
     <value>prestaje reproducirati zvuk</value>
@@ -341,22 +341,22 @@ Otvorite [https://eartrumpet.app/jmp/fixstartup] za rješavanje problema?</value
     <value>počinje reproducirati zvuk</value>
   </data>
   <data name="AudioAppEventKind_Removed" xml:space="preserve">
-    <value>je uklonjeno</value>
+    <value>je uklonjena</value>
   </data>
   <data name="AudioAppEventKind_Unmuted" xml:space="preserve">
-    <value>je uključen zvuk</value>
+    <value>ima uključen zvuk</value>
   </data>
   <data name="AudioDeviceEventKind_Added" xml:space="preserve">
-    <value>je dodano</value>
+    <value>je dodan</value>
   </data>
   <data name="AudioDeviceEventKind_BecomingDefault" xml:space="preserve">
-    <value>postaje zadano</value>
+    <value>postaje zadani</value>
   </data>
   <data name="AudioDeviceEventKind_LeavingDefault" xml:space="preserve">
-    <value>prestaje biti zadano</value>
+    <value>prestaje biti zadani</value>
   </data>
   <data name="AudioDeviceEventKind_Removed" xml:space="preserve">
-    <value>je uklonjeno</value>
+    <value>je uklonjen</value>
   </data>
   <data name="BoolValue_False" xml:space="preserve">
     <value>laž</value>
@@ -374,19 +374,19 @@ Otvorite [https://eartrumpet.app/jmp/fixstartup] za rješavanje problema?</value
     <value>i</value>
   </data>
   <data name="ConditionsHelpText" xml:space="preserve">
-    <value>Konfiguracija filtera je opcionalna, ali omogućava naprednije akcije. Svi uvjeti moraju biti ispunjeni kako bi se akcije izvršile.</value>
+    <value>Neobavezno. Akcija se izvršava samo kada su ispunjeni svi ovi uvjeti.</value>
   </data>
   <data name="ConditionVerbText" xml:space="preserve">
-    <value>Napredni filter</value>
+    <value>Samo ako</value>
   </data>
   <data name="ContextMenuTrigger_AddText" xml:space="preserve">
-    <value>Koristim stavku kontekstnog izbornika ove akcije</value>
+    <value>Odaberem ovu akciju u izborniku ikone u području obavijesti</value>
   </data>
   <data name="ContextMenuTrigger_LinkText" xml:space="preserve">
-    <value>Koristim stavku kontekstnog izbornika ove akcije</value>
+    <value>Odaberem ovu akciju u izborniku ikone u području obavijesti</value>
   </data>
   <data name="DefaultDeviceCondition_AddText" xml:space="preserve">
-    <value>Zadani uređaj za reprodikciju je ili nije</value>
+    <value>Ako je uređaj zadani ili nije</value>
   </data>
   <data name="DefaultDeviceCondition_LinkText" xml:space="preserve">
     <value>{Device} {Option} zadani uređaj</value>
@@ -398,10 +398,10 @@ Otvorite [https://eartrumpet.app/jmp/fixstartup] za rješavanje problema?</value
     <value>Audio uređaj je dodan, uklonjen, postavljen kao zadan, ...</value>
   </data>
   <data name="DeviceEventTrigger_LinkText" xml:space="preserve">
-    <value>{Device} {Option}</value>
+    <value>Uređaj {Device} {Option}</value>
   </data>
   <data name="EarTrumpetEventKind_Shutdown" xml:space="preserve">
-    <value>gasi se</value>
+    <value>je ugašen</value>
   </data>
   <data name="EarTrumpetEventKind_Startup" xml:space="preserve">
     <value>je pokrenut</value>
@@ -416,7 +416,7 @@ Otvorite [https://eartrumpet.app/jmp/fixstartup] za rješavanje problema?</value
     <value>EarTrumpet je pokrenut ili ugašen</value>
   </data>
   <data name="EventTrigger_LinkText" xml:space="preserve">
-    <value> EarTrumpet {Option}</value>
+    <value>EarTrumpet {Option}</value>
   </data>
   <data name="EveryAppText" xml:space="preserve">
     <value>Svaka aplikacija</value>
@@ -431,13 +431,13 @@ Otvorite [https://eartrumpet.app/jmp/fixstartup] za rješavanje problema?</value
     <value>Aplikacija u prvom planu</value>
   </data>
   <data name="HotkeyTrigger_AddText" xml:space="preserve">
-    <value>Prečac je unesen</value>
+    <value>Pritisnut je prečac</value>
   </data>
   <data name="HotkeyTrigger_EmptyText" xml:space="preserve">
     <value>(odaberi prečac)</value>
   </data>
   <data name="HotkeyTrigger_LinkText" xml:space="preserve">
-    <value>{Hotkey} je unesen</value>
+    <value>Pritisnut je prečac {Hotkey}</value>
   </data>
   <data name="ImportAndExportTitle" xml:space="preserve">
     <value>Uvezi i izvezi</value>
@@ -446,13 +446,13 @@ Otvorite [https://eartrumpet.app/jmp/fixstartup] za rješavanje problema?</value
     <value>Uvezi</value>
   </data>
   <data name="ImportHelpText" xml:space="preserve">
-    <value>Vrati kopiju Vaših akcija iz datoteke.</value>
+    <value>Dodaj akcije iz datoteke. Akcija koja već postoji zamjenjuje se svojom kopijom iz datoteke.</value>
   </data>
   <data name="MuteKind_Mute" xml:space="preserve">
     <value>Isključi zvuk</value>
   </data>
   <data name="MuteKind_ToggleMute" xml:space="preserve">
-    <value>Isključi zvuk</value>
+    <value>Uključi/isključi zvuk</value>
   </data>
   <data name="MuteKind_Unmute" xml:space="preserve">
     <value>Uključi zvuk</value>
@@ -476,7 +476,7 @@ Otvorite [https://eartrumpet.app/jmp/fixstartup] za rješavanje problema?</value
     <value>(unesite ime procesa)</value>
   </data>
   <data name="ProcessCondition_LinkText" xml:space="preserve">
-    <value>Kada {Text} {Option}</value>
+    <value>Proces {Text} {Option}</value>
   </data>
   <data name="ProcessCondition_PromptText" xml:space="preserve">
     <value>Ime procesa (npr. notepad)</value>
@@ -500,7 +500,7 @@ Otvorite [https://eartrumpet.app/jmp/fixstartup] za rješavanje problema?</value
     <value>(unesite ime procesa)</value>
   </data>
   <data name="ProcessTrigger_LinkText" xml:space="preserve">
-    <value>Kada {Text} {Option}</value>
+    <value>Proces {Text} {Option}</value>
   </data>
   <data name="ProcessTrigger_PromptText" xml:space="preserve">
     <value>Ime procesa (npr. notepad)</value>
@@ -515,43 +515,43 @@ Otvorite [https://eartrumpet.app/jmp/fixstartup] za rješavanje problema?</value
     <value>(potrebno)</value>
   </data>
   <data name="SetAppMuteAction_AddText" xml:space="preserve">
-    <value>Isključi ili uključi zvuk aplkacije</value>
+    <value>Isključi ili uključi zvuk aplikacije</value>
   </data>
   <data name="SetAppMuteAction_LinkText" xml:space="preserve">
-    <value>{Option} {App} na {Device}</value>
+    <value>{Option}: {App} na uređaju {Device}</value>
   </data>
   <data name="SetAppVolumeAction_AddText" xml:space="preserve">
     <value>Postavi glasnoću aplikacije</value>
   </data>
   <data name="SetAppVolumeAction_LinkText" xml:space="preserve">
-    <value>{Option} {App} glasnoća na {Volume}&#x200B;{Unit} na {Device}</value>
+    <value>{Option} glasnoću {App} na {Volume}&#x200B;{Unit} na uređaju {Device}</value>
   </data>
   <data name="SetAppVolumeAction_LinkTextIncrement" xml:space="preserve">
-    <value>{Option} {App} glasnoća za {Volume}&#x200B;{Unit} na {Device}</value>
+    <value>{Option} glasnoću {App} za {Volume}&#x200B;{Unit} na uređaju {Device}</value>
   </data>
   <data name="SetDefaultDeviceAction_AddText" xml:space="preserve">
-    <value>Postavi zadani uređaj za reprodukciju</value>
+    <value>Postavi zadani uređaj</value>
   </data>
   <data name="SetDefaultDeviceAction_LinkText" xml:space="preserve">
-    <value>Postavi {Device} kao zadani uređaj za reprodukciju</value>
+    <value>Postavi {Device} kao zadani uređaj</value>
   </data>
   <data name="SetDeviceMuteAction_AddText" xml:space="preserve">
     <value>Uključi ili isključi zvuk uređaja</value>
   </data>
   <data name="SetDeviceMuteAction_LinkText" xml:space="preserve">
-    <value>{Option} {Device}</value>
+    <value>{Option}: {Device}</value>
   </data>
   <data name="SetDeviceMuteAction_LinkTextToggle" xml:space="preserve">
-    <value>{Option} na {Device}</value>
+    <value>{Option}: {Device}</value>
   </data>
   <data name="SetDeviceVolumeAction_AddText" xml:space="preserve">
     <value>Postavi glasnoću uređaja</value>
   </data>
   <data name="SetDeviceVolumeAction_LinkText" xml:space="preserve">
-    <value>{Option} {Device} glasnoća na {Volume}&#x200B;{Unit}</value>
+    <value>{Option} glasnoću uređaja {Device} na {Volume}&#x200B;{Unit}</value>
   </data>
   <data name="SetDeviceVolumeAction_LinkTextIncrement" xml:space="preserve">
-    <value>{Option} {Device} glasnoća za {Volume}&#x200B;{Unit}</value>
+    <value>{Option} glasnoću uređaja {Device} za {Volume}&#x200B;{Unit}</value>
   </data>
   <data name="SetVariableAction_AddText" xml:space="preserve">
     <value>Postavi lokalnu varijablu</value>
@@ -560,16 +560,16 @@ Otvorite [https://eartrumpet.app/jmp/fixstartup] za rješavanje problema?</value
     <value>(postavi ime varijable)</value>
   </data>
   <data name="SetVariableAction_LinkText" xml:space="preserve">
-    <value>Postavi varijablu {Text} na {Option}</value>
+    <value>Postavi varijablu {Text} na vrijednost {Option}</value>
   </data>
   <data name="SetVariableAction_PromptText" xml:space="preserve">
-    <value>Unesi ime varijeable (npr. GameMode)</value>
+    <value>Unesi ime varijable (npr. isInGameMode)</value>
   </data>
   <data name="SetVolumeKind_Decrement" xml:space="preserve">
-    <value>Smanjivanje</value>
+    <value>Smanji</value>
   </data>
   <data name="SetVolumeKind_Increment" xml:space="preserve">
-    <value>Povećanje</value>
+    <value>Povećaj</value>
   </data>
   <data name="SetVolumeKind_Set" xml:space="preserve">
     <value>Postavi</value>
@@ -590,7 +590,7 @@ Otvorite [https://eartrumpet.app/jmp/fixstartup] za rješavanje problema?</value
     <value>Varijabla {Text} je {Option}</value>
   </data>
   <data name="VariableCondition_PromptText" xml:space="preserve">
-    <value>Unesi ime varijeable (npr. GameMode)</value>
+    <value>Unesi ime varijable (npr. isInGameMode)</value>
   </data>
   <data name="ToolbarDeleteText" xml:space="preserve">
     <value>Obriši</value>
@@ -675,5 +675,371 @@ Otvorite [https://eartrumpet.app/jmp/fixstartup] za rješavanje problema?</value
   </data>
   <data name="SettingsShowFullMixerWindowOnStartup" xml:space="preserve">
     <value>Prikaži cijeli prozor miksera pri pokretanju</value>
+  </data>
+  <data name="SettingsLogarithmicScaleMinimum" xml:space="preserve">
+    <value>Minimum logaritamske skale</value>
+  </data>
+  <data name="VolumeUnit_Percentage" xml:space="preserve">
+    <value>%</value>
+  </data>
+  <data name="VolumeUnit_Decibel" xml:space="preserve">
+    <value>dB</value>
+  </data>
+  <data name="AppearanceSettingsPageText" xml:space="preserve">
+    <value>Izgled</value>
+  </data>
+  <data name="SettingsLayoutDensityText" xml:space="preserve">
+    <value>Veličina prozora glasnoće i mješača</value>
+  </data>
+  <data name="SettingsLayoutDensityStandard" xml:space="preserve">
+    <value>Standardna</value>
+  </data>
+  <data name="SettingsLayoutDensityCompact" xml:space="preserve">
+    <value>Kompaktna</value>
+  </data>
+  <data name="SettingsLayoutDensityVeryCompact" xml:space="preserve">
+    <value>Vrlo kompaktna</value>
+  </data>
+  <data name="SettingsVisualStyleText" xml:space="preserve">
+    <value>Stil</value>
+  </data>
+  <data name="SettingsVisualStyleClassic" xml:space="preserve">
+    <value>Windows 10</value>
+  </data>
+  <data name="SettingsVisualStyleModern" xml:space="preserve">
+    <value>Windows 11</value>
+  </data>
+  <data name="SettingsSliderThumbRing" xml:space="preserve">
+    <value>Obrub oko ručice klizača</value>
+  </data>
+  <data name="SettingsRunAtStartup" xml:space="preserve">
+    <value>Pokreni EarTrumpet sa sustavom Windows</value>
+  </data>
+  <data name="SettingsWindowBackdropText" xml:space="preserve">
+    <value>Pozadina prozora</value>
+  </data>
+  <data name="SettingsWindowBackdropDescription" xml:space="preserve">
+    <value>Materijal sustava Windows 11 iza prozora glasnoće, mješača i postavki</value>
+  </data>
+  <data name="SettingsWindowBackdropUnsupportedText" xml:space="preserve">
+    <value>Potreban je Windows 11 verzije 22H2 ili novije, pa se koristi jednobojna pozadina</value>
+  </data>
+  <data name="SettingsWindowBackdropNone" xml:space="preserve">
+    <value>Jednobojna</value>
+  </data>
+  <data name="SettingsWindowBackdropMica" xml:space="preserve">
+    <value>Mica</value>
+  </data>
+  <data name="SettingsWindowBackdropMicaAlt" xml:space="preserve">
+    <value>Mica Alt</value>
+  </data>
+  <data name="SettingsWindowBackdropAcrylic" xml:space="preserve">
+    <value>Akril</value>
+  </data>
+  <data name="SettingsVisualStyleDescription" xml:space="preserve">
+    <value>Izgled prozora glasnoće i mješača</value>
+  </data>
+  <data name="SettingsLayoutDensityDescription" xml:space="preserve">
+    <value>Visina redaka i razmaci u prozoru glasnoće i mješaču</value>
+  </data>
+  <data name="AboutModifiedByText" xml:space="preserve">
+    <value>Izmijenio: {0}</value>
+  </data>
+  <data name="AboutModifiedByLabel" xml:space="preserve">
+    <value>Izmijenio</value>
+  </data>
+  <data name="AboutLinksText" xml:space="preserve">
+    <value>Povezane veze</value>
+  </data>
+  <data name="SettingsHotkeyHintText" xml:space="preserve">
+    <value>Kliknite polje i pritisnite kombinaciju tipki. Backspace ili Esc uklanja prečac.</value>
+  </data>
+  <data name="SettingsUseLegacyEarTrumpetIconDescription" xml:space="preserve">
+    <value>Ikona u području obavijesti iz ranijih verzija programa EarTrumpet</value>
+  </data>
+  <data name="SettingsShowRecordingDevicesText" xml:space="preserve">
+    <value>Prikaži mikrofone u prozoru glasnoće</value>
+  </data>
+  <data name="SettingsShowRecordingDevicesDescription" xml:space="preserve">
+    <value>Uređaji za snimanje i aplikacije koje ih koriste</value>
+  </data>
+  <data name="DefaultRecordingDeviceText" xml:space="preserve">
+    <value>Uvijek koristi zadani uređaj za snimanje</value>
+  </data>
+  <data name="SettingsAppThemeText" xml:space="preserve">
+    <value>Tema</value>
+  </data>
+  <data name="SettingsAppThemeDescription" xml:space="preserve">
+    <value>Boje prozora, prozora glasnoće i izbornika programa EarTrumpet</value>
+  </data>
+  <data name="SettingsAppThemeSystem" xml:space="preserve">
+    <value>Koristi postavku sustava</value>
+  </data>
+  <data name="SettingsAppThemeLight" xml:space="preserve">
+    <value>Svijetla</value>
+  </data>
+  <data name="SettingsAppThemeDark" xml:space="preserve">
+    <value>Tamna</value>
+  </data>
+  <data name="SettingsWindowsSettingsHeader" xml:space="preserve">
+    <value>Postavke sustava Windows</value>
+  </data>
+  <data name="SettingsWindowsSoundText" xml:space="preserve">
+    <value>Postavke zvuka</value>
+  </data>
+  <data name="SettingsWindowsMixerText" xml:space="preserve">
+    <value>Mješač glasnoće</value>
+  </data>
+  <data name="SettingsWindowsAppVolumeText" xml:space="preserve">
+    <value>Glasnoća aplikacija</value>
+  </data>
+  <data name="SettingsTrayIconText" xml:space="preserve">
+    <value>Ikona u području obavijesti</value>
+  </data>
+  <data name="SettingsTrayIconDescription" xml:space="preserve">
+    <value>Zvučnici prikazuju glasnoću i isključen zvuk; „Prema vrsti uređaja” prikazuje slušalice, slušalice s mikrofonom ili zaslon kada zvuk ide tamo; ostale ikone se ne mijenjaju</value>
+  </data>
+  <data name="SettingsTrayIconSystem" xml:space="preserve">
+    <value>Zvučnik sustava Windows</value>
+  </data>
+  <data name="SettingsTrayIconFilledSpeaker" xml:space="preserve">
+    <value>Ispunjeni zvučnik</value>
+  </data>
+  <data name="SettingsTrayIconLegacy" xml:space="preserve">
+    <value>Klasična ikona EarTrumpet</value>
+  </data>
+  <data name="SettingsTrayIconHeadphones" xml:space="preserve">
+    <value>Obojene slušalice</value>
+  </data>
+  <data name="SettingsTrayIconMegaphone" xml:space="preserve">
+    <value>Obojeni megafon</value>
+  </data>
+  <data name="SettingsTrayIconHeadphonesWave" xml:space="preserve">
+    <value>Slušalice sa zvukom</value>
+  </data>
+  <data name="SettingsTrayIconSoundWave" xml:space="preserve">
+    <value>Zvučni val</value>
+  </data>
+  <data name="SettingsTrayIconSliders" xml:space="preserve">
+    <value>Obojeni klizači</value>
+  </data>
+  <data name="SettingsSliderHoverStyleText" xml:space="preserve">
+    <value>Isticanje klizača pri prelasku mišem</value>
+  </data>
+  <data name="SettingsSliderHoverStyleDescription" xml:space="preserve">
+    <value>Pokazuje koji klizač mijenja kotačić miša</value>
+  </data>
+  <data name="SettingsSliderHoverStyleThickRail" xml:space="preserve">
+    <value>Deblja traka</value>
+  </data>
+  <data name="SettingsSliderHoverStyleHighlight" xml:space="preserve">
+    <value>Istaknuta pozadina</value>
+  </data>
+  <data name="SettingsSliderHoverStyleAccentRail" xml:space="preserve">
+    <value>Obojena traka</value>
+  </data>
+  <data name="SettingsSliderHoverStyleDot" xml:space="preserve">
+    <value>Samo ručica</value>
+  </data>
+  <data name="SettingsColorMutedSlidersText" xml:space="preserve">
+    <value>Crveni klizač glasnoće kad je zvuk isključen</value>
+  </data>
+  <data name="SettingsColorMutedSlidersDescription" xml:space="preserve">
+    <value>Klizač uređaja ili aplikacije s isključenim zvukom postaje crven kao i njegova ikona, umjesto da samo izblijedi</value>
+  </data>
+  <data name="SettingsRecordingDevicesSeparateColumnText" xml:space="preserve">
+    <value>Mikrofoni u zasebnom stupcu</value>
+  </data>
+  <data name="SettingsRecordingDevicesSeparateColumnDescription" xml:space="preserve">
+    <value>Prozor glasnoće u dva stupca: uređaji za reprodukciju lijevo, uređaji za snimanje desno</value>
+  </data>
+  <data name="MuteToolTip" xml:space="preserve">
+    <value>Isključi zvuk</value>
+  </data>
+  <data name="UnmuteToolTip" xml:space="preserve">
+    <value>Uključi zvuk</value>
+  </data>
+  <data name="HideInFlyoutButtonText" xml:space="preserve">
+    <value>Sakrij iz prozora glasnoće</value>
+  </data>
+  <data name="SettingsHiddenItemsPageText" xml:space="preserve">
+    <value>Skrivene stavke</value>
+  </data>
+  <data name="SettingsHiddenItemsDescription" xml:space="preserve">
+    <value>Skriveni uređaji i aplikacije ne prikazuju se u prozoru glasnoće, ali ih mješač i dalje prikazuje. Zadani uređaj uvijek je prikazan. Da biste sakrili uređaj ili aplikaciju, kliknite ga desnom tipkom miša u prozoru glasnoće i odaberite prekriženo oko.</value>
+  </data>
+  <data name="SettingsHiddenItemsEmptyText" xml:space="preserve">
+    <value>Ništa nije skriveno</value>
+  </data>
+  <data name="SettingsHiddenItemShowButton" xml:space="preserve">
+    <value>Prikaži</value>
+  </data>
+  <data name="SettingsHiddenItemPlaybackDevice" xml:space="preserve">
+    <value>Uređaj za reprodukciju</value>
+  </data>
+  <data name="SettingsHiddenItemRecordingDevice" xml:space="preserve">
+    <value>Mikrofon</value>
+  </data>
+  <data name="SettingsHiddenItemApp" xml:space="preserve">
+    <value>Aplikacija</value>
+  </data>
+  <data name="SettingsLanguageText" xml:space="preserve">
+    <value>Jezik</value>
+  </data>
+  <data name="SettingsLanguageDescription" xml:space="preserve">
+    <value>Jezik prozora i izbornika programa EarTrumpet Next</value>
+  </data>
+  <data name="SettingsLanguageAuto" xml:space="preserve">
+    <value>Kao u sustavu Windows</value>
+  </data>
+  <data name="SettingsLanguageRestartText" xml:space="preserve">
+    <value>Novi jezik koristit će se nakon ponovnog pokretanja programa EarTrumpet Next</value>
+  </data>
+  <data name="SettingsLanguageRestartButton" xml:space="preserve">
+    <value>Ponovno pokreni</value>
+  </data>
+  <data name="WelcomeSubtitle" xml:space="preserve">
+    <value>EarTrumpet Next već je u području obavijesti. Kliknite njegovu ikonu za glasnoću svake aplikacije ili je kliknite desnom tipkom miša za mješač i postavke.</value>
+  </data>
+  <data name="WelcomeStartButton" xml:space="preserve">
+    <value>Započni</value>
+  </data>
+  <data name="WelcomePreviousSlide" xml:space="preserve">
+    <value>Natrag</value>
+  </data>
+  <data name="WelcomeNextSlide" xml:space="preserve">
+    <value>Dalje</value>
+  </data>
+  <data name="WelcomeSlide1Title" xml:space="preserve">
+    <value>Glasnoća svake aplikacije</value>
+  </data>
+  <data name="WelcomeSlide1Text" xml:space="preserve">
+    <value>Uređaji i aplikacije, svaki sa svojim klizačem i mjeračem razine, u stilu sustava Windows 11.</value>
+  </data>
+  <data name="WelcomeSlide2Title" xml:space="preserve">
+    <value>Svijetla i tamna tema</value>
+  </data>
+  <data name="WelcomeSlide2Text" xml:space="preserve">
+    <value>Kao u sustavu Windows ili po izboru u Postavke &gt; Izgled.</value>
+  </data>
+  <data name="WelcomeSlide3Title" xml:space="preserve">
+    <value>Mikrofoni</value>
+  </data>
+  <data name="WelcomeSlide3Text" xml:space="preserve">
+    <value>Mikrofoni i aplikacije koje ih koriste, ispod zvučnika ili u vlastitom stupcu.</value>
+  </data>
+  <data name="WelcomeSlide4Title" xml:space="preserve">
+    <value>Mješač glasnoće</value>
+  </data>
+  <data name="WelcomeSlide4Text" xml:space="preserve">
+    <value>Svi uređaji jedan pored drugoga. Otvorite ga iz izbornika ikone u području obavijesti.</value>
+  </data>
+  <data name="WelcomeSlide5Title" xml:space="preserve">
+    <value>Prilagodite ga sebi</value>
+  </data>
+  <data name="WelcomeSlide5Text" xml:space="preserve">
+    <value>Mica, veličina, jezik, ikona u području obavijesti, isticanje klizača, skriveni uređaji i aplikacije i još mnogo toga.</value>
+  </data>
+  <data name="WelcomeSlide6Title" xml:space="preserve">
+    <value>Stil sustava Windows 10</value>
+  </data>
+  <data name="WelcomeSlide6Text" xml:space="preserve">
+    <value>Više volite klasični izgled programa EarTrumpet? Prebacite se na njega u Postavke &gt; Izgled.</value>
+  </data>
+  <data name="SettingsPlaybackVolumeStepText" xml:space="preserve">
+    <value>Korak glasnoće za zvuk</value>
+  </data>
+  <data name="SettingsPlaybackVolumeStepDescription" xml:space="preserve">
+    <value>Zvučnici, slušalice i njihove aplikacije: jedan pomak kotačića miša ili jedan pritisak prečaca za glasnoću, od 1 do 100 %</value>
+  </data>
+  <data name="SettingsRecordingVolumeStepText" xml:space="preserve">
+    <value>Korak glasnoće za mikrofone</value>
+  </data>
+  <data name="SettingsRecordingVolumeStepDescription" xml:space="preserve">
+    <value>Mikrofoni i aplikacije koje ih koriste: jedan pomak kotačića miša, od 1 do 100 %</value>
+  </data>
+  <data name="AppOrDeviceDbFormatAccessibleText" xml:space="preserve">
+    <value>"Glasnoća {Volume} dB - {Name}"</value>
+  </data>
+  <data name="MoveMenuNotConnectedDeviceFormat" xml:space="preserve">
+    <value>{0} (nije povezano)</value>
+  </data>
+  <data name="MoveMenuUnknownDeviceText" xml:space="preserve">
+    <value>Nepoznati uređaj</value>
+  </data>
+  <data name="DefaultMicrophoneMenuText" xml:space="preserve">
+    <value>Zadani mikrofon</value>
+  </data>
+  <data name="DefaultOutputDeviceMenuText" xml:space="preserve">
+    <value>Zadani izlazni uređaj</value>
+  </data>
+  <data name="ContextMenuNoRecordingDevices" xml:space="preserve">
+    <value>Uređaji za snimanje nisu pronađeni</value>
+  </data>
+  <data name="TrayMenuMixerText" xml:space="preserve">
+    <value>Mješač glasnoće</value>
+  </data>
+  <data name="TrayMenuSettingsText" xml:space="preserve">
+    <value>Postavke</value>
+  </data>
+  <data name="SettingsShowWindowsLegacyMenuText" xml:space="preserve">
+    <value>Prikaži „Stari izbornik Windowsa” u izborniku ikone</value>
+  </data>
+  <data name="SettingsShowWindowsLegacyMenuDescription" xml:space="preserve">
+    <value>Podizbornik sa starim prozorima zvuka sustava Windows: stari mješač glasnoće, uređaji, zvukovi</value>
+  </data>
+  <data name="SettingsChangeCommunicationsDeviceText" xml:space="preserve">
+    <value>Mijenjaj i komunikacijski uređaj</value>
+  </data>
+  <data name="SettingsChangeCommunicationsDeviceDescription" xml:space="preserve">
+    <value>Uređaj odabran u izborniku ikone postaje i zadani komunikacijski uređaj za pozive u aplikacijama Discord, Teams, Zoom (zvučnici i mikrofoni)</value>
+  </data>
+  <data name="ActionsPageDescription" xml:space="preserve">
+    <value>Prečaci i automatizacija: kada se nešto dogodi, EarTrumpet učini ono što ste postavili — promijeni zadani uređaj, promijeni glasnoću ili isključi zvuk uređaja ili aplikacije.</value>
+  </data>
+  <data name="ActionsEmptyText" xml:space="preserve">
+    <value>Još nema akcija</value>
+  </data>
+  <data name="ActionsEmptyDescription" xml:space="preserve">
+    <value>Stvorite je gumbom „Nova akcija”, na primjer prečac koji prebacuje između slušalica i zvučnika.</value>
+  </data>
+  <data name="ActionNameText" xml:space="preserve">
+    <value>Naziv</value>
+  </data>
+  <data name="ActionSummaryEmptyText" xml:space="preserve">
+    <value>Još nije postavljeno</value>
+  </data>
+  <data name="ImportFailedTitle" xml:space="preserve">
+    <value>Uvoz nije uspio</value>
+  </data>
+  <data name="ImportFailedText" xml:space="preserve">
+    <value>Ova datoteka nije datoteka akcija programa EarTrumpet ili je oštećena.</value>
+  </data>
+  <data name="ImportFailedButtonText" xml:space="preserve">
+    <value>U redu</value>
+  </data>
+  <data name="ExportButtonText" xml:space="preserve">
+    <value>Izvezi…</value>
+  </data>
+  <data name="ImportButtonText" xml:space="preserve">
+    <value>Uvezi…</value>
+  </data>
+  <data name="ActionsHotkeyPromptText" xml:space="preserve">
+    <value>Pritisnite tipke, na primjer Ctrl+Alt+1</value>
+  </data>
+  <data name="ActionsVolumeText" xml:space="preserve">
+    <value>Glasnoća</value>
+  </data>
+  <data name="SettingsNewAppVolumeText" xml:space="preserve">
+    <value>Glasnoća novih aplikacija</value>
+  </data>
+  <data name="SettingsNewAppVolumeDescription" xml:space="preserve">
+    <value>Aplikacija koju EarTrumpet vidi prvi put počinje s ovom glasnoćom umjesto sa 100 %. Poznate aplikacije zadržavaju glasnoću koju Windows pamti za njih.</value>
+  </data>
+  <data name="SettingsNewAppVolumeLevelText" xml:space="preserve">
+    <value>Početna glasnoća</value>
+  </data>
+  <data name="SettingsTrayIconByDeviceType" xml:space="preserve">
+    <value>Prema vrsti uređaja</value>
   </data>
 </root>

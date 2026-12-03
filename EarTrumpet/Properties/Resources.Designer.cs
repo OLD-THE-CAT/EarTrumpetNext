@@ -945,6 +945,150 @@ namespace EarTrumpet.Properties {
                 return ResourceManager.GetString("NewActionText", resourceCulture);
             }
         }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Hotkeys and automation: when something happens, EarTrumpet does what you set....
+        /// </summary>
+        public static string ActionsPageDescription {
+            get {
+                return ResourceManager.GetString("ActionsPageDescription", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to No actions yet.
+        /// </summary>
+        public static string ActionsEmptyText {
+            get {
+                return ResourceManager.GetString("ActionsEmptyText", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Make one with New action, for example a hotkey that switches between your headphones and speakers..
+        /// </summary>
+        public static string ActionsEmptyDescription {
+            get {
+                return ResourceManager.GetString("ActionsEmptyDescription", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Name.
+        /// </summary>
+        public static string ActionNameText {
+            get {
+                return ResourceManager.GetString("ActionNameText", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Not set up yet.
+        /// </summary>
+        public static string ActionSummaryEmptyText {
+            get {
+                return ResourceManager.GetString("ActionSummaryEmptyText", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Couldn't import.
+        /// </summary>
+        public static string ImportFailedTitle {
+            get {
+                return ResourceManager.GetString("ImportFailedTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to This file isn't an EarTrumpet actions file, or it is damaged..
+        /// </summary>
+        public static string ImportFailedText {
+            get {
+                return ResourceManager.GetString("ImportFailedText", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to OK.
+        /// </summary>
+        public static string ImportFailedButtonText {
+            get {
+                return ResourceManager.GetString("ImportFailedButtonText", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Export….
+        /// </summary>
+        public static string ExportButtonText {
+            get {
+                return ResourceManager.GetString("ExportButtonText", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Import….
+        /// </summary>
+        public static string ImportButtonText {
+            get {
+                return ResourceManager.GetString("ImportButtonText", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Press the keys, for example Ctrl+Alt+1.
+        /// </summary>
+        public static string ActionsHotkeyPromptText {
+            get {
+                return ResourceManager.GetString("ActionsHotkeyPromptText", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Volume.
+        /// </summary>
+        public static string ActionsVolumeText {
+            get {
+                return ResourceManager.GetString("ActionsVolumeText", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Volume of new apps.
+        /// </summary>
+        public static string SettingsNewAppVolumeText {
+            get {
+                return ResourceManager.GetString("SettingsNewAppVolumeText", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to An app EarTrumpet sees for the first time starts at this volume instead of 100%....
+        /// </summary>
+        public static string SettingsNewAppVolumeDescription {
+            get {
+                return ResourceManager.GetString("SettingsNewAppVolumeDescription", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to The volume they start at.
+        /// </summary>
+        public static string SettingsNewAppVolumeLevelText {
+            get {
+                return ResourceManager.GetString("SettingsNewAppVolumeLevelText", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to By device type.
+        /// </summary>
+        public static string SettingsTrayIconByDeviceType {
+            get {
+                return ResourceManager.GetString("SettingsTrayIconByDeviceType", resourceCulture);
+            }
+        }
         
         /// <summary>
         ///   Looks up a localized string similar to It doesn&apos;t look like you have any playback devices..
@@ -2063,7 +2207,7 @@ namespace EarTrumpet.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to The speakers show the volume and mute, the other icons stay the same.
+        ///   Looks up a localized string similar to The speakers show the volume and mute; By device type shows headphones, a headset or a display....
         /// </summary>
         public static string SettingsTrayIconDescription {
             get {
@@ -2536,6 +2680,150 @@ namespace EarTrumpet.Properties {
         public static string WelcomeSlide6Text {
             get {
                 return ResourceManager.GetString("WelcomeSlide6Text", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Volume step for sound.
+        /// </summary>
+        public static string SettingsPlaybackVolumeStepText {
+            get {
+                return ResourceManager.GetString("SettingsPlaybackVolumeStepText", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Speakers, headphones and their apps: one notch of the mouse wheel or one press of the volume shortcuts, 1 to 100%.
+        /// </summary>
+        public static string SettingsPlaybackVolumeStepDescription {
+            get {
+                return ResourceManager.GetString("SettingsPlaybackVolumeStepDescription", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Volume step for microphones.
+        /// </summary>
+        public static string SettingsRecordingVolumeStepText {
+            get {
+                return ResourceManager.GetString("SettingsRecordingVolumeStepText", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Microphones and the apps using them: one notch of the mouse wheel, 1 to 100%.
+        /// </summary>
+        public static string SettingsRecordingVolumeStepDescription {
+            get {
+                return ResourceManager.GetString("SettingsRecordingVolumeStepDescription", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to &quot;{Volume} dB volume - {Name}&quot;.
+        /// </summary>
+        public static string AppOrDeviceDbFormatAccessibleText {
+            get {
+                return ResourceManager.GetString("AppOrDeviceDbFormatAccessibleText", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to {0} (not connected).
+        /// </summary>
+        public static string MoveMenuNotConnectedDeviceFormat {
+            get {
+                return ResourceManager.GetString("MoveMenuNotConnectedDeviceFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Unknown device.
+        /// </summary>
+        public static string MoveMenuUnknownDeviceText {
+            get {
+                return ResourceManager.GetString("MoveMenuUnknownDeviceText", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Default microphone.
+        /// </summary>
+        public static string DefaultMicrophoneMenuText {
+            get {
+                return ResourceManager.GetString("DefaultMicrophoneMenuText", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to No recording devices found.
+        /// </summary>
+        public static string ContextMenuNoRecordingDevices {
+            get {
+                return ResourceManager.GetString("ContextMenuNoRecordingDevices", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Default output device.
+        /// </summary>
+        public static string DefaultOutputDeviceMenuText {
+            get {
+                return ResourceManager.GetString("DefaultOutputDeviceMenuText", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Volume Mixer.
+        /// </summary>
+        public static string TrayMenuMixerText {
+            get {
+                return ResourceManager.GetString("TrayMenuMixerText", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Settings.
+        /// </summary>
+        public static string TrayMenuSettingsText {
+            get {
+                return ResourceManager.GetString("TrayMenuSettingsText", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Show &quot;Windows Legacy&quot; in the tray icon menu.
+        /// </summary>
+        public static string SettingsShowWindowsLegacyMenuText {
+            get {
+                return ResourceManager.GetString("SettingsShowWindowsLegacyMenuText", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to A submenu with the old sound windows of Windows: the legacy volume mixer, devices, sounds.
+        /// </summary>
+        public static string SettingsShowWindowsLegacyMenuDescription {
+            get {
+                return ResourceManager.GetString("SettingsShowWindowsLegacyMenuDescription", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Also change the communications device.
+        /// </summary>
+        public static string SettingsChangeCommunicationsDeviceText {
+            get {
+                return ResourceManager.GetString("SettingsChangeCommunicationsDeviceText", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to A device picked in the tray icon menu also becomes the default communications device, for calls in Discord, Teams, Zoom (speakers and microphones).
+        /// </summary>
+        public static string SettingsChangeCommunicationsDeviceDescription {
+            get {
+                return ResourceManager.GetString("SettingsChangeCommunicationsDeviceDescription", resourceCulture);
             }
         }
     }

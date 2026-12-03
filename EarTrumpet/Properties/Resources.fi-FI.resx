@@ -136,7 +136,7 @@
     <value>Näyttää siltä, että sinulla ei ole toistolaitteita.</value>
   </data>
   <data name="NoDeviceTrayText" xml:space="preserve">
-    <value>EarTrumpet: Ei toistolaitteita</value>
+    <value>EarTrumpet Next: Ei toistolaitteita</value>
   </data>
   <data name="PlaybackDevicesText" xml:space="preserve">
     <value>Toistolaitteet</value>
@@ -238,7 +238,7 @@
     <value>Määritä pikanäppäimet tai hae apua</value>
   </data>
   <data name="SettingsTitle" xml:space="preserve">
-    <value>EarTrumpet asetukset</value>
+    <value>EarTrumpet Next -asetukset</value>
   </data>
   <data name="ShortcutsPageText" xml:space="preserve">
     <value>Pikanäppäimet</value>
@@ -277,7 +277,7 @@
     <value>Sulje</value>
   </data>
   <data name="WelcomeDialogHeaderText" xml:space="preserve">
-    <value>Tervetuloa EarTrumpettiin</value>
+    <value>Tervetuloa EarTrumpet Nextiin</value>
   </data>
   <data name="CriticalFailureDialogHeaderText" xml:space="preserve">
     <value>EarTrumpetia ei voitu käynnistää</value>
@@ -288,7 +288,7 @@
 Avaa [https://eartrumpet.app/jmp/fixfonts] nyt?</value>
   </data>
   <data name="MissingPoliciesDialogHeaderText" xml:space="preserve">
-    <value>EarTrumpet</value>
+    <value>EarTrumpet Next</value>
   </data>
   <data name="MissingPoliciesHelpText" xml:space="preserve">
     <value>Windowsista puuttuu rekisterimerkintöjä jotka mahdollistavat EarTrumpetin automaattisen käynnistymisen.
@@ -311,7 +311,7 @@ Avaa [https://eartrumpet.app/jmp/fixstartup] tämän ratkaisemiseksi?</value>
     <value>Suorita</value>
   </data>
   <data name="AddActionText" xml:space="preserve">
-    <value>Lisää toimenpide</value>
+    <value>Lisää toiminto</value>
   </data>
   <data name="AddConditionText" xml:space="preserve">
     <value>Lisää ehto</value>
@@ -344,7 +344,7 @@ Avaa [https://eartrumpet.app/jmp/fixstartup] tämän ratkaisemiseksi?</value>
     <value>on poistettu</value>
   </data>
   <data name="AudioAppEventKind_Unmuted" xml:space="preserve">
-    <value>on mykistämätön</value>
+    <value>ei ole enää mykistetty</value>
   </data>
   <data name="AudioDeviceEventKind_Added" xml:space="preserve">
     <value>on lisätty</value>
@@ -353,7 +353,7 @@ Avaa [https://eartrumpet.app/jmp/fixstartup] tämän ratkaisemiseksi?</value>
     <value>asetetaan oletukseksi</value>
   </data>
   <data name="AudioDeviceEventKind_LeavingDefault" xml:space="preserve">
-    <value>jätetään oletukseksi</value>
+    <value>ei ole enää oletus</value>
   </data>
   <data name="AudioDeviceEventKind_Removed" xml:space="preserve">
     <value>on poistettu</value>
@@ -374,25 +374,25 @@ Avaa [https://eartrumpet.app/jmp/fixstartup] tämän ratkaisemiseksi?</value>
     <value>ja</value>
   </data>
   <data name="ConditionsHelpText" xml:space="preserve">
-    <value>Suodattimen määrittäminen on vapaaehtoista, mutta sallii edistyneempien toimintojen luomisen. Kaikkien ehtojen on oltava tosi ennen kuin toimintoja suoritetaan.</value>
+    <value>Valinnainen. Toiminto suoritetaan vain, kun kaikki nämä ehdot täyttyvät.</value>
   </data>
   <data name="ConditionVerbText" xml:space="preserve">
-    <value>Edistynyt suodatin</value>
+    <value>Vain jos</value>
   </data>
   <data name="ContextMenuTrigger_AddText" xml:space="preserve">
-    <value>Käytän tämän toiminnon kontekstivalikon nimikettä</value>
+    <value>Valitsen tämän toiminnon ilmaisinalueen kuvakkeen valikosta</value>
   </data>
   <data name="ContextMenuTrigger_LinkText" xml:space="preserve">
-    <value>Käytän tämän toiminnon kontekstivalikon nimikettä</value>
+    <value>Valitsen tämän toiminnon ilmaisinalueen kuvakkeen valikosta</value>
   </data>
   <data name="DefaultDeviceCondition_AddText" xml:space="preserve">
-    <value>Jos oletussoittolaite on tai ei ole</value>
+    <value>Jos laite on tai ei ole oletuslaite</value>
   </data>
   <data name="DefaultDeviceCondition_LinkText" xml:space="preserve">
     <value>{Device} {Option} oletuslaite</value>
   </data>
   <data name="DefaultPlaybackDeviceText" xml:space="preserve">
-    <value>Oletus toistolaite</value>
+    <value>Oletustoistolaite</value>
   </data>
   <data name="DeviceEventTrigger_AddText" xml:space="preserve">
     <value>Äänilaite on lisätty, poistettu, asetettu oletukseksi, ...</value>
@@ -416,7 +416,7 @@ Avaa [https://eartrumpet.app/jmp/fixstartup] tämän ratkaisemiseksi?</value>
     <value>EarTrumpet käynnistyy tai sulkeutuu</value>
   </data>
   <data name="EventTrigger_LinkText" xml:space="preserve">
-    <value> EarTrumpet {Option}</value>
+    <value>EarTrumpet {Option}</value>
   </data>
   <data name="EveryAppText" xml:space="preserve">
     <value>Jokainen sovellus</value>
@@ -437,7 +437,7 @@ Avaa [https://eartrumpet.app/jmp/fixstartup] tämän ratkaisemiseksi?</value>
     <value>(valitse pikanäppäin)</value>
   </data>
   <data name="HotkeyTrigger_LinkText" xml:space="preserve">
-    <value>{Hotkey} on kirjoitettu</value>
+    <value>Pikanäppäintä {Hotkey} painetaan</value>
   </data>
   <data name="ImportAndExportTitle" xml:space="preserve">
     <value>Tuo / Vie</value>
@@ -446,7 +446,7 @@ Avaa [https://eartrumpet.app/jmp/fixstartup] tämän ratkaisemiseksi?</value>
     <value>Tuo</value>
   </data>
   <data name="ImportHelpText" xml:space="preserve">
-    <value>Palauta kopio toiminnoistasi tiedostosta.</value>
+    <value>Lisää toimintoja tiedostosta. Täällä jo oleva toiminto korvataan sen tiedostossa olevalla kopiolla.</value>
   </data>
   <data name="MuteKind_Mute" xml:space="preserve">
     <value>Mykistä</value>
@@ -476,10 +476,10 @@ Avaa [https://eartrumpet.app/jmp/fixstartup] tämän ratkaisemiseksi?</value>
     <value>(kirjoita prosessin nimi)</value>
   </data>
   <data name="ProcessCondition_LinkText" xml:space="preserve">
-    <value>Kun {Text} {Option}</value>
+    <value>Prosessi {Text} {Option}</value>
   </data>
   <data name="ProcessCondition_PromptText" xml:space="preserve">
-    <value>Prosessin nimi (esim. muistilehtiö)</value>
+    <value>Prosessin nimi (esim. notepad)</value>
   </data>
   <data name="ProcessEventKind_Start" xml:space="preserve">
     <value>käynnistyy</value>
@@ -500,13 +500,13 @@ Avaa [https://eartrumpet.app/jmp/fixstartup] tämän ratkaisemiseksi?</value>
     <value>(anna prosessin nimi)</value>
   </data>
   <data name="ProcessTrigger_LinkText" xml:space="preserve">
-    <value>Kun {Text} {Option}</value>
+    <value>Prosessi {Text} {Option}</value>
   </data>
   <data name="ProcessTrigger_PromptText" xml:space="preserve">
-    <value>Prosessin nimi (esim. muistilehtiö)</value>
+    <value>Prosessin nimi (esim. notepad)</value>
   </data>
   <data name="RecordingDeviceGroupText" xml:space="preserve">
-    <value>Tallennetaan</value>
+    <value>Tallennus</value>
   </data>
   <data name="RemoveText" xml:space="preserve">
     <value>Poista</value>
@@ -518,40 +518,40 @@ Avaa [https://eartrumpet.app/jmp/fixstartup] tämän ratkaisemiseksi?</value>
     <value>Mykistä tai poista mykistys sovelluksessa</value>
   </data>
   <data name="SetAppMuteAction_LinkText" xml:space="preserve">
-    <value>{Option} {App} kohteessa {Device}</value>
+    <value>{Option}: {App} kohteessa {Device}</value>
   </data>
   <data name="SetAppVolumeAction_AddText" xml:space="preserve">
     <value>Aseta sovelluksen äänenvoimakkuus</value>
   </data>
   <data name="SetAppVolumeAction_LinkText" xml:space="preserve">
-    <value>{Option} {App} äänenvoimakkuus {Volume}&#x200B;{Unit} laitteella {Device}</value>
+    <value>{Option} sovelluksen {App} äänenvoimakkuudeksi {Volume}&#x200B;{Unit} laitteella {Device}</value>
   </data>
   <data name="SetAppVolumeAction_LinkTextIncrement" xml:space="preserve">
-    <value>{Option} {App} äänenvoimakkuus {Volume}&#x200B;{Unit} laitteelta {Device}</value>
+    <value>{Option} sovelluksen {App} äänenvoimakkuutta {Volume}&#x200B;{Unit} laitteella {Device}</value>
   </data>
   <data name="SetDefaultDeviceAction_AddText" xml:space="preserve">
-    <value>Aseta oletussoittolaite</value>
+    <value>Aseta oletuslaite</value>
   </data>
   <data name="SetDefaultDeviceAction_LinkText" xml:space="preserve">
-    <value>Aseta {Device} oletustoistolaitteeksi</value>
+    <value>Aseta {Device} oletuslaitteeksi</value>
   </data>
   <data name="SetDeviceMuteAction_AddText" xml:space="preserve">
     <value>Mykistä tai poista mykistys laitteesta</value>
   </data>
   <data name="SetDeviceMuteAction_LinkText" xml:space="preserve">
-    <value>{Option} {Device}</value>
+    <value>{Option}: {Device}</value>
   </data>
   <data name="SetDeviceMuteAction_LinkTextToggle" xml:space="preserve">
     <value>{Option} kohteessa {Device}</value>
   </data>
   <data name="SetDeviceVolumeAction_AddText" xml:space="preserve">
-    <value>Aseta laitteen äänenvoimakkuudeksi</value>
+    <value>Aseta laitteen äänenvoimakkuus</value>
   </data>
   <data name="SetDeviceVolumeAction_LinkText" xml:space="preserve">
-    <value>{Option} {Device} äänenvoimakkuus {Volume}&#x200B;{Unit} saakka</value>
+    <value>{Option} laitteen {Device} äänenvoimakkuudeksi {Volume}&#x200B;{Unit}</value>
   </data>
   <data name="SetDeviceVolumeAction_LinkTextIncrement" xml:space="preserve">
-    <value>{Option} {Device} äänenvoimakkuutta {Volume}&#x200B;{Unit}</value>
+    <value>{Option} laitteen {Device} äänenvoimakkuutta {Volume}&#x200B;{Unit}</value>
   </data>
   <data name="SetVariableAction_AddText" xml:space="preserve">
     <value>Aseta paikallinen muuttuja</value>
@@ -684,5 +684,362 @@ Avaa [https://eartrumpet.app/jmp/fixstartup] tämän ratkaisemiseksi?</value>
   </data>
   <data name="VolumeUnit_Decibel" xml:space="preserve">
     <value>dB</value>
+  </data>
+  <data name="AppearanceSettingsPageText" xml:space="preserve">
+    <value>Ulkoasu</value>
+  </data>
+  <data name="SettingsLayoutDensityText" xml:space="preserve">
+    <value>Äänenvoimakkuusikkunan ja mikserin koko</value>
+  </data>
+  <data name="SettingsLayoutDensityStandard" xml:space="preserve">
+    <value>Normaali</value>
+  </data>
+  <data name="SettingsLayoutDensityCompact" xml:space="preserve">
+    <value>Tiivis</value>
+  </data>
+  <data name="SettingsLayoutDensityVeryCompact" xml:space="preserve">
+    <value>Erittäin tiivis</value>
+  </data>
+  <data name="SettingsVisualStyleText" xml:space="preserve">
+    <value>Tyyli</value>
+  </data>
+  <data name="SettingsVisualStyleClassic" xml:space="preserve">
+    <value>Windows 10</value>
+  </data>
+  <data name="SettingsVisualStyleModern" xml:space="preserve">
+    <value>Windows 11</value>
+  </data>
+  <data name="SettingsSliderThumbRing" xml:space="preserve">
+    <value>Rengas liukusäätimen nupin ympärillä</value>
+  </data>
+  <data name="SettingsRunAtStartup" xml:space="preserve">
+    <value>Käynnistä EarTrumpet Windowsin mukana</value>
+  </data>
+  <data name="SettingsWindowBackdropText" xml:space="preserve">
+    <value>Ikkunan tausta</value>
+  </data>
+  <data name="SettingsWindowBackdropDescription" xml:space="preserve">
+    <value>Windows 11 -materiaali äänenvoimakkuusikkunan, mikserin ja asetusten takana</value>
+  </data>
+  <data name="SettingsWindowBackdropUnsupportedText" xml:space="preserve">
+    <value>Vaatii Windows 11:n version 22H2 tai uudemman, joten käytetään yhtenäistä taustaa</value>
+  </data>
+  <data name="SettingsWindowBackdropNone" xml:space="preserve">
+    <value>Yhtenäinen</value>
+  </data>
+  <data name="SettingsWindowBackdropMica" xml:space="preserve">
+    <value>Mica</value>
+  </data>
+  <data name="SettingsWindowBackdropMicaAlt" xml:space="preserve">
+    <value>Mica Alt</value>
+  </data>
+  <data name="SettingsWindowBackdropAcrylic" xml:space="preserve">
+    <value>Akryyli</value>
+  </data>
+  <data name="SettingsVisualStyleDescription" xml:space="preserve">
+    <value>Äänenvoimakkuusikkunan ja mikserin ulkoasu</value>
+  </data>
+  <data name="SettingsLayoutDensityDescription" xml:space="preserve">
+    <value>Rivikorkeus ja välit äänenvoimakkuusikkunassa ja mikserissä</value>
+  </data>
+  <data name="AboutModifiedByText" xml:space="preserve">
+    <value>Muokannut {0}</value>
+  </data>
+  <data name="AboutModifiedByLabel" xml:space="preserve">
+    <value>Muokannut</value>
+  </data>
+  <data name="AboutLinksText" xml:space="preserve">
+    <value>Aiheeseen liittyvät linkit</value>
+  </data>
+  <data name="SettingsHotkeyHintText" xml:space="preserve">
+    <value>Napsauta kenttää ja paina näppäinyhdistelmää. Backspace tai Esc poistaa pikanäppäimen.</value>
+  </data>
+  <data name="SettingsUseLegacyEarTrumpetIconDescription" xml:space="preserve">
+    <value>Ilmaisinalueen kuvake EarTrumpetin aiemmista versioista</value>
+  </data>
+  <data name="SettingsShowRecordingDevicesText" xml:space="preserve">
+    <value>Näytä mikrofonit äänenvoimakkuusikkunassa</value>
+  </data>
+  <data name="SettingsShowRecordingDevicesDescription" xml:space="preserve">
+    <value>Tallennuslaitteet ja niitä käyttävät sovellukset</value>
+  </data>
+  <data name="DefaultRecordingDeviceText" xml:space="preserve">
+    <value>Käytä aina oletustallennuslaitetta</value>
+  </data>
+  <data name="SettingsAppThemeText" xml:space="preserve">
+    <value>Teema</value>
+  </data>
+  <data name="SettingsAppThemeDescription" xml:space="preserve">
+    <value>EarTrumpetin ikkunoiden, äänenvoimakkuusikkunan ja valikkojen värit</value>
+  </data>
+  <data name="SettingsAppThemeSystem" xml:space="preserve">
+    <value>Käytä järjestelmän asetusta</value>
+  </data>
+  <data name="SettingsAppThemeLight" xml:space="preserve">
+    <value>Vaalea</value>
+  </data>
+  <data name="SettingsAppThemeDark" xml:space="preserve">
+    <value>Tumma</value>
+  </data>
+  <data name="SettingsWindowsSettingsHeader" xml:space="preserve">
+    <value>Windows-asetukset</value>
+  </data>
+  <data name="SettingsWindowsSoundText" xml:space="preserve">
+    <value>Ääniasetukset</value>
+  </data>
+  <data name="SettingsWindowsMixerText" xml:space="preserve">
+    <value>Äänenvoimakkuuden mikseri</value>
+  </data>
+  <data name="SettingsWindowsAppVolumeText" xml:space="preserve">
+    <value>Sovellusten äänenvoimakkuus</value>
+  </data>
+  <data name="SettingsTrayIconText" xml:space="preserve">
+    <value>Ilmaisinalueen kuvake</value>
+  </data>
+  <data name="SettingsTrayIconDescription" xml:space="preserve">
+    <value>Kaiuttimet näyttävät äänenvoimakkuuden ja mykistyksen; ”Laitteen tyypin mukaan” näyttää kuulokkeet, kuulokemikrofonin tai näytön, kun ääni menee sinne; muut kuvakkeet pysyvät samoina</value>
+  </data>
+  <data name="SettingsTrayIconSystem" xml:space="preserve">
+    <value>Windowsin kaiutin</value>
+  </data>
+  <data name="SettingsTrayIconFilledSpeaker" xml:space="preserve">
+    <value>Täytetty kaiutin</value>
+  </data>
+  <data name="SettingsTrayIconLegacy" xml:space="preserve">
+    <value>Klassinen EarTrumpet-kuvake</value>
+  </data>
+  <data name="SettingsTrayIconHeadphones" xml:space="preserve">
+    <value>Värilliset kuulokkeet</value>
+  </data>
+  <data name="SettingsTrayIconMegaphone" xml:space="preserve">
+    <value>Värillinen megafoni</value>
+  </data>
+  <data name="SettingsTrayIconHeadphonesWave" xml:space="preserve">
+    <value>Kuulokkeet ja ääni</value>
+  </data>
+  <data name="SettingsTrayIconSoundWave" xml:space="preserve">
+    <value>Ääniaalto</value>
+  </data>
+  <data name="SettingsTrayIconSliders" xml:space="preserve">
+    <value>Värilliset liukusäätimet</value>
+  </data>
+  <data name="SettingsSliderHoverStyleText" xml:space="preserve">
+    <value>Liukusäätimen korostus osoitettaessa</value>
+  </data>
+  <data name="SettingsSliderHoverStyleDescription" xml:space="preserve">
+    <value>Näyttää, mitä liukusäädintä hiiren rulla muuttaa</value>
+  </data>
+  <data name="SettingsSliderHoverStyleThickRail" xml:space="preserve">
+    <value>Paksumpi kisko</value>
+  </data>
+  <data name="SettingsSliderHoverStyleHighlight" xml:space="preserve">
+    <value>Taustan korostus</value>
+  </data>
+  <data name="SettingsSliderHoverStyleAccentRail" xml:space="preserve">
+    <value>Värillinen kisko</value>
+  </data>
+  <data name="SettingsSliderHoverStyleDot" xml:space="preserve">
+    <value>Vain nuppi</value>
+  </data>
+  <data name="SettingsColorMutedSlidersText" xml:space="preserve">
+    <value>Punainen liukusäädin mykistettäessä</value>
+  </data>
+  <data name="SettingsColorMutedSlidersDescription" xml:space="preserve">
+    <value>Mykistetyn laitteen tai sovelluksen liukusäädin muuttuu punaiseksi kuvakkeen tavoin sen sijaan, että se vain himmenisi</value>
+  </data>
+  <data name="SettingsRecordingDevicesSeparateColumnText" xml:space="preserve">
+    <value>Mikrofonit omassa sarakkeessa</value>
+  </data>
+  <data name="SettingsRecordingDevicesSeparateColumnDescription" xml:space="preserve">
+    <value>Äänenvoimakkuusikkuna kahdessa sarakkeessa: toistolaitteet vasemmalla, tallennuslaitteet oikealla</value>
+  </data>
+  <data name="MuteToolTip" xml:space="preserve">
+    <value>Mykistä</value>
+  </data>
+  <data name="UnmuteToolTip" xml:space="preserve">
+    <value>Poista mykistys</value>
+  </data>
+  <data name="HideInFlyoutButtonText" xml:space="preserve">
+    <value>Piilota äänenvoimakkuusikkunasta</value>
+  </data>
+  <data name="SettingsHiddenItemsPageText" xml:space="preserve">
+    <value>Piilotetut kohteet</value>
+  </data>
+  <data name="SettingsHiddenItemsDescription" xml:space="preserve">
+    <value>Piilotetut laitteet ja sovellukset eivät näy äänenvoimakkuusikkunassa, mutta mikseri näyttää ne edelleen. Oletuslaite näytetään aina. Voit piilottaa laitteen tai sovelluksen napsauttamalla sitä hiiren kakkospainikkeella äänenvoimakkuusikkunassa ja valitsemalla yliviivatun silmän.</value>
+  </data>
+  <data name="SettingsHiddenItemsEmptyText" xml:space="preserve">
+    <value>Mitään ei ole piilotettu</value>
+  </data>
+  <data name="SettingsHiddenItemShowButton" xml:space="preserve">
+    <value>Näytä</value>
+  </data>
+  <data name="SettingsHiddenItemPlaybackDevice" xml:space="preserve">
+    <value>Toistolaite</value>
+  </data>
+  <data name="SettingsHiddenItemRecordingDevice" xml:space="preserve">
+    <value>Mikrofoni</value>
+  </data>
+  <data name="SettingsHiddenItemApp" xml:space="preserve">
+    <value>Sovellus</value>
+  </data>
+  <data name="SettingsLanguageText" xml:space="preserve">
+    <value>Kieli</value>
+  </data>
+  <data name="SettingsLanguageDescription" xml:space="preserve">
+    <value>EarTrumpet Nextin ikkunoiden ja valikkojen kieli</value>
+  </data>
+  <data name="SettingsLanguageAuto" xml:space="preserve">
+    <value>Sama kuin Windowsissa</value>
+  </data>
+  <data name="SettingsLanguageRestartText" xml:space="preserve">
+    <value>Uusi kieli otetaan käyttöön, kun EarTrumpet Next käynnistetään uudelleen</value>
+  </data>
+  <data name="SettingsLanguageRestartButton" xml:space="preserve">
+    <value>Käynnistä uudelleen</value>
+  </data>
+  <data name="WelcomeSubtitle" xml:space="preserve">
+    <value>EarTrumpet Next on jo ilmaisinalueella. Napsauta sen kuvaketta, niin näet jokaisen sovelluksen äänenvoimakkuuden, tai napsauta sitä hiiren kakkospainikkeella, niin saat esiin mikserin ja asetukset.</value>
+  </data>
+  <data name="WelcomeStartButton" xml:space="preserve">
+    <value>Aloita</value>
+  </data>
+  <data name="WelcomePreviousSlide" xml:space="preserve">
+    <value>Edellinen</value>
+  </data>
+  <data name="WelcomeNextSlide" xml:space="preserve">
+    <value>Seuraava</value>
+  </data>
+  <data name="WelcomeSlide1Title" xml:space="preserve">
+    <value>Jokaisen sovelluksen äänenvoimakkuus</value>
+  </data>
+  <data name="WelcomeSlide1Text" xml:space="preserve">
+    <value>Laitteet ja sovellukset, kullakin oma liukusäädin ja tasomittari, Windows 11:n tyyliin.</value>
+  </data>
+  <data name="WelcomeSlide2Title" xml:space="preserve">
+    <value>Vaalea ja tumma</value>
+  </data>
+  <data name="WelcomeSlide2Text" xml:space="preserve">
+    <value>Seuraa Windowsia, tai valitse itse kohdassa Asetukset &gt; Ulkoasu.</value>
+  </data>
+  <data name="WelcomeSlide3Title" xml:space="preserve">
+    <value>Mikrofonit</value>
+  </data>
+  <data name="WelcomeSlide3Text" xml:space="preserve">
+    <value>Mikrofonit ja niitä käyttävät sovellukset kaiuttimien alla tai omassa sarakkeessaan.</value>
+  </data>
+  <data name="WelcomeSlide4Title" xml:space="preserve">
+    <value>Äänenvoimakkuuden mikseri</value>
+  </data>
+  <data name="WelcomeSlide4Text" xml:space="preserve">
+    <value>Kaikki laitteet rinnakkain. Avaa se ilmaisinalueen kuvakkeen valikosta.</value>
+  </data>
+  <data name="WelcomeSlide5Title" xml:space="preserve">
+    <value>Tee siitä omasi</value>
+  </data>
+  <data name="WelcomeSlide5Text" xml:space="preserve">
+    <value>Mica, koko, kieli, ilmaisinalueen kuvake, liukusäätimen korostus, piilotetut laitteet ja sovellukset ja paljon muuta.</value>
+  </data>
+  <data name="WelcomeSlide6Title" xml:space="preserve">
+    <value>Windows 10 -tyyli</value>
+  </data>
+  <data name="WelcomeSlide6Text" xml:space="preserve">
+    <value>Pidätkö enemmän EarTrumpetin klassisesta ulkoasusta? Vaihda siihen kohdassa Asetukset &gt; Ulkoasu.</value>
+  </data>
+  <data name="SettingsPlaybackVolumeStepText" xml:space="preserve">
+    <value>Äänen säätöaskel</value>
+  </data>
+  <data name="SettingsPlaybackVolumeStepDescription" xml:space="preserve">
+    <value>Kaiuttimet, kuulokkeet ja niiden sovellukset: yksi hiiren rullan pykälä tai yksi äänenvoimakkuuden pikanäppäimen painallus, 1–100 %</value>
+  </data>
+  <data name="SettingsRecordingVolumeStepText" xml:space="preserve">
+    <value>Mikrofonien säätöaskel</value>
+  </data>
+  <data name="SettingsRecordingVolumeStepDescription" xml:space="preserve">
+    <value>Mikrofonit ja niitä käyttävät sovellukset: yksi hiiren rullan pykälä, 1–100 %</value>
+  </data>
+  <data name="AppOrDeviceDbFormatAccessibleText" xml:space="preserve">
+    <value>"{Volume} dB äänenvoimakkuus - {Name}"</value>
+  </data>
+  <data name="MoveMenuNotConnectedDeviceFormat" xml:space="preserve">
+    <value>{0} (ei yhdistetty)</value>
+  </data>
+  <data name="MoveMenuUnknownDeviceText" xml:space="preserve">
+    <value>Tuntematon laite</value>
+  </data>
+  <data name="DefaultMicrophoneMenuText" xml:space="preserve">
+    <value>Oletusmikrofoni</value>
+  </data>
+  <data name="DefaultOutputDeviceMenuText" xml:space="preserve">
+    <value>Oletustoistolaite</value>
+  </data>
+  <data name="ContextMenuNoRecordingDevices" xml:space="preserve">
+    <value>Tallennuslaitteita ei löytynyt</value>
+  </data>
+  <data name="TrayMenuMixerText" xml:space="preserve">
+    <value>Äänenvoimakkuuden mikseri</value>
+  </data>
+  <data name="TrayMenuSettingsText" xml:space="preserve">
+    <value>Asetukset</value>
+  </data>
+  <data name="SettingsShowWindowsLegacyMenuText" xml:space="preserve">
+    <value>Näytä ”Windowsin Legacy” ilmaisinalueen kuvakkeen valikossa</value>
+  </data>
+  <data name="SettingsShowWindowsLegacyMenuDescription" xml:space="preserve">
+    <value>Alivalikko, jossa on Windowsin vanhat ääni-ikkunat: vanha äänenvoimakkuuden mikseri, laitteet, äänet</value>
+  </data>
+  <data name="SettingsChangeCommunicationsDeviceText" xml:space="preserve">
+    <value>Vaihda myös viestintälaite</value>
+  </data>
+  <data name="SettingsChangeCommunicationsDeviceDescription" xml:space="preserve">
+    <value>Ilmaisinalueen kuvakkeen valikosta valitusta laitteesta tulee myös oletusviestintälaite puheluihin Discordissa, Teamsissa ja Zoomissa (kaiuttimet ja mikrofonit)</value>
+  </data>
+  <data name="ActionsPageDescription" xml:space="preserve">
+    <value>Pikanäppäimet ja automaatio: kun jotain tapahtuu, EarTrumpet tekee sen, minkä olet määrittänyt – vaihtaa oletuslaitteen, muuttaa äänenvoimakkuutta tai mykistää laitteen tai sovelluksen.</value>
+  </data>
+  <data name="ActionsEmptyText" xml:space="preserve">
+    <value>Ei vielä toimintoja</value>
+  </data>
+  <data name="ActionsEmptyDescription" xml:space="preserve">
+    <value>Luo toiminto valitsemalla ”Uusi toiminto”, esimerkiksi pikanäppäin, joka vaihtaa kuulokkeiden ja kaiuttimien välillä.</value>
+  </data>
+  <data name="ActionNameText" xml:space="preserve">
+    <value>Nimi</value>
+  </data>
+  <data name="ActionSummaryEmptyText" xml:space="preserve">
+    <value>Ei vielä määritetty</value>
+  </data>
+  <data name="ImportFailedTitle" xml:space="preserve">
+    <value>Tuonti epäonnistui</value>
+  </data>
+  <data name="ImportFailedText" xml:space="preserve">
+    <value>Tämä tiedosto ei ole EarTrumpet-toimintotiedosto, tai se on vioittunut.</value>
+  </data>
+  <data name="ImportFailedButtonText" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="ExportButtonText" xml:space="preserve">
+    <value>Vie…</value>
+  </data>
+  <data name="ImportButtonText" xml:space="preserve">
+    <value>Tuo…</value>
+  </data>
+  <data name="ActionsHotkeyPromptText" xml:space="preserve">
+    <value>Paina näppäimiä, esimerkiksi Ctrl+Alt+1</value>
+  </data>
+  <data name="ActionsVolumeText" xml:space="preserve">
+    <value>Äänenvoimakkuus</value>
+  </data>
+  <data name="SettingsNewAppVolumeText" xml:space="preserve">
+    <value>Uusien sovellusten äänenvoimakkuus</value>
+  </data>
+  <data name="SettingsNewAppVolumeDescription" xml:space="preserve">
+    <value>Sovellus, jonka EarTrumpet näkee ensimmäistä kertaa, aloittaa tällä äänenvoimakkuudella 100 %:n sijaan. Jo tutut sovellukset säilyttävät äänenvoimakkuuden, jonka Windows muistaa niille.</value>
+  </data>
+  <data name="SettingsNewAppVolumeLevelText" xml:space="preserve">
+    <value>Äänenvoimakkuus, jolla ne aloittavat</value>
+  </data>
+  <data name="SettingsTrayIconByDeviceType" xml:space="preserve">
+    <value>Laitteen tyypin mukaan</value>
   </data>
 </root>

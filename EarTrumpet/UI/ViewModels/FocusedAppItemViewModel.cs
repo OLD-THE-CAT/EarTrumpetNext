@@ -61,6 +61,20 @@ public class FocusedAppItemViewModel : IFocusedViewModel
                 IsChecked = (dev.Id == persistedDeviceId),
             }).ToList();
 
+            // Assigned to a device that isn't connected now: Windows plays the app on the default device meanwhile and
+            // moves it back when the device returns. Show that device, checked and marked "not connected", so the menu
+            // says why. Not clickable: an app can't be assigned to a missing device (AudioDeviceManager.SetDefaultEndPoint).
+            if (!string.IsNullOrWhiteSpace(persistedDeviceId) && !parent.AllDevices.Any(dev => dev.Id == persistedDeviceId))
+            {
+                var name = parent.GetDeviceDisplayName(persistedDeviceId) ?? Properties.Resources.MoveMenuUnknownDeviceText;
+                items.Add(new ContextMenuItem
+                {
+                    DisplayName = string.Format(Properties.Resources.MoveMenuNotConnectedDeviceFormat, name),
+                    IsChecked = true,
+                    IsEnabled = false,
+                });
+            }
+
             items.Insert(0, new ContextMenuItem
             {
                 DisplayName = parent.IsRecording ? Properties.Resources.DefaultRecordingDeviceText : Properties.Resources.DefaultDeviceText,

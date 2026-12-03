@@ -136,7 +136,7 @@
     <value>يبدو أنه ليس لديك أي أجهزة تشغيل.</value>
   </data>
   <data name="NoDeviceTrayText" xml:space="preserve">
-    <value>EarTrumpet: لا توجد أجهزة تشغيل</value>
+    <value>EarTrumpet Next: لا توجد أجهزة تشغيل</value>
   </data>
   <data name="PlaybackDevicesText" xml:space="preserve">
     <value>أجهزة التشغيل</value>
@@ -208,7 +208,7 @@
     <value>إعدادات الصوت</value>
   </data>
   <data name="WindowsLegacyMenuText" xml:space="preserve">
-    <value>اعدادات ويندوز</value>
+    <value>قائمة ويندوز القديمة</value>
   </data>
   <data name="AboutThisAddonText" xml:space="preserve">
     <value>حول {Name} إضافة</value>
@@ -238,7 +238,7 @@
     <value>ضبط الاختصارات والحصول على المساعدة</value>
   </data>
   <data name="SettingsTitle" xml:space="preserve">
-    <value>إعدادات إيرمتروبيت</value>
+    <value>إعدادات EarTrumpet Next</value>
   </data>
   <data name="ShortcutsPageText" xml:space="preserve">
     <value>الاختصارات</value>
@@ -277,7 +277,7 @@
     <value>إغلاق</value>
   </data>
   <data name="WelcomeDialogHeaderText" xml:space="preserve">
-    <value>مرحبا بكم في إيرترامبيت</value>
+    <value>مرحبًا بك في EarTrumpet Next</value>
   </data>
   <data name="CriticalFailureDialogHeaderText" xml:space="preserve">
     <value>تعذر بدء تشغيل الأيرومبيت</value>
@@ -303,7 +303,7 @@
     <value>افعل</value>
   </data>
   <data name="AddActionText" xml:space="preserve">
-    <value>إضافة حدث</value>
+    <value>إضافة إجراء</value>
   </data>
   <data name="AddConditionText" xml:space="preserve">
     <value>إضافة شرط</value>
@@ -321,13 +321,13 @@
     <value>{App} {Option} في {Device}</value>
   </data>
   <data name="AudioAppEventKind_Added" xml:space="preserve">
-    <value>تمت الإضافة</value>
+    <value>تمت إضافته</value>
   </data>
   <data name="AudioAppEventKind_Muted" xml:space="preserve">
-    <value>تم كتم الصوت</value>
+    <value>تم كتم صوته</value>
   </data>
   <data name="AudioAppEventKind_NotPlayingSound" xml:space="preserve">
-    <value>إيقاف تشغيل الصوت</value>
+    <value>توقف عن تشغيل الصوت</value>
   </data>
   <data name="AudioAppEventKind_PlayingSound" xml:space="preserve">
     <value>بدأ تشغيل الصوت</value>
@@ -336,16 +336,16 @@
     <value>يتم إزالته</value>
   </data>
   <data name="AudioAppEventKind_Unmuted" xml:space="preserve">
-    <value>غير مكتوم</value>
+    <value>تم إلغاء كتم صوته</value>
   </data>
   <data name="AudioDeviceEventKind_Added" xml:space="preserve">
-    <value>تمت الإضافة</value>
+    <value>تمت إضافته</value>
   </data>
   <data name="AudioDeviceEventKind_BecomingDefault" xml:space="preserve">
     <value>يصبح الافتراضي</value>
   </data>
   <data name="AudioDeviceEventKind_LeavingDefault" xml:space="preserve">
-    <value>يترك الافتراضي</value>
+    <value>لم يعد الافتراضي</value>
   </data>
   <data name="AudioDeviceEventKind_Removed" xml:space="preserve">
     <value>يتم إزالته</value>
@@ -366,19 +366,19 @@
     <value>و</value>
   </data>
   <data name="ConditionsHelpText" xml:space="preserve">
-    <value>تكوين عامل التصفية اختياري ولكن يتيح لك بناء المزيد من الإجراءات المتقدمة. يجب أن تكون جميع الشروط صحيحة قبل تنفيذ الإجراءات.</value>
+    <value>اختياري. يتم تنفيذ الإجراء فقط عند استيفاء جميع هذه الشروط.</value>
   </data>
   <data name="ConditionVerbText" xml:space="preserve">
-    <value>فلترة متقدمة</value>
+    <value>فقط إذا</value>
   </data>
   <data name="ContextMenuTrigger_AddText" xml:space="preserve">
-    <value>أنا أستخدم عنصر قائمة السياق لهذا العمل</value>
+    <value>تم اختيار هذا الإجراء في قائمة أيقونة علبة النظام</value>
   </data>
   <data name="ContextMenuTrigger_LinkText" xml:space="preserve">
-    <value>أنا أستخدم عنصر قائمة السياق لهذا العمل</value>
+    <value>تم اختيار هذا الإجراء في قائمة أيقونة علبة النظام</value>
   </data>
   <data name="DefaultDeviceCondition_AddText" xml:space="preserve">
-    <value>إذا كان جهاز التشغيل الافتراضي هو أو لا</value>
+    <value>إذا كان جهاز ما هو الجهاز الافتراضي أو لم يكن</value>
   </data>
   <data name="DefaultDeviceCondition_LinkText" xml:space="preserve">
     <value>{Device} {Option} الجهاز الافتراضي</value>
@@ -387,7 +387,7 @@
     <value>جهاز التشغيل الافتراضي</value>
   </data>
   <data name="DeviceEventTrigger_AddText" xml:space="preserve">
-    <value>تم إضافة جهاز صوتي، تمت إزالته، تم تعيينه بشكل افتراضي، ...</value>
+    <value>تمت إضافة جهاز صوتي أو إزالته أو تعيينه كجهاز افتراضي، ...</value>
   </data>
   <data name="DeviceEventTrigger_LinkText" xml:space="preserve">
     <value>{Device} {Option}</value>
@@ -405,10 +405,10 @@
     <value>إجراءات إيرمتروبيت XML</value>
   </data>
   <data name="EventTrigger_AddText" xml:space="preserve">
-    <value>إيرمتروبيت يبدأ أو ينتهي</value>
+    <value>EarTrumpet يبدأ أو ينتهي</value>
   </data>
   <data name="EventTrigger_LinkText" xml:space="preserve">
-    <value> إيرمتروبيت {Option}</value>
+    <value>EarTrumpet {Option}</value>
   </data>
   <data name="EveryAppText" xml:space="preserve">
     <value>كل تطبيق</value>
@@ -420,31 +420,31 @@
     <value>حفظ نسخة من إجراءاتك إلى ملف.</value>
   </data>
   <data name="ForegroundAppText" xml:space="preserve">
-    <value>البيانات الأمامية</value>
+    <value>التطبيق النشط</value>
   </data>
   <data name="HotkeyTrigger_AddText" xml:space="preserve">
-    <value>تم كتابة مفتاح الاختصار</value>
+    <value>تم الضغط على مفتاح اختصار</value>
   </data>
   <data name="HotkeyTrigger_EmptyText" xml:space="preserve">
     <value>(اختر مفتاح الاختصار)</value>
   </data>
   <data name="HotkeyTrigger_LinkText" xml:space="preserve">
-    <value>تم كتابة {Hotkey}</value>
+    <value>تم الضغط على {Hotkey}</value>
   </data>
   <data name="ImportAndExportTitle" xml:space="preserve">
-    <value>التَّصْدِيرُ وَالْإِسْتِيرادُ</value>
+    <value>الاستيراد والتصدير</value>
   </data>
   <data name="ImportHeaderText" xml:space="preserve">
     <value>استيراد</value>
   </data>
   <data name="ImportHelpText" xml:space="preserve">
-    <value>استعادة نسخة من إجراءاتك من ملف.</value>
+    <value>إضافة إجراءات من ملف. يتم استبدال أي إجراء موجود هنا بنسخته من الملف.</value>
   </data>
   <data name="MuteKind_Mute" xml:space="preserve">
-    <value>صامت</value>
+    <value>كتم الصوت</value>
   </data>
   <data name="MuteKind_ToggleMute" xml:space="preserve">
-    <value>وضع الكتم</value>
+    <value>تبديل كتم الصوت</value>
   </data>
   <data name="MuteKind_Unmute" xml:space="preserve">
     <value>إلغاء كتم الصوت</value>
@@ -468,19 +468,19 @@
     <value>(أدخل اسم العملية)</value>
   </data>
   <data name="ProcessCondition_LinkText" xml:space="preserve">
-    <value>عندما {Text} {Option}</value>
+    <value>العملية {Text} {Option}</value>
   </data>
   <data name="ProcessCondition_PromptText" xml:space="preserve">
-    <value>اسم العملية (مثال: الملاحظة)</value>
+    <value>اسم العملية (مثال: notepad)</value>
   </data>
   <data name="ProcessEventKind_Start" xml:space="preserve">
-    <value>يبدأ</value>
+    <value>تبدأ</value>
   </data>
   <data name="ProcessEventKind_Stop" xml:space="preserve">
-    <value>ينتهي</value>
+    <value>تنتهي</value>
   </data>
   <data name="ProcessStateKind_NotRunning" xml:space="preserve">
-    <value>ليس قيد التشغيل</value>
+    <value>ليست قيد التشغيل</value>
   </data>
   <data name="ProcessStateKind_Running" xml:space="preserve">
     <value>قيد التشغيل</value>
@@ -492,13 +492,13 @@
     <value>(أدخل اسم العملية)</value>
   </data>
   <data name="ProcessTrigger_LinkText" xml:space="preserve">
-    <value>عندما {Text} {Option}</value>
+    <value>العملية {Text} {Option}</value>
   </data>
   <data name="ProcessTrigger_PromptText" xml:space="preserve">
-    <value>اسم العملية (مثال: الملاحظة)</value>
+    <value>اسم العملية (مثال: notepad)</value>
   </data>
   <data name="RecordingDeviceGroupText" xml:space="preserve">
-    <value>جارٍ التسجيل</value>
+    <value>التسجيل</value>
   </data>
   <data name="RemoveText" xml:space="preserve">
     <value>إزالة</value>
@@ -510,28 +510,28 @@
     <value>كتم الصوت أو إلغاء كتم التطبيق</value>
   </data>
   <data name="SetAppMuteAction_LinkText" xml:space="preserve">
-    <value>{Option} {App} على {Device}</value>
+    <value>{Option}: {App} على {Device}</value>
   </data>
   <data name="SetAppVolumeAction_AddText" xml:space="preserve">
     <value>تعيين مستوى صوت التطبيق</value>
   </data>
   <data name="SetAppVolumeAction_LinkText" xml:space="preserve">
-    <value>{Option} {App} حجم {Volume}&#x200B;{Unit} على {Device}</value>
+    <value>{Option} مستوى صوت {App} إلى {Volume}&#x200B;{Unit} على {Device}</value>
   </data>
   <data name="SetAppVolumeAction_LinkTextIncrement" xml:space="preserve">
-    <value>{Option} {App} حجم {Volume}&#x200B;{Unit} على {Device}</value>
+    <value>{Option} مستوى صوت {App} بمقدار {Volume}&#x200B;{Unit} على {Device}</value>
   </data>
   <data name="SetDefaultDeviceAction_AddText" xml:space="preserve">
-    <value>تعيين جهاز التشغيل الافتراضي</value>
+    <value>تعيين الجهاز الافتراضي</value>
   </data>
   <data name="SetDefaultDeviceAction_LinkText" xml:space="preserve">
-    <value>تعيين {Device} كمشغل افتراضي</value>
+    <value>تعيين {Device} كجهاز افتراضي</value>
   </data>
   <data name="SetDeviceMuteAction_AddText" xml:space="preserve">
     <value>كتم الصوت أو إلغاء كتم الجهاز</value>
   </data>
   <data name="SetDeviceMuteAction_LinkText" xml:space="preserve">
-    <value>{Option} {Device}</value>
+    <value>{Option}: {Device}</value>
   </data>
   <data name="SetDeviceMuteAction_LinkTextToggle" xml:space="preserve">
     <value>{Option} على {Device}</value>
@@ -540,10 +540,10 @@
     <value>ضبط مستوى صوت الجهاز</value>
   </data>
   <data name="SetDeviceVolumeAction_LinkText" xml:space="preserve">
-    <value>{Option} {Device} مستوى الصوت إلى {Volume}&#x200B;{Unit}</value>
+    <value>{Option} مستوى صوت {Device} إلى {Volume}&#x200B;{Unit}</value>
   </data>
   <data name="SetDeviceVolumeAction_LinkTextIncrement" xml:space="preserve">
-    <value>{Option} {Device} مستوى الصوت بواسطة {Volume}&#x200B;{Unit}</value>
+    <value>{Option} مستوى صوت {Device} بمقدار {Volume}&#x200B;{Unit}</value>
   </data>
   <data name="SetVariableAction_AddText" xml:space="preserve">
     <value>تعيين متغير محلي</value>
@@ -667,5 +667,379 @@
   </data>
   <data name="SettingsShowFullMixerWindowOnStartup" xml:space="preserve">
     <value>إظهار نافذة المزج الكاملة عند بدء التشغيل</value>
+  </data>
+  <data name="MissingPoliciesDialogHeaderText" xml:space="preserve">
+    <value>EarTrumpet Next</value>
+  </data>
+  <data name="MissingPoliciesHelpText" xml:space="preserve">
+    <value>توجد إدخالات مفقودة في سجل Windows تمنع EarTrumpet من بدء التشغيل تلقائيًا.
+
+هل تريد فتح [https://eartrumpet.app/jmp/fixstartup] لحل هذه المشكلة؟</value>
+  </data>
+  <data name="SettingsLogarithmicScaleMinimum" xml:space="preserve">
+    <value>الحد الأدنى للمقياس اللوغاريتمي</value>
+  </data>
+  <data name="VolumeUnit_Percentage" xml:space="preserve">
+    <value>%</value>
+  </data>
+  <data name="VolumeUnit_Decibel" xml:space="preserve">
+    <value>ديسيبل</value>
+  </data>
+  <data name="AppearanceSettingsPageText" xml:space="preserve">
+    <value>المظهر</value>
+  </data>
+  <data name="SettingsLayoutDensityText" xml:space="preserve">
+    <value>حجم نافذة مستوى الصوت والخالط</value>
+  </data>
+  <data name="SettingsLayoutDensityStandard" xml:space="preserve">
+    <value>قياسي</value>
+  </data>
+  <data name="SettingsLayoutDensityCompact" xml:space="preserve">
+    <value>مضغوط</value>
+  </data>
+  <data name="SettingsLayoutDensityVeryCompact" xml:space="preserve">
+    <value>مضغوط جدًا</value>
+  </data>
+  <data name="SettingsVisualStyleText" xml:space="preserve">
+    <value>النمط</value>
+  </data>
+  <data name="SettingsVisualStyleClassic" xml:space="preserve">
+    <value>Windows 10</value>
+  </data>
+  <data name="SettingsVisualStyleModern" xml:space="preserve">
+    <value>Windows 11</value>
+  </data>
+  <data name="SettingsSliderThumbRing" xml:space="preserve">
+    <value>حلقة حول مقبض شريط التمرير</value>
+  </data>
+  <data name="SettingsRunAtStartup" xml:space="preserve">
+    <value>تشغيل EarTrumpet مع بدء تشغيل Windows</value>
+  </data>
+  <data name="SettingsWindowBackdropText" xml:space="preserve">
+    <value>خلفية النافذة</value>
+  </data>
+  <data name="SettingsWindowBackdropDescription" xml:space="preserve">
+    <value>مادة Windows 11 خلف نافذة مستوى الصوت والخالط والإعدادات</value>
+  </data>
+  <data name="SettingsWindowBackdropUnsupportedText" xml:space="preserve">
+    <value>يتطلب Windows 11 الإصدار 22H2 أو أحدث، لذا تُستخدم خلفية بلون خالص</value>
+  </data>
+  <data name="SettingsWindowBackdropNone" xml:space="preserve">
+    <value>لون خالص</value>
+  </data>
+  <data name="SettingsWindowBackdropMica" xml:space="preserve">
+    <value>Mica</value>
+  </data>
+  <data name="SettingsWindowBackdropMicaAlt" xml:space="preserve">
+    <value>Mica Alt</value>
+  </data>
+  <data name="SettingsWindowBackdropAcrylic" xml:space="preserve">
+    <value>أكريليك</value>
+  </data>
+  <data name="SettingsVisualStyleDescription" xml:space="preserve">
+    <value>شكل نافذة مستوى الصوت والخالط</value>
+  </data>
+  <data name="SettingsLayoutDensityDescription" xml:space="preserve">
+    <value>ارتفاع الصفوف والتباعد في نافذة مستوى الصوت والخالط</value>
+  </data>
+  <data name="AboutModifiedByText" xml:space="preserve">
+    <value>تعديل بواسطة {0}</value>
+  </data>
+  <data name="AboutModifiedByLabel" xml:space="preserve">
+    <value>تعديل بواسطة</value>
+  </data>
+  <data name="AboutLinksText" xml:space="preserve">
+    <value>ارتباطات ذات صلة</value>
+  </data>
+  <data name="SettingsHotkeyHintText" xml:space="preserve">
+    <value>انقر فوق حقل واضغط على مجموعة مفاتيح. يزيل Backspace أو Esc الاختصار.</value>
+  </data>
+  <data name="SettingsUseLegacyEarTrumpetIconDescription" xml:space="preserve">
+    <value>أيقونة منطقة الإعلامات من إصدارات EarTrumpet السابقة</value>
+  </data>
+  <data name="SettingsShowRecordingDevicesText" xml:space="preserve">
+    <value>إظهار الميكروفونات في نافذة مستوى الصوت</value>
+  </data>
+  <data name="SettingsShowRecordingDevicesDescription" xml:space="preserve">
+    <value>أجهزة التسجيل والتطبيقات التي تستخدمها</value>
+  </data>
+  <data name="DefaultRecordingDeviceText" xml:space="preserve">
+    <value>استخدم دائمًا جهاز التسجيل الافتراضي</value>
+  </data>
+  <data name="SettingsAppThemeText" xml:space="preserve">
+    <value>السمة</value>
+  </data>
+  <data name="SettingsAppThemeDescription" xml:space="preserve">
+    <value>ألوان نوافذ EarTrumpet ونافذة مستوى الصوت والقوائم</value>
+  </data>
+  <data name="SettingsAppThemeSystem" xml:space="preserve">
+    <value>استخدام إعداد النظام</value>
+  </data>
+  <data name="SettingsAppThemeLight" xml:space="preserve">
+    <value>فاتح</value>
+  </data>
+  <data name="SettingsAppThemeDark" xml:space="preserve">
+    <value>داكن</value>
+  </data>
+  <data name="SettingsWindowsSettingsHeader" xml:space="preserve">
+    <value>إعدادات Windows</value>
+  </data>
+  <data name="SettingsWindowsSoundText" xml:space="preserve">
+    <value>إعدادات الصوت</value>
+  </data>
+  <data name="SettingsWindowsMixerText" xml:space="preserve">
+    <value>خالط مستوى الصوت</value>
+  </data>
+  <data name="SettingsWindowsAppVolumeText" xml:space="preserve">
+    <value>مستوى صوت التطبيقات</value>
+  </data>
+  <data name="SettingsTrayIconText" xml:space="preserve">
+    <value>أيقونة منطقة الإعلامات</value>
+  </data>
+  <data name="SettingsTrayIconDescription" xml:space="preserve">
+    <value>تعرض أيقونات مكبر الصوت مستوى الصوت وكتمه؛ ويعرض «حسب نوع الجهاز» سماعات الرأس أو سماعة الرأس بميكروفون أو الشاشة عندما يُوجَّه الصوت إليها؛ أما الأيقونات الأخرى فلا تتغير</value>
+  </data>
+  <data name="SettingsTrayIconSystem" xml:space="preserve">
+    <value>مكبر صوت Windows</value>
+  </data>
+  <data name="SettingsTrayIconFilledSpeaker" xml:space="preserve">
+    <value>مكبر صوت ممتلئ</value>
+  </data>
+  <data name="SettingsTrayIconLegacy" xml:space="preserve">
+    <value>أيقونة EarTrumpet الكلاسيكية</value>
+  </data>
+  <data name="SettingsTrayIconHeadphones" xml:space="preserve">
+    <value>سماعات رأس ملونة</value>
+  </data>
+  <data name="SettingsTrayIconMegaphone" xml:space="preserve">
+    <value>بوق ملون</value>
+  </data>
+  <data name="SettingsTrayIconHeadphonesWave" xml:space="preserve">
+    <value>سماعات رأس مع صوت</value>
+  </data>
+  <data name="SettingsTrayIconSoundWave" xml:space="preserve">
+    <value>موجة صوتية</value>
+  </data>
+  <data name="SettingsTrayIconSliders" xml:space="preserve">
+    <value>أشرطة تمرير ملونة</value>
+  </data>
+  <data name="SettingsSliderHoverStyleText" xml:space="preserve">
+    <value>تمييز شريط التمرير عند المرور فوقه</value>
+  </data>
+  <data name="SettingsSliderHoverStyleDescription" xml:space="preserve">
+    <value>يُظهر شريط التمرير الذي تغيّره عجلة الفأرة</value>
+  </data>
+  <data name="SettingsSliderHoverStyleThickRail" xml:space="preserve">
+    <value>مسار أعرض</value>
+  </data>
+  <data name="SettingsSliderHoverStyleHighlight" xml:space="preserve">
+    <value>تمييز الخلفية</value>
+  </data>
+  <data name="SettingsSliderHoverStyleAccentRail" xml:space="preserve">
+    <value>مسار ملون</value>
+  </data>
+  <data name="SettingsSliderHoverStyleDot" xml:space="preserve">
+    <value>المقبض فقط</value>
+  </data>
+  <data name="SettingsColorMutedSlidersText" xml:space="preserve">
+    <value>شريط تمرير أحمر عند كتم الصوت</value>
+  </data>
+  <data name="SettingsColorMutedSlidersDescription" xml:space="preserve">
+    <value>يتحول شريط تمرير الجهاز أو التطبيق المكتوم إلى اللون الأحمر مثل أيقونته، بدلاً من أن يبهت فقط</value>
+  </data>
+  <data name="SettingsRecordingDevicesSeparateColumnText" xml:space="preserve">
+    <value>الميكروفونات في عمود منفصل</value>
+  </data>
+  <data name="SettingsRecordingDevicesSeparateColumnDescription" xml:space="preserve">
+    <value>نافذة مستوى الصوت في عمودين: أجهزة التشغيل على اليمين وأجهزة التسجيل على اليسار</value>
+  </data>
+  <data name="MuteToolTip" xml:space="preserve">
+    <value>كتم الصوت</value>
+  </data>
+  <data name="UnmuteToolTip" xml:space="preserve">
+    <value>إلغاء كتم الصوت</value>
+  </data>
+  <data name="HideInFlyoutButtonText" xml:space="preserve">
+    <value>إخفاء من نافذة مستوى الصوت</value>
+  </data>
+  <data name="SettingsHiddenItemsPageText" xml:space="preserve">
+    <value>العناصر المخفية</value>
+  </data>
+  <data name="SettingsHiddenItemsDescription" xml:space="preserve">
+    <value>لا تظهر الأجهزة والتطبيقات المخفية في نافذة مستوى الصوت، لكن الخالط يظل يعرضها. يظهر الجهاز الافتراضي دائمًا. لإخفاء جهاز أو تطبيق، انقر بزر الفأرة الأيمن فوقه في نافذة مستوى الصوت وحدد العين المشطوبة.</value>
+  </data>
+  <data name="SettingsHiddenItemsEmptyText" xml:space="preserve">
+    <value>لا يوجد شيء مخفي</value>
+  </data>
+  <data name="SettingsHiddenItemShowButton" xml:space="preserve">
+    <value>إظهار</value>
+  </data>
+  <data name="SettingsHiddenItemPlaybackDevice" xml:space="preserve">
+    <value>جهاز تشغيل</value>
+  </data>
+  <data name="SettingsHiddenItemRecordingDevice" xml:space="preserve">
+    <value>ميكروفون</value>
+  </data>
+  <data name="SettingsHiddenItemApp" xml:space="preserve">
+    <value>تطبيق</value>
+  </data>
+  <data name="SettingsLanguageText" xml:space="preserve">
+    <value>اللغة</value>
+  </data>
+  <data name="SettingsLanguageDescription" xml:space="preserve">
+    <value>لغة نوافذ وقوائم EarTrumpet Next</value>
+  </data>
+  <data name="SettingsLanguageAuto" xml:space="preserve">
+    <value>مثل Windows</value>
+  </data>
+  <data name="SettingsLanguageRestartText" xml:space="preserve">
+    <value>سيتم استخدام اللغة الجديدة بعد إعادة تشغيل EarTrumpet Next</value>
+  </data>
+  <data name="SettingsLanguageRestartButton" xml:space="preserve">
+    <value>إعادة التشغيل</value>
+  </data>
+  <data name="WelcomeSubtitle" xml:space="preserve">
+    <value>EarTrumpet Next موجود بالفعل في منطقة الإعلامات. انقر فوق أيقونته للتحكم في مستوى صوت كل تطبيق، أو انقر فوقها بزر الفأرة الأيمن لفتح الخالط والإعدادات.</value>
+  </data>
+  <data name="WelcomeStartButton" xml:space="preserve">
+    <value>بدء الاستخدام</value>
+  </data>
+  <data name="WelcomePreviousSlide" xml:space="preserve">
+    <value>السابق</value>
+  </data>
+  <data name="WelcomeNextSlide" xml:space="preserve">
+    <value>التالي</value>
+  </data>
+  <data name="WelcomeSlide1Title" xml:space="preserve">
+    <value>مستوى صوت كل تطبيق</value>
+  </data>
+  <data name="WelcomeSlide1Text" xml:space="preserve">
+    <value>الأجهزة والتطبيقات، لكل منها شريط تمرير ومقياس مستوى خاص به، بنمط Windows 11.</value>
+  </data>
+  <data name="WelcomeSlide2Title" xml:space="preserve">
+    <value>فاتح وداكن</value>
+  </data>
+  <data name="WelcomeSlide2Text" xml:space="preserve">
+    <value>يتبع Windows، أو اختر سمة في الإعدادات &gt; المظهر.</value>
+  </data>
+  <data name="WelcomeSlide3Title" xml:space="preserve">
+    <value>الميكروفونات</value>
+  </data>
+  <data name="WelcomeSlide3Text" xml:space="preserve">
+    <value>الميكروفونات والتطبيقات التي تستخدمها، أسفل مكبرات الصوت أو في عمود خاص بها.</value>
+  </data>
+  <data name="WelcomeSlide4Title" xml:space="preserve">
+    <value>خالط مستوى الصوت</value>
+  </data>
+  <data name="WelcomeSlide4Text" xml:space="preserve">
+    <value>جميع الأجهزة جنبًا إلى جنب. افتحه من قائمة أيقونة علبة النظام.</value>
+  </data>
+  <data name="WelcomeSlide5Title" xml:space="preserve">
+    <value>خصّصه كما تريد</value>
+  </data>
+  <data name="WelcomeSlide5Text" xml:space="preserve">
+    <value>Mica والحجم واللغة وأيقونة علبة النظام وتمييز أشرطة التمرير والأجهزة والتطبيقات المخفية والمزيد.</value>
+  </data>
+  <data name="WelcomeSlide6Title" xml:space="preserve">
+    <value>نمط Windows 10</value>
+  </data>
+  <data name="WelcomeSlide6Text" xml:space="preserve">
+    <value>هل تفضل مظهر EarTrumpet الكلاسيكي؟ يمكنك التبديل إليه في الإعدادات &gt; المظهر.</value>
+  </data>
+  <data name="SettingsPlaybackVolumeStepText" xml:space="preserve">
+    <value>خطوة مستوى الصوت للتشغيل</value>
+  </data>
+  <data name="SettingsPlaybackVolumeStepDescription" xml:space="preserve">
+    <value>مكبرات الصوت وسماعات الرأس وتطبيقاتها: نقرة واحدة لعجلة الفأرة أو ضغطة واحدة على اختصارات مستوى الصوت، من 1 إلى 100%</value>
+  </data>
+  <data name="SettingsRecordingVolumeStepText" xml:space="preserve">
+    <value>خطوة مستوى الصوت للميكروفونات</value>
+  </data>
+  <data name="SettingsRecordingVolumeStepDescription" xml:space="preserve">
+    <value>الميكروفونات والتطبيقات التي تستخدمها: نقرة واحدة لعجلة الفأرة، من 1 إلى 100%</value>
+  </data>
+  <data name="AppOrDeviceDbFormatAccessibleText" xml:space="preserve">
+    <value>"مستوى الصوت {Volume} ديسيبل - {Name}"</value>
+  </data>
+  <data name="MoveMenuNotConnectedDeviceFormat" xml:space="preserve">
+    <value>{0} (غير متصل)</value>
+  </data>
+  <data name="MoveMenuUnknownDeviceText" xml:space="preserve">
+    <value>جهاز غير معروف</value>
+  </data>
+  <data name="DefaultMicrophoneMenuText" xml:space="preserve">
+    <value>الميكروفون الافتراضي</value>
+  </data>
+  <data name="DefaultOutputDeviceMenuText" xml:space="preserve">
+    <value>جهاز الإخراج الافتراضي</value>
+  </data>
+  <data name="ContextMenuNoRecordingDevices" xml:space="preserve">
+    <value>لم يتم العثور على أجهزة تسجيل</value>
+  </data>
+  <data name="TrayMenuMixerText" xml:space="preserve">
+    <value>خالط مستوى الصوت</value>
+  </data>
+  <data name="TrayMenuSettingsText" xml:space="preserve">
+    <value>الإعدادات</value>
+  </data>
+  <data name="SettingsShowWindowsLegacyMenuText" xml:space="preserve">
+    <value>إظهار «قائمة ويندوز القديمة» في قائمة أيقونة علبة النظام</value>
+  </data>
+  <data name="SettingsShowWindowsLegacyMenuDescription" xml:space="preserve">
+    <value>قائمة فرعية بنوافذ الصوت القديمة في Windows: خالط مستوى الصوت القديم والأجهزة والأصوات</value>
+  </data>
+  <data name="SettingsChangeCommunicationsDeviceText" xml:space="preserve">
+    <value>تغيير جهاز الاتصالات أيضًا</value>
+  </data>
+  <data name="SettingsChangeCommunicationsDeviceDescription" xml:space="preserve">
+    <value>يصبح الجهاز الذي تختاره في قائمة أيقونة علبة النظام أيضًا جهاز الاتصالات الافتراضي، للمكالمات في Discord وTeams وZoom (مكبرات الصوت والميكروفونات)</value>
+  </data>
+  <data name="ActionsPageDescription" xml:space="preserve">
+    <value>مفاتيح الاختصار والتشغيل التلقائي: عندما يحدث شيء ما، ينفذ EarTrumpet ما حددته — يبدّل الجهاز الافتراضي أو يغيّر مستوى الصوت أو يكتم صوت جهاز أو تطبيق.</value>
+  </data>
+  <data name="ActionsEmptyText" xml:space="preserve">
+    <value>لا توجد إجراءات بعد</value>
+  </data>
+  <data name="ActionsEmptyDescription" xml:space="preserve">
+    <value>أنشئ إجراءً باستخدام «إجراء جديد»، على سبيل المثال مفتاح اختصار يبدّل بين سماعات الرأس ومكبرات الصوت.</value>
+  </data>
+  <data name="ActionNameText" xml:space="preserve">
+    <value>الاسم</value>
+  </data>
+  <data name="ActionSummaryEmptyText" xml:space="preserve">
+    <value>لم يتم الإعداد بعد</value>
+  </data>
+  <data name="ImportFailedTitle" xml:space="preserve">
+    <value>تعذر الاستيراد</value>
+  </data>
+  <data name="ImportFailedText" xml:space="preserve">
+    <value>هذا الملف ليس ملف إجراءات EarTrumpet، أو أنه تالف.</value>
+  </data>
+  <data name="ImportFailedButtonText" xml:space="preserve">
+    <value>موافق</value>
+  </data>
+  <data name="ExportButtonText" xml:space="preserve">
+    <value>تصدير…</value>
+  </data>
+  <data name="ImportButtonText" xml:space="preserve">
+    <value>استيراد…</value>
+  </data>
+  <data name="ActionsHotkeyPromptText" xml:space="preserve">
+    <value>اضغط على المفاتيح، على سبيل المثال Ctrl+Alt+1</value>
+  </data>
+  <data name="ActionsVolumeText" xml:space="preserve">
+    <value>مستوى الصوت</value>
+  </data>
+  <data name="SettingsNewAppVolumeText" xml:space="preserve">
+    <value>مستوى صوت التطبيقات الجديدة</value>
+  </data>
+  <data name="SettingsNewAppVolumeDescription" xml:space="preserve">
+    <value>يبدأ التطبيق الذي يراه EarTrumpet لأول مرة بمستوى الصوت هذا بدلاً من 100%. أما التطبيقات التي يعرفها بالفعل فتحتفظ بمستوى الصوت الذي يتذكره Windows لها.</value>
+  </data>
+  <data name="SettingsNewAppVolumeLevelText" xml:space="preserve">
+    <value>مستوى الصوت الذي تبدأ به</value>
+  </data>
+  <data name="SettingsTrayIconByDeviceType" xml:space="preserve">
+    <value>حسب نوع الجهاز</value>
   </data>
 </root>

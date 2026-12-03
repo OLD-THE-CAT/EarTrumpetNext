@@ -136,7 +136,7 @@
     <value>Φαίνεται να μην έχετε συσκευές αναπαραγωγής ήχου.</value>
   </data>
   <data name="NoDeviceTrayText" xml:space="preserve">
-    <value>EarTrumpet: Δεν υπάρχουν συσκευές αναπαραγωγής</value>
+    <value>EarTrumpet Next: Δεν υπάρχουν συσκευές αναπαραγωγής</value>
   </data>
   <data name="PlaybackDevicesText" xml:space="preserve">
     <value>Συσκευές αναπαραγωγής</value>
@@ -208,7 +208,7 @@
     <value>Ρυθμίσεις ήχου</value>
   </data>
   <data name="WindowsLegacyMenuText" xml:space="preserve">
-    <value>Μείκτης των Windows</value>
+    <value>Παλιό μενού των Windows</value>
   </data>
   <data name="AboutThisAddonText" xml:space="preserve">
     <value>Σχετικά με το πρόσθετο {Name}</value>
@@ -238,7 +238,7 @@
     <value>Ρύθμιση συντομεύσεων και λήψη βοήθειας</value>
   </data>
   <data name="SettingsTitle" xml:space="preserve">
-    <value>Ρυθμίσεις EarTrumpet</value>
+    <value>Ρυθμίσεις EarTrumpet Next</value>
   </data>
   <data name="ShortcutsPageText" xml:space="preserve">
     <value>Συντομεύσεις</value>
@@ -277,7 +277,7 @@
     <value>Κλείσιμο</value>
   </data>
   <data name="WelcomeDialogHeaderText" xml:space="preserve">
-    <value>Καλώς ήλθατε στο EarTrumpet</value>
+    <value>Καλώς ήλθατε στο EarTrumpet Next</value>
   </data>
   <data name="CriticalFailureDialogHeaderText" xml:space="preserve">
     <value>Το EarTrumpet δεν μπόρεσε να ξεκινήσει</value>
@@ -288,7 +288,7 @@
 Άνοιγμα του [https://eartrumpet.app/jmp/fixfonts] τώρα;</value>
   </data>
   <data name="MissingPoliciesDialogHeaderText" xml:space="preserve">
-    <value>EarTrumpet</value>
+    <value>EarTrumpet Next</value>
   </data>
   <data name="MissingPoliciesHelpText" xml:space="preserve">
     <value>Τα Windows δεν έχουν κάποιες καταχωρήσεις στο μητρώο, που εμποδίζουν το EarTrumpet να ξεκινήσει αυτόματα κατά την έναρξη.
@@ -323,13 +323,13 @@
     <value>Προσθήκη εναύσματος</value>
   </data>
   <data name="AppEventTrigger_AddText" xml:space="preserve">
-    <value>Προστέθηκε μια εφαρμογής, αφαιρέθηκε, ξεκινά η αναπαραγωγή ήχου, ...</value>
+    <value>Μια εφαρμογή προστίθεται, αφαιρείται, αρχίζει να παίζει ήχο, ...</value>
   </data>
   <data name="AppEventTrigger_LinkText" xml:space="preserve">
-    <value>{App} {Option} σε {Device}</value>
+    <value>Η εφαρμογή {App} {Option} στη συσκευή {Device}</value>
   </data>
   <data name="AudioAppEventKind_Added" xml:space="preserve">
-    <value>προστέθηκε</value>
+    <value>προστίθεται</value>
   </data>
   <data name="AudioAppEventKind_Muted" xml:space="preserve">
     <value>είναι σε σίγαση</value>
@@ -341,22 +341,22 @@
     <value>αρχίζει να παίζει ήχο</value>
   </data>
   <data name="AudioAppEventKind_Removed" xml:space="preserve">
-    <value>αφαιρέθηκε</value>
+    <value>αφαιρείται</value>
   </data>
   <data name="AudioAppEventKind_Unmuted" xml:space="preserve">
-    <value>είναι σε μη σίγαση</value>
+    <value>βγαίνει από τη σίγαση</value>
   </data>
   <data name="AudioDeviceEventKind_Added" xml:space="preserve">
-    <value>προστέθηκε</value>
+    <value>προστίθεται</value>
   </data>
   <data name="AudioDeviceEventKind_BecomingDefault" xml:space="preserve">
     <value>γίνεται προεπιλεγμένη</value>
   </data>
   <data name="AudioDeviceEventKind_LeavingDefault" xml:space="preserve">
-    <value>φεύγει από προεπιλεγμένη</value>
+    <value>παύει να είναι προεπιλεγμένη</value>
   </data>
   <data name="AudioDeviceEventKind_Removed" xml:space="preserve">
-    <value>αφαιρέθηκε</value>
+    <value>αφαιρείται</value>
   </data>
   <data name="BoolValue_False" xml:space="preserve">
     <value>ψευδές</value>
@@ -374,22 +374,22 @@
     <value>και</value>
   </data>
   <data name="ConditionsHelpText" xml:space="preserve">
-    <value>Η ρύθμιση ενός φίλτρου είναι προαιρετική, αλλά σας επιτρέπει να δημιουργήσετε πιο προηγμένες ενέργειες. Όλες οι συνθήκες πρέπει να είναι αληθείς πριν από την εκτέλεση των ενεργειών.</value>
+    <value>Προαιρετικό. Η ενέργεια εκτελείται μόνο όταν πληρούνται όλες αυτές οι συνθήκες.</value>
   </data>
   <data name="ConditionVerbText" xml:space="preserve">
-    <value>Σύνθετο φίλτρο</value>
+    <value>Μόνο αν</value>
   </data>
   <data name="ContextMenuTrigger_AddText" xml:space="preserve">
-    <value>Χρησιμοποιώ το σχετικό μενού αυτής της ενέργειας</value>
+    <value>Επιλέγω αυτήν την ενέργεια στο μενού του εικονιδίου στη γραμμή εργασιών</value>
   </data>
   <data name="ContextMenuTrigger_LinkText" xml:space="preserve">
-    <value>Χρησιμοποιώ το σχετικό μενού αυτής της ενέργειας</value>
+    <value>Επιλέγω αυτήν την ενέργεια στο μενού του εικονιδίου στη γραμμή εργασιών</value>
   </data>
   <data name="DefaultDeviceCondition_AddText" xml:space="preserve">
-    <value>Εάν η προεπιλεγμένη συσκευή αναπαραγωγής είναι ή δεν είναι</value>
+    <value>Αν μια συσκευή είναι ή δεν είναι η προεπιλεγμένη συσκευή</value>
   </data>
   <data name="DefaultDeviceCondition_LinkText" xml:space="preserve">
-    <value>{Device} {Option} την προεπιλεγμένη συσκευή</value>
+    <value>{Device} {Option} η προεπιλεγμένη συσκευή</value>
   </data>
   <data name="DefaultPlaybackDeviceText" xml:space="preserve">
     <value>Προεπιλεγμένη συσκευή αναπαραγωγής</value>
@@ -398,10 +398,10 @@
     <value>Προστέθηκε μια συσκευή ήχου, αφαιρέθηκε, ορίστηκε ως προεπιλογή, ...</value>
   </data>
   <data name="DeviceEventTrigger_LinkText" xml:space="preserve">
-    <value>{Device} {Option}</value>
+    <value>Η συσκευή {Device} {Option}</value>
   </data>
   <data name="EarTrumpetEventKind_Shutdown" xml:space="preserve">
-    <value>λήγει</value>
+    <value>τερματίζεται</value>
   </data>
   <data name="EarTrumpetEventKind_Startup" xml:space="preserve">
     <value>ξεκινά</value>
@@ -416,7 +416,7 @@
     <value>EarTrumpet ξεκινά ή τερματίζεται</value>
   </data>
   <data name="EventTrigger_LinkText" xml:space="preserve">
-    <value> EarTrumpet {Option}</value>
+    <value>Το EarTrumpet {Option}</value>
   </data>
   <data name="EveryAppText" xml:space="preserve">
     <value>Κάθε εφαρμογή</value>
@@ -431,13 +431,13 @@
     <value>Εφαρμογή προσκηνίου</value>
   </data>
   <data name="HotkeyTrigger_AddText" xml:space="preserve">
-    <value>Όταν πληκτρολογείται μια συντόμευση</value>
+    <value>Πατήθηκε μια συντόμευση</value>
   </data>
   <data name="HotkeyTrigger_EmptyText" xml:space="preserve">
     <value>(επιλέξτε ένα πλήκτρο συντόμευσης)</value>
   </data>
   <data name="HotkeyTrigger_LinkText" xml:space="preserve">
-    <value>{Hotkey} πληκτρολογήθηκε</value>
+    <value>Πατήθηκε η συντόμευση {Hotkey}</value>
   </data>
   <data name="ImportAndExportTitle" xml:space="preserve">
     <value>Εισαγωγή και εξαγωγή</value>
@@ -446,7 +446,7 @@
     <value>Εισαγωγή</value>
   </data>
   <data name="ImportHelpText" xml:space="preserve">
-    <value>Επαναφορά ενός αντιγράφου των ενεργειών σας από ένα αρχείο.</value>
+    <value>Προσθήκη ενεργειών από ένα αρχείο. Μια ενέργεια που υπάρχει ήδη εδώ αντικαθίσταται από το αντίγραφό της στο αρχείο.</value>
   </data>
   <data name="MuteKind_Mute" xml:space="preserve">
     <value>Σίγαση</value>
@@ -476,16 +476,16 @@
     <value>(εισάγετε ένα όνομα διεργασίας)</value>
   </data>
   <data name="ProcessCondition_LinkText" xml:space="preserve">
-    <value>Όταν {Text} {Option}</value>
+    <value>Η διεργασία {Text} {Option}</value>
   </data>
   <data name="ProcessCondition_PromptText" xml:space="preserve">
-    <value>Όνομα διεργασίας (π.χ. σημειωματάριο)</value>
+    <value>Όνομα διεργασίας (π.χ. notepad)</value>
   </data>
   <data name="ProcessEventKind_Start" xml:space="preserve">
     <value>ξεκινά</value>
   </data>
   <data name="ProcessEventKind_Stop" xml:space="preserve">
-    <value>λήγει</value>
+    <value>τερματίζεται</value>
   </data>
   <data name="ProcessStateKind_NotRunning" xml:space="preserve">
     <value>δεν εκτελείται</value>
@@ -500,10 +500,10 @@
     <value>(εισάγετε ένα όνομα διεργασίας)</value>
   </data>
   <data name="ProcessTrigger_LinkText" xml:space="preserve">
-    <value>Όταν {Text} {Option}</value>
+    <value>Η διεργασία {Text} {Option}</value>
   </data>
   <data name="ProcessTrigger_PromptText" xml:space="preserve">
-    <value>Όνομα διεργασίας (π.χ. σημειωματάριο)</value>
+    <value>Όνομα διεργασίας (π.χ. notepad)</value>
   </data>
   <data name="RecordingDeviceGroupText" xml:space="preserve">
     <value>Εγγραφή</value>
@@ -518,40 +518,40 @@
     <value>Σίγαση ή κατάργηση σίγασης μιας εφαρμογής</value>
   </data>
   <data name="SetAppMuteAction_LinkText" xml:space="preserve">
-    <value>{Option} {App} σε {Device}</value>
+    <value>{Option}: {App} στη συσκευή {Device}</value>
   </data>
   <data name="SetAppVolumeAction_AddText" xml:space="preserve">
     <value>Ορισμός έντασης ήχου μιας εφαρμογής</value>
   </data>
   <data name="SetAppVolumeAction_LinkText" xml:space="preserve">
-    <value>{Option} {App} ένταση στο {Volume}&#x200B;{Unit} στο {Device}</value>
+    <value>{Option} έντασης {App} στο {Volume}&#x200B;{Unit} στη συσκευή {Device}</value>
   </data>
   <data name="SetAppVolumeAction_LinkTextIncrement" xml:space="preserve">
-    <value>{Option} {App} ένταση στο {Volume}&#x200B;{Unit} στο {Device}</value>
+    <value>{Option} έντασης {App} κατά {Volume}&#x200B;{Unit} στη συσκευή {Device}</value>
   </data>
   <data name="SetDefaultDeviceAction_AddText" xml:space="preserve">
-    <value>Ορισμός της προεπιλεγμένης συσκευής αναπαραγωγής</value>
+    <value>Ορισμός της προεπιλεγμένης συσκευής</value>
   </data>
   <data name="SetDefaultDeviceAction_LinkText" xml:space="preserve">
-    <value>Ορισμός του {Device} ως προεπιλογή αναπαραγωγής</value>
+    <value>Ορισμός της συσκευής {Device} ως προεπιλεγμένης</value>
   </data>
   <data name="SetDeviceMuteAction_AddText" xml:space="preserve">
     <value>Σίγαση ή κατάργηση σίγασης μιας συσκευής</value>
   </data>
   <data name="SetDeviceMuteAction_LinkText" xml:space="preserve">
-    <value>{Option} {Device}</value>
+    <value>{Option}: {Device}</value>
   </data>
   <data name="SetDeviceMuteAction_LinkTextToggle" xml:space="preserve">
-    <value>{Option} σε {Device}</value>
+    <value>{Option}: {Device}</value>
   </data>
   <data name="SetDeviceVolumeAction_AddText" xml:space="preserve">
     <value>Ορισμός έντασης συσκευής</value>
   </data>
   <data name="SetDeviceVolumeAction_LinkText" xml:space="preserve">
-    <value>{Option} {Device} ένταση στο {Volume}&#x200B;{Unit}</value>
+    <value>{Option} έντασης της συσκευής {Device} στο {Volume}&#x200B;{Unit}</value>
   </data>
   <data name="SetDeviceVolumeAction_LinkTextIncrement" xml:space="preserve">
-    <value>{Option} {Device} ένταση στο {Volume}&#x200B;{Unit}</value>
+    <value>{Option} έντασης της συσκευής {Device} κατά {Volume}&#x200B;{Unit}</value>
   </data>
   <data name="SetVariableAction_AddText" xml:space="preserve">
     <value>Ορισμός μιας τοπικής μεταβλητής</value>
@@ -572,7 +572,7 @@
     <value>Αύξηση</value>
   </data>
   <data name="SetVolumeKind_Set" xml:space="preserve">
-    <value>Όρισε</value>
+    <value>Ορισμός</value>
   </data>
   <data name="TriggerAdditionalText" xml:space="preserve">
     <value>ή</value>
@@ -587,7 +587,7 @@
     <value>(εισάγετε ένα όνομα μεταβλητής)</value>
   </data>
   <data name="VariableCondition_LinkText" xml:space="preserve">
-    <value>Η μεταβλητή {Text} είναι {Option}</value>
+    <value>Η μεταβλητή {Text} έχει τιμή {Option}</value>
   </data>
   <data name="VariableCondition_PromptText" xml:space="preserve">
     <value>Εισάγετε ένα όνομα μεταβλητής (π.χ. isInGameMode)</value>
@@ -675,5 +675,371 @@
   </data>
   <data name="SettingsShowFullMixerWindowOnStartup" xml:space="preserve">
     <value>Εμφάνιση του πλήρους παραθύρου μείκτη κατά την έναρξη</value>
+  </data>
+  <data name="SettingsLogarithmicScaleMinimum" xml:space="preserve">
+    <value>Ελάχιστο λογαριθμικής κλίμακας</value>
+  </data>
+  <data name="VolumeUnit_Percentage" xml:space="preserve">
+    <value>%</value>
+  </data>
+  <data name="VolumeUnit_Decibel" xml:space="preserve">
+    <value>dB</value>
+  </data>
+  <data name="AppearanceSettingsPageText" xml:space="preserve">
+    <value>Εμφάνιση</value>
+  </data>
+  <data name="SettingsLayoutDensityText" xml:space="preserve">
+    <value>Μέγεθος παραθύρου έντασης και μείκτη</value>
+  </data>
+  <data name="SettingsLayoutDensityStandard" xml:space="preserve">
+    <value>Τυπικό</value>
+  </data>
+  <data name="SettingsLayoutDensityCompact" xml:space="preserve">
+    <value>Συμπαγές</value>
+  </data>
+  <data name="SettingsLayoutDensityVeryCompact" xml:space="preserve">
+    <value>Πολύ συμπαγές</value>
+  </data>
+  <data name="SettingsVisualStyleText" xml:space="preserve">
+    <value>Στυλ</value>
+  </data>
+  <data name="SettingsVisualStyleClassic" xml:space="preserve">
+    <value>Windows 10</value>
+  </data>
+  <data name="SettingsVisualStyleModern" xml:space="preserve">
+    <value>Windows 11</value>
+  </data>
+  <data name="SettingsSliderThumbRing" xml:space="preserve">
+    <value>Δακτύλιος γύρω από τη λαβή του ρυθμιστικού</value>
+  </data>
+  <data name="SettingsRunAtStartup" xml:space="preserve">
+    <value>Εκκίνηση του EarTrumpet μαζί με τα Windows</value>
+  </data>
+  <data name="SettingsWindowBackdropText" xml:space="preserve">
+    <value>Φόντο παραθύρου</value>
+  </data>
+  <data name="SettingsWindowBackdropDescription" xml:space="preserve">
+    <value>Υλικό των Windows 11 πίσω από το παράθυρο έντασης, τον μείκτη και τις ρυθμίσεις</value>
+  </data>
+  <data name="SettingsWindowBackdropUnsupportedText" xml:space="preserve">
+    <value>Απαιτούνται Windows 11 έκδοση 22H2 ή νεότερη, γι' αυτό χρησιμοποιείται μονόχρωμο φόντο</value>
+  </data>
+  <data name="SettingsWindowBackdropNone" xml:space="preserve">
+    <value>Μονόχρωμο</value>
+  </data>
+  <data name="SettingsWindowBackdropMica" xml:space="preserve">
+    <value>Mica</value>
+  </data>
+  <data name="SettingsWindowBackdropMicaAlt" xml:space="preserve">
+    <value>Mica Alt</value>
+  </data>
+  <data name="SettingsWindowBackdropAcrylic" xml:space="preserve">
+    <value>Ακρυλικό</value>
+  </data>
+  <data name="SettingsVisualStyleDescription" xml:space="preserve">
+    <value>Εμφάνιση του αναδυόμενου παραθύρου και του μείκτη</value>
+  </data>
+  <data name="SettingsLayoutDensityDescription" xml:space="preserve">
+    <value>Ύψος γραμμών και αποστάσεις στο αναδυόμενο παράθυρο και τον μείκτη</value>
+  </data>
+  <data name="AboutModifiedByText" xml:space="preserve">
+    <value>Τροποποίηση: {0}</value>
+  </data>
+  <data name="AboutModifiedByLabel" xml:space="preserve">
+    <value>Τροποποίηση</value>
+  </data>
+  <data name="AboutLinksText" xml:space="preserve">
+    <value>Σχετικοί σύνδεσμοι</value>
+  </data>
+  <data name="SettingsHotkeyHintText" xml:space="preserve">
+    <value>Κάντε κλικ σε ένα πεδίο και πατήστε έναν συνδυασμό πλήκτρων. Το Backspace ή το Esc καταργεί τη συντόμευση.</value>
+  </data>
+  <data name="SettingsUseLegacyEarTrumpetIconDescription" xml:space="preserve">
+    <value>Εικονίδιο περιοχής ειδοποιήσεων από παλαιότερες εκδόσεις του EarTrumpet</value>
+  </data>
+  <data name="SettingsShowRecordingDevicesText" xml:space="preserve">
+    <value>Εμφάνιση μικροφώνων στο παράθυρο έντασης</value>
+  </data>
+  <data name="SettingsShowRecordingDevicesDescription" xml:space="preserve">
+    <value>Συσκευές εγγραφής και οι εφαρμογές που τις χρησιμοποιούν</value>
+  </data>
+  <data name="DefaultRecordingDeviceText" xml:space="preserve">
+    <value>Χρήση πάντα της προεπιλεγμένης συσκευής εγγραφής</value>
+  </data>
+  <data name="SettingsAppThemeText" xml:space="preserve">
+    <value>Θέμα</value>
+  </data>
+  <data name="SettingsAppThemeDescription" xml:space="preserve">
+    <value>Χρώματα των παραθύρων, του αναδυόμενου παραθύρου και των μενού του EarTrumpet</value>
+  </data>
+  <data name="SettingsAppThemeSystem" xml:space="preserve">
+    <value>Χρήση ρύθμισης συστήματος</value>
+  </data>
+  <data name="SettingsAppThemeLight" xml:space="preserve">
+    <value>Φωτεινό</value>
+  </data>
+  <data name="SettingsAppThemeDark" xml:space="preserve">
+    <value>Σκούρο</value>
+  </data>
+  <data name="SettingsWindowsSettingsHeader" xml:space="preserve">
+    <value>Ρυθμίσεις των Windows</value>
+  </data>
+  <data name="SettingsWindowsSoundText" xml:space="preserve">
+    <value>Ρυθμίσεις ήχου</value>
+  </data>
+  <data name="SettingsWindowsMixerText" xml:space="preserve">
+    <value>Μείκτης έντασης ήχου</value>
+  </data>
+  <data name="SettingsWindowsAppVolumeText" xml:space="preserve">
+    <value>Ένταση ήχου εφαρμογών</value>
+  </data>
+  <data name="SettingsTrayIconText" xml:space="preserve">
+    <value>Εικονίδιο περιοχής ειδοποιήσεων</value>
+  </data>
+  <data name="SettingsTrayIconDescription" xml:space="preserve">
+    <value>Τα ηχεία δείχνουν την ένταση και τη σίγαση· το «Κατά τύπο συσκευής» δείχνει ακουστικά, σετ ακουστικών-μικροφώνου ή οθόνη όταν ο ήχος πηγαίνει εκεί· τα άλλα εικονίδια μένουν ίδια</value>
+  </data>
+  <data name="SettingsTrayIconSystem" xml:space="preserve">
+    <value>Ηχείο των Windows</value>
+  </data>
+  <data name="SettingsTrayIconFilledSpeaker" xml:space="preserve">
+    <value>Γεμάτο ηχείο</value>
+  </data>
+  <data name="SettingsTrayIconLegacy" xml:space="preserve">
+    <value>Κλασικό εικονίδιο EarTrumpet</value>
+  </data>
+  <data name="SettingsTrayIconHeadphones" xml:space="preserve">
+    <value>Έγχρωμα ακουστικά</value>
+  </data>
+  <data name="SettingsTrayIconMegaphone" xml:space="preserve">
+    <value>Έγχρωμο μεγάφωνο</value>
+  </data>
+  <data name="SettingsTrayIconHeadphonesWave" xml:space="preserve">
+    <value>Ακουστικά με ήχο</value>
+  </data>
+  <data name="SettingsTrayIconSoundWave" xml:space="preserve">
+    <value>Ηχητικό κύμα</value>
+  </data>
+  <data name="SettingsTrayIconSliders" xml:space="preserve">
+    <value>Έγχρωμα ρυθμιστικά</value>
+  </data>
+  <data name="SettingsSliderHoverStyleText" xml:space="preserve">
+    <value>Επισήμανση ρυθμιστικού όταν περνά ο δείκτης</value>
+  </data>
+  <data name="SettingsSliderHoverStyleDescription" xml:space="preserve">
+    <value>Δείχνει ποιο ρυθμιστικό αλλάζει ο τροχός του ποντικιού</value>
+  </data>
+  <data name="SettingsSliderHoverStyleThickRail" xml:space="preserve">
+    <value>Παχύτερη γραμμή</value>
+  </data>
+  <data name="SettingsSliderHoverStyleHighlight" xml:space="preserve">
+    <value>Επισήμανση φόντου</value>
+  </data>
+  <data name="SettingsSliderHoverStyleAccentRail" xml:space="preserve">
+    <value>Έγχρωμη γραμμή</value>
+  </data>
+  <data name="SettingsSliderHoverStyleDot" xml:space="preserve">
+    <value>Μόνο η λαβή</value>
+  </data>
+  <data name="SettingsColorMutedSlidersText" xml:space="preserve">
+    <value>Κόκκινο ρυθμιστικό έντασης σε σίγαση</value>
+  </data>
+  <data name="SettingsColorMutedSlidersDescription" xml:space="preserve">
+    <value>Το ρυθμιστικό μιας συσκευής ή εφαρμογής σε σίγαση γίνεται κόκκινο, όπως το εικονίδιό της, αντί απλώς να ξεθωριάζει</value>
+  </data>
+  <data name="SettingsRecordingDevicesSeparateColumnText" xml:space="preserve">
+    <value>Μικρόφωνα σε ξεχωριστή στήλη</value>
+  </data>
+  <data name="SettingsRecordingDevicesSeparateColumnDescription" xml:space="preserve">
+    <value>Το παράθυρο έντασης σε δύο στήλες: αριστερά οι συσκευές αναπαραγωγής, δεξιά οι συσκευές εγγραφής</value>
+  </data>
+  <data name="MuteToolTip" xml:space="preserve">
+    <value>Σίγαση</value>
+  </data>
+  <data name="UnmuteToolTip" xml:space="preserve">
+    <value>Κατάργηση σίγασης</value>
+  </data>
+  <data name="HideInFlyoutButtonText" xml:space="preserve">
+    <value>Απόκρυψη από το παράθυρο έντασης</value>
+  </data>
+  <data name="SettingsHiddenItemsPageText" xml:space="preserve">
+    <value>Κρυφά στοιχεία</value>
+  </data>
+  <data name="SettingsHiddenItemsDescription" xml:space="preserve">
+    <value>Οι κρυφές συσκευές και εφαρμογές δεν εμφανίζονται στο παράθυρο έντασης, αλλά ο μείκτης εξακολουθεί να τις δείχνει. Η προεπιλεγμένη συσκευή εμφανίζεται πάντα. Για να αποκρύψετε μια συσκευή ή εφαρμογή, κάντε δεξί κλικ σε αυτήν στο παράθυρο έντασης και επιλέξτε το διαγραμμένο μάτι.</value>
+  </data>
+  <data name="SettingsHiddenItemsEmptyText" xml:space="preserve">
+    <value>Δεν υπάρχει τίποτα κρυφό</value>
+  </data>
+  <data name="SettingsHiddenItemShowButton" xml:space="preserve">
+    <value>Εμφάνιση</value>
+  </data>
+  <data name="SettingsHiddenItemPlaybackDevice" xml:space="preserve">
+    <value>Συσκευή αναπαραγωγής</value>
+  </data>
+  <data name="SettingsHiddenItemRecordingDevice" xml:space="preserve">
+    <value>Μικρόφωνο</value>
+  </data>
+  <data name="SettingsHiddenItemApp" xml:space="preserve">
+    <value>Εφαρμογή</value>
+  </data>
+  <data name="SettingsLanguageText" xml:space="preserve">
+    <value>Γλώσσα</value>
+  </data>
+  <data name="SettingsLanguageDescription" xml:space="preserve">
+    <value>Γλώσσα των παραθύρων και των μενού του EarTrumpet Next</value>
+  </data>
+  <data name="SettingsLanguageAuto" xml:space="preserve">
+    <value>Ίδια με τα Windows</value>
+  </data>
+  <data name="SettingsLanguageRestartText" xml:space="preserve">
+    <value>Η νέα γλώσσα θα χρησιμοποιηθεί μετά την επανεκκίνηση του EarTrumpet Next</value>
+  </data>
+  <data name="SettingsLanguageRestartButton" xml:space="preserve">
+    <value>Επανεκκίνηση</value>
+  </data>
+  <data name="WelcomeSubtitle" xml:space="preserve">
+    <value>Το EarTrumpet Next βρίσκεται ήδη στην περιοχή ειδοποιήσεων. Κάντε κλικ στο εικονίδιό του για την ένταση κάθε εφαρμογής ή δεξί κλικ για τον μείκτη και τις ρυθμίσεις.</value>
+  </data>
+  <data name="WelcomeStartButton" xml:space="preserve">
+    <value>Έναρξη</value>
+  </data>
+  <data name="WelcomePreviousSlide" xml:space="preserve">
+    <value>Προηγούμενο</value>
+  </data>
+  <data name="WelcomeNextSlide" xml:space="preserve">
+    <value>Επόμενο</value>
+  </data>
+  <data name="WelcomeSlide1Title" xml:space="preserve">
+    <value>Ένταση κάθε εφαρμογής</value>
+  </data>
+  <data name="WelcomeSlide1Text" xml:space="preserve">
+    <value>Συσκευές και εφαρμογές, η καθεμία με το δικό της ρυθμιστικό και μετρητή στάθμης, στο στυλ των Windows 11.</value>
+  </data>
+  <data name="WelcomeSlide2Title" xml:space="preserve">
+    <value>Φωτεινό και σκούρο</value>
+  </data>
+  <data name="WelcomeSlide2Text" xml:space="preserve">
+    <value>Ακολουθεί τα Windows ή επιλέξτε ένα στις «Ρυθμίσεις &gt; Εμφάνιση».</value>
+  </data>
+  <data name="WelcomeSlide3Title" xml:space="preserve">
+    <value>Μικρόφωνα</value>
+  </data>
+  <data name="WelcomeSlide3Text" xml:space="preserve">
+    <value>Μικρόφωνα και οι εφαρμογές που τα χρησιμοποιούν, κάτω από τα ηχεία ή σε δική τους στήλη.</value>
+  </data>
+  <data name="WelcomeSlide4Title" xml:space="preserve">
+    <value>Μείκτης έντασης ήχου</value>
+  </data>
+  <data name="WelcomeSlide4Text" xml:space="preserve">
+    <value>Όλες οι συσκευές δίπλα-δίπλα. Ανοίξτε τον από το μενού του εικονιδίου στη γραμμή εργασιών.</value>
+  </data>
+  <data name="WelcomeSlide5Title" xml:space="preserve">
+    <value>Προσαρμόστε το στα μέτρα σας</value>
+  </data>
+  <data name="WelcomeSlide5Text" xml:space="preserve">
+    <value>Mica, μέγεθος, γλώσσα, εικονίδιο στη γραμμή εργασιών, επισήμανση ρυθμιστικού, κρυφές συσκευές και εφαρμογές και πολλά ακόμη.</value>
+  </data>
+  <data name="WelcomeSlide6Title" xml:space="preserve">
+    <value>Στυλ Windows 10</value>
+  </data>
+  <data name="WelcomeSlide6Text" xml:space="preserve">
+    <value>Προτιμάτε την κλασική εμφάνιση του EarTrumpet; Ενεργοποιήστε την στις «Ρυθμίσεις &gt; Εμφάνιση».</value>
+  </data>
+  <data name="SettingsPlaybackVolumeStepText" xml:space="preserve">
+    <value>Βήμα έντασης για τον ήχο</value>
+  </data>
+  <data name="SettingsPlaybackVolumeStepDescription" xml:space="preserve">
+    <value>Ηχεία, ακουστικά και οι εφαρμογές τους: μία εγκοπή του τροχού του ποντικιού ή ένα πάτημα των συντομεύσεων έντασης, από 1 έως 100%</value>
+  </data>
+  <data name="SettingsRecordingVolumeStepText" xml:space="preserve">
+    <value>Βήμα έντασης για τα μικρόφωνα</value>
+  </data>
+  <data name="SettingsRecordingVolumeStepDescription" xml:space="preserve">
+    <value>Μικρόφωνα και οι εφαρμογές που τα χρησιμοποιούν: μία εγκοπή του τροχού του ποντικιού, από 1 έως 100%</value>
+  </data>
+  <data name="AppOrDeviceDbFormatAccessibleText" xml:space="preserve">
+    <value>"{Volume} dB ένταση - {Name}"</value>
+  </data>
+  <data name="MoveMenuNotConnectedDeviceFormat" xml:space="preserve">
+    <value>{0} (δεν είναι συνδεδεμένη)</value>
+  </data>
+  <data name="MoveMenuUnknownDeviceText" xml:space="preserve">
+    <value>Άγνωστη συσκευή</value>
+  </data>
+  <data name="DefaultMicrophoneMenuText" xml:space="preserve">
+    <value>Προεπιλεγμένο μικρόφωνο</value>
+  </data>
+  <data name="DefaultOutputDeviceMenuText" xml:space="preserve">
+    <value>Προεπιλεγμένη συσκευή εξόδου</value>
+  </data>
+  <data name="ContextMenuNoRecordingDevices" xml:space="preserve">
+    <value>Δεν εντοπίστηκαν συσκευές εγγραφής</value>
+  </data>
+  <data name="TrayMenuMixerText" xml:space="preserve">
+    <value>Μείκτης έντασης ήχου</value>
+  </data>
+  <data name="TrayMenuSettingsText" xml:space="preserve">
+    <value>Ρυθμίσεις</value>
+  </data>
+  <data name="SettingsShowWindowsLegacyMenuText" xml:space="preserve">
+    <value>Εμφάνιση του «Παλιό μενού των Windows» στο μενού του εικονιδίου</value>
+  </data>
+  <data name="SettingsShowWindowsLegacyMenuDescription" xml:space="preserve">
+    <value>Υπομενού με τα παλιά παράθυρα ήχου των Windows: τον παλιό μείκτη έντασης, τις συσκευές, τους ήχους</value>
+  </data>
+  <data name="SettingsChangeCommunicationsDeviceText" xml:space="preserve">
+    <value>Αλλαγή και της συσκευής επικοινωνίας</value>
+  </data>
+  <data name="SettingsChangeCommunicationsDeviceDescription" xml:space="preserve">
+    <value>Μια συσκευή που επιλέγεται στο μενού του εικονιδίου γίνεται και η προεπιλεγμένη συσκευή επικοινωνίας, για κλήσεις σε Discord, Teams, Zoom (ηχεία και μικρόφωνα)</value>
+  </data>
+  <data name="ActionsPageDescription" xml:space="preserve">
+    <value>Συντομεύσεις και αυτοματισμοί: όταν συμβαίνει κάτι, το EarTrumpet κάνει ό,τι έχετε ορίσει — αλλάζει την προεπιλεγμένη συσκευή, αλλάζει την ένταση ή θέτει σε σίγαση μια συσκευή ή εφαρμογή.</value>
+  </data>
+  <data name="ActionsEmptyText" xml:space="preserve">
+    <value>Δεν υπάρχουν ενέργειες ακόμη</value>
+  </data>
+  <data name="ActionsEmptyDescription" xml:space="preserve">
+    <value>Δημιουργήστε μία με τη «Νέα ενέργεια», για παράδειγμα μια συντόμευση που εναλλάσσει ακουστικά και ηχεία.</value>
+  </data>
+  <data name="ActionNameText" xml:space="preserve">
+    <value>Όνομα</value>
+  </data>
+  <data name="ActionSummaryEmptyText" xml:space="preserve">
+    <value>Δεν έχει ρυθμιστεί ακόμη</value>
+  </data>
+  <data name="ImportFailedTitle" xml:space="preserve">
+    <value>Δεν ήταν δυνατή η εισαγωγή</value>
+  </data>
+  <data name="ImportFailedText" xml:space="preserve">
+    <value>Αυτό το αρχείο δεν είναι αρχείο ενεργειών του EarTrumpet ή είναι κατεστραμμένο.</value>
+  </data>
+  <data name="ImportFailedButtonText" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="ExportButtonText" xml:space="preserve">
+    <value>Εξαγωγή…</value>
+  </data>
+  <data name="ImportButtonText" xml:space="preserve">
+    <value>Εισαγωγή…</value>
+  </data>
+  <data name="ActionsHotkeyPromptText" xml:space="preserve">
+    <value>Πατήστε τα πλήκτρα, για παράδειγμα Ctrl+Alt+1</value>
+  </data>
+  <data name="ActionsVolumeText" xml:space="preserve">
+    <value>Ένταση ήχου</value>
+  </data>
+  <data name="SettingsNewAppVolumeText" xml:space="preserve">
+    <value>Ένταση νέων εφαρμογών</value>
+  </data>
+  <data name="SettingsNewAppVolumeDescription" xml:space="preserve">
+    <value>Μια εφαρμογή που το EarTrumpet βλέπει για πρώτη φορά ξεκινά με αυτήν την ένταση αντί για 100%. Οι εφαρμογές που ήδη γνωρίζει διατηρούν την ένταση που θυμούνται τα Windows για αυτές.</value>
+  </data>
+  <data name="SettingsNewAppVolumeLevelText" xml:space="preserve">
+    <value>Αρχική ένταση</value>
+  </data>
+  <data name="SettingsTrayIconByDeviceType" xml:space="preserve">
+    <value>Κατά τύπο συσκευής</value>
   </data>
 </root>

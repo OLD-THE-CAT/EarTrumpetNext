@@ -21,6 +21,7 @@ public class GlyphToFluentIconConverter : IValueConverter
         ["\xE962"] = "FluentIcon.CursorHover_16",     // Mouse settings
         ["\xE902"] = "FluentIcon.PeopleCommunity_16", // Community settings
         ["\xE946"] = "FluentIcon.Info_16",            // About, About this add-on
+        ["\xE945"] = "FluentIcon.Flash_16",           // Actions
         ["\xE8BB"] = "FluentIcon.Dismiss_16",         // Close (app/device popup toolbar)
         ["\xE8AB"] = "FluentIcon.ArrowSwap_16",       // Move app to another device
         ["\xE10C"] = "FluentIcon.MoreHorizontal_16",  // Add-on menu

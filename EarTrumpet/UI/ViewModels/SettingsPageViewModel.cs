@@ -42,6 +42,10 @@ public class SettingsPageViewModel : BindableBase
 
     public SettingsPageHeaderViewModel Header { get; protected set; }
 
+    // A page opened from another page and not listed in the navigation pane itself (an action opened from Actions):
+    // the navigation pane keeps that page selected meanwhile, as in Windows 11 Settings.
+    public SettingsPageViewModel NavigationParent { get; protected set; }
+
     // The settings on this page for "Find a setting" (the page title is always searched too).
     public System.Collections.Generic.IReadOnlyList<SettingsSearchTerm> SearchTerms { get; protected set; } = [];
 

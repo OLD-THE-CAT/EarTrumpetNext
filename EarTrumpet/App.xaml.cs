@@ -8,6 +8,7 @@ using System.Windows;
 using System.Windows.Input;
 using System.Windows.Interop;
 using System.Windows.Media;
+using EarTrumpet.DataModel.Audio;
 using EarTrumpet.DataModel.WindowsAudio;
 using EarTrumpet.Diagnosis;
 using EarTrumpet.Extensibility;
@@ -46,23 +47,16 @@ public sealed partial class App : IDisposable
     // Where EarTrumpet Next lives: the About page and the welcome window link here (website, feedback, privacy policy).
     public const string RepositoryUrl = "https://github.com/OLD-THE-CAT/EarTrumpetNext";
 
-    // EarTrumpet Next speaks Russian or English (Settings > Appearance > Language; Auto: Russian when Windows is in
-    // Russian, English everywhere else). Its own settings are only translated into these two, and the build leaves the
-    // original's other translations out (EarTrumpet.csproj). Set before anything is loaded, so every text comes from the
-    // same language; changing it takes a restart. Only the language changes: numbers and dates keep the Windows
-    // regional format. EARTRUMPET_LANGUAGE=ru or en overrides the setting (for screenshots of both).
-    public static AppLanguage LanguageAtStartup { get; } = AppSettings.ReadLanguageAtStartup();
+    // The language of the windows and menus (Settings > Appearance > Language; Auto: the language of Windows if there is
+    // a translation for it, English otherwise; see AppLanguages). Set before anything is loaded, so every text comes from
+    // the same language; changing it takes a restart. Only the language changes: numbers and dates keep the Windows
+    // regional format. EARTRUMPET_LANGUAGE=<code or language> (ru, en, de-DE, ar…) overrides the setting (screenshots, tests).
+    public static string LanguageAtStartup { get; } = AppSettings.ReadLanguageAtStartup();
 
     static App()
     {
         var requested = Environment.GetEnvironmentVariable("EARTRUMPET_LANGUAGE");
-        var isRussian = requested is "ru" or "en" ? requested == "ru" : LanguageAtStartup switch
-        {
-            AppLanguage.Russian => true,
-            AppLanguage.English => false,
-            _ => CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "ru",
-        };
-        var language = isRussian ? "ru-RU" : "en-US";
+        var language = AppLanguages.Resolve(string.IsNullOrEmpty(requested) ? LanguageAtStartup : requested, CultureInfo.CurrentUICulture);
         var culture = CultureInfo.GetCultureInfo(language);
         CultureInfo.DefaultThreadCurrentUICulture = culture;
         CultureInfo.CurrentUICulture = culture;
@@ -87,6 +81,7 @@ public sealed partial class App : IDisposable
     private FlyoutViewModel _flyoutViewModel;
 
     private ShellNotifyIcon _trayIcon;
+    private readonly MouseWheelAccumulator _trayIconWheel = new();
     private WindowHolder _mixerWindow;
     private WindowHolder _settingsWindow;
     private ErrorReporter _errorReporter;
@@ -156,11 +151,18 @@ public sealed partial class App : IDisposable
         var deviceManager = WindowsAudioFactory.Create(AudioDeviceKind.Playback);
         deviceManager.Loaded += (_, __) => CompleteStartup();
         CollectionViewModel = new DeviceCollectionViewModel(deviceManager, Settings);
+        // Settings > Community settings > Volume of new apps; also keeps the list of the apps EarTrumpet has seen. Lives as
+        // long as the device list it listens to.
+        _ = new NewAppVolume(deviceManager, Settings);
 
         _trayIcon = new ShellNotifyIcon(new TaskbarIconSource(CollectionViewModel, Settings), Settings.TrayIconIdentity);
         Exit += (_, __) => _trayIcon.IsVisible = false;
         CollectionViewModel.TrayPropertyChanged += () => UpdateTrayTooltip();
 
+        // The microphones are loaded at startup even when the flyout doesn't show them: the tray menu's "Default
+        // microphone" lists them, and they load in the background, so creating them on the first right-click would show
+        // an empty list.
+        GetRecordingCollectionViewModel();
         _flyoutViewModel = new FlyoutViewModel(CollectionViewModel, () => _trayIcon.SetFocus(), Settings, GetRecordingCollectionViewModel);
         FlyoutWindow = new FlyoutWindow(_flyoutViewModel);
         // Initialize the FlyoutWindow last because its Show/Hide cycle will pump messages, causing UI frames
@@ -199,7 +201,9 @@ public sealed partial class App : IDisposable
 
     private void CompleteStartup()
     {
-        AddonManager.Load(shouldLoadInternalAddons: HasDevIdentity);
+        // The built-in Actions add-on (Settings > Actions) is loaded in every build; the original loaded it only in
+        // developer builds (HasDevIdentity), so its hotkeys and automation were out of reach.
+        AddonManager.Load(shouldLoadInternalAddons: true);
         Exit += (_, __) => AddonManager.Shutdown();
 #if DEBUG
         DebugHelpers.Add();
@@ -256,8 +260,11 @@ public sealed partial class App : IDisposable
     {
         if (Settings.UseScrollWheelInTray && (!Settings.UseGlobalMouseWheelHook || _flyoutViewModel.State == FlyoutViewState.Hidden))
         {
-            CollectionViewModel.Default?.IncrementVolume(
-                Math.Sign(wheelDelta) * (Settings.UseLogarithmicVolume ? 0.2f : 2.0f));
+            var notches = _trayIconWheel.AddDelta(wheelDelta);
+            if (notches != 0)
+            {
+                CollectionViewModel.Default?.IncrementVolume(notches * VolumeStep.OfVolume(isRecording: false));
+            }
         }
     }
 
@@ -412,45 +419,74 @@ public sealed partial class App : IDisposable
         }).Start();
     }
 
-    private List<ContextMenuItem> GetTrayContextMenuItems()
+    // A submenu of the tray menu ("Default output device ▸", "Default microphone ▸"): the devices by name, the default
+    // one checked; a click makes it the default (multimedia role; the communications device is left as it is). Every
+    // device is listed, also ones hidden from the flyout; the microphones whether or not the flyout shows them.
+    private static ContextMenuItem GetDefaultDeviceMenu(DeviceCollectionViewModel devices, string title, string noDevicesText, Geometry icon)
     {
-        var ret = new List<ContextMenuItem>(CollectionViewModel.AllDevices.OrderBy(x => x.DisplayName).Select(dev => new ContextMenuItem
+        var items = devices.AllDevices.OrderBy(x => x.DisplayName).Select(dev => new ContextMenuItem
         {
             DisplayName = dev.DisplayName,
-            IsChecked = dev.Id == CollectionViewModel.Default?.Id,
+            IsChecked = dev.Id == devices.Default?.Id,
             Command = new RelayCommand(() => dev.MakeDefaultDevice()),
-        }));
+        }).ToList();
 
-        if (ret.Count == 0)
+        if (items.Count == 0)
         {
-            ret.Add(new ContextMenuItem
+            items.Add(new ContextMenuItem
             {
-                DisplayName = EarTrumpet.Properties.Resources.ContextMenuNoDevices,
+                DisplayName = noDevicesText,
                 IsEnabled = false,
             });
         }
 
-        ret.AddRange(
-            [
-                new ContextMenuSeparator(),
-                new ContextMenuItem
-                {
-                    DisplayName = EarTrumpet.Properties.Resources.WindowsLegacyMenuText,
-                    Children =
-                    [
-                        new() { DisplayName = EarTrumpet.Properties.Resources.LegacyVolumeMixerText, Command =  new RelayCommand(LegacyControlPanelHelper.StartLegacyAudioMixer) },
-                        new() { DisplayName = EarTrumpet.Properties.Resources.PlaybackDevicesText, Command = new RelayCommand(() => LegacyControlPanelHelper.Open("playback")) },
-                        new() { DisplayName = EarTrumpet.Properties.Resources.RecordingDevicesText, Command = new RelayCommand(() => LegacyControlPanelHelper.Open("recording")) },
-                        new() { DisplayName = EarTrumpet.Properties.Resources.SoundsControlPanelText, Command = new RelayCommand(() => LegacyControlPanelHelper.Open("sounds")) },
-                        new() { DisplayName = EarTrumpet.Properties.Resources.OpenSoundSettingsText, Command = new RelayCommand(() => SettingsPageHelper.Open("sound")) },
-                        new() {
-                            DisplayName = Environment.OSVersion.IsAtLeast(OSVersions.Windows11) ?
-                                EarTrumpet.Properties.Resources.OpenAppsVolume_Windows11_Text
-                                : EarTrumpet.Properties.Resources.OpenAppsVolume_Windows10_Text, Command = new RelayCommand(() => SettingsPageHelper.Open("apps-volume")) },
-                    ],
-                },
-                new ContextMenuSeparator(),
-            ]);
+        return new ContextMenuItem
+        {
+            DisplayName = title,
+            Children = items,
+            Icon = icon,
+        };
+    }
+
+    private List<ContextMenuItem> GetTrayContextMenuItems()
+    {
+        // The output devices and the microphones each in a submenu of their own (they used to be listed at the top),
+        // with the speaker and microphone icons of Fluent UI System Icons (UI\Icons\FluentIcons.xaml).
+        var ret = new List<ContextMenuItem>
+        {
+            GetDefaultDeviceMenu(CollectionViewModel, EarTrumpet.Properties.Resources.DefaultOutputDeviceMenuText, EarTrumpet.Properties.Resources.ContextMenuNoDevices,
+                (Geometry)FindResource("FluentIcon.Speaker2_20")),
+            GetDefaultDeviceMenu(GetRecordingCollectionViewModel(), EarTrumpet.Properties.Resources.DefaultMicrophoneMenuText, EarTrumpet.Properties.Resources.ContextMenuNoRecordingDevices,
+                (Geometry)FindResource("FluentIcon.Mic_20")),
+        };
+
+        ret.Add(new ContextMenuSeparator());
+
+        // "Windows Legacy ▸" unless turned off in Settings > Community settings
+        if (Settings.ShowWindowsLegacyMenu)
+        {
+            ret.AddRange(
+                [
+                    new ContextMenuItem
+                    {
+                        DisplayName = EarTrumpet.Properties.Resources.WindowsLegacyMenuText,
+                        Icon = (Geometry)FindResource("FluentIcon.WindowWrench_20"),
+                        Children =
+                        [
+                            new() { DisplayName = EarTrumpet.Properties.Resources.LegacyVolumeMixerText, Command =  new RelayCommand(LegacyControlPanelHelper.StartLegacyAudioMixer) },
+                            new() { DisplayName = EarTrumpet.Properties.Resources.PlaybackDevicesText, Command = new RelayCommand(() => LegacyControlPanelHelper.Open("playback")) },
+                            new() { DisplayName = EarTrumpet.Properties.Resources.RecordingDevicesText, Command = new RelayCommand(() => LegacyControlPanelHelper.Open("recording")) },
+                            new() { DisplayName = EarTrumpet.Properties.Resources.SoundsControlPanelText, Command = new RelayCommand(() => LegacyControlPanelHelper.Open("sounds")) },
+                            new() { DisplayName = EarTrumpet.Properties.Resources.OpenSoundSettingsText, Command = new RelayCommand(() => SettingsPageHelper.Open("sound")) },
+                            new() {
+                                DisplayName = Environment.OSVersion.IsAtLeast(OSVersions.Windows11) ?
+                                    EarTrumpet.Properties.Resources.OpenAppsVolume_Windows11_Text
+                                    : EarTrumpet.Properties.Resources.OpenAppsVolume_Windows10_Text, Command = new RelayCommand(() => SettingsPageHelper.Open("apps-volume")) },
+                        ],
+                    },
+                    new ContextMenuSeparator(),
+                ]);
+        }
 
         var addonItems = AddonManager.Host.TrayContextMenuItems?.OrderBy(x => x.NotificationAreaContextMenuItems.FirstOrDefault()?.DisplayName).SelectMany(ext => ext.NotificationAreaContextMenuItems);
         if (addonItems != null && addonItems.Any())
@@ -461,9 +497,9 @@ public sealed partial class App : IDisposable
 
         ret.AddRange(
             [
-                new() { DisplayName = EarTrumpet.Properties.Resources.FullWindowTitleText, Command = new RelayCommand(_mixerWindow.OpenOrBringToFront) },
-                new() { DisplayName = EarTrumpet.Properties.Resources.SettingsWindowText, Command = new RelayCommand(_settingsWindow.OpenOrBringToFront) },
-                new() { DisplayName = EarTrumpet.Properties.Resources.ContextMenuExitTitle, Command = new RelayCommand(Shutdown) },
+                new() { DisplayName = EarTrumpet.Properties.Resources.TrayMenuMixerText, Command = new RelayCommand(_mixerWindow.OpenOrBringToFront), Icon = (Geometry)FindResource("FluentIcon.Options_20") },
+                new() { DisplayName = EarTrumpet.Properties.Resources.TrayMenuSettingsText, Command = new RelayCommand(_settingsWindow.OpenOrBringToFront), Icon = (Geometry)FindResource("FluentIcon.Settings_20") },
+                new() { DisplayName = EarTrumpet.Properties.Resources.ContextMenuExitTitle, Command = new RelayCommand(Shutdown), Icon = (Geometry)FindResource("FluentIcon.ArrowExit_20") },
             ]);
         return ret;
     }
@@ -533,21 +569,26 @@ public sealed partial class App : IDisposable
 
     private void AbsoluteVolumeIncrement()
     {
+        var step = VolumeStep.OfVolume(isRecording: false);
         foreach (var device in CollectionViewModel.AllDevices.Where(d => !d.IsMuted || d.IsAbsMuted))
         {
             device.IsAbsMuted = false;
-            device.IncrementVolume(2);
+            device.IncrementVolume(step);
         }
     }
 
     private void AbsoluteVolumeDecrement()
     {
+        var step = VolumeStep.OfVolume(isRecording: false);
+        // The bottom of the scale, where a device gets muted: 0%, or the logarithmic scale's minimum (in dB the volume
+        // is never above 0, so "<= 0" marked every device as muted by this hotkey on that scale).
+        var bottom = Settings.UseLogarithmicVolume ? Settings.LogarithmicVolumeMinDb : 0;
         foreach (var device in CollectionViewModel.AllDevices.Where(d => !d.IsMuted))
         {
             var wasMuted = device.IsMuted;
-            device.Volume -= 2;
+            device.Volume -= step;
 
-            if (!wasMuted == (device.Volume <= 0))
+            if (!wasMuted == (device.Volume <= bottom))
             {
                 device.IsAbsMuted = true;
             }

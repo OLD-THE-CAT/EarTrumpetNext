@@ -136,7 +136,7 @@
     <value>உங்களிடம் எந்த இயக்கல் சாதனங்களும் இல்லை போல் தெரிகிறது.</value>
   </data>
   <data name="NoDeviceTrayText" xml:space="preserve">
-    <value>EarTrumpet: இயக்கல் சாதனங்கள் எதுவுமில்லை</value>
+    <value>EarTrumpet Next: இயக்கல் சாதனங்கள் எதுவுமில்லை</value>
   </data>
   <data name="PlaybackDevicesText" xml:space="preserve">
     <value>இயக்கல் சாதனங்கள்</value>
@@ -238,7 +238,7 @@
     <value>விசை குறுக்குவழிகளை அமைக்கவும் மற்றும் உதவி பெறவும்</value>
   </data>
   <data name="SettingsTitle" xml:space="preserve">
-    <value>EarTrumpet அமைப்புகள்</value>
+    <value>EarTrumpet Next அமைப்புகள்</value>
   </data>
   <data name="ShortcutsPageText" xml:space="preserve">
     <value>குறுக்குவழி</value>
@@ -277,7 +277,7 @@
     <value>மூடு</value>
   </data>
   <data name="WelcomeDialogHeaderText" xml:space="preserve">
-    <value>EarTrumpet இற்கு வருக</value>
+    <value>EarTrumpet Next இற்கு வருக</value>
   </data>
   <data name="CriticalFailureDialogHeaderText" xml:space="preserve">
     <value>EarTrumpetஐ தொடங்க முடியவில்லை</value>
@@ -295,5 +295,751 @@
   </data>
   <data name="PrivacyCheckboxText" xml:space="preserve">
     <value>EarTrumpet குழுவிற்குச் செயலிழப்புத் தரவை அனுப்பவும்</value>
+  </data>
+  <data name="MissingPoliciesDialogHeaderText" xml:space="preserve">
+    <value>EarTrumpet Next</value>
+  </data>
+  <data name="MissingPoliciesHelpText" xml:space="preserve">
+    <value>EarTrumpet தானாகத் தொடங்குவதைத் தடுக்கும் பதிவக உள்ளீடுகள் Windows இல் இல்லை.
+
+இதைச் சரிசெய்ய [https://eartrumpet.app/jmp/fixstartup] திறக்கவா?</value>
+  </data>
+  <data name="ActionAdditionalText" xml:space="preserve">
+    <value>மற்றும்</value>
+  </data>
+  <data name="ActionVerbText" xml:space="preserve">
+    <value>செய்</value>
+  </data>
+  <data name="AddActionText" xml:space="preserve">
+    <value>செயலைச் சேர்</value>
+  </data>
+  <data name="AddConditionText" xml:space="preserve">
+    <value>நிபந்தனையைச் சேர்</value>
+  </data>
+  <data name="AddonDescriptionText" xml:space="preserve">
+    <value>விசை குறுக்குவழிகளையும் தன்னியக்கமாக்கலையும் அமைக்கவும்</value>
+  </data>
+  <data name="AddTriggerText" xml:space="preserve">
+    <value>தூண்டுதலைச் சேர்</value>
+  </data>
+  <data name="AppEventTrigger_AddText" xml:space="preserve">
+    <value>ஒரு பயன்பாடு தோன்றுகிறது, மறைகிறது, ஒலியை இயக்கத் தொடங்குகிறது, ...</value>
+  </data>
+  <data name="AppEventTrigger_LinkText" xml:space="preserve">
+    <value>{Device} இல் {App} {Option}</value>
+  </data>
+  <data name="AudioAppEventKind_Added" xml:space="preserve">
+    <value>தோன்றுகிறது</value>
+  </data>
+  <data name="AudioAppEventKind_Muted" xml:space="preserve">
+    <value>ஒலியடக்கப்படுகிறது</value>
+  </data>
+  <data name="AudioAppEventKind_NotPlayingSound" xml:space="preserve">
+    <value>ஒலியை இயக்குவதை நிறுத்துகிறது</value>
+  </data>
+  <data name="AudioAppEventKind_PlayingSound" xml:space="preserve">
+    <value>ஒலியை இயக்கத் தொடங்குகிறது</value>
+  </data>
+  <data name="AudioAppEventKind_Removed" xml:space="preserve">
+    <value>மறைகிறது</value>
+  </data>
+  <data name="AudioAppEventKind_Unmuted" xml:space="preserve">
+    <value>ஒலியடக்கம் நீக்கப்படுகிறது</value>
+  </data>
+  <data name="AudioDeviceEventKind_Added" xml:space="preserve">
+    <value>இணைக்கப்படுகிறது</value>
+  </data>
+  <data name="AudioDeviceEventKind_BecomingDefault" xml:space="preserve">
+    <value>இயல்புநிலை சாதனமாகிறது</value>
+  </data>
+  <data name="AudioDeviceEventKind_LeavingDefault" xml:space="preserve">
+    <value>இயல்புநிலையிலிருந்து விலகுகிறது</value>
+  </data>
+  <data name="AudioDeviceEventKind_Removed" xml:space="preserve">
+    <value>துண்டிக்கப்படுகிறது</value>
+  </data>
+  <data name="BoolValue_False" xml:space="preserve">
+    <value>பொய்</value>
+  </data>
+  <data name="BoolValue_True" xml:space="preserve">
+    <value>உண்மை</value>
+  </data>
+  <data name="ComparisonBoolKind_Is" xml:space="preserve">
+    <value>ஆகும்</value>
+  </data>
+  <data name="ComparisonBoolKind_IsNot" xml:space="preserve">
+    <value>அல்ல</value>
+  </data>
+  <data name="ConditionAdditionalText" xml:space="preserve">
+    <value>மற்றும்</value>
+  </data>
+  <data name="ConditionsHelpText" xml:space="preserve">
+    <value>விருப்பத்தேர்வு. இந்த நிபந்தனைகள் அனைத்தும் பூர்த்தியானால் மட்டுமே செயல் இயங்கும்.</value>
+  </data>
+  <data name="ConditionVerbText" xml:space="preserve">
+    <value>இருந்தால் மட்டும்</value>
+  </data>
+  <data name="ContextMenuTrigger_AddText" xml:space="preserve">
+    <value>அறிவிப்புப் பகுதி படவுருவின் பட்டியில் இந்தச் செயல் தேர்ந்தெடுக்கப்படுகிறது</value>
+  </data>
+  <data name="ContextMenuTrigger_LinkText" xml:space="preserve">
+    <value>அறிவிப்புப் பகுதி படவுருவின் பட்டியில் இந்தச் செயல் தேர்ந்தெடுக்கப்படுகிறது</value>
+  </data>
+  <data name="DefaultDeviceCondition_AddText" xml:space="preserve">
+    <value>ஒரு சாதனம் இயல்புநிலை சாதனமா இல்லையா</value>
+  </data>
+  <data name="DefaultDeviceCondition_LinkText" xml:space="preserve">
+    <value>{Device} இயல்புநிலை சாதனம் {Option}</value>
+  </data>
+  <data name="DefaultPlaybackDeviceText" xml:space="preserve">
+    <value>இயல்புநிலை இயக்கல் சாதனம்</value>
+  </data>
+  <data name="DeviceEventTrigger_AddText" xml:space="preserve">
+    <value>ஆடியோ சாதனம் இணைக்கப்படுகிறது, துண்டிக்கப்படுகிறது, இயல்புநிலையாக அமைக்கப்படுகிறது, ...</value>
+  </data>
+  <data name="DeviceEventTrigger_LinkText" xml:space="preserve">
+    <value>{Device} {Option}</value>
+  </data>
+  <data name="EarTrumpetEventKind_Shutdown" xml:space="preserve">
+    <value>முடிவடைகிறது</value>
+  </data>
+  <data name="EarTrumpetEventKind_Startup" xml:space="preserve">
+    <value>தொடங்குகிறது</value>
+  </data>
+  <data name="EditText" xml:space="preserve">
+    <value>திருத்து</value>
+  </data>
+  <data name="EtaXmlFileText" xml:space="preserve">
+    <value>EarTrumpet செயல்கள் (XML)</value>
+  </data>
+  <data name="EventTrigger_AddText" xml:space="preserve">
+    <value>EarTrumpet தொடங்குகிறது அல்லது முடிவடைகிறது</value>
+  </data>
+  <data name="EventTrigger_LinkText" xml:space="preserve">
+    <value>EarTrumpet {Option}</value>
+  </data>
+  <data name="EveryAppText" xml:space="preserve">
+    <value>எல்லாப் பயன்பாடுகள்</value>
+  </data>
+  <data name="ExportHeaderText" xml:space="preserve">
+    <value>ஏற்றுமதி</value>
+  </data>
+  <data name="ExportHelpText" xml:space="preserve">
+    <value>உங்கள் செயல்களின் நகலை ஒரு கோப்பில் சேமிக்கவும்.</value>
+  </data>
+  <data name="ForegroundAppText" xml:space="preserve">
+    <value>முன்புலப் பயன்பாடு</value>
+  </data>
+  <data name="HotkeyTrigger_AddText" xml:space="preserve">
+    <value>விசை குறுக்குவழி அழுத்தப்படுகிறது</value>
+  </data>
+  <data name="HotkeyTrigger_EmptyText" xml:space="preserve">
+    <value>(விசை குறுக்குவழியைத் தேர்வுசெய்யவும்)</value>
+  </data>
+  <data name="HotkeyTrigger_LinkText" xml:space="preserve">
+    <value>{Hotkey} அழுத்தப்படுகிறது</value>
+  </data>
+  <data name="ImportAndExportTitle" xml:space="preserve">
+    <value>இறக்குமதி மற்றும் ஏற்றுமதி</value>
+  </data>
+  <data name="ImportHeaderText" xml:space="preserve">
+    <value>இறக்குமதி</value>
+  </data>
+  <data name="ImportHelpText" xml:space="preserve">
+    <value>ஒரு கோப்பிலிருந்து செயல்களைச் சேர்க்கவும். ஏற்கனவே இங்குள்ள செயல், கோப்பிலுள்ள அதன் நகலால் மாற்றப்படும்.</value>
+  </data>
+  <data name="MuteKind_Mute" xml:space="preserve">
+    <value>ஒலியடக்கு</value>
+  </data>
+  <data name="MuteKind_ToggleMute" xml:space="preserve">
+    <value>ஒலியடக்கத்தை இயக்கு/அணை</value>
+  </data>
+  <data name="MuteKind_Unmute" xml:space="preserve">
+    <value>ஒலியடக்கத்தை நீக்கு</value>
+  </data>
+  <data name="MyActionsText" xml:space="preserve">
+    <value>செயல்கள்</value>
+  </data>
+  <data name="NewActionText" xml:space="preserve">
+    <value>புதிய செயல்</value>
+  </data>
+  <data name="OptionalText" xml:space="preserve">
+    <value>(விருப்பத்தேர்வு)</value>
+  </data>
+  <data name="PlaybackDeviceGroupText" xml:space="preserve">
+    <value>இயக்கல்</value>
+  </data>
+  <data name="ProcessCondition_AddText" xml:space="preserve">
+    <value>ஒரு செயல்முறை இயங்குகிறதா இல்லையா</value>
+  </data>
+  <data name="ProcessCondition_EmptyText" xml:space="preserve">
+    <value>(செயல்முறையின் பெயரை உள்ளிடவும்)</value>
+  </data>
+  <data name="ProcessCondition_LinkText" xml:space="preserve">
+    <value>{Text} செயல்முறை {Option}</value>
+  </data>
+  <data name="ProcessCondition_PromptText" xml:space="preserve">
+    <value>செயல்முறையின் பெயர் (எ.கா. notepad)</value>
+  </data>
+  <data name="ProcessEventKind_Start" xml:space="preserve">
+    <value>தொடங்குகிறது</value>
+  </data>
+  <data name="ProcessEventKind_Stop" xml:space="preserve">
+    <value>முடிவடைகிறது</value>
+  </data>
+  <data name="ProcessStateKind_NotRunning" xml:space="preserve">
+    <value>இயங்கவில்லை</value>
+  </data>
+  <data name="ProcessStateKind_Running" xml:space="preserve">
+    <value>இயங்குகிறது</value>
+  </data>
+  <data name="ProcessTrigger_AddText" xml:space="preserve">
+    <value>ஒரு செயல்முறை தொடங்குகிறது அல்லது முடிவடைகிறது</value>
+  </data>
+  <data name="ProcessTrigger_EmptyText" xml:space="preserve">
+    <value>(செயல்முறையின் பெயரை உள்ளிடவும்)</value>
+  </data>
+  <data name="ProcessTrigger_LinkText" xml:space="preserve">
+    <value>{Text} செயல்முறை {Option}</value>
+  </data>
+  <data name="ProcessTrigger_PromptText" xml:space="preserve">
+    <value>செயல்முறையின் பெயர் (எ.கா. notepad)</value>
+  </data>
+  <data name="RecordingDeviceGroupText" xml:space="preserve">
+    <value>பதிவு</value>
+  </data>
+  <data name="RemoveText" xml:space="preserve">
+    <value>அகற்று</value>
+  </data>
+  <data name="RequiredText" xml:space="preserve">
+    <value>(தேவை)</value>
+  </data>
+  <data name="SetAppMuteAction_AddText" xml:space="preserve">
+    <value>ஒரு பயன்பாட்டை ஒலியடக்கு அல்லது ஒலியடக்கத்தை நீக்கு</value>
+  </data>
+  <data name="SetAppMuteAction_LinkText" xml:space="preserve">
+    <value>{Option}: {Device} இல் {App}</value>
+  </data>
+  <data name="SetAppVolumeAction_AddText" xml:space="preserve">
+    <value>ஒரு பயன்பாட்டின் ஒலியளவை அமை</value>
+  </data>
+  <data name="SetAppVolumeAction_LinkText" xml:space="preserve">
+    <value>{Device} இல் {App} ஒலியளவை {Volume}&#x200B;{Unit} ஆக {Option}</value>
+  </data>
+  <data name="SetAppVolumeAction_LinkTextIncrement" xml:space="preserve">
+    <value>{Device} இல் {App} ஒலியளவை {Volume}&#x200B;{Unit} {Option}</value>
+  </data>
+  <data name="SetDefaultDeviceAction_AddText" xml:space="preserve">
+    <value>இயல்புநிலை சாதனத்தை அமை</value>
+  </data>
+  <data name="SetDefaultDeviceAction_LinkText" xml:space="preserve">
+    <value>{Device} ஐ இயல்புநிலை சாதனமாக அமை</value>
+  </data>
+  <data name="SetDeviceMuteAction_AddText" xml:space="preserve">
+    <value>ஒரு சாதனத்தை ஒலியடக்கு அல்லது ஒலியடக்கத்தை நீக்கு</value>
+  </data>
+  <data name="SetDeviceMuteAction_LinkText" xml:space="preserve">
+    <value>{Option}: {Device}</value>
+  </data>
+  <data name="SetDeviceMuteAction_LinkTextToggle" xml:space="preserve">
+    <value>{Option}: {Device}</value>
+  </data>
+  <data name="SetDeviceVolumeAction_AddText" xml:space="preserve">
+    <value>ஒரு சாதனத்தின் ஒலியளவை அமை</value>
+  </data>
+  <data name="SetDeviceVolumeAction_LinkText" xml:space="preserve">
+    <value>{Device} ஒலியளவை {Volume}&#x200B;{Unit} ஆக {Option}</value>
+  </data>
+  <data name="SetDeviceVolumeAction_LinkTextIncrement" xml:space="preserve">
+    <value>{Device} ஒலியளவை {Volume}&#x200B;{Unit} {Option}</value>
+  </data>
+  <data name="SetVariableAction_AddText" xml:space="preserve">
+    <value>ஒரு உள்ளமை மாறியை அமை</value>
+  </data>
+  <data name="SetVariableAction_EmptyText" xml:space="preserve">
+    <value>(மாறியின் பெயரை அமைக்கவும்)</value>
+  </data>
+  <data name="SetVariableAction_LinkText" xml:space="preserve">
+    <value>{Text} மாறியின் மதிப்பை {Option} என அமை</value>
+  </data>
+  <data name="SetVariableAction_PromptText" xml:space="preserve">
+    <value>மாறியின் பெயரை உள்ளிடவும் (எ.கா. isInGameMode)</value>
+  </data>
+  <data name="SetVolumeKind_Decrement" xml:space="preserve">
+    <value>குறை</value>
+  </data>
+  <data name="SetVolumeKind_Increment" xml:space="preserve">
+    <value>அதிகரி</value>
+  </data>
+  <data name="SetVolumeKind_Set" xml:space="preserve">
+    <value>அமை</value>
+  </data>
+  <data name="TriggerAdditionalText" xml:space="preserve">
+    <value>அல்லது</value>
+  </data>
+  <data name="TriggerVerbText" xml:space="preserve">
+    <value>எப்போது</value>
+  </data>
+  <data name="VariableCondition_AddText" xml:space="preserve">
+    <value>ஒரு உள்ளமை மாறி உண்மையா பொய்யா</value>
+  </data>
+  <data name="VariableCondition_EmptyText" xml:space="preserve">
+    <value>(மாறியின் பெயரை உள்ளிடவும்)</value>
+  </data>
+  <data name="VariableCondition_LinkText" xml:space="preserve">
+    <value>{Text} மாறியின் மதிப்பு {Option}</value>
+  </data>
+  <data name="VariableCondition_PromptText" xml:space="preserve">
+    <value>மாறியின் பெயரை உள்ளிடவும் (எ.கா. isInGameMode)</value>
+  </data>
+  <data name="ToolbarDeleteText" xml:space="preserve">
+    <value>நீக்கு</value>
+  </data>
+  <data name="ToolbarEditText" xml:space="preserve">
+    <value>திருத்து</value>
+  </data>
+  <data name="ToolbarSaveText" xml:space="preserve">
+    <value>சேமி</value>
+  </data>
+  <data name="ChooseADeviceTitle" xml:space="preserve">
+    <value>சாதனத்தைத் தேர்வுசெய்யவும்</value>
+  </data>
+  <data name="ChooseAnAppTitle" xml:space="preserve">
+    <value>பயன்பாட்டைத் தேர்வுசெய்யவும்</value>
+  </data>
+  <data name="DeleteActionDialogNoText" xml:space="preserve">
+    <value>ரத்துசெய்</value>
+  </data>
+  <data name="DeleteActionDialogText" xml:space="preserve">
+    <value>இந்தச் செயலை நீக்கவா?</value>
+  </data>
+  <data name="DeleteActionDialogTitle" xml:space="preserve">
+    <value>நீக்கு</value>
+  </data>
+  <data name="DeleteActionDialogYesText" xml:space="preserve">
+    <value>நீக்கு</value>
+  </data>
+  <data name="LeavingPageDialogNoText" xml:space="preserve">
+    <value>ரத்துசெய்</value>
+  </data>
+  <data name="LeavingPageDialogText" xml:space="preserve">
+    <value>சேமிக்காமல் வெளியேறவா?</value>
+  </data>
+  <data name="LeavingPageDialogTitle" xml:space="preserve">
+    <value>சேமி</value>
+  </data>
+  <data name="LeavingPageDialogYesText" xml:space="preserve">
+    <value>வெளியேறு</value>
+  </data>
+  <data name="RemoveActionButtonText" xml:space="preserve">
+    <value>இந்தச் செயலை அகற்று</value>
+  </data>
+  <data name="RemoveActionDescriptionText" xml:space="preserve">
+    <value>இதைச் செயல்தவிர்க்க முடியாது.</value>
+  </data>
+  <data name="RemoveActionHeadingText" xml:space="preserve">
+    <value>செயலை அகற்று</value>
+  </data>
+  <data name="RemoveButtonAccessibleName" xml:space="preserve">
+    <value>அகற்று</value>
+  </data>
+  <data name="ChooseAnAppHelpText" xml:space="preserve">
+    <value>மேலே காட்டப்பட்டுள்ள பயன்பாடுகள் சமீபத்தில் ஒலியை இயக்கியவை.</value>
+  </data>
+  <data name="SettingsAbsoluteVolumeDownText" xml:space="preserve">
+    <value>எல்லாச் சாதனங்களுக்கும் ஒலியளவைக் குறை</value>
+  </data>
+  <data name="SettingsAbsoluteVolumeUpText" xml:space="preserve">
+    <value>எல்லாச் சாதனங்களுக்கும் ஒலியளவை அதிகரி</value>
+  </data>
+  <data name="OpenAppsVolume_Windows10_Text" xml:space="preserve">
+    <value>பயன்பாட்டு ஒலியளவு மற்றும் சாதன விருப்பத்தேர்வுகள்</value>
+  </data>
+  <data name="OpenAppsVolume_Windows11_Text" xml:space="preserve">
+    <value>ஒலியளவு மிக்சர் (Windows அமைப்புகள்)</value>
+  </data>
+  <data name="MouseSettingsPageText" xml:space="preserve">
+    <value>சுட்டி அமைப்புகள்</value>
+  </data>
+  <data name="SettingsUseScrollWheelInTray" xml:space="preserve">
+    <value>EarTrumpet படவுருவின் மேல் சுட்டியை வைத்திருக்கும்போது ஒலியளவை மாற்ற உருள் சக்கரத்தைப் பயன்படுத்து</value>
+  </data>
+  <data name="SettingsUseGlobalMouseWheelHook" xml:space="preserve">
+    <value>ஒலியளவு சாளரம் திறந்திருக்கும்போது ஒலியளவை மாற்ற உருள் சக்கரத்தைப் பயன்படுத்து</value>
+  </data>
+  <data name="CommunitySettingsPageText" xml:space="preserve">
+    <value>சமூக அமைப்புகள்</value>
+  </data>
+  <data name="SettingsUseLogarithmicVolume" xml:space="preserve">
+    <value>மடக்கை ஒலியளவு அளவுகோலைப் பயன்படுத்து</value>
+  </data>
+  <data name="SettingsShowFullMixerWindowOnStartup" xml:space="preserve">
+    <value>தொடக்கத்தில் முழு மிக்சர் சாளரத்தைக் காண்பி</value>
+  </data>
+  <data name="SettingsLogarithmicScaleMinimum" xml:space="preserve">
+    <value>மடக்கை அளவுகோலின் குறைந்தபட்சம்</value>
+  </data>
+  <data name="VolumeUnit_Percentage" xml:space="preserve">
+    <value>%</value>
+  </data>
+  <data name="VolumeUnit_Decibel" xml:space="preserve">
+    <value>dB</value>
+  </data>
+  <data name="AppearanceSettingsPageText" xml:space="preserve">
+    <value>தோற்றம்</value>
+  </data>
+  <data name="SettingsLayoutDensityText" xml:space="preserve">
+    <value>ஒலியளவு சாளரம் மற்றும் மிக்சரின் அளவு</value>
+  </data>
+  <data name="SettingsLayoutDensityStandard" xml:space="preserve">
+    <value>நிலையானது</value>
+  </data>
+  <data name="SettingsLayoutDensityCompact" xml:space="preserve">
+    <value>கச்சிதமானது</value>
+  </data>
+  <data name="SettingsLayoutDensityVeryCompact" xml:space="preserve">
+    <value>மிகக் கச்சிதமானது</value>
+  </data>
+  <data name="SettingsVisualStyleText" xml:space="preserve">
+    <value>நடை</value>
+  </data>
+  <data name="SettingsVisualStyleClassic" xml:space="preserve">
+    <value>Windows 10</value>
+  </data>
+  <data name="SettingsVisualStyleModern" xml:space="preserve">
+    <value>Windows 11</value>
+  </data>
+  <data name="SettingsSliderThumbRing" xml:space="preserve">
+    <value>ஸ்லைடர் குமிழைச் சுற்றி வளையம்</value>
+  </data>
+  <data name="SettingsRunAtStartup" xml:space="preserve">
+    <value>Windows உடன் EarTrumpet ஐத் தொடங்கு</value>
+  </data>
+  <data name="SettingsWindowBackdropText" xml:space="preserve">
+    <value>சாளரப் பின்னணி</value>
+  </data>
+  <data name="SettingsWindowBackdropDescription" xml:space="preserve">
+    <value>ஒலியளவு சாளரம், மிக்சர், அமைப்புகள் ஆகியவற்றின் பின்னால் உள்ள Windows 11 பொருள்</value>
+  </data>
+  <data name="SettingsWindowBackdropUnsupportedText" xml:space="preserve">
+    <value>Windows 11 பதிப்பு 22H2 அல்லது அதற்குப் பிந்தையது தேவை, எனவே திடமான பின்னணி பயன்படுத்தப்படுகிறது</value>
+  </data>
+  <data name="SettingsWindowBackdropNone" xml:space="preserve">
+    <value>திடமானது</value>
+  </data>
+  <data name="SettingsWindowBackdropMica" xml:space="preserve">
+    <value>Mica</value>
+  </data>
+  <data name="SettingsWindowBackdropMicaAlt" xml:space="preserve">
+    <value>Mica Alt</value>
+  </data>
+  <data name="SettingsWindowBackdropAcrylic" xml:space="preserve">
+    <value>அக்ரிலிக்</value>
+  </data>
+  <data name="SettingsVisualStyleDescription" xml:space="preserve">
+    <value>ஒலியளவு சாளரம் மற்றும் மிக்சரின் தோற்றம்</value>
+  </data>
+  <data name="SettingsLayoutDensityDescription" xml:space="preserve">
+    <value>ஒலியளவு சாளரம் மற்றும் மிக்சரில் வரிசை உயரமும் இடைவெளியும்</value>
+  </data>
+  <data name="AboutModifiedByText" xml:space="preserve">
+    <value>மாற்றியமைத்தவர்: {0}</value>
+  </data>
+  <data name="AboutModifiedByLabel" xml:space="preserve">
+    <value>மாற்றியமைத்தவர்</value>
+  </data>
+  <data name="AboutLinksText" xml:space="preserve">
+    <value>தொடர்புடைய இணைப்புகள்</value>
+  </data>
+  <data name="SettingsHotkeyHintText" xml:space="preserve">
+    <value>ஒரு புலத்தைக் கிளிக் செய்து விசைச் சேர்க்கையை அழுத்தவும். Backspace அல்லது Esc குறுக்குவழியை அகற்றும்.</value>
+  </data>
+  <data name="SettingsUseLegacyEarTrumpetIconDescription" xml:space="preserve">
+    <value>முந்தைய EarTrumpet பதிப்புகளின் அறிவிப்புப் பகுதி படவுரு</value>
+  </data>
+  <data name="SettingsShowRecordingDevicesText" xml:space="preserve">
+    <value>ஒலியளவு சாளரத்தில் மைக்ரோஃபோன்களைக் காண்பி</value>
+  </data>
+  <data name="SettingsShowRecordingDevicesDescription" xml:space="preserve">
+    <value>பதிவு சாதனங்களும் அவற்றைப் பயன்படுத்தும் பயன்பாடுகளும்</value>
+  </data>
+  <data name="DefaultRecordingDeviceText" xml:space="preserve">
+    <value>எப்போதும் இயல்புநிலை பதிவு சாதனத்தைப் பயன்படுத்து</value>
+  </data>
+  <data name="SettingsAppThemeText" xml:space="preserve">
+    <value>தீம்</value>
+  </data>
+  <data name="SettingsAppThemeDescription" xml:space="preserve">
+    <value>EarTrumpet இன் சாளரங்கள், ஒலியளவு சாளரம் மற்றும் பட்டிகளின் வண்ணங்கள்</value>
+  </data>
+  <data name="SettingsAppThemeSystem" xml:space="preserve">
+    <value>கணினி அமைப்பைப் பயன்படுத்து</value>
+  </data>
+  <data name="SettingsAppThemeLight" xml:space="preserve">
+    <value>வெளிர்</value>
+  </data>
+  <data name="SettingsAppThemeDark" xml:space="preserve">
+    <value>அடர்</value>
+  </data>
+  <data name="SettingsWindowsSettingsHeader" xml:space="preserve">
+    <value>Windows அமைப்புகள்</value>
+  </data>
+  <data name="SettingsWindowsSoundText" xml:space="preserve">
+    <value>ஒலி அமைப்புகள்</value>
+  </data>
+  <data name="SettingsWindowsMixerText" xml:space="preserve">
+    <value>ஒலியளவு மிக்சர்</value>
+  </data>
+  <data name="SettingsWindowsAppVolumeText" xml:space="preserve">
+    <value>பயன்பாட்டு ஒலியளவு</value>
+  </data>
+  <data name="SettingsTrayIconText" xml:space="preserve">
+    <value>அறிவிப்புப் பகுதி படவுரு</value>
+  </data>
+  <data name="SettingsTrayIconDescription" xml:space="preserve">
+    <value>ஸ்பீக்கர்கள் ஒலியளவையும் ஒலியடக்கத்தையும் காட்டும்; “சாதன வகைப்படி” ஒலி செல்லும் இடத்திற்கேற்ப ஹெட்ஃபோன்கள், ஹெட்செட் அல்லது திரையைக் காட்டும்; மற்ற படவுருக்கள் மாறாது</value>
+  </data>
+  <data name="SettingsTrayIconSystem" xml:space="preserve">
+    <value>Windows ஸ்பீக்கர்</value>
+  </data>
+  <data name="SettingsTrayIconFilledSpeaker" xml:space="preserve">
+    <value>நிரப்பப்பட்ட ஸ்பீக்கர்</value>
+  </data>
+  <data name="SettingsTrayIconLegacy" xml:space="preserve">
+    <value>கிளாசிக் EarTrumpet படவுரு</value>
+  </data>
+  <data name="SettingsTrayIconHeadphones" xml:space="preserve">
+    <value>வண்ண ஹெட்ஃபோன்கள்</value>
+  </data>
+  <data name="SettingsTrayIconMegaphone" xml:space="preserve">
+    <value>வண்ண ஒலிபெருக்கி</value>
+  </data>
+  <data name="SettingsTrayIconHeadphonesWave" xml:space="preserve">
+    <value>ஒலியுடன் ஹெட்ஃபோன்கள்</value>
+  </data>
+  <data name="SettingsTrayIconSoundWave" xml:space="preserve">
+    <value>ஒலி அலை</value>
+  </data>
+  <data name="SettingsTrayIconSliders" xml:space="preserve">
+    <value>வண்ண ஸ்லைடர்கள்</value>
+  </data>
+  <data name="SettingsSliderHoverStyleText" xml:space="preserve">
+    <value>சுட்டியை மேலே வைக்கும்போது ஸ்லைடர் தனிப்படுத்தல்</value>
+  </data>
+  <data name="SettingsSliderHoverStyleDescription" xml:space="preserve">
+    <value>சுட்டி சக்கரம் எந்த ஸ்லைடரை மாற்றுகிறது என்பதைக் காட்டுகிறது</value>
+  </data>
+  <data name="SettingsSliderHoverStyleThickRail" xml:space="preserve">
+    <value>தடிமனான தடம்</value>
+  </data>
+  <data name="SettingsSliderHoverStyleHighlight" xml:space="preserve">
+    <value>பின்னணி தனிப்படுத்தல்</value>
+  </data>
+  <data name="SettingsSliderHoverStyleAccentRail" xml:space="preserve">
+    <value>வண்ணத் தடம்</value>
+  </data>
+  <data name="SettingsSliderHoverStyleDot" xml:space="preserve">
+    <value>குமிழ் மட்டும்</value>
+  </data>
+  <data name="SettingsColorMutedSlidersText" xml:space="preserve">
+    <value>ஒலியடக்கப்பட்டிருக்கும்போது சிவப்பு ஒலியளவு ஸ்லைடர்</value>
+  </data>
+  <data name="SettingsColorMutedSlidersDescription" xml:space="preserve">
+    <value>ஒலியடக்கப்பட்ட சாதனம் அல்லது பயன்பாட்டின் ஸ்லைடர் மங்குவது மட்டுமல்லாமல், அதன் படவுருவைப் போல சிவப்பாக மாறும்</value>
+  </data>
+  <data name="SettingsRecordingDevicesSeparateColumnText" xml:space="preserve">
+    <value>தனி நெடுவரிசையில் மைக்ரோஃபோன்கள்</value>
+  </data>
+  <data name="SettingsRecordingDevicesSeparateColumnDescription" xml:space="preserve">
+    <value>ஒலியளவு சாளரம் இரண்டு நெடுவரிசைகளில்: இடதுபுறம் இயக்கல் சாதனங்கள், வலதுபுறம் பதிவு சாதனங்கள்</value>
+  </data>
+  <data name="MuteToolTip" xml:space="preserve">
+    <value>ஒலியடக்கு</value>
+  </data>
+  <data name="UnmuteToolTip" xml:space="preserve">
+    <value>ஒலியடக்கத்தை நீக்கு</value>
+  </data>
+  <data name="HideInFlyoutButtonText" xml:space="preserve">
+    <value>ஒலியளவு சாளரத்திலிருந்து மறை</value>
+  </data>
+  <data name="SettingsHiddenItemsPageText" xml:space="preserve">
+    <value>மறைக்கப்பட்ட உருப்படிகள்</value>
+  </data>
+  <data name="SettingsHiddenItemsDescription" xml:space="preserve">
+    <value>மறைக்கப்பட்ட சாதனங்களும் பயன்பாடுகளும் ஒலியளவு சாளரத்தில் தோன்றாது, ஆனால் மிக்சரில் காட்டப்படும். இயல்புநிலை சாதனம் எப்போதும் காட்டப்படும். ஒரு சாதனத்தையோ பயன்பாட்டையோ மறைக்க, ஒலியளவு சாளரத்தில் அதை வலது கிளிக் செய்து, குறுக்குக் கோடிட்ட கண்ணைத் தேர்ந்தெடுக்கவும்.</value>
+  </data>
+  <data name="SettingsHiddenItemsEmptyText" xml:space="preserve">
+    <value>எதுவும் மறைக்கப்படவில்லை</value>
+  </data>
+  <data name="SettingsHiddenItemShowButton" xml:space="preserve">
+    <value>காண்பி</value>
+  </data>
+  <data name="SettingsHiddenItemPlaybackDevice" xml:space="preserve">
+    <value>இயக்கல் சாதனம்</value>
+  </data>
+  <data name="SettingsHiddenItemRecordingDevice" xml:space="preserve">
+    <value>மைக்ரோஃபோன்</value>
+  </data>
+  <data name="SettingsHiddenItemApp" xml:space="preserve">
+    <value>பயன்பாடு</value>
+  </data>
+  <data name="SettingsLanguageText" xml:space="preserve">
+    <value>மொழி</value>
+  </data>
+  <data name="SettingsLanguageDescription" xml:space="preserve">
+    <value>EarTrumpet Next இன் சாளரங்கள் மற்றும் பட்டிகளின் மொழி</value>
+  </data>
+  <data name="SettingsLanguageAuto" xml:space="preserve">
+    <value>Windows போலவே</value>
+  </data>
+  <data name="SettingsLanguageRestartText" xml:space="preserve">
+    <value>EarTrumpet Next மறுதொடக்கம் செய்யப்பட்ட பிறகு புதிய மொழி பயன்படுத்தப்படும்</value>
+  </data>
+  <data name="SettingsLanguageRestartButton" xml:space="preserve">
+    <value>மறுதொடக்கம் செய்</value>
+  </data>
+  <data name="WelcomeSubtitle" xml:space="preserve">
+    <value>EarTrumpet Next ஏற்கனவே அறிவிப்புப் பகுதியில் உள்ளது. ஒவ்வொரு பயன்பாட்டின் ஒலியளவிற்கும் அதன் படவுருவைக் கிளிக் செய்யவும், அல்லது மிக்சர் மற்றும் அமைப்புகளுக்கு அதை வலது கிளிக் செய்யவும்.</value>
+  </data>
+  <data name="WelcomeStartButton" xml:space="preserve">
+    <value>தொடங்குக</value>
+  </data>
+  <data name="WelcomePreviousSlide" xml:space="preserve">
+    <value>முந்தையது</value>
+  </data>
+  <data name="WelcomeNextSlide" xml:space="preserve">
+    <value>அடுத்து</value>
+  </data>
+  <data name="WelcomeSlide1Title" xml:space="preserve">
+    <value>ஒவ்வொரு பயன்பாட்டின் ஒலியளவு</value>
+  </data>
+  <data name="WelcomeSlide1Text" xml:space="preserve">
+    <value>சாதனங்களும் பயன்பாடுகளும், ஒவ்வொன்றும் தனக்கென ஸ்லைடர் மற்றும் நிலை அளவியுடன், Windows 11 நடையில்.</value>
+  </data>
+  <data name="WelcomeSlide2Title" xml:space="preserve">
+    <value>வெளிர் மற்றும் அடர்</value>
+  </data>
+  <data name="WelcomeSlide2Text" xml:space="preserve">
+    <value>Windows ஐப் பின்பற்றும், அல்லது “அமைப்புகள் &gt; தோற்றம்” இல் ஒன்றைத் தேர்ந்தெடுக்கவும்.</value>
+  </data>
+  <data name="WelcomeSlide3Title" xml:space="preserve">
+    <value>மைக்ரோஃபோன்கள்</value>
+  </data>
+  <data name="WelcomeSlide3Text" xml:space="preserve">
+    <value>மைக்ரோஃபோன்களும் அவற்றைப் பயன்படுத்தும் பயன்பாடுகளும், ஸ்பீக்கர்களுக்குக் கீழே அல்லது தனி நெடுவரிசையில்.</value>
+  </data>
+  <data name="WelcomeSlide4Title" xml:space="preserve">
+    <value>ஒலியளவு மிக்சர்</value>
+  </data>
+  <data name="WelcomeSlide4Text" xml:space="preserve">
+    <value>எல்லாச் சாதனங்களும் அருகருகே. அறிவிப்புப் பகுதி படவுருவின் பட்டியிலிருந்து திறக்கவும்.</value>
+  </data>
+  <data name="WelcomeSlide5Title" xml:space="preserve">
+    <value>உங்கள் விருப்பப்படி அமைக்கவும்</value>
+  </data>
+  <data name="WelcomeSlide5Text" xml:space="preserve">
+    <value>Mica, அளவு, மொழி, அறிவிப்புப் பகுதி படவுரு, ஸ்லைடர் தனிப்படுத்தல், மறைக்கப்பட்ட சாதனங்கள் மற்றும் பயன்பாடுகள், மேலும் பல.</value>
+  </data>
+  <data name="WelcomeSlide6Title" xml:space="preserve">
+    <value>Windows 10 நடை</value>
+  </data>
+  <data name="WelcomeSlide6Text" xml:space="preserve">
+    <value>கிளாசிக் EarTrumpet தோற்றம் பிடிக்குமா? “அமைப்புகள் &gt; தோற்றம்” இல் அதற்கு மாறவும்.</value>
+  </data>
+  <data name="SettingsPlaybackVolumeStepText" xml:space="preserve">
+    <value>ஒலிக்கான ஒலியளவு படி</value>
+  </data>
+  <data name="SettingsPlaybackVolumeStepDescription" xml:space="preserve">
+    <value>ஸ்பீக்கர்கள், ஹெட்ஃபோன்கள் மற்றும் அவற்றின் பயன்பாடுகள்: சுட்டி சக்கரத்தின் ஒரு சொடுக்கு அல்லது ஒலியளவு விசை குறுக்குவழிகளின் ஒரு அழுத்தம், 1 முதல் 100% வரை</value>
+  </data>
+  <data name="SettingsRecordingVolumeStepText" xml:space="preserve">
+    <value>மைக்ரோஃபோன்களுக்கான ஒலியளவு படி</value>
+  </data>
+  <data name="SettingsRecordingVolumeStepDescription" xml:space="preserve">
+    <value>மைக்ரோஃபோன்களும் அவற்றைப் பயன்படுத்தும் பயன்பாடுகளும்: சுட்டி சக்கரத்தின் ஒரு சொடுக்கு, 1 முதல் 100% வரை</value>
+  </data>
+  <data name="AppOrDeviceDbFormatAccessibleText" xml:space="preserve">
+    <value>"{Volume} dB ஒலியளவு - {Name}"</value>
+  </data>
+  <data name="MoveMenuNotConnectedDeviceFormat" xml:space="preserve">
+    <value>{0} (இணைக்கப்படவில்லை)</value>
+  </data>
+  <data name="MoveMenuUnknownDeviceText" xml:space="preserve">
+    <value>அறியப்படாத சாதனம்</value>
+  </data>
+  <data name="DefaultMicrophoneMenuText" xml:space="preserve">
+    <value>இயல்புநிலை மைக்ரோஃபோன்</value>
+  </data>
+  <data name="DefaultOutputDeviceMenuText" xml:space="preserve">
+    <value>இயல்புநிலை வெளியீட்டு சாதனம்</value>
+  </data>
+  <data name="ContextMenuNoRecordingDevices" xml:space="preserve">
+    <value>பதிவு சாதனம் எதுவும் கண்டறியப்படவில்லை</value>
+  </data>
+  <data name="TrayMenuMixerText" xml:space="preserve">
+    <value>ஒலியளவு மிக்சர்</value>
+  </data>
+  <data name="TrayMenuSettingsText" xml:space="preserve">
+    <value>அமைப்புகள்</value>
+  </data>
+  <data name="SettingsShowWindowsLegacyMenuText" xml:space="preserve">
+    <value>அறிவிப்புப் பகுதி படவுருவின் பட்டியில் “Windows legacy” ஐக் காண்பி</value>
+  </data>
+  <data name="SettingsShowWindowsLegacyMenuDescription" xml:space="preserve">
+    <value>Windows இன் பழைய ஒலிச் சாளரங்களுடன் ஒரு துணைப்பட்டி: பழைய ஒலியளவு மிக்சர், சாதனங்கள், ஒலிகள்</value>
+  </data>
+  <data name="SettingsChangeCommunicationsDeviceText" xml:space="preserve">
+    <value>தகவல்தொடர்பு சாதனத்தையும் மாற்று</value>
+  </data>
+  <data name="SettingsChangeCommunicationsDeviceDescription" xml:space="preserve">
+    <value>அறிவிப்புப் பகுதி படவுருவின் பட்டியில் தேர்ந்தெடுக்கப்பட்ட சாதனம், Discord, Teams, Zoom அழைப்புகளுக்கான இயல்புநிலை தகவல்தொடர்பு சாதனமாகவும் மாறும் (ஸ்பீக்கர்கள் மற்றும் மைக்ரோஃபோன்கள்)</value>
+  </data>
+  <data name="ActionsPageDescription" xml:space="preserve">
+    <value>விசை குறுக்குவழிகள் மற்றும் தன்னியக்கமாக்கல்: ஏதாவது நிகழும்போது, நீங்கள் அமைத்ததை EarTrumpet செய்யும் — இயல்புநிலை சாதனத்தை மாற்றும், ஒலியளவை மாற்றும், அல்லது ஒரு சாதனத்தையோ பயன்பாட்டையோ ஒலியடக்கும்.</value>
+  </data>
+  <data name="ActionsEmptyText" xml:space="preserve">
+    <value>இன்னும் செயல்கள் இல்லை</value>
+  </data>
+  <data name="ActionsEmptyDescription" xml:space="preserve">
+    <value>“புதிய செயல்” மூலம் ஒன்றை உருவாக்கவும், எடுத்துக்காட்டாக உங்கள் ஹெட்ஃபோன்களுக்கும் ஸ்பீக்கர்களுக்கும் இடையே மாற்றும் விசை குறுக்குவழி.</value>
+  </data>
+  <data name="ActionNameText" xml:space="preserve">
+    <value>பெயர்</value>
+  </data>
+  <data name="ActionSummaryEmptyText" xml:space="preserve">
+    <value>இன்னும் அமைக்கப்படவில்லை</value>
+  </data>
+  <data name="ImportFailedTitle" xml:space="preserve">
+    <value>இறக்குமதி செய்ய முடியவில்லை</value>
+  </data>
+  <data name="ImportFailedText" xml:space="preserve">
+    <value>இது EarTrumpet செயல்கள் கோப்பு அல்ல, அல்லது சேதமடைந்துள்ளது.</value>
+  </data>
+  <data name="ImportFailedButtonText" xml:space="preserve">
+    <value>சரி</value>
+  </data>
+  <data name="ExportButtonText" xml:space="preserve">
+    <value>ஏற்றுமதி செய்…</value>
+  </data>
+  <data name="ImportButtonText" xml:space="preserve">
+    <value>இறக்குமதி செய்…</value>
+  </data>
+  <data name="ActionsHotkeyPromptText" xml:space="preserve">
+    <value>விசைகளை அழுத்தவும், எடுத்துக்காட்டாக Ctrl+Alt+1</value>
+  </data>
+  <data name="ActionsVolumeText" xml:space="preserve">
+    <value>ஒலியளவு</value>
+  </data>
+  <data name="SettingsNewAppVolumeText" xml:space="preserve">
+    <value>புதிய பயன்பாடுகளின் ஒலியளவு</value>
+  </data>
+  <data name="SettingsNewAppVolumeDescription" xml:space="preserve">
+    <value>EarTrumpet முதல் முறையாகக் காணும் பயன்பாடு 100% க்குப் பதிலாக இந்த ஒலியளவில் தொடங்கும். அது ஏற்கனவே அறிந்த பயன்பாடுகள், Windows அவற்றுக்காக நினைவில் வைத்துள்ள ஒலியளவைத் தக்கவைக்கும்.</value>
+  </data>
+  <data name="SettingsNewAppVolumeLevelText" xml:space="preserve">
+    <value>அவை தொடங்கும் ஒலியளவு</value>
+  </data>
+  <data name="SettingsTrayIconByDeviceType" xml:space="preserve">
+    <value>சாதன வகைப்படி</value>
   </data>
 </root>

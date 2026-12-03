@@ -29,6 +29,7 @@ public enum TrayIconStyle
     // colored horn until 3.0.0) reads as the default.
     System,         // the Windows 11 speaker (Fluent regular), follows the volume and mute (the default)
     FilledSpeaker,  // Fluent filled speaker, follows the volume and mute
+    ByDeviceType,   // the default device's kind (Fluent regular): speakers (follow the volume), headphones, headset, a display
     HeadphonesWave, // headphones with sound (Fluent regular)
     SoundWave,      // sound wave in a circle (Fluent regular)
     Headphones,     // colored headphones (Fluent)
@@ -67,17 +68,6 @@ public enum AppTheme
     System,
     Light,
     Dark,
-}
-
-/// <summary>
-///     Language of EarTrumpet Next (Settings > Appearance), applied at startup (see App). Auto: Russian on a Russian
-///     Windows, English on any other.
-/// </summary>
-public enum AppLanguage
-{
-    Auto,
-    Russian,
-    English,
 }
 
 /// <summary>
@@ -258,6 +248,45 @@ public class AppSettings
         set => _settings.Set("UseGlobalMouseWheelHook", value);
     }
 
+    // Settings > Mouse: how much one mouse wheel notch (and one press of the volume hotkeys) changes the volume, in percent
+    // of the slider (see UI.Helpers.VolumeStep), typed in by the user: 1 to 100. One for playback devices and their apps,
+    // one for microphones and theirs. Kept in memory: read on every wheel notch.
+    public const int DefaultVolumeStep = 2;
+    public const int MinVolumeStep = 1;
+    public const int MaxVolumeStep = 100;
+    private int _playbackVolumeStepCache; // 0: not read yet
+    private int _recordingVolumeStepCache;
+
+    public int PlaybackVolumeStep
+    {
+        get => GetVolumeStep(ref _playbackVolumeStepCache, "PlaybackVolumeStep");
+        set => SetVolumeStep(ref _playbackVolumeStepCache, "PlaybackVolumeStep", value);
+    }
+
+    public int RecordingVolumeStep
+    {
+        get => GetVolumeStep(ref _recordingVolumeStepCache, "RecordingVolumeStep");
+        set => SetVolumeStep(ref _recordingVolumeStepCache, "RecordingVolumeStep", value);
+    }
+
+    private int GetVolumeStep(ref int cache, string key)
+    {
+        var cached = Volatile.Read(ref cache);
+        if (cached <= 0)
+        {
+            cached = Math.Clamp(_settings.Get(key, DefaultVolumeStep), MinVolumeStep, MaxVolumeStep);
+            Volatile.Write(ref cache, cached);
+        }
+        return cached;
+    }
+
+    private void SetVolumeStep(ref int cache, string key, int value)
+    {
+        value = Math.Clamp(value, MinVolumeStep, MaxVolumeStep);
+        _settings.Set(key, value);
+        Volatile.Write(ref cache, value);
+    }
+
     public bool HasShownFirstRun
     {
         get => _settings.HasKey("hasShownFirstRun");
@@ -325,6 +354,60 @@ public class AppSettings
     {
         get => _settings.Get("ShowFullMixerWindowOnStartup", false);
         set => _settings.Set("ShowFullMixerWindowOnStartup", value);
+    }
+
+    // Settings > Community settings: the "Windows Legacy" submenu (the old sound windows of Windows) in the tray icon's
+    // menu. On by default, as before; read each time the menu opens.
+    public bool ShowWindowsLegacyMenu
+    {
+        get => _settings.Get("ShowWindowsLegacyMenu", true);
+        set => _settings.Set("ShowWindowsLegacyMenu", value);
+    }
+
+    // Settings > Community settings: a device picked in the tray icon's menu ("Default output device", "Default
+    // microphone") also becomes the default communications device (calls in Discord, Teams, Zoom). Off by default: as
+    // before, only the default device changes. Read on each pick.
+    public bool ChangeCommunicationsDeviceWithDefault
+    {
+        get => _settings.Get("ChangeCommunicationsDeviceWithDefault", false);
+        set => _settings.Set("ChangeCommunicationsDeviceWithDefault", value);
+    }
+
+    // Settings > Community settings > Volume of new apps (DataModel.Audio.NewAppVolume): an app EarTrumpet sees for the
+    // first time starts at this volume instead of 100%. Off by default; the level is a position on the volume slider,
+    // in percent, typed in: 1 to 100.
+    public const int DefaultNewAppVolumeLevel = 50;
+    public const int MinNewAppVolumeLevel = 1;
+    public const int MaxNewAppVolumeLevel = 100;
+
+    public bool NewAppVolumeEnabled
+    {
+        get => _settings.Get("NewAppVolumeEnabled", false);
+        set => _settings.Set("NewAppVolumeEnabled", value);
+    }
+
+    public int NewAppVolumeLevel
+    {
+        get => Math.Clamp(_settings.Get("NewAppVolumeLevel", DefaultNewAppVolumeLevel), MinNewAppVolumeLevel, MaxNewAppVolumeLevel);
+        set => _settings.Set("NewAppVolumeLevel", Math.Clamp(value, MinNewAppVolumeLevel, MaxNewAppVolumeLevel));
+    }
+
+    // The apps EarTrumpet has seen (their AppId), kept whether Volume of new apps is on or not: only an app not in it is new.
+    public string[] KnownApps
+    {
+        get
+        {
+            try
+            {
+                return _settings.Get("KnownApps", Array.Empty<string>()) ?? [];
+            }
+            catch (Exception ex)
+            {
+                Trace.WriteLine($"AppSettings KnownApps: {ex.Message}");
+                return [];
+            }
+        }
+        set => _settings.Set("KnownApps", value);
     }
 
     public LayoutDensity LayoutDensity
@@ -428,28 +511,27 @@ public class AppSettings
         }
     }
 
-    public AppLanguage Language
+    // Settings > Appearance > Language: Auto or the code of a translation (AppLanguages). The two-language versions
+    // stored Russian or English: read as ru-RU and en-US.
+    public string Language
     {
-        get => ParseLanguage(_settings.Get("Language", nameof(AppLanguage.Auto)));
-        set => _settings.Set("Language", value.ToString());
+        get => AppLanguages.Normalize(_settings.Get("Language", AppLanguages.Auto));
+        set => _settings.Set("Language", AppLanguages.Normalize(value));
     }
-
-    private static AppLanguage ParseLanguage(string stored) =>
-        Enum.TryParse(stored, out AppLanguage language) && Enum.IsDefined(language) ? language : AppLanguage.Auto;
 
     // The language has to be picked before anything is loaded (App's static constructor), when the settings aren't
     // created yet: read it straight from the registry, where the portable and desktop versions keep their settings.
-    public static AppLanguage ReadLanguageAtStartup()
+    public static string ReadLanguageAtStartup()
     {
         try
         {
             using var key = Microsoft.Win32.Registry.CurrentUser.OpenSubKey(@"Software\EarTrumpet");
-            return ParseLanguage(key?.GetValue("Language") as string);
+            return AppLanguages.Normalize(key?.GetValue("Language") as string);
         }
         catch (Exception ex)
         {
             Trace.WriteLine($"AppSettings ReadLanguageAtStartup: {ex.Message}");
-            return AppLanguage.Auto;
+            return AppLanguages.Auto;
         }
     }
 

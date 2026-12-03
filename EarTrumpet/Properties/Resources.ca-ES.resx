@@ -136,13 +136,13 @@
     <value>Sembla que no teniu dispositius de reproducció.</value>
   </data>
   <data name="NoDeviceTrayText" xml:space="preserve">
-    <value>EarTrumpet: No hi ha dispositius de reproducció</value>
+    <value>EarTrumpet Next: no hi ha dispositius de reproducció</value>
   </data>
   <data name="PlaybackDevicesText" xml:space="preserve">
     <value>Dispositius de reproducció</value>
   </data>
   <data name="RecordingDevicesText" xml:space="preserve">
-    <value>Dispositius de grabació</value>
+    <value>Dispositius de gravació</value>
   </data>
   <data name="SettingsWindowText" xml:space="preserve">
     <value>Configuració</value>
@@ -196,7 +196,7 @@
     <value>Obrel el menú flotant de la barra de tasques</value>
   </data>
   <data name="SettingsUseLegacyEarTrumpetIcon" xml:space="preserve">
-    <value>Utilitza l'icona d'EarTrumpet heredada</value>
+    <value>Utilitza l'icona d'EarTrumpet heretada</value>
   </data>
   <data name="MoreCommandsAccessibleText" xml:space="preserve">
     <value>Més comandes</value>
@@ -208,7 +208,7 @@
     <value>Configuració de so</value>
   </data>
   <data name="WindowsLegacyMenuText" xml:space="preserve">
-    <value>Windows heredat</value>
+    <value>Windows heretat</value>
   </data>
   <data name="AboutThisAddonText" xml:space="preserve">
     <value>Quant al complement {Name}</value>
@@ -229,7 +229,7 @@
     <value>Administració</value>
   </data>
   <data name="LegacySettingsPageText" xml:space="preserve">
-    <value>Configuració heredada</value>
+    <value>Configuració heretada</value>
   </data>
   <data name="PublisherText" xml:space="preserve">
     <value>Editor:</value>
@@ -238,7 +238,7 @@
     <value>Configureu dreceres i obtingueu ajuda</value>
   </data>
   <data name="SettingsTitle" xml:space="preserve">
-    <value>Configuració d'EarTrumpet</value>
+    <value>Configuració de l'EarTrumpet Next</value>
   </data>
   <data name="ShortcutsPageText" xml:space="preserve">
     <value>Dreceres</value>
@@ -277,7 +277,7 @@
     <value>Tanca</value>
   </data>
   <data name="WelcomeDialogHeaderText" xml:space="preserve">
-    <value>Us donem la benvinguda a l'EarTrumpet</value>
+    <value>Us donem la benvinguda a l'EarTrumpet Next</value>
   </data>
   <data name="CriticalFailureDialogHeaderText" xml:space="preserve">
     <value>L'EarTrumpet no s'ha pogut iniciar</value>
@@ -287,7 +287,7 @@
 Voleu accedir a [https://eartrumpet.app/jmp/fixfonts] ara?</value>
   </data>
   <data name="MissingPoliciesDialogHeaderText" xml:space="preserve">
-    <value>EarTrumpet</value>
+    <value>EarTrumpet Next</value>
   </data>
   <data name="MissingPoliciesHelpText" xml:space="preserve">
     <value>Al Windows li falten entrades de registre que impedeixen que l'EarTrumpet s'iniciï automàticament.
@@ -349,7 +349,7 @@ Voleu obrir [https://eartrumpet.app/jmp/fixstartup] per resoldre-ho?</value>
     <value>s'ha afegit</value>
   </data>
   <data name="AudioDeviceEventKind_BecomingDefault" xml:space="preserve">
-    <value>es converteix en per defecte</value>
+    <value>es converteix en el dispositiu per defecte</value>
   </data>
   <data name="AudioDeviceEventKind_LeavingDefault" xml:space="preserve">
     <value>deixa de ser per defecte</value>
@@ -373,19 +373,19 @@ Voleu obrir [https://eartrumpet.app/jmp/fixstartup] per resoldre-ho?</value>
     <value>i</value>
   </data>
   <data name="ConditionsHelpText" xml:space="preserve">
-    <value>La configuració d'un filtre és opcional, però us permet crear accions més avançades. Totes les condicions s'han de complir abans de dur a terme les accions.</value>
+    <value>Opcional. L'acció només s'executa si es compleixen totes aquestes condicions.</value>
   </data>
   <data name="ConditionVerbText" xml:space="preserve">
-    <value>Filtre avançat</value>
+    <value>Només si</value>
   </data>
   <data name="ContextMenuTrigger_AddText" xml:space="preserve">
-    <value>Utilitzo l'element del menú contextual d'aquesta acció</value>
+    <value>Trio aquesta acció al menú de la icona de la safata del sistema</value>
   </data>
   <data name="ContextMenuTrigger_LinkText" xml:space="preserve">
-    <value>Utilitzo l'element del menú contextual d'aquesta acció</value>
+    <value>Trio aquesta acció al menú de la icona de la safata del sistema</value>
   </data>
   <data name="DefaultDeviceCondition_AddText" xml:space="preserve">
-    <value>Si el dispositiu de reproducció per defecte és o no és</value>
+    <value>Si un dispositiu és o no és el dispositiu per defecte</value>
   </data>
   <data name="DefaultDeviceCondition_LinkText" xml:space="preserve">
     <value>{Device} {Option} el dispositiu per defecte</value>
@@ -415,7 +415,7 @@ Voleu obrir [https://eartrumpet.app/jmp/fixstartup] per resoldre-ho?</value>
     <value>L'EarTrumpet comença o acaba</value>
   </data>
   <data name="EventTrigger_LinkText" xml:space="preserve">
-    <value> EarTrumpet {Option}</value>
+    <value>L'EarTrumpet {Option}</value>
   </data>
   <data name="EveryAppText" xml:space="preserve">
     <value>Cada aplicació</value>
@@ -424,19 +424,19 @@ Voleu obrir [https://eartrumpet.app/jmp/fixstartup] per resoldre-ho?</value>
     <value>Exporta</value>
   </data>
   <data name="ExportHelpText" xml:space="preserve">
-    <value>Guardar una còpia de les accions a un fitxer.</value>
+    <value>Desa una còpia de les accions en un fitxer.</value>
   </data>
   <data name="ForegroundAppText" xml:space="preserve">
     <value>Aplicació en primer pla</value>
   </data>
   <data name="HotkeyTrigger_AddText" xml:space="preserve">
-    <value>Es prem una tecla d'accés ràpid</value>
+    <value>Es prem una drecera de teclat</value>
   </data>
   <data name="HotkeyTrigger_EmptyText" xml:space="preserve">
     <value>(trieu una tecla de drecera)</value>
   </data>
   <data name="HotkeyTrigger_LinkText" xml:space="preserve">
-    <value>{Hotkey} és premuda</value>
+    <value>Es prem {Hotkey}</value>
   </data>
   <data name="ImportAndExportTitle" xml:space="preserve">
     <value>Importa i exporta</value>
@@ -445,7 +445,7 @@ Voleu obrir [https://eartrumpet.app/jmp/fixstartup] per resoldre-ho?</value>
     <value>Importa</value>
   </data>
   <data name="ImportHelpText" xml:space="preserve">
-    <value>Restaura una còpia de les vostres accions des d'un fitxer.</value>
+    <value>Afegeix accions des d'un fitxer. Una acció que ja hi és se substitueix per la seva còpia del fitxer.</value>
   </data>
   <data name="MuteKind_Mute" xml:space="preserve">
     <value>Silencia</value>
@@ -475,10 +475,10 @@ Voleu obrir [https://eartrumpet.app/jmp/fixstartup] per resoldre-ho?</value>
     <value>(introduïu el nom del procés)</value>
   </data>
   <data name="ProcessCondition_LinkText" xml:space="preserve">
-    <value>Quan {Text} {Option}</value>
+    <value>El procés {Text} {Option}</value>
   </data>
   <data name="ProcessCondition_PromptText" xml:space="preserve">
-    <value>Nom del procés (ex. Bloc de notes)</value>
+    <value>Nom del procés (p. ex. notepad)</value>
   </data>
   <data name="ProcessEventKind_Start" xml:space="preserve">
     <value>comença</value>
@@ -499,10 +499,10 @@ Voleu obrir [https://eartrumpet.app/jmp/fixstartup] per resoldre-ho?</value>
     <value>(introduïu el nom d'un procés)</value>
   </data>
   <data name="ProcessTrigger_LinkText" xml:space="preserve">
-    <value>Quan {Text} {Option}</value>
+    <value>El procés {Text} {Option}</value>
   </data>
   <data name="ProcessTrigger_PromptText" xml:space="preserve">
-    <value>Nom del procés (ex. Bloc de notes)</value>
+    <value>Nom del procés (p. ex. notepad)</value>
   </data>
   <data name="RecordingDeviceGroupText" xml:space="preserve">
     <value>Gravació</value>
@@ -517,28 +517,28 @@ Voleu obrir [https://eartrumpet.app/jmp/fixstartup] per resoldre-ho?</value>
     <value>Silencia o activa el so d'una aplicació</value>
   </data>
   <data name="SetAppMuteAction_LinkText" xml:space="preserve">
-    <value>{Option} {App} a {Device}</value>
+    <value>{Option}: {App} a {Device}</value>
   </data>
   <data name="SetAppVolumeAction_AddText" xml:space="preserve">
     <value>Estableix el volum d'una aplicació</value>
   </data>
   <data name="SetAppVolumeAction_LinkText" xml:space="preserve">
-    <value>{Option} {App} volum a {Volume}&#x200B;{Unit} a {Device}</value>
+    <value>{Option} el volum de {App} a {Volume}&#x200B;{Unit} a {Device}</value>
   </data>
   <data name="SetAppVolumeAction_LinkTextIncrement" xml:space="preserve">
-    <value>{Option} {App} volum per {Volume}&#x200B;{Unit} a {Device}</value>
+    <value>{Option} el volum de {App} en {Volume}&#x200B;{Unit} a {Device}</value>
   </data>
   <data name="SetDefaultDeviceAction_AddText" xml:space="preserve">
-    <value>Estableix el dispositiu de reproducció per defecte</value>
+    <value>Estableix el dispositiu per defecte</value>
   </data>
   <data name="SetDefaultDeviceAction_LinkText" xml:space="preserve">
-    <value>Estableix {Device} com a dispositiu de reproducció per defecte</value>
+    <value>Estableix {Device} com a dispositiu per defecte</value>
   </data>
   <data name="SetDeviceMuteAction_AddText" xml:space="preserve">
     <value>Silencia o activa el so d'un dispositiu</value>
   </data>
   <data name="SetDeviceMuteAction_LinkText" xml:space="preserve">
-    <value>{Option} {Device}</value>
+    <value>{Option}: {Device}</value>
   </data>
   <data name="SetDeviceMuteAction_LinkTextToggle" xml:space="preserve">
     <value>{Option} a {Device}</value>
@@ -547,10 +547,10 @@ Voleu obrir [https://eartrumpet.app/jmp/fixstartup] per resoldre-ho?</value>
     <value>Estableix el volum del dispositiu</value>
   </data>
   <data name="SetDeviceVolumeAction_LinkText" xml:space="preserve">
-    <value>{Option} {Device} volum a {Volume}&#x200B;{Unit}</value>
+    <value>{Option} el volum de {Device} a {Volume}&#x200B;{Unit}</value>
   </data>
   <data name="SetDeviceVolumeAction_LinkTextIncrement" xml:space="preserve">
-    <value>{Option} {Device} volum per {Volume}&#x200B;{Unit}</value>
+    <value>{Option} el volum de {Device} en {Volume}&#x200B;{Unit}</value>
   </data>
   <data name="SetVariableAction_AddText" xml:space="preserve">
     <value>Estableix una variable local</value>
@@ -586,7 +586,7 @@ Voleu obrir [https://eartrumpet.app/jmp/fixstartup] per resoldre-ho?</value>
     <value>(introduïu el nom d'una variable)</value>
   </data>
   <data name="VariableCondition_LinkText" xml:space="preserve">
-    <value>Variable {Text} és {Option}</value>
+    <value>La variable {Text} és {Option}</value>
   </data>
   <data name="VariableCondition_PromptText" xml:space="preserve">
     <value>Introduïu el nom d'una variable (p. ex. tipusDeJoc)</value>
@@ -674,5 +674,371 @@ Voleu obrir [https://eartrumpet.app/jmp/fixstartup] per resoldre-ho?</value>
   </data>
   <data name="SettingsShowFullMixerWindowOnStartup" xml:space="preserve">
     <value>Mostra la finestra completa del mesclador a l'inici</value>
+  </data>
+  <data name="SettingsLogarithmicScaleMinimum" xml:space="preserve">
+    <value>Mínim de l'escala logarítmica</value>
+  </data>
+  <data name="VolumeUnit_Percentage" xml:space="preserve">
+    <value>%</value>
+  </data>
+  <data name="VolumeUnit_Decibel" xml:space="preserve">
+    <value>dB</value>
+  </data>
+  <data name="AppearanceSettingsPageText" xml:space="preserve">
+    <value>Aparença</value>
+  </data>
+  <data name="SettingsLayoutDensityText" xml:space="preserve">
+    <value>Mida de la finestra de volum i del mesclador</value>
+  </data>
+  <data name="SettingsLayoutDensityStandard" xml:space="preserve">
+    <value>Estàndard</value>
+  </data>
+  <data name="SettingsLayoutDensityCompact" xml:space="preserve">
+    <value>Compacta</value>
+  </data>
+  <data name="SettingsLayoutDensityVeryCompact" xml:space="preserve">
+    <value>Molt compacta</value>
+  </data>
+  <data name="SettingsVisualStyleText" xml:space="preserve">
+    <value>Estil</value>
+  </data>
+  <data name="SettingsVisualStyleClassic" xml:space="preserve">
+    <value>Windows 10</value>
+  </data>
+  <data name="SettingsVisualStyleModern" xml:space="preserve">
+    <value>Windows 11</value>
+  </data>
+  <data name="SettingsSliderThumbRing" xml:space="preserve">
+    <value>Anell al voltant del botó del control lliscant</value>
+  </data>
+  <data name="SettingsRunAtStartup" xml:space="preserve">
+    <value>Inicia l'EarTrumpet amb el Windows</value>
+  </data>
+  <data name="SettingsWindowBackdropText" xml:space="preserve">
+    <value>Fons de la finestra</value>
+  </data>
+  <data name="SettingsWindowBackdropDescription" xml:space="preserve">
+    <value>Material del Windows 11 darrere de la finestra de volum, el mesclador i la configuració</value>
+  </data>
+  <data name="SettingsWindowBackdropUnsupportedText" xml:space="preserve">
+    <value>Cal el Windows 11 versió 22H2 o posterior; per això s'utilitza un fons sòlid</value>
+  </data>
+  <data name="SettingsWindowBackdropNone" xml:space="preserve">
+    <value>Sòlid</value>
+  </data>
+  <data name="SettingsWindowBackdropMica" xml:space="preserve">
+    <value>Mica</value>
+  </data>
+  <data name="SettingsWindowBackdropMicaAlt" xml:space="preserve">
+    <value>Mica Alt</value>
+  </data>
+  <data name="SettingsWindowBackdropAcrylic" xml:space="preserve">
+    <value>Acrílic</value>
+  </data>
+  <data name="SettingsVisualStyleDescription" xml:space="preserve">
+    <value>Aspecte de la finestra de volum i del mesclador</value>
+  </data>
+  <data name="SettingsLayoutDensityDescription" xml:space="preserve">
+    <value>Alçada de les files i espaiat a la finestra de volum i al mesclador</value>
+  </data>
+  <data name="AboutModifiedByText" xml:space="preserve">
+    <value>Modificat per {0}</value>
+  </data>
+  <data name="AboutModifiedByLabel" xml:space="preserve">
+    <value>Modificat per</value>
+  </data>
+  <data name="AboutLinksText" xml:space="preserve">
+    <value>Enllaços relacionats</value>
+  </data>
+  <data name="SettingsHotkeyHintText" xml:space="preserve">
+    <value>Feu clic en un camp i premeu una combinació de tecles. Backspace o Esc elimina la drecera.</value>
+  </data>
+  <data name="SettingsUseLegacyEarTrumpetIconDescription" xml:space="preserve">
+    <value>Icona de l'àrea de notificació de versions anteriors de l'EarTrumpet</value>
+  </data>
+  <data name="SettingsShowRecordingDevicesText" xml:space="preserve">
+    <value>Mostra els micròfons a la finestra de volum</value>
+  </data>
+  <data name="SettingsShowRecordingDevicesDescription" xml:space="preserve">
+    <value>Els dispositius de gravació i les aplicacions que els utilitzen</value>
+  </data>
+  <data name="DefaultRecordingDeviceText" xml:space="preserve">
+    <value>Utilitza sempre el dispositiu de gravació per defecte</value>
+  </data>
+  <data name="SettingsAppThemeText" xml:space="preserve">
+    <value>Tema</value>
+  </data>
+  <data name="SettingsAppThemeDescription" xml:space="preserve">
+    <value>Colors de les finestres, la finestra de volum i els menús de l'EarTrumpet</value>
+  </data>
+  <data name="SettingsAppThemeSystem" xml:space="preserve">
+    <value>Utilitza la configuració del sistema</value>
+  </data>
+  <data name="SettingsAppThemeLight" xml:space="preserve">
+    <value>Clar</value>
+  </data>
+  <data name="SettingsAppThemeDark" xml:space="preserve">
+    <value>Fosc</value>
+  </data>
+  <data name="SettingsWindowsSettingsHeader" xml:space="preserve">
+    <value>Configuració del Windows</value>
+  </data>
+  <data name="SettingsWindowsSoundText" xml:space="preserve">
+    <value>Configuració del so</value>
+  </data>
+  <data name="SettingsWindowsMixerText" xml:space="preserve">
+    <value>Mesclador de volum</value>
+  </data>
+  <data name="SettingsWindowsAppVolumeText" xml:space="preserve">
+    <value>Volum de les aplicacions</value>
+  </data>
+  <data name="SettingsTrayIconText" xml:space="preserve">
+    <value>Icona de l'àrea de notificació</value>
+  </data>
+  <data name="SettingsTrayIconDescription" xml:space="preserve">
+    <value>Els altaveus mostren el volum i el silenci; «Per tipus de dispositiu» mostra auriculars, auriculars amb micròfon o una pantalla quan el so hi va; les altres icones no canvien</value>
+  </data>
+  <data name="SettingsTrayIconSystem" xml:space="preserve">
+    <value>Altaveu del Windows</value>
+  </data>
+  <data name="SettingsTrayIconFilledSpeaker" xml:space="preserve">
+    <value>Altaveu ple</value>
+  </data>
+  <data name="SettingsTrayIconLegacy" xml:space="preserve">
+    <value>Icona clàssica de l'EarTrumpet</value>
+  </data>
+  <data name="SettingsTrayIconHeadphones" xml:space="preserve">
+    <value>Auriculars de colors</value>
+  </data>
+  <data name="SettingsTrayIconMegaphone" xml:space="preserve">
+    <value>Megàfon de colors</value>
+  </data>
+  <data name="SettingsTrayIconHeadphonesWave" xml:space="preserve">
+    <value>Auriculars amb so</value>
+  </data>
+  <data name="SettingsTrayIconSoundWave" xml:space="preserve">
+    <value>Ona sonora</value>
+  </data>
+  <data name="SettingsTrayIconSliders" xml:space="preserve">
+    <value>Controls lliscants de colors</value>
+  </data>
+  <data name="SettingsSliderHoverStyleText" xml:space="preserve">
+    <value>Ressaltat del control lliscant en passar-hi el ratolí</value>
+  </data>
+  <data name="SettingsSliderHoverStyleDescription" xml:space="preserve">
+    <value>Mostra quin control lliscant canvia la roda del ratolí</value>
+  </data>
+  <data name="SettingsSliderHoverStyleThickRail" xml:space="preserve">
+    <value>Barra més gruixuda</value>
+  </data>
+  <data name="SettingsSliderHoverStyleHighlight" xml:space="preserve">
+    <value>Fons ressaltat</value>
+  </data>
+  <data name="SettingsSliderHoverStyleAccentRail" xml:space="preserve">
+    <value>Barra de color</value>
+  </data>
+  <data name="SettingsSliderHoverStyleDot" xml:space="preserve">
+    <value>Només el botó</value>
+  </data>
+  <data name="SettingsColorMutedSlidersText" xml:space="preserve">
+    <value>Control lliscant vermell en silenciar</value>
+  </data>
+  <data name="SettingsColorMutedSlidersDescription" xml:space="preserve">
+    <value>El control lliscant d'un dispositiu o d'una aplicació silenciats es torna vermell, com la seva icona, en lloc de només esvair-se</value>
+  </data>
+  <data name="SettingsRecordingDevicesSeparateColumnText" xml:space="preserve">
+    <value>Micròfons en una columna a part</value>
+  </data>
+  <data name="SettingsRecordingDevicesSeparateColumnDescription" xml:space="preserve">
+    <value>La finestra de volum en dues columnes: dispositius de reproducció a l'esquerra, dispositius de gravació a la dreta</value>
+  </data>
+  <data name="MuteToolTip" xml:space="preserve">
+    <value>Silencia</value>
+  </data>
+  <data name="UnmuteToolTip" xml:space="preserve">
+    <value>Activa el so</value>
+  </data>
+  <data name="HideInFlyoutButtonText" xml:space="preserve">
+    <value>Amaga de la finestra de volum</value>
+  </data>
+  <data name="SettingsHiddenItemsPageText" xml:space="preserve">
+    <value>Elements amagats</value>
+  </data>
+  <data name="SettingsHiddenItemsDescription" xml:space="preserve">
+    <value>Els dispositius i les aplicacions amagats no apareixen a la finestra de volum, però el mesclador els continua mostrant. El dispositiu per defecte sempre es mostra. Per amagar un dispositiu o una aplicació, feu-hi clic amb el botó dret a la finestra de volum i seleccioneu l'ull ratllat.</value>
+  </data>
+  <data name="SettingsHiddenItemsEmptyText" xml:space="preserve">
+    <value>No hi ha res amagat</value>
+  </data>
+  <data name="SettingsHiddenItemShowButton" xml:space="preserve">
+    <value>Mostra</value>
+  </data>
+  <data name="SettingsHiddenItemPlaybackDevice" xml:space="preserve">
+    <value>Dispositiu de reproducció</value>
+  </data>
+  <data name="SettingsHiddenItemRecordingDevice" xml:space="preserve">
+    <value>Micròfon</value>
+  </data>
+  <data name="SettingsHiddenItemApp" xml:space="preserve">
+    <value>Aplicació</value>
+  </data>
+  <data name="SettingsLanguageText" xml:space="preserve">
+    <value>Idioma</value>
+  </data>
+  <data name="SettingsLanguageDescription" xml:space="preserve">
+    <value>Idioma de les finestres i els menús de l'EarTrumpet Next</value>
+  </data>
+  <data name="SettingsLanguageAuto" xml:space="preserve">
+    <value>Igual que el Windows</value>
+  </data>
+  <data name="SettingsLanguageRestartText" xml:space="preserve">
+    <value>El nou idioma s'aplicarà quan es reiniciï l'EarTrumpet Next</value>
+  </data>
+  <data name="SettingsLanguageRestartButton" xml:space="preserve">
+    <value>Reinicia</value>
+  </data>
+  <data name="WelcomeSubtitle" xml:space="preserve">
+    <value>L'EarTrumpet Next ja és a l'àrea de notificació. Feu clic a la seva icona per al volum de cada aplicació, o feu-hi clic amb el botó dret per obrir el mesclador i la configuració.</value>
+  </data>
+  <data name="WelcomeStartButton" xml:space="preserve">
+    <value>Comença</value>
+  </data>
+  <data name="WelcomePreviousSlide" xml:space="preserve">
+    <value>Anterior</value>
+  </data>
+  <data name="WelcomeNextSlide" xml:space="preserve">
+    <value>Següent</value>
+  </data>
+  <data name="WelcomeSlide1Title" xml:space="preserve">
+    <value>Volum per a cada aplicació</value>
+  </data>
+  <data name="WelcomeSlide1Text" xml:space="preserve">
+    <value>Dispositius i aplicacions, cadascun amb el seu control lliscant i indicador de nivell, amb l'estil del Windows 11.</value>
+  </data>
+  <data name="WelcomeSlide2Title" xml:space="preserve">
+    <value>Clar i fosc</value>
+  </data>
+  <data name="WelcomeSlide2Text" xml:space="preserve">
+    <value>Segueix el Windows, o trieu-ne un a Configuració &gt; Aparença.</value>
+  </data>
+  <data name="WelcomeSlide3Title" xml:space="preserve">
+    <value>Micròfons</value>
+  </data>
+  <data name="WelcomeSlide3Text" xml:space="preserve">
+    <value>Els micròfons i les aplicacions que els utilitzen, sota els altaveus o en una columna pròpia.</value>
+  </data>
+  <data name="WelcomeSlide4Title" xml:space="preserve">
+    <value>Mesclador de volum</value>
+  </data>
+  <data name="WelcomeSlide4Text" xml:space="preserve">
+    <value>Tots els dispositius un al costat de l'altre. Obriu-lo des del menú de la icona de la safata del sistema.</value>
+  </data>
+  <data name="WelcomeSlide5Title" xml:space="preserve">
+    <value>Personalitzeu-lo</value>
+  </data>
+  <data name="WelcomeSlide5Text" xml:space="preserve">
+    <value>Mica, mida, idioma, icona de la safata del sistema, ressaltat dels controls lliscants, dispositius i aplicacions amagats, i molt més.</value>
+  </data>
+  <data name="WelcomeSlide6Title" xml:space="preserve">
+    <value>Estil del Windows 10</value>
+  </data>
+  <data name="WelcomeSlide6Text" xml:space="preserve">
+    <value>Preferiu l'aspecte clàssic de l'EarTrumpet? Activeu-lo a Configuració &gt; Aparença.</value>
+  </data>
+  <data name="SettingsPlaybackVolumeStepText" xml:space="preserve">
+    <value>Increment de volum per al so</value>
+  </data>
+  <data name="SettingsPlaybackVolumeStepDescription" xml:space="preserve">
+    <value>Altaveus, auriculars i les seves aplicacions: un clic de la roda del ratolí o una pulsació de les dreceres de volum, de l'1 al 100 %</value>
+  </data>
+  <data name="SettingsRecordingVolumeStepText" xml:space="preserve">
+    <value>Increment de volum per als micròfons</value>
+  </data>
+  <data name="SettingsRecordingVolumeStepDescription" xml:space="preserve">
+    <value>Micròfons i aplicacions que els utilitzen: un clic de la roda del ratolí, de l'1 al 100 %</value>
+  </data>
+  <data name="AppOrDeviceDbFormatAccessibleText" xml:space="preserve">
+    <value>"Volum {Volume} dB - {Name}"</value>
+  </data>
+  <data name="MoveMenuNotConnectedDeviceFormat" xml:space="preserve">
+    <value>{0} (no connectat)</value>
+  </data>
+  <data name="MoveMenuUnknownDeviceText" xml:space="preserve">
+    <value>Dispositiu desconegut</value>
+  </data>
+  <data name="DefaultMicrophoneMenuText" xml:space="preserve">
+    <value>Micròfon per defecte</value>
+  </data>
+  <data name="DefaultOutputDeviceMenuText" xml:space="preserve">
+    <value>Dispositiu de sortida per defecte</value>
+  </data>
+  <data name="ContextMenuNoRecordingDevices" xml:space="preserve">
+    <value>No s'han trobat dispositius de gravació</value>
+  </data>
+  <data name="TrayMenuMixerText" xml:space="preserve">
+    <value>Mesclador de volum</value>
+  </data>
+  <data name="TrayMenuSettingsText" xml:space="preserve">
+    <value>Configuració</value>
+  </data>
+  <data name="SettingsShowWindowsLegacyMenuText" xml:space="preserve">
+    <value>Mostra «Windows heretat» al menú de la icona</value>
+  </data>
+  <data name="SettingsShowWindowsLegacyMenuDescription" xml:space="preserve">
+    <value>Un submenú amb les finestres de so antigues del Windows: el mesclador de volum antic, els dispositius, els sons</value>
+  </data>
+  <data name="SettingsChangeCommunicationsDeviceText" xml:space="preserve">
+    <value>Canvia també el dispositiu de comunicacions</value>
+  </data>
+  <data name="SettingsChangeCommunicationsDeviceDescription" xml:space="preserve">
+    <value>Un dispositiu triat al menú de la icona de la safata del sistema també es converteix en el dispositiu de comunicacions per defecte, per a les trucades a Discord, Teams, Zoom (altaveus i micròfons)</value>
+  </data>
+  <data name="ActionsPageDescription" xml:space="preserve">
+    <value>Dreceres de teclat i automatització: quan passa alguna cosa, l'EarTrumpet fa el que heu definit — commuta el dispositiu per defecte, ajusta el volum o silencia un dispositiu o una aplicació.</value>
+  </data>
+  <data name="ActionsEmptyText" xml:space="preserve">
+    <value>Encara no hi ha cap acció</value>
+  </data>
+  <data name="ActionsEmptyDescription" xml:space="preserve">
+    <value>Creeu-ne una amb «Nova acció», per exemple una drecera de teclat que alterni entre els auriculars i els altaveus.</value>
+  </data>
+  <data name="ActionNameText" xml:space="preserve">
+    <value>Nom</value>
+  </data>
+  <data name="ActionSummaryEmptyText" xml:space="preserve">
+    <value>Encara no s'ha configurat</value>
+  </data>
+  <data name="ImportFailedTitle" xml:space="preserve">
+    <value>No s'ha pogut importar</value>
+  </data>
+  <data name="ImportFailedText" xml:space="preserve">
+    <value>Aquest fitxer no és un fitxer d'accions de l'EarTrumpet, o està malmès.</value>
+  </data>
+  <data name="ImportFailedButtonText" xml:space="preserve">
+    <value>D'acord</value>
+  </data>
+  <data name="ExportButtonText" xml:space="preserve">
+    <value>Exporta…</value>
+  </data>
+  <data name="ImportButtonText" xml:space="preserve">
+    <value>Importa…</value>
+  </data>
+  <data name="ActionsHotkeyPromptText" xml:space="preserve">
+    <value>Premeu les tecles, per exemple Ctrl+Alt+1</value>
+  </data>
+  <data name="ActionsVolumeText" xml:space="preserve">
+    <value>Volum</value>
+  </data>
+  <data name="SettingsNewAppVolumeText" xml:space="preserve">
+    <value>Volum de les aplicacions noves</value>
+  </data>
+  <data name="SettingsNewAppVolumeDescription" xml:space="preserve">
+    <value>Una aplicació que l'EarTrumpet veu per primera vegada comença amb aquest volum en lloc del 100 %. Les aplicacions que ja coneix mantenen el volum que el Windows recorda per a elles.</value>
+  </data>
+  <data name="SettingsNewAppVolumeLevelText" xml:space="preserve">
+    <value>Volum inicial</value>
+  </data>
+  <data name="SettingsTrayIconByDeviceType" xml:space="preserve">
+    <value>Per tipus de dispositiu</value>
   </data>
 </root>

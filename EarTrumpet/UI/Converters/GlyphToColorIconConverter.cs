@@ -22,6 +22,7 @@ public class GlyphToColorIconConverter : IValueConverter
         ["\xED1A"] = "FluentColorIcon.AppsList",        // Hidden items
         ["\xE765"] = "FluentColorIcon.Keyboard",        // Shortcuts
         ["\xE946"] = "FluentColorIcon.Information",     // About, About this add-on
+        ["\xE945"] = "FluentColorIcon.HighVoltage",     // Actions
     };
 
     public object Convert(object value, Type targetType, object parameter, CultureInfo culture)

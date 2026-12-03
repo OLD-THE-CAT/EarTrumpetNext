@@ -104,6 +104,7 @@ PACKAGE_ID
 PACKAGE_INFORMATION_BASIC
 ParseApplicationUserModelId
 PathParseIconLocation
+PKEY_AudioEndpoint_FormFactor
 PKEY_AudioEndpoint_PhysicalSpeakers
 PKEY_Device_FriendlyName
 PKEY_ItemNameDisplay

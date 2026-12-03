@@ -136,7 +136,7 @@
     <value>Здається, у вас немає пристроїв для відтворення.</value>
   </data>
   <data name="NoDeviceTrayText" xml:space="preserve">
-    <value>EarTrumpet: незнайдено пристроїв для відтворення</value>
+    <value>EarTrumpet Next: немає пристроїв відтворення</value>
   </data>
   <data name="PlaybackDevicesText" xml:space="preserve">
     <value>Пристрої для відтворення</value>
@@ -238,7 +238,7 @@
     <value>Налаштувати сполучення клавіш та отримати допомогу</value>
   </data>
   <data name="SettingsTitle" xml:space="preserve">
-    <value>EarTrumpet</value>
+    <value>Налаштування EarTrumpet Next</value>
   </data>
   <data name="ShortcutsPageText" xml:space="preserve">
     <value>Сполучення клавіш</value>
@@ -277,7 +277,7 @@
     <value>Закрити</value>
   </data>
   <data name="WelcomeDialogHeaderText" xml:space="preserve">
-    <value>Ласкаво просимо до EarTrumpet</value>
+    <value>Ласкаво просимо до EarTrumpet Next</value>
   </data>
   <data name="CriticalFailureDialogHeaderText" xml:space="preserve">
     <value>Неможливо запустити EarTrumpet</value>
@@ -318,13 +318,13 @@
     <value>Сесія програми додана, видалена, почне відтворюватись звук, ...</value>
   </data>
   <data name="AppEventTrigger_LinkText" xml:space="preserve">
-    <value>{App} {Option} на {Device}</value>
+    <value>Програма {App} {Option} на пристрої {Device}</value>
   </data>
   <data name="AudioAppEventKind_Added" xml:space="preserve">
-    <value>додано</value>
+    <value>з'являється</value>
   </data>
   <data name="AudioAppEventKind_Muted" xml:space="preserve">
-    <value>заглушено</value>
+    <value>переходить у «Без звуку»</value>
   </data>
   <data name="AudioAppEventKind_NotPlayingSound" xml:space="preserve">
     <value>зупиняє відтворення звуку</value>
@@ -333,25 +333,25 @@
     <value>починає відтворення звуку</value>
   </data>
   <data name="AudioAppEventKind_Removed" xml:space="preserve">
-    <value>видалено</value>
+    <value>зникає</value>
   </data>
   <data name="AudioAppEventKind_Unmuted" xml:space="preserve">
-    <value>заглушено</value>
+    <value>виходить із «Без звуку»</value>
   </data>
   <data name="AudioDeviceEventKind_Added" xml:space="preserve">
     <value>додано</value>
   </data>
   <data name="AudioDeviceEventKind_BecomingDefault" xml:space="preserve">
-    <value>стає типовим</value>
+    <value>стає пристроєм за замовчуванням</value>
   </data>
   <data name="AudioDeviceEventKind_LeavingDefault" xml:space="preserve">
-    <value>лишається типовим</value>
+    <value>перестає бути пристроєм за замовчуванням</value>
   </data>
   <data name="AudioDeviceEventKind_Removed" xml:space="preserve">
     <value>видалено</value>
   </data>
   <data name="BoolValue_False" xml:space="preserve">
-    <value>хиба</value>
+    <value>хибність</value>
   </data>
   <data name="BoolValue_True" xml:space="preserve">
     <value>істина</value>
@@ -366,31 +366,31 @@
     <value>та</value>
   </data>
   <data name="ConditionsHelpText" xml:space="preserve">
-    <value>Налаштування фільтру є необов'язковим, але дозволяє створювати більш просунуті дії. Всі умови повинні бути виконаними до того, як дії будуть виконані.</value>
+    <value>Необов'язково. Дія виконується, лише якщо виконано всі ці умови.</value>
   </data>
   <data name="ConditionVerbText" xml:space="preserve">
-    <value>Розширений фільтр</value>
+    <value>Лише якщо</value>
   </data>
   <data name="ContextMenuTrigger_AddText" xml:space="preserve">
-    <value>Я використовую в контекстному меню дії</value>
+    <value>Вибрано цю дію в меню значка в області сповіщень</value>
   </data>
   <data name="ContextMenuTrigger_LinkText" xml:space="preserve">
-    <value>Я використовую в контекстному меню дії</value>
+    <value>Вибрано цю дію в меню значка в області сповіщень</value>
   </data>
   <data name="DefaultDeviceCondition_AddText" xml:space="preserve">
-    <value>Якщо пристрій відтворення за замовчуванням або ні</value>
+    <value>Пристрій є або не є пристроєм за замовчуванням</value>
   </data>
   <data name="DefaultDeviceCondition_LinkText" xml:space="preserve">
-    <value>{Device} {Option} пристрій за замовчуванням</value>
+    <value>{Device} {Option} пристроєм за замовчуванням</value>
   </data>
   <data name="DefaultPlaybackDeviceText" xml:space="preserve">
-    <value>Стандартний пристрій відтворення</value>
+    <value>Пристрій відтворення за замовчуванням</value>
   </data>
   <data name="DeviceEventTrigger_AddText" xml:space="preserve">
-    <value>Аудіопристрій додано, видалено, встановлено як типовий...</value>
+    <value>Аудіопристрій додано, видалено, встановлено за замовчуванням...</value>
   </data>
   <data name="DeviceEventTrigger_LinkText" xml:space="preserve">
-    <value>{Device} {Option}</value>
+    <value>Пристрій {Device} {Option}</value>
   </data>
   <data name="EarTrumpetEventKind_Shutdown" xml:space="preserve">
     <value>завершується</value>
@@ -408,7 +408,7 @@
     <value>EarTrumpet запускається або закривається</value>
   </data>
   <data name="EventTrigger_LinkText" xml:space="preserve">
-    <value> EarTrumpet {Option}</value>
+    <value>EarTrumpet {Option}</value>
   </data>
   <data name="EveryAppText" xml:space="preserve">
     <value>Кожна програма</value>
@@ -429,7 +429,7 @@
     <value>(вибрати гарячу клавішу)</value>
   </data>
   <data name="HotkeyTrigger_LinkText" xml:space="preserve">
-    <value>{Hotkey} введено</value>
+    <value>Натиснуто {Hotkey}</value>
   </data>
   <data name="ImportAndExportTitle" xml:space="preserve">
     <value>Імпорт та експорт</value>
@@ -438,13 +438,13 @@
     <value>Імпорт</value>
   </data>
   <data name="ImportHelpText" xml:space="preserve">
-    <value>Відновити копію ваших дій з файлу.</value>
+    <value>Додати дії з файлу. Дію, яка тут уже є, буде замінено її копією з файлу.</value>
   </data>
   <data name="MuteKind_Mute" xml:space="preserve">
     <value>Вимкнути звук</value>
   </data>
   <data name="MuteKind_ToggleMute" xml:space="preserve">
-    <value>Вкл/викл звук</value>
+    <value>Перемкнути звук</value>
   </data>
   <data name="MuteKind_Unmute" xml:space="preserve">
     <value>Увімкнути звук</value>
@@ -468,7 +468,7 @@
     <value>(введіть назву процесу)</value>
   </data>
   <data name="ProcessCondition_LinkText" xml:space="preserve">
-    <value>Коли {Text} {Option}</value>
+    <value>Процес {Text} {Option}</value>
   </data>
   <data name="ProcessCondition_PromptText" xml:space="preserve">
     <value>Назва процесу (напр. notepad)</value>
@@ -492,7 +492,7 @@
     <value>(введіть назву процесу)</value>
   </data>
   <data name="ProcessTrigger_LinkText" xml:space="preserve">
-    <value>Коли {Text} {Option}</value>
+    <value>Процес {Text} {Option}</value>
   </data>
   <data name="ProcessTrigger_PromptText" xml:space="preserve">
     <value>Ім'я процесу (напр. notepad)</value>
@@ -507,43 +507,43 @@
     <value>(обов'язково)</value>
   </data>
   <data name="SetAppMuteAction_AddText" xml:space="preserve">
-    <value>Вимкнути або увімкнути звук застосунку</value>
+    <value>Вимкнути або увімкнути звук програми</value>
   </data>
   <data name="SetAppMuteAction_LinkText" xml:space="preserve">
-    <value>{Option} {App} на {Device}</value>
+    <value>{Option}: {App} на пристрої {Device}</value>
   </data>
   <data name="SetAppVolumeAction_AddText" xml:space="preserve">
     <value>Встановити гучність програми</value>
   </data>
   <data name="SetAppVolumeAction_LinkText" xml:space="preserve">
-    <value>{Option} {App} гучність до {Volume}&#x200B;{Unit} у {Device}</value>
+    <value>{Option} гучність {App} до {Volume}&#x200B;{Unit} на пристрої {Device}</value>
   </data>
   <data name="SetAppVolumeAction_LinkTextIncrement" xml:space="preserve">
-    <value>{Option} {App} гучність {Volume}&#x200B;{Unit} на {Device}</value>
+    <value>{Option} гучність {App} на {Volume}&#x200B;{Unit} на пристрої {Device}</value>
   </data>
   <data name="SetDefaultDeviceAction_AddText" xml:space="preserve">
-    <value>Встановити стандартний пристрій відтворення</value>
+    <value>Вибрати пристрій за замовчуванням</value>
   </data>
   <data name="SetDefaultDeviceAction_LinkText" xml:space="preserve">
-    <value>Встановити {Device} як стандартний пристрій відтворення</value>
+    <value>Зробити {Device} пристроєм за замовчуванням</value>
   </data>
   <data name="SetDeviceMuteAction_AddText" xml:space="preserve">
     <value>Вимкнути або увімкнути звук пристрою</value>
   </data>
   <data name="SetDeviceMuteAction_LinkText" xml:space="preserve">
-    <value>{Option} {Device}</value>
+    <value>{Option}: {Device}</value>
   </data>
   <data name="SetDeviceMuteAction_LinkTextToggle" xml:space="preserve">
-    <value>{Option} на {Device}</value>
+    <value>{Option}: {Device}</value>
   </data>
   <data name="SetDeviceVolumeAction_AddText" xml:space="preserve">
     <value>Установити гучність пристрою</value>
   </data>
   <data name="SetDeviceVolumeAction_LinkText" xml:space="preserve">
-    <value>{Option} {Device} гучність до {Volume}&#x200B;{Unit}</value>
+    <value>{Option} гучність пристрою {Device} до {Volume}&#x200B;{Unit}</value>
   </data>
   <data name="SetDeviceVolumeAction_LinkTextIncrement" xml:space="preserve">
-    <value>{Option} {Device} гучність на {Volume}&#x200B;{Unit}</value>
+    <value>{Option} гучність пристрою {Device} на {Volume}&#x200B;{Unit}</value>
   </data>
   <data name="SetVariableAction_AddText" xml:space="preserve">
     <value>Установити локальну змінну</value>
@@ -552,7 +552,7 @@
     <value>(задати назву змінної)</value>
   </data>
   <data name="SetVariableAction_LinkText" xml:space="preserve">
-    <value>Встановити змінну {Text} до {Option}</value>
+    <value>Присвоїти змінній {Text} значення {Option}</value>
   </data>
   <data name="SetVariableAction_PromptText" xml:space="preserve">
     <value>Введіть ім'я змінної (наприклад isInGameMode)</value>
@@ -579,7 +579,7 @@
     <value>(задати назву змінної)</value>
   </data>
   <data name="VariableCondition_LinkText" xml:space="preserve">
-    <value>Змінна {Text} є {Option}</value>
+    <value>Змінна {Text} — {Option}</value>
   </data>
   <data name="VariableCondition_PromptText" xml:space="preserve">
     <value>Введіть назву змінної (наприклад isInGameMode)</value>
@@ -667,5 +667,382 @@
     <value>Використовувати логарифмічну шкалу гучності</value>
     <comment>Community setting: Changes the volume slider value scale to/from linear and logarithmic scale.
 </comment>
+  </data>
+  <data name="MissingPoliciesDialogHeaderText" xml:space="preserve">
+    <value>EarTrumpet Next</value>
+  </data>
+  <data name="MissingPoliciesHelpText" xml:space="preserve">
+    <value>У реєстрі Windows бракує записів, через що EarTrumpet не може запускатися автоматично.
+
+Відкрити [https://eartrumpet.app/jmp/fixstartup], щоб вирішити цю проблему?</value>
+  </data>
+  <data name="SettingsShowFullMixerWindowOnStartup" xml:space="preserve">
+    <value>Показувати повне вікно мікшера під час запуску</value>
+  </data>
+  <data name="SettingsLogarithmicScaleMinimum" xml:space="preserve">
+    <value>Нижня межа логарифмічної шкали</value>
+  </data>
+  <data name="VolumeUnit_Percentage" xml:space="preserve">
+    <value>%</value>
+  </data>
+  <data name="VolumeUnit_Decibel" xml:space="preserve">
+    <value>дБ</value>
+  </data>
+  <data name="AppearanceSettingsPageText" xml:space="preserve">
+    <value>Зовнішній вигляд</value>
+  </data>
+  <data name="SettingsLayoutDensityText" xml:space="preserve">
+    <value>Розмір вікна гучності та мікшера</value>
+  </data>
+  <data name="SettingsLayoutDensityStandard" xml:space="preserve">
+    <value>Стандартний</value>
+  </data>
+  <data name="SettingsLayoutDensityCompact" xml:space="preserve">
+    <value>Компактний</value>
+  </data>
+  <data name="SettingsLayoutDensityVeryCompact" xml:space="preserve">
+    <value>Дуже компактний</value>
+  </data>
+  <data name="SettingsVisualStyleText" xml:space="preserve">
+    <value>Стиль</value>
+  </data>
+  <data name="SettingsVisualStyleClassic" xml:space="preserve">
+    <value>Windows 10</value>
+  </data>
+  <data name="SettingsVisualStyleModern" xml:space="preserve">
+    <value>Windows 11</value>
+  </data>
+  <data name="SettingsSliderThumbRing" xml:space="preserve">
+    <value>Обідок навколо кружка повзунка</value>
+  </data>
+  <data name="SettingsRunAtStartup" xml:space="preserve">
+    <value>Запускати EarTrumpet разом із Windows</value>
+  </data>
+  <data name="SettingsWindowBackdropText" xml:space="preserve">
+    <value>Фон вікна</value>
+  </data>
+  <data name="SettingsWindowBackdropDescription" xml:space="preserve">
+    <value>Матеріал Windows 11 за вікном гучності, мікшером і налаштуваннями</value>
+  </data>
+  <data name="SettingsWindowBackdropUnsupportedText" xml:space="preserve">
+    <value>Потрібна Windows 11 версії 22H2 або новішої, тому використовується суцільний фон</value>
+  </data>
+  <data name="SettingsWindowBackdropNone" xml:space="preserve">
+    <value>Суцільний</value>
+  </data>
+  <data name="SettingsWindowBackdropMica" xml:space="preserve">
+    <value>Mica</value>
+  </data>
+  <data name="SettingsWindowBackdropMicaAlt" xml:space="preserve">
+    <value>Mica Alt</value>
+  </data>
+  <data name="SettingsWindowBackdropAcrylic" xml:space="preserve">
+    <value>Акрил</value>
+  </data>
+  <data name="SettingsVisualStyleDescription" xml:space="preserve">
+    <value>Вигляд спливаючого вікна та мікшера</value>
+  </data>
+  <data name="SettingsLayoutDensityDescription" xml:space="preserve">
+    <value>Висота рядків і відступи в спливаючому вікні та мікшері</value>
+  </data>
+  <data name="AboutModifiedByText" xml:space="preserve">
+    <value>Доопрацювання: {0}</value>
+  </data>
+  <data name="AboutModifiedByLabel" xml:space="preserve">
+    <value>Доопрацювання</value>
+  </data>
+  <data name="AboutLinksText" xml:space="preserve">
+    <value>Пов'язані посилання</value>
+  </data>
+  <data name="SettingsHotkeyHintText" xml:space="preserve">
+    <value>Клацніть поле й натисніть сполучення клавіш. Backspace або Esc видаляє сполучення.</value>
+  </data>
+  <data name="SettingsUseLegacyEarTrumpetIconDescription" xml:space="preserve">
+    <value>Значок в області сповіщень із попередніх версій EarTrumpet</value>
+  </data>
+  <data name="SettingsShowRecordingDevicesText" xml:space="preserve">
+    <value>Показувати мікрофони у вікні гучності</value>
+  </data>
+  <data name="SettingsShowRecordingDevicesDescription" xml:space="preserve">
+    <value>Пристрої запису та програми, які їх використовують</value>
+  </data>
+  <data name="DefaultRecordingDeviceText" xml:space="preserve">
+    <value>Завжди використовувати пристрій запису за замовчуванням</value>
+  </data>
+  <data name="SettingsAppThemeText" xml:space="preserve">
+    <value>Тема</value>
+  </data>
+  <data name="SettingsAppThemeDescription" xml:space="preserve">
+    <value>Кольори вікон, спливаючого вікна та меню EarTrumpet</value>
+  </data>
+  <data name="SettingsAppThemeSystem" xml:space="preserve">
+    <value>Як у системі</value>
+  </data>
+  <data name="SettingsAppThemeLight" xml:space="preserve">
+    <value>Світла</value>
+  </data>
+  <data name="SettingsAppThemeDark" xml:space="preserve">
+    <value>Темна</value>
+  </data>
+  <data name="SettingsWindowsSettingsHeader" xml:space="preserve">
+    <value>Налаштування Windows</value>
+  </data>
+  <data name="SettingsWindowsSoundText" xml:space="preserve">
+    <value>Параметри звуку</value>
+  </data>
+  <data name="SettingsWindowsMixerText" xml:space="preserve">
+    <value>Мікшер гучності</value>
+  </data>
+  <data name="SettingsWindowsAppVolumeText" xml:space="preserve">
+    <value>Гучність програм</value>
+  </data>
+  <data name="SettingsTrayIconText" xml:space="preserve">
+    <value>Значок в області сповіщень</value>
+  </data>
+  <data name="SettingsTrayIconDescription" xml:space="preserve">
+    <value>Динаміки показують гучність і вимкнений звук; «За типом пристрою» — навушники, гарнітуру або монітор, коли звук іде туди; інші значки не змінюються</value>
+  </data>
+  <data name="SettingsTrayIconSystem" xml:space="preserve">
+    <value>Динамік Windows</value>
+  </data>
+  <data name="SettingsTrayIconFilledSpeaker" xml:space="preserve">
+    <value>Динамік із заливкою</value>
+  </data>
+  <data name="SettingsTrayIconLegacy" xml:space="preserve">
+    <value>Класичний значок EarTrumpet</value>
+  </data>
+  <data name="SettingsTrayIconHeadphones" xml:space="preserve">
+    <value>Кольорові навушники</value>
+  </data>
+  <data name="SettingsTrayIconMegaphone" xml:space="preserve">
+    <value>Кольоровий рупор</value>
+  </data>
+  <data name="SettingsTrayIconHeadphonesWave" xml:space="preserve">
+    <value>Навушники зі звуком</value>
+  </data>
+  <data name="SettingsTrayIconSoundWave" xml:space="preserve">
+    <value>Звукова хвиля</value>
+  </data>
+  <data name="SettingsTrayIconSliders" xml:space="preserve">
+    <value>Кольорові повзунки</value>
+  </data>
+  <data name="SettingsSliderHoverStyleText" xml:space="preserve">
+    <value>Виділення повзунка під час наведення</value>
+  </data>
+  <data name="SettingsSliderHoverStyleDescription" xml:space="preserve">
+    <value>Показує, який повзунок змінює коліщатко миші</value>
+  </data>
+  <data name="SettingsSliderHoverStyleThickRail" xml:space="preserve">
+    <value>Товща смуга</value>
+  </data>
+  <data name="SettingsSliderHoverStyleHighlight" xml:space="preserve">
+    <value>Підсвічування фону</value>
+  </data>
+  <data name="SettingsSliderHoverStyleAccentRail" xml:space="preserve">
+    <value>Кольорова смуга</value>
+  </data>
+  <data name="SettingsSliderHoverStyleDot" xml:space="preserve">
+    <value>Лише кружок</value>
+  </data>
+  <data name="SettingsColorMutedSlidersText" xml:space="preserve">
+    <value>Червоний повзунок гучності, коли звук вимкнено</value>
+  </data>
+  <data name="SettingsColorMutedSlidersDescription" xml:space="preserve">
+    <value>Повзунок пристрою або програми з вимкненим звуком стає червоним, як і його значок, а не лише тьмяніє</value>
+  </data>
+  <data name="SettingsRecordingDevicesSeparateColumnText" xml:space="preserve">
+    <value>Мікрофони в окремому стовпці</value>
+  </data>
+  <data name="SettingsRecordingDevicesSeparateColumnDescription" xml:space="preserve">
+    <value>Вікно гучності у два стовпці: ліворуч пристрої відтворення, праворуч пристрої запису</value>
+  </data>
+  <data name="MuteToolTip" xml:space="preserve">
+    <value>Вимкнути звук</value>
+  </data>
+  <data name="UnmuteToolTip" xml:space="preserve">
+    <value>Увімкнути звук</value>
+  </data>
+  <data name="HideInFlyoutButtonText" xml:space="preserve">
+    <value>Приховати з вікна гучності</value>
+  </data>
+  <data name="SettingsHiddenItemsPageText" xml:space="preserve">
+    <value>Приховані елементи</value>
+  </data>
+  <data name="SettingsHiddenItemsDescription" xml:space="preserve">
+    <value>Приховані пристрої та програми не відображаються у вікні гучності, але мікшер і далі їх показує. Пристрій за замовчуванням показується завжди. Щоб приховати пристрій або програму, клацніть їх правою кнопкою миші у вікні гучності й виберіть перекреслене око.</value>
+  </data>
+  <data name="SettingsHiddenItemsEmptyText" xml:space="preserve">
+    <value>Нічого не приховано</value>
+  </data>
+  <data name="SettingsHiddenItemShowButton" xml:space="preserve">
+    <value>Показати</value>
+  </data>
+  <data name="SettingsHiddenItemPlaybackDevice" xml:space="preserve">
+    <value>Пристрій відтворення</value>
+  </data>
+  <data name="SettingsHiddenItemRecordingDevice" xml:space="preserve">
+    <value>Мікрофон</value>
+  </data>
+  <data name="SettingsHiddenItemApp" xml:space="preserve">
+    <value>Програма</value>
+  </data>
+  <data name="SettingsLanguageText" xml:space="preserve">
+    <value>Мова</value>
+  </data>
+  <data name="SettingsLanguageDescription" xml:space="preserve">
+    <value>Мова вікон і меню EarTrumpet Next</value>
+  </data>
+  <data name="SettingsLanguageAuto" xml:space="preserve">
+    <value>Як у Windows</value>
+  </data>
+  <data name="SettingsLanguageRestartText" xml:space="preserve">
+    <value>Нова мова застосовується після перезапуску EarTrumpet Next</value>
+  </data>
+  <data name="SettingsLanguageRestartButton" xml:space="preserve">
+    <value>Перезапустити</value>
+  </data>
+  <data name="WelcomeSubtitle" xml:space="preserve">
+    <value>EarTrumpet Next уже в області сповіщень. Клацніть його значок, щоб керувати гучністю кожної програми, або клацніть правою кнопкою миші, щоб відкрити мікшер і налаштування.</value>
+  </data>
+  <data name="WelcomeStartButton" xml:space="preserve">
+    <value>Почати</value>
+  </data>
+  <data name="WelcomePreviousSlide" xml:space="preserve">
+    <value>Назад</value>
+  </data>
+  <data name="WelcomeNextSlide" xml:space="preserve">
+    <value>Далі</value>
+  </data>
+  <data name="WelcomeSlide1Title" xml:space="preserve">
+    <value>Гучність кожної програми</value>
+  </data>
+  <data name="WelcomeSlide1Text" xml:space="preserve">
+    <value>Пристрої та програми — кожен зі своїм повзунком та індикатором рівня — у стилі Windows 11.</value>
+  </data>
+  <data name="WelcomeSlide2Title" xml:space="preserve">
+    <value>Світла й темна тема</value>
+  </data>
+  <data name="WelcomeSlide2Text" xml:space="preserve">
+    <value>Як у Windows або на ваш вибір у «Налаштування &gt; Зовнішній вигляд».</value>
+  </data>
+  <data name="WelcomeSlide3Title" xml:space="preserve">
+    <value>Мікрофони</value>
+  </data>
+  <data name="WelcomeSlide3Text" xml:space="preserve">
+    <value>Мікрофони й програми, які їх використовують, — під динаміками або в окремому стовпці.</value>
+  </data>
+  <data name="WelcomeSlide4Title" xml:space="preserve">
+    <value>Мікшер гучності</value>
+  </data>
+  <data name="WelcomeSlide4Text" xml:space="preserve">
+    <value>Усі пристрої поруч. Відкривається з меню значка в області сповіщень.</value>
+  </data>
+  <data name="WelcomeSlide5Title" xml:space="preserve">
+    <value>Налаштуйте під себе</value>
+  </data>
+  <data name="WelcomeSlide5Text" xml:space="preserve">
+    <value>Mica, розмір, мова, значок в області сповіщень, підсвічування повзунків, приховані пристрої та програми й багато іншого.</value>
+  </data>
+  <data name="WelcomeSlide6Title" xml:space="preserve">
+    <value>Стиль Windows 10</value>
+  </data>
+  <data name="WelcomeSlide6Text" xml:space="preserve">
+    <value>Звичніший класичний вигляд EarTrumpet? Увімкніть його в «Налаштування &gt; Зовнішній вигляд».</value>
+  </data>
+  <data name="SettingsPlaybackVolumeStepText" xml:space="preserve">
+    <value>Крок гучності звуку</value>
+  </data>
+  <data name="SettingsPlaybackVolumeStepDescription" xml:space="preserve">
+    <value>Динаміки, навушники та їхні програми: одне клацання коліщатка миші або одне натискання сполучень клавіш гучності, від 1 до 100%</value>
+  </data>
+  <data name="SettingsRecordingVolumeStepText" xml:space="preserve">
+    <value>Крок гучності мікрофонів</value>
+  </data>
+  <data name="SettingsRecordingVolumeStepDescription" xml:space="preserve">
+    <value>Мікрофони та програми, які їх використовують: одне клацання коліщатка миші, від 1 до 100%</value>
+  </data>
+  <data name="AppOrDeviceDbFormatAccessibleText" xml:space="preserve">
+    <value>Гучність {Volume} дБ - {Name}</value>
+  </data>
+  <data name="MoveMenuNotConnectedDeviceFormat" xml:space="preserve">
+    <value>{0} (не підключено)</value>
+  </data>
+  <data name="MoveMenuUnknownDeviceText" xml:space="preserve">
+    <value>Невідомий пристрій</value>
+  </data>
+  <data name="DefaultMicrophoneMenuText" xml:space="preserve">
+    <value>Мікрофон за замовчуванням</value>
+  </data>
+  <data name="DefaultOutputDeviceMenuText" xml:space="preserve">
+    <value>Пристрій виведення за замовчуванням</value>
+  </data>
+  <data name="ContextMenuNoRecordingDevices" xml:space="preserve">
+    <value>Пристроїв запису не знайдено</value>
+  </data>
+  <data name="TrayMenuMixerText" xml:space="preserve">
+    <value>Мікшер гучності</value>
+  </data>
+  <data name="TrayMenuSettingsText" xml:space="preserve">
+    <value>Налаштування</value>
+  </data>
+  <data name="SettingsShowWindowsLegacyMenuText" xml:space="preserve">
+    <value>Показувати «Старе меню Windows» у меню значка</value>
+  </data>
+  <data name="SettingsShowWindowsLegacyMenuDescription" xml:space="preserve">
+    <value>Підменю зі старими вікнами звуку Windows: старий мікшер гучності, пристрої, звуки</value>
+  </data>
+  <data name="SettingsChangeCommunicationsDeviceText" xml:space="preserve">
+    <value>Змінювати й пристрій зв'язку</value>
+  </data>
+  <data name="SettingsChangeCommunicationsDeviceDescription" xml:space="preserve">
+    <value>Пристрій, вибраний у меню значка, стає й пристроєм зв'язку за замовчуванням — для дзвінків у Discord, Teams, Zoom (динаміки й мікрофони)</value>
+  </data>
+  <data name="ActionsPageDescription" xml:space="preserve">
+    <value>Гарячі клавіші та автоматизація: коли щось відбувається, EarTrumpet робить те, що ви задали, — перемикає пристрій за замовчуванням, змінює гучність або вимикає звук пристрою чи програми.</value>
+  </data>
+  <data name="ActionsEmptyText" xml:space="preserve">
+    <value>Дій поки немає</value>
+  </data>
+  <data name="ActionsEmptyDescription" xml:space="preserve">
+    <value>Створіть першу кнопкою «Нова дія» — наприклад, сполучення клавіш, яке перемикає навушники й динаміки.</value>
+  </data>
+  <data name="ActionNameText" xml:space="preserve">
+    <value>Назва</value>
+  </data>
+  <data name="ActionSummaryEmptyText" xml:space="preserve">
+    <value>Ще не налаштовано</value>
+  </data>
+  <data name="ImportFailedTitle" xml:space="preserve">
+    <value>Не вдалося імпортувати</value>
+  </data>
+  <data name="ImportFailedText" xml:space="preserve">
+    <value>Це не файл дій EarTrumpet, або його пошкоджено.</value>
+  </data>
+  <data name="ImportFailedButtonText" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="ExportButtonText" xml:space="preserve">
+    <value>Експортувати…</value>
+  </data>
+  <data name="ImportButtonText" xml:space="preserve">
+    <value>Імпортувати…</value>
+  </data>
+  <data name="ActionsHotkeyPromptText" xml:space="preserve">
+    <value>Натисніть клавіші, наприклад Ctrl+Alt+1</value>
+  </data>
+  <data name="ActionsVolumeText" xml:space="preserve">
+    <value>Гучність</value>
+  </data>
+  <data name="SettingsNewAppVolumeText" xml:space="preserve">
+    <value>Гучність нових програм</value>
+  </data>
+  <data name="SettingsNewAppVolumeDescription" xml:space="preserve">
+    <value>Програма, яку EarTrumpet бачить уперше, починає з цієї гучності, а не зі 100%. Знайомі програми зберігають гучність, яку для них пам'ятає Windows.</value>
+  </data>
+  <data name="SettingsNewAppVolumeLevelText" xml:space="preserve">
+    <value>Початкова гучність</value>
+  </data>
+  <data name="SettingsTrayIconByDeviceType" xml:space="preserve">
+    <value>За типом пристрою</value>
   </data>
 </root>

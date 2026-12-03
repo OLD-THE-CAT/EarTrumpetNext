@@ -374,19 +374,19 @@ Open [https://eartrumpet.app/jmp/fixstartup] to resolve this?</value>
     <value>and</value>
   </data>
   <data name="ConditionsHelpText" xml:space="preserve">
-    <value>Configuring a filter is optional but lets you build more advanced actions. All conditions must be true before actions are carried out.</value>
+    <value>Optional. The action runs only when all of these conditions are met.</value>
   </data>
   <data name="ConditionVerbText" xml:space="preserve">
-    <value>Advanced Filter</value>
+    <value>Only if</value>
   </data>
   <data name="ContextMenuTrigger_AddText" xml:space="preserve">
-    <value>I use this action's context menu item</value>
+    <value>I pick this action in the tray icon menu</value>
   </data>
   <data name="ContextMenuTrigger_LinkText" xml:space="preserve">
-    <value>I use this action's context menu item</value>
+    <value>I pick this action in the tray icon menu</value>
   </data>
   <data name="DefaultDeviceCondition_AddText" xml:space="preserve">
-    <value>If the default playback device is or is not</value>
+    <value>If a device is or isn't the default device</value>
   </data>
   <data name="DefaultDeviceCondition_LinkText" xml:space="preserve">
     <value>{Device} {Option} the default device</value>
@@ -416,7 +416,7 @@ Open [https://eartrumpet.app/jmp/fixstartup] to resolve this?</value>
     <value>EarTrumpet starts or ends</value>
   </data>
   <data name="EventTrigger_LinkText" xml:space="preserve">
-    <value> EarTrumpet {Option}</value>
+    <value>EarTrumpet {Option}</value>
   </data>
   <data name="EveryAppText" xml:space="preserve">
     <value>Every app</value>
@@ -431,13 +431,13 @@ Open [https://eartrumpet.app/jmp/fixstartup] to resolve this?</value>
     <value>Foreground app</value>
   </data>
   <data name="HotkeyTrigger_AddText" xml:space="preserve">
-    <value>A hotkey is typed</value>
+    <value>A hotkey is pressed</value>
   </data>
   <data name="HotkeyTrigger_EmptyText" xml:space="preserve">
     <value>(choose a hotkey)</value>
   </data>
   <data name="HotkeyTrigger_LinkText" xml:space="preserve">
-    <value>{Hotkey} is typed</value>
+    <value>{Hotkey} is pressed</value>
   </data>
   <data name="ImportAndExportTitle" xml:space="preserve">
     <value>Import and export</value>
@@ -446,7 +446,7 @@ Open [https://eartrumpet.app/jmp/fixstartup] to resolve this?</value>
     <value>Import</value>
   </data>
   <data name="ImportHelpText" xml:space="preserve">
-    <value>Restore a copy of your actions from a file.</value>
+    <value>Add actions from a file. An action that is already here is replaced by its copy from the file.</value>
   </data>
   <data name="MuteKind_Mute" xml:space="preserve">
     <value>Mute</value>
@@ -476,7 +476,7 @@ Open [https://eartrumpet.app/jmp/fixstartup] to resolve this?</value>
     <value>(enter a process name)</value>
   </data>
   <data name="ProcessCondition_LinkText" xml:space="preserve">
-    <value>When {Text} {Option}</value>
+    <value>Process {Text} {Option}</value>
   </data>
   <data name="ProcessCondition_PromptText" xml:space="preserve">
     <value>Process name (e.g. notepad)</value>
@@ -500,7 +500,7 @@ Open [https://eartrumpet.app/jmp/fixstartup] to resolve this?</value>
     <value>(enter a process name)</value>
   </data>
   <data name="ProcessTrigger_LinkText" xml:space="preserve">
-    <value>When {Text} {Option}</value>
+    <value>Process {Text} {Option}</value>
   </data>
   <data name="ProcessTrigger_PromptText" xml:space="preserve">
     <value>Process name (e.g. notepad)</value>
@@ -530,10 +530,10 @@ Open [https://eartrumpet.app/jmp/fixstartup] to resolve this?</value>
     <value>{Option} {App} volume by {Volume}&#x200B;{Unit} on {Device}</value>
   </data>
   <data name="SetDefaultDeviceAction_AddText" xml:space="preserve">
-    <value>Set the default playback device</value>
+    <value>Set the default device</value>
   </data>
   <data name="SetDefaultDeviceAction_LinkText" xml:space="preserve">
-    <value>Set {Device} as playback default</value>
+    <value>Make {Device} the default device</value>
   </data>
   <data name="SetDeviceMuteAction_AddText" xml:space="preserve">
     <value>Mute or unmute a device</value>
@@ -797,7 +797,7 @@ Open [https://eartrumpet.app/jmp/fixstartup] to resolve this?</value>
     <value>Notification area icon</value>
   </data>
   <data name="SettingsTrayIconDescription" xml:space="preserve">
-    <value>The speakers show the volume and mute, the other icons stay the same</value>
+    <value>The speakers show the volume and mute; By device type shows headphones, a headset or a display when the sound goes there; the other icons stay the same</value>
   </data>
   <data name="SettingsTrayIconSystem" xml:space="preserve">
     <value>Windows speaker</value>
@@ -945,5 +945,101 @@ Open [https://eartrumpet.app/jmp/fixstartup] to resolve this?</value>
   </data>
   <data name="WelcomeSlide6Text" xml:space="preserve">
     <value>Prefer the classic EarTrumpet look? Switch to it in Settings &gt; Appearance.</value>
+  </data>
+  <data name="SettingsPlaybackVolumeStepText" xml:space="preserve">
+    <value>Volume step for sound</value>
+  </data>
+  <data name="SettingsPlaybackVolumeStepDescription" xml:space="preserve">
+    <value>Speakers, headphones and their apps: one notch of the mouse wheel or one press of the volume shortcuts, 1 to 100%</value>
+  </data>
+  <data name="SettingsRecordingVolumeStepText" xml:space="preserve">
+    <value>Volume step for microphones</value>
+  </data>
+  <data name="SettingsRecordingVolumeStepDescription" xml:space="preserve">
+    <value>Microphones and the apps using them: one notch of the mouse wheel, 1 to 100%</value>
+  </data>
+  <data name="AppOrDeviceDbFormatAccessibleText" xml:space="preserve">
+    <value>"{Volume} dB volume - {Name}"</value>
+  </data>
+  <data name="MoveMenuNotConnectedDeviceFormat" xml:space="preserve">
+    <value>{0} (not connected)</value>
+  </data>
+  <data name="MoveMenuUnknownDeviceText" xml:space="preserve">
+    <value>Unknown device</value>
+  </data>
+  <data name="DefaultMicrophoneMenuText" xml:space="preserve">
+    <value>Default microphone</value>
+  </data>
+  <data name="DefaultOutputDeviceMenuText" xml:space="preserve">
+    <value>Default output device</value>
+  </data>
+  <data name="ContextMenuNoRecordingDevices" xml:space="preserve">
+    <value>No recording devices found</value>
+  </data>
+  <data name="TrayMenuMixerText" xml:space="preserve">
+    <value>Volume Mixer</value>
+  </data>
+  <data name="TrayMenuSettingsText" xml:space="preserve">
+    <value>Settings</value>
+  </data>
+  <data name="SettingsShowWindowsLegacyMenuText" xml:space="preserve">
+    <value>Show "Windows Legacy" in the tray icon menu</value>
+  </data>
+  <data name="SettingsShowWindowsLegacyMenuDescription" xml:space="preserve">
+    <value>A submenu with the old sound windows of Windows: the legacy volume mixer, devices, sounds</value>
+  </data>
+  <data name="SettingsChangeCommunicationsDeviceText" xml:space="preserve">
+    <value>Also change the communications device</value>
+  </data>
+  <data name="SettingsChangeCommunicationsDeviceDescription" xml:space="preserve">
+    <value>A device picked in the tray icon menu also becomes the default communications device, for calls in Discord, Teams, Zoom (speakers and microphones)</value>
+  </data>
+  <data name="ActionsPageDescription" xml:space="preserve">
+    <value>Hotkeys and automation: when something happens, EarTrumpet does what you set — switches the default device, changes the volume or mutes a device or an app.</value>
+  </data>
+  <data name="ActionsEmptyText" xml:space="preserve">
+    <value>No actions yet</value>
+  </data>
+  <data name="ActionsEmptyDescription" xml:space="preserve">
+    <value>Make one with New action, for example a hotkey that switches between your headphones and speakers.</value>
+  </data>
+  <data name="ActionNameText" xml:space="preserve">
+    <value>Name</value>
+  </data>
+  <data name="ActionSummaryEmptyText" xml:space="preserve">
+    <value>Not set up yet</value>
+  </data>
+  <data name="ImportFailedTitle" xml:space="preserve">
+    <value>Couldn't import</value>
+  </data>
+  <data name="ImportFailedText" xml:space="preserve">
+    <value>This file isn't an EarTrumpet actions file, or it is damaged.</value>
+  </data>
+  <data name="ImportFailedButtonText" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="ExportButtonText" xml:space="preserve">
+    <value>Export…</value>
+  </data>
+  <data name="ImportButtonText" xml:space="preserve">
+    <value>Import…</value>
+  </data>
+  <data name="ActionsHotkeyPromptText" xml:space="preserve">
+    <value>Press the keys, for example Ctrl+Alt+1</value>
+  </data>
+  <data name="ActionsVolumeText" xml:space="preserve">
+    <value>Volume</value>
+  </data>
+  <data name="SettingsNewAppVolumeText" xml:space="preserve">
+    <value>Volume of new apps</value>
+  </data>
+  <data name="SettingsNewAppVolumeDescription" xml:space="preserve">
+    <value>An app EarTrumpet sees for the first time starts at this volume instead of 100%. Apps it already knows keep the volume Windows remembers for them.</value>
+  </data>
+  <data name="SettingsNewAppVolumeLevelText" xml:space="preserve">
+    <value>The volume they start at</value>
+  </data>
+  <data name="SettingsTrayIconByDeviceType" xml:space="preserve">
+    <value>By device type</value>
   </data>
 </root>

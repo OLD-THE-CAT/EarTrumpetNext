@@ -1,5 +1,8 @@
 using EarTrumpet.UI.Helpers;
+using System;
 using System.Collections.Generic;
+using System.Globalization;
+using System.Linq;
 using System.Windows.Input;
 
 namespace EarTrumpet.UI.ViewModels;
@@ -29,22 +32,43 @@ public class EarTrumpetAppearanceSettingsPageViewModel : SettingsPageViewModel
         }
     }
 
-    // In the order of AppLanguage; each language by its own name.
-    public IReadOnlyList<string> LanguageOptions { get; } =
+    // "Same as Windows" first, then every language by its own name, in the alphabetical order of the interface language
+    // (AppLanguages).
+    private static readonly string[] s_languageCodes =
+        [AppLanguages.Auto, .. AppLanguages.All.OrderBy(AppLanguages.DisplayName, StringComparer.Create(CultureInfo.CurrentUICulture, ignoreCase: true))];
+
+    // A choice of the language list: the language's own name and its code for the frame before it ("DE"; the language
+    // part of the code, so Portuguese and Chinese show "PT" and "ZH" twice, told apart by the name). "Same as Windows"
+    // has no code: it shows a globe.
+    public class LanguageOption
+    {
+        public string Name { get; init; }
+        public string Code { get; init; }
+        public override string ToString() => Name; // the name a screen reader says
+    }
+
+    public IReadOnlyList<LanguageOption> LanguageOptions { get; } =
     [
-        Properties.Resources.SettingsLanguageAuto,
-        "Русский",
-        "English",
+        .. s_languageCodes.Select(code => code == AppLanguages.Auto
+            ? new LanguageOption { Name = Properties.Resources.SettingsLanguageAuto }
+            : new LanguageOption { Name = ListName(code), Code = code.Split('-')[0].ToUpperInvariant() }),
     ];
+
+    // In a right-to-left interface (Arabic, Hebrew) a left-to-right name ending in a bracket shows it on the wrong side,
+    // "(Bosanski (latinica": the left-to-right mark after the name keeps the bracket in place.
+    private static string ListName(string code) =>
+        CultureInfo.CurrentUICulture.TextInfo.IsRightToLeft && !CultureInfo.GetCultureInfo(code).TextInfo.IsRightToLeft
+            ? AppLanguages.DisplayName(code) + "\u200E"
+            : AppLanguages.DisplayName(code);
 
     public int LanguageIndex
     {
-        get => (int)_settings.Language;
+        get => Math.Max(0, Array.IndexOf(s_languageCodes, _settings.Language));
         set
         {
-            if (value >= 0 && (int)_settings.Language != value)
+            if (value >= 0 && value < s_languageCodes.Length && _settings.Language != s_languageCodes[value])
             {
-                _settings.Language = (AppLanguage)value;
+                _settings.Language = s_languageCodes[value];
                 RaisePropertyChanged(nameof(LanguageIndex));
                 RaisePropertyChanged(nameof(IsRestartNeeded));
             }
@@ -176,6 +200,7 @@ public class EarTrumpetAppearanceSettingsPageViewModel : SettingsPageViewModel
         public string Name { get; init; }
         public System.Windows.Media.Geometry Glyph { get; init; }
         public System.Windows.Media.ImageSource Image { get; init; }
+        public override string ToString() => Name; // the name a screen reader says
     }
 
     // In the order of the TrayIconStyle enum. Replaces the former "Use the legacy EarTrumpet icon" switch.
@@ -183,6 +208,7 @@ public class EarTrumpetAppearanceSettingsPageViewModel : SettingsPageViewModel
     [
         new() { Name = Properties.Resources.SettingsTrayIconSystem, Glyph = Find<System.Windows.Media.Geometry>("TrayIcon.Outline.Speaker2_16") },
         new() { Name = Properties.Resources.SettingsTrayIconFilledSpeaker, Glyph = Find<System.Windows.Media.Geometry>("TrayIcon.Speaker2_16") },
+        new() { Name = Properties.Resources.SettingsTrayIconByDeviceType, Glyph = Find<System.Windows.Media.Geometry>("TrayIcon.Outline.Headphones_16") },
         new() { Name = Properties.Resources.SettingsTrayIconHeadphonesWave, Glyph = Find<System.Windows.Media.Geometry>("TrayIcon.HeadphonesWave_16") },
         new() { Name = Properties.Resources.SettingsTrayIconSoundWave, Glyph = Find<System.Windows.Media.Geometry>("TrayIcon.SoundWave_16") },
         new() { Name = Properties.Resources.SettingsTrayIconHeadphones, Image = Find<System.Windows.Media.ImageSource>("TrayIcon.Headphones_20") },
@@ -215,7 +241,7 @@ public class EarTrumpetAppearanceSettingsPageViewModel : SettingsPageViewModel
         SearchTerms =
         [
             new(Properties.Resources.SettingsAppThemeText, $"{Properties.Resources.SettingsAppThemeDescription} {string.Join(" ", AppThemeOptions)}"),
-            new(Properties.Resources.SettingsLanguageText, $"{Properties.Resources.SettingsLanguageDescription} {string.Join(" ", LanguageOptions)} Language Язык"),
+            new(Properties.Resources.SettingsLanguageText, $"{Properties.Resources.SettingsLanguageDescription} {string.Join(" ", LanguageOptions.Select(o => o.Name))} Language Язык"),
             new(Properties.Resources.SettingsVisualStyleText, $"{Properties.Resources.SettingsVisualStyleDescription} {string.Join(" ", VisualStyleOptions)}"),
             new(Properties.Resources.SettingsSliderThumbRing),
             new(Properties.Resources.SettingsSliderHoverStyleText, $"{Properties.Resources.SettingsSliderHoverStyleDescription} {string.Join(" ", SliderHoverStyleOptions)}"),

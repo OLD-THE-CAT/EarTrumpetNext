@@ -136,7 +136,7 @@
     <value>Het lijkt erop dat je geen afspeelapparaten hebt.</value>
   </data>
   <data name="NoDeviceTrayText" xml:space="preserve">
-    <value>EarTrumpet: Geen afspeelapparaten</value>
+    <value>EarTrumpet Next: Geen afspeelapparaten</value>
   </data>
   <data name="PlaybackDevicesText" xml:space="preserve">
     <value>Afspeelapparaten</value>
@@ -238,7 +238,7 @@
     <value>Configureer sneltoetsen en Help</value>
   </data>
   <data name="SettingsTitle" xml:space="preserve">
-    <value>EarTrumpet-instellingen</value>
+    <value>EarTrumpet Next-instellingen</value>
   </data>
   <data name="ShortcutsPageText" xml:space="preserve">
     <value>Sneltoetsen</value>
@@ -277,7 +277,7 @@
     <value>Sluiten</value>
   </data>
   <data name="WelcomeDialogHeaderText" xml:space="preserve">
-    <value>Welkom bij EarTrumpet</value>
+    <value>Welkom bij EarTrumpet Next</value>
   </data>
   <data name="CriticalFailureDialogHeaderText" xml:space="preserve">
     <value>EarTrumpet kan niet worden gestart</value>
@@ -336,7 +336,7 @@ Wil je [https://eartrumpet.app/jmp/fixfonts] openen om het probleem op te lossen
     <value>is verwijderd</value>
   </data>
   <data name="AudioAppEventKind_Unmuted" xml:space="preserve">
-    <value>is gedempt</value>
+    <value>is niet meer gedempt</value>
   </data>
   <data name="AudioDeviceEventKind_Added" xml:space="preserve">
     <value>is toegevoegd</value>
@@ -345,7 +345,7 @@ Wil je [https://eartrumpet.app/jmp/fixfonts] openen om het probleem op te lossen
     <value>wordt standaard</value>
   </data>
   <data name="AudioDeviceEventKind_LeavingDefault" xml:space="preserve">
-    <value>behoud standaard</value>
+    <value>is niet meer standaard</value>
   </data>
   <data name="AudioDeviceEventKind_Removed" xml:space="preserve">
     <value>is verwijderd</value>
@@ -366,19 +366,19 @@ Wil je [https://eartrumpet.app/jmp/fixfonts] openen om het probleem op te lossen
     <value>en</value>
   </data>
   <data name="ConditionsHelpText" xml:space="preserve">
-    <value>Een filter configureren is optioneel maar laat u meer geavanceerde acties bouwen. Alle voorwaarden moeten waar zijn voordat acties worden uitgevoerd.</value>
+    <value>Optioneel. De actie wordt alleen uitgevoerd als aan al deze voorwaarden is voldaan.</value>
   </data>
   <data name="ConditionVerbText" xml:space="preserve">
-    <value>Geavanceerde Filter</value>
+    <value>Alleen als</value>
   </data>
   <data name="ContextMenuTrigger_AddText" xml:space="preserve">
-    <value>Ik gebruik het contextmenu item van deze actie</value>
+    <value>Ik kies deze actie in het menu van het systeemvakpictogram</value>
   </data>
   <data name="ContextMenuTrigger_LinkText" xml:space="preserve">
-    <value>Ik gebruik het contextmenu item van deze actie</value>
+    <value>Ik kies deze actie in het menu van het systeemvakpictogram</value>
   </data>
   <data name="DefaultDeviceCondition_AddText" xml:space="preserve">
-    <value>Als het standaard afspeelapparaat is of niet is</value>
+    <value>Als een apparaat wel of niet het standaardapparaat is</value>
   </data>
   <data name="DefaultDeviceCondition_LinkText" xml:space="preserve">
     <value>{Device} {Option} het standaardapparaat</value>
@@ -408,7 +408,7 @@ Wil je [https://eartrumpet.app/jmp/fixfonts] openen om het probleem op te lossen
     <value>EarTrumpet start of stopt</value>
   </data>
   <data name="EventTrigger_LinkText" xml:space="preserve">
-    <value> EarTrumpet {Option}</value>
+    <value>EarTrumpet {Option}</value>
   </data>
   <data name="EveryAppText" xml:space="preserve">
     <value>Iedere app</value>
@@ -420,16 +420,16 @@ Wil je [https://eartrumpet.app/jmp/fixfonts] openen om het probleem op te lossen
     <value>Sla een kopie van uw acties op in een bestand.</value>
   </data>
   <data name="ForegroundAppText" xml:space="preserve">
-    <value>Voorgrond app</value>
+    <value>App op de voorgrond</value>
   </data>
   <data name="HotkeyTrigger_AddText" xml:space="preserve">
-    <value>Een sneltoets is getypt</value>
+    <value>Er wordt een sneltoets ingedrukt</value>
   </data>
   <data name="HotkeyTrigger_EmptyText" xml:space="preserve">
     <value>(kies een sneltoets)</value>
   </data>
   <data name="HotkeyTrigger_LinkText" xml:space="preserve">
-    <value>{Hotkey} is getypt</value>
+    <value>{Hotkey} wordt ingedrukt</value>
   </data>
   <data name="ImportAndExportTitle" xml:space="preserve">
     <value>Importeren en exporteren</value>
@@ -438,7 +438,7 @@ Wil je [https://eartrumpet.app/jmp/fixfonts] openen om het probleem op te lossen
     <value>Importeer</value>
   </data>
   <data name="ImportHelpText" xml:space="preserve">
-    <value>Herstel een kopie van uw acties uit een bestand.</value>
+    <value>Acties uit een bestand toevoegen. Een actie die hier al staat, wordt vervangen door de kopie uit het bestand.</value>
   </data>
   <data name="MuteKind_Mute" xml:space="preserve">
     <value>Dempen</value>
@@ -459,7 +459,7 @@ Wil je [https://eartrumpet.app/jmp/fixfonts] openen om het probleem op te lossen
     <value>(optioneel)</value>
   </data>
   <data name="PlaybackDeviceGroupText" xml:space="preserve">
-    <value>Playback</value>
+    <value>Afspelen</value>
   </data>
   <data name="ProcessCondition_AddText" xml:space="preserve">
     <value>Als een proces wordt uitgevoerd of niet</value>
@@ -468,10 +468,10 @@ Wil je [https://eartrumpet.app/jmp/fixfonts] openen om het probleem op te lossen
     <value>(voer een procesnaam in)</value>
   </data>
   <data name="ProcessCondition_LinkText" xml:space="preserve">
-    <value>Wanneer {Text} {Option}</value>
+    <value>Proces {Text} {Option}</value>
   </data>
   <data name="ProcessCondition_PromptText" xml:space="preserve">
-    <value>Proces naam (bijv. kladblok)</value>
+    <value>Procesnaam (bijv. notepad)</value>
   </data>
   <data name="ProcessEventKind_Start" xml:space="preserve">
     <value>start</value>
@@ -492,13 +492,13 @@ Wil je [https://eartrumpet.app/jmp/fixfonts] openen om het probleem op te lossen
     <value>(voer een proces naam in)</value>
   </data>
   <data name="ProcessTrigger_LinkText" xml:space="preserve">
-    <value>Als {Text} {Option}</value>
+    <value>Proces {Text} {Option}</value>
   </data>
   <data name="ProcessTrigger_PromptText" xml:space="preserve">
-    <value>Proces naam (bijv. kladblok)</value>
+    <value>Procesnaam (bijv. notepad)</value>
   </data>
   <data name="RecordingDeviceGroupText" xml:space="preserve">
-    <value>Opnemen</value>
+    <value>Opname</value>
   </data>
   <data name="RemoveText" xml:space="preserve">
     <value>Verwijder</value>
@@ -510,40 +510,40 @@ Wil je [https://eartrumpet.app/jmp/fixfonts] openen om het probleem op te lossen
     <value>App dempen of dempen opheffen</value>
   </data>
   <data name="SetAppMuteAction_LinkText" xml:space="preserve">
-    <value>{Option} {App} op {Device}</value>
+    <value>{Option}: {App} op {Device}</value>
   </data>
   <data name="SetAppVolumeAction_AddText" xml:space="preserve">
     <value>Stel het volume van een app in</value>
   </data>
   <data name="SetAppVolumeAction_LinkText" xml:space="preserve">
-    <value>{Option} {App} volume naar {Volume}&#x200B;{Unit} op {Device}</value>
+    <value>{Option}: volume van {App} naar {Volume}&#x200B;{Unit} op {Device}</value>
   </data>
   <data name="SetAppVolumeAction_LinkTextIncrement" xml:space="preserve">
-    <value>{Option} {App} volume met {Volume}&#x200B;{Unit} op {Device}</value>
+    <value>{Option}: volume van {App} met {Volume}&#x200B;{Unit} op {Device}</value>
   </data>
   <data name="SetDefaultDeviceAction_AddText" xml:space="preserve">
-    <value>Stel het standaard afspeelapparaat in</value>
+    <value>Standaardapparaat instellen</value>
   </data>
   <data name="SetDefaultDeviceAction_LinkText" xml:space="preserve">
-    <value>{Device} als standaard instellen</value>
+    <value>{Device} instellen als standaardapparaat</value>
   </data>
   <data name="SetDeviceMuteAction_AddText" xml:space="preserve">
     <value>Apparaat dempen of dempen opheffen</value>
   </data>
   <data name="SetDeviceMuteAction_LinkText" xml:space="preserve">
-    <value>{Option} {Device}</value>
+    <value>{Option}: {Device}</value>
   </data>
   <data name="SetDeviceMuteAction_LinkTextToggle" xml:space="preserve">
-    <value>{Option} op {Device}</value>
+    <value>{Option}: {Device}</value>
   </data>
   <data name="SetDeviceVolumeAction_AddText" xml:space="preserve">
     <value>Apparaatvolume instellen</value>
   </data>
   <data name="SetDeviceVolumeAction_LinkText" xml:space="preserve">
-    <value>{Option} {Device} volume naar {Volume}&#x200B;{Unit}</value>
+    <value>{Option}: volume van {Device} naar {Volume}&#x200B;{Unit}</value>
   </data>
   <data name="SetDeviceVolumeAction_LinkTextIncrement" xml:space="preserve">
-    <value>{Option} {Device} volume met {Volume}&#x200B;{Unit}</value>
+    <value>{Option}: volume van {Device} met {Volume}&#x200B;{Unit}</value>
   </data>
   <data name="SetVariableAction_AddText" xml:space="preserve">
     <value>Stel een lokale variabele in</value>
@@ -667,5 +667,379 @@ Wil je [https://eartrumpet.app/jmp/fixfonts] openen om het probleem op te lossen
   </data>
   <data name="SettingsShowFullMixerWindowOnStartup" xml:space="preserve">
     <value>Volledig mengpaneel tonen bij opstarten</value>
+  </data>
+  <data name="MissingPoliciesDialogHeaderText" xml:space="preserve">
+    <value>EarTrumpet Next</value>
+  </data>
+  <data name="MissingPoliciesHelpText" xml:space="preserve">
+    <value>In Windows ontbreken registervermeldingen, waardoor EarTrumpet niet automatisch kan starten.
+
+Wil je [https://eartrumpet.app/jmp/fixstartup] openen om dit op te lossen?</value>
+  </data>
+  <data name="SettingsLogarithmicScaleMinimum" xml:space="preserve">
+    <value>Minimum van logaritmische schaal</value>
+  </data>
+  <data name="VolumeUnit_Percentage" xml:space="preserve">
+    <value>%</value>
+  </data>
+  <data name="VolumeUnit_Decibel" xml:space="preserve">
+    <value>dB</value>
+  </data>
+  <data name="AppearanceSettingsPageText" xml:space="preserve">
+    <value>Uiterlijk</value>
+  </data>
+  <data name="SettingsLayoutDensityText" xml:space="preserve">
+    <value>Grootte van volumevenster en mixer</value>
+  </data>
+  <data name="SettingsLayoutDensityStandard" xml:space="preserve">
+    <value>Standaard</value>
+  </data>
+  <data name="SettingsLayoutDensityCompact" xml:space="preserve">
+    <value>Compact</value>
+  </data>
+  <data name="SettingsLayoutDensityVeryCompact" xml:space="preserve">
+    <value>Zeer compact</value>
+  </data>
+  <data name="SettingsVisualStyleText" xml:space="preserve">
+    <value>Stijl</value>
+  </data>
+  <data name="SettingsVisualStyleClassic" xml:space="preserve">
+    <value>Windows 10</value>
+  </data>
+  <data name="SettingsVisualStyleModern" xml:space="preserve">
+    <value>Windows 11</value>
+  </data>
+  <data name="SettingsSliderThumbRing" xml:space="preserve">
+    <value>Ring rond de knop van de schuifregelaar</value>
+  </data>
+  <data name="SettingsRunAtStartup" xml:space="preserve">
+    <value>EarTrumpet starten met Windows</value>
+  </data>
+  <data name="SettingsWindowBackdropText" xml:space="preserve">
+    <value>Vensterachtergrond</value>
+  </data>
+  <data name="SettingsWindowBackdropDescription" xml:space="preserve">
+    <value>Windows 11-materiaal achter het volumevenster, de mixer en de instellingen</value>
+  </data>
+  <data name="SettingsWindowBackdropUnsupportedText" xml:space="preserve">
+    <value>Vereist Windows 11 versie 22H2 of later, daarom wordt een effen achtergrond gebruikt</value>
+  </data>
+  <data name="SettingsWindowBackdropNone" xml:space="preserve">
+    <value>Effen</value>
+  </data>
+  <data name="SettingsWindowBackdropMica" xml:space="preserve">
+    <value>Mica</value>
+  </data>
+  <data name="SettingsWindowBackdropMicaAlt" xml:space="preserve">
+    <value>Mica Alt</value>
+  </data>
+  <data name="SettingsWindowBackdropAcrylic" xml:space="preserve">
+    <value>Acryl</value>
+  </data>
+  <data name="SettingsVisualStyleDescription" xml:space="preserve">
+    <value>Uiterlijk van het volumevenster en de mixer</value>
+  </data>
+  <data name="SettingsLayoutDensityDescription" xml:space="preserve">
+    <value>Rijhoogte en tussenruimte in het volumevenster en de mixer</value>
+  </data>
+  <data name="AboutModifiedByText" xml:space="preserve">
+    <value>Aangepast door {0}</value>
+  </data>
+  <data name="AboutModifiedByLabel" xml:space="preserve">
+    <value>Aangepast door</value>
+  </data>
+  <data name="AboutLinksText" xml:space="preserve">
+    <value>Gerelateerde koppelingen</value>
+  </data>
+  <data name="SettingsHotkeyHintText" xml:space="preserve">
+    <value>Klik op een veld en druk op een toetsencombinatie. Backspace of Esc verwijdert de sneltoets.</value>
+  </data>
+  <data name="SettingsUseLegacyEarTrumpetIconDescription" xml:space="preserve">
+    <value>Systeemvakpictogram uit eerdere EarTrumpet-versies</value>
+  </data>
+  <data name="SettingsShowRecordingDevicesText" xml:space="preserve">
+    <value>Microfoons weergeven in het volumevenster</value>
+  </data>
+  <data name="SettingsShowRecordingDevicesDescription" xml:space="preserve">
+    <value>Opnameapparaten en de apps die ze gebruiken</value>
+  </data>
+  <data name="DefaultRecordingDeviceText" xml:space="preserve">
+    <value>Altijd het standaard opnameapparaat gebruiken</value>
+  </data>
+  <data name="SettingsAppThemeText" xml:space="preserve">
+    <value>Thema</value>
+  </data>
+  <data name="SettingsAppThemeDescription" xml:space="preserve">
+    <value>Kleuren van de vensters, het volumevenster en de menu's van EarTrumpet</value>
+  </data>
+  <data name="SettingsAppThemeSystem" xml:space="preserve">
+    <value>Systeeminstelling gebruiken</value>
+  </data>
+  <data name="SettingsAppThemeLight" xml:space="preserve">
+    <value>Licht</value>
+  </data>
+  <data name="SettingsAppThemeDark" xml:space="preserve">
+    <value>Donker</value>
+  </data>
+  <data name="SettingsWindowsSettingsHeader" xml:space="preserve">
+    <value>Windows-instellingen</value>
+  </data>
+  <data name="SettingsWindowsSoundText" xml:space="preserve">
+    <value>Geluidsinstellingen</value>
+  </data>
+  <data name="SettingsWindowsMixerText" xml:space="preserve">
+    <value>Volumemixer</value>
+  </data>
+  <data name="SettingsWindowsAppVolumeText" xml:space="preserve">
+    <value>App-volume</value>
+  </data>
+  <data name="SettingsTrayIconText" xml:space="preserve">
+    <value>Systeemvakpictogram</value>
+  </data>
+  <data name="SettingsTrayIconDescription" xml:space="preserve">
+    <value>De luidsprekers tonen het volume en of het geluid gedempt is; "Op apparaattype" toont een koptelefoon, headset of beeldscherm als het geluid daarheen gaat; de andere pictogrammen blijven hetzelfde</value>
+  </data>
+  <data name="SettingsTrayIconSystem" xml:space="preserve">
+    <value>Windows-luidspreker</value>
+  </data>
+  <data name="SettingsTrayIconFilledSpeaker" xml:space="preserve">
+    <value>Gevulde luidspreker</value>
+  </data>
+  <data name="SettingsTrayIconLegacy" xml:space="preserve">
+    <value>Klassiek EarTrumpet-pictogram</value>
+  </data>
+  <data name="SettingsTrayIconHeadphones" xml:space="preserve">
+    <value>Gekleurde koptelefoon</value>
+  </data>
+  <data name="SettingsTrayIconMegaphone" xml:space="preserve">
+    <value>Gekleurde megafoon</value>
+  </data>
+  <data name="SettingsTrayIconHeadphonesWave" xml:space="preserve">
+    <value>Koptelefoon met geluid</value>
+  </data>
+  <data name="SettingsTrayIconSoundWave" xml:space="preserve">
+    <value>Geluidsgolf</value>
+  </data>
+  <data name="SettingsTrayIconSliders" xml:space="preserve">
+    <value>Gekleurde schuifregelaars</value>
+  </data>
+  <data name="SettingsSliderHoverStyleText" xml:space="preserve">
+    <value>Schuifregelaar markeren bij aanwijzen</value>
+  </data>
+  <data name="SettingsSliderHoverStyleDescription" xml:space="preserve">
+    <value>Toont welke schuifregelaar het muiswiel wijzigt</value>
+  </data>
+  <data name="SettingsSliderHoverStyleThickRail" xml:space="preserve">
+    <value>Dikkere balk</value>
+  </data>
+  <data name="SettingsSliderHoverStyleHighlight" xml:space="preserve">
+    <value>Gemarkeerde achtergrond</value>
+  </data>
+  <data name="SettingsSliderHoverStyleAccentRail" xml:space="preserve">
+    <value>Gekleurde balk</value>
+  </data>
+  <data name="SettingsSliderHoverStyleDot" xml:space="preserve">
+    <value>Alleen knop</value>
+  </data>
+  <data name="SettingsColorMutedSlidersText" xml:space="preserve">
+    <value>Rode volumeregelaar bij dempen</value>
+  </data>
+  <data name="SettingsColorMutedSlidersDescription" xml:space="preserve">
+    <value>De schuifregelaar van een gedempt apparaat of een gedempte app wordt rood, net als het pictogram, in plaats van alleen te vervagen</value>
+  </data>
+  <data name="SettingsRecordingDevicesSeparateColumnText" xml:space="preserve">
+    <value>Microfoons in een aparte kolom</value>
+  </data>
+  <data name="SettingsRecordingDevicesSeparateColumnDescription" xml:space="preserve">
+    <value>Het volumevenster in twee kolommen: afspeelapparaten links, opnameapparaten rechts</value>
+  </data>
+  <data name="MuteToolTip" xml:space="preserve">
+    <value>Dempen</value>
+  </data>
+  <data name="UnmuteToolTip" xml:space="preserve">
+    <value>Dempen opheffen</value>
+  </data>
+  <data name="HideInFlyoutButtonText" xml:space="preserve">
+    <value>Verbergen in het volumevenster</value>
+  </data>
+  <data name="SettingsHiddenItemsPageText" xml:space="preserve">
+    <value>Verborgen items</value>
+  </data>
+  <data name="SettingsHiddenItemsDescription" xml:space="preserve">
+    <value>Verborgen apparaten en apps worden niet weergegeven in het volumevenster, maar de mixer toont ze nog wel. Het standaardapparaat wordt altijd weergegeven. Als je een apparaat of app wilt verbergen, klik je er in het volumevenster met de rechtermuisknop op en kies je het doorgestreepte oog.</value>
+  </data>
+  <data name="SettingsHiddenItemsEmptyText" xml:space="preserve">
+    <value>Niets verborgen</value>
+  </data>
+  <data name="SettingsHiddenItemShowButton" xml:space="preserve">
+    <value>Weergeven</value>
+  </data>
+  <data name="SettingsHiddenItemPlaybackDevice" xml:space="preserve">
+    <value>Afspeelapparaat</value>
+  </data>
+  <data name="SettingsHiddenItemRecordingDevice" xml:space="preserve">
+    <value>Microfoon</value>
+  </data>
+  <data name="SettingsHiddenItemApp" xml:space="preserve">
+    <value>App</value>
+  </data>
+  <data name="SettingsLanguageText" xml:space="preserve">
+    <value>Taal</value>
+  </data>
+  <data name="SettingsLanguageDescription" xml:space="preserve">
+    <value>Taal van de vensters en menu's van EarTrumpet Next</value>
+  </data>
+  <data name="SettingsLanguageAuto" xml:space="preserve">
+    <value>Zelfde als Windows</value>
+  </data>
+  <data name="SettingsLanguageRestartText" xml:space="preserve">
+    <value>De nieuwe taal wordt gebruikt nadat EarTrumpet Next opnieuw is gestart</value>
+  </data>
+  <data name="SettingsLanguageRestartButton" xml:space="preserve">
+    <value>Opnieuw starten</value>
+  </data>
+  <data name="WelcomeSubtitle" xml:space="preserve">
+    <value>EarTrumpet Next staat al in het systeemvak. Klik op het pictogram voor het volume van elke app, of klik er met de rechtermuisknop op voor de mixer en de instellingen.</value>
+  </data>
+  <data name="WelcomeStartButton" xml:space="preserve">
+    <value>Aan de slag</value>
+  </data>
+  <data name="WelcomePreviousSlide" xml:space="preserve">
+    <value>Vorige</value>
+  </data>
+  <data name="WelcomeNextSlide" xml:space="preserve">
+    <value>Volgende</value>
+  </data>
+  <data name="WelcomeSlide1Title" xml:space="preserve">
+    <value>Volume van elke app</value>
+  </data>
+  <data name="WelcomeSlide1Text" xml:space="preserve">
+    <value>Apparaten en apps, elk met een eigen schuifregelaar en niveaumeter, in de stijl van Windows 11.</value>
+  </data>
+  <data name="WelcomeSlide2Title" xml:space="preserve">
+    <value>Licht en donker</value>
+  </data>
+  <data name="WelcomeSlide2Text" xml:space="preserve">
+    <value>Volgt Windows, of kies zelf in Instellingen &gt; Uiterlijk.</value>
+  </data>
+  <data name="WelcomeSlide3Title" xml:space="preserve">
+    <value>Microfoons</value>
+  </data>
+  <data name="WelcomeSlide3Text" xml:space="preserve">
+    <value>Microfoons en de apps die ze gebruiken, onder de luidsprekers of in een eigen kolom.</value>
+  </data>
+  <data name="WelcomeSlide4Title" xml:space="preserve">
+    <value>Volumemixer</value>
+  </data>
+  <data name="WelcomeSlide4Text" xml:space="preserve">
+    <value>Alle apparaten naast elkaar. Open de mixer via het menu van het systeemvakpictogram.</value>
+  </data>
+  <data name="WelcomeSlide5Title" xml:space="preserve">
+    <value>Helemaal naar je zin</value>
+  </data>
+  <data name="WelcomeSlide5Text" xml:space="preserve">
+    <value>Mica, grootte, taal, systeemvakpictogram, markering van schuifregelaars, verborgen apparaten en apps, en meer.</value>
+  </data>
+  <data name="WelcomeSlide6Title" xml:space="preserve">
+    <value>Windows 10-stijl</value>
+  </data>
+  <data name="WelcomeSlide6Text" xml:space="preserve">
+    <value>Liever het klassieke uiterlijk van EarTrumpet? Schakel over in Instellingen &gt; Uiterlijk.</value>
+  </data>
+  <data name="SettingsPlaybackVolumeStepText" xml:space="preserve">
+    <value>Volumestap voor geluid</value>
+  </data>
+  <data name="SettingsPlaybackVolumeStepDescription" xml:space="preserve">
+    <value>Luidsprekers, koptelefoons en hun apps: één klik van het muiswiel of één druk op de volumesneltoetsen, 1 tot 100%</value>
+  </data>
+  <data name="SettingsRecordingVolumeStepText" xml:space="preserve">
+    <value>Volumestap voor microfoons</value>
+  </data>
+  <data name="SettingsRecordingVolumeStepDescription" xml:space="preserve">
+    <value>Microfoons en de apps die ze gebruiken: één klik van het muiswiel, 1 tot 100%</value>
+  </data>
+  <data name="AppOrDeviceDbFormatAccessibleText" xml:space="preserve">
+    <value>"{Volume} dB volume - {Name}"</value>
+  </data>
+  <data name="MoveMenuNotConnectedDeviceFormat" xml:space="preserve">
+    <value>{0} (niet verbonden)</value>
+  </data>
+  <data name="MoveMenuUnknownDeviceText" xml:space="preserve">
+    <value>Onbekend apparaat</value>
+  </data>
+  <data name="DefaultMicrophoneMenuText" xml:space="preserve">
+    <value>Standaardmicrofoon</value>
+  </data>
+  <data name="DefaultOutputDeviceMenuText" xml:space="preserve">
+    <value>Standaarduitvoerapparaat</value>
+  </data>
+  <data name="ContextMenuNoRecordingDevices" xml:space="preserve">
+    <value>Geen opnameapparaten gevonden</value>
+  </data>
+  <data name="TrayMenuMixerText" xml:space="preserve">
+    <value>Volumemixer</value>
+  </data>
+  <data name="TrayMenuSettingsText" xml:space="preserve">
+    <value>Instellingen</value>
+  </data>
+  <data name="SettingsShowWindowsLegacyMenuText" xml:space="preserve">
+    <value>"Oudere Windows" weergeven in het menu van het systeemvakpictogram</value>
+  </data>
+  <data name="SettingsShowWindowsLegacyMenuDescription" xml:space="preserve">
+    <value>Een submenu met de oude geluidsvensters van Windows: de oude volumemixer, apparaten, geluiden</value>
+  </data>
+  <data name="SettingsChangeCommunicationsDeviceText" xml:space="preserve">
+    <value>Ook het communicatieapparaat wijzigen</value>
+  </data>
+  <data name="SettingsChangeCommunicationsDeviceDescription" xml:space="preserve">
+    <value>Een apparaat dat je in het menu van het systeemvakpictogram kiest, wordt ook het standaardcommunicatieapparaat, voor gesprekken in Discord, Teams, Zoom (luidsprekers en microfoons)</value>
+  </data>
+  <data name="ActionsPageDescription" xml:space="preserve">
+    <value>Sneltoetsen en automatisering: als er iets gebeurt, doet EarTrumpet wat je hebt ingesteld – wisselt het standaardapparaat, wijzigt het volume of dempt een apparaat of app.</value>
+  </data>
+  <data name="ActionsEmptyText" xml:space="preserve">
+    <value>Nog geen acties</value>
+  </data>
+  <data name="ActionsEmptyDescription" xml:space="preserve">
+    <value>Maak er een met "Nieuwe actie", bijvoorbeeld een sneltoets die wisselt tussen je koptelefoon en luidsprekers.</value>
+  </data>
+  <data name="ActionNameText" xml:space="preserve">
+    <value>Naam</value>
+  </data>
+  <data name="ActionSummaryEmptyText" xml:space="preserve">
+    <value>Nog niet ingesteld</value>
+  </data>
+  <data name="ImportFailedTitle" xml:space="preserve">
+    <value>Importeren mislukt</value>
+  </data>
+  <data name="ImportFailedText" xml:space="preserve">
+    <value>Dit bestand is geen EarTrumpet-actiebestand of het is beschadigd.</value>
+  </data>
+  <data name="ImportFailedButtonText" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="ExportButtonText" xml:space="preserve">
+    <value>Exporteren…</value>
+  </data>
+  <data name="ImportButtonText" xml:space="preserve">
+    <value>Importeren…</value>
+  </data>
+  <data name="ActionsHotkeyPromptText" xml:space="preserve">
+    <value>Druk op de toetsen, bijvoorbeeld Ctrl+Alt+1</value>
+  </data>
+  <data name="ActionsVolumeText" xml:space="preserve">
+    <value>Volume</value>
+  </data>
+  <data name="SettingsNewAppVolumeText" xml:space="preserve">
+    <value>Volume van nieuwe apps</value>
+  </data>
+  <data name="SettingsNewAppVolumeDescription" xml:space="preserve">
+    <value>Een app die EarTrumpet voor het eerst ziet, begint op dit volume in plaats van 100%. Apps die het al kent, houden het volume dat Windows voor ze onthoudt.</value>
+  </data>
+  <data name="SettingsNewAppVolumeLevelText" xml:space="preserve">
+    <value>Beginvolume</value>
+  </data>
+  <data name="SettingsTrayIconByDeviceType" xml:space="preserve">
+    <value>Op apparaattype</value>
   </data>
 </root>

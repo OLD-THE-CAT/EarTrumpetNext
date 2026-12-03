@@ -24,9 +24,11 @@ internal class ConditionProcessor
         }
         else if (condition is DefaultDeviceCondition)
         {
-            var mgr = WindowsAudioFactory.Create((AudioDeviceKind)System.Enum.Parse(typeof(AudioDeviceKind), ((DefaultDeviceCondition)condition).Device.Kind));
+            var device = ((DefaultDeviceCondition)condition).Device;
+            var mgr = WindowsAudioFactory.Create(ActionProcessor.GetKind(device));
 
-            var isDeviceCurrentlyDefault = ((DefaultDeviceCondition)condition).Device.Id == mgr.Default?.Id;
+            // By id, or by name if Windows gave the device a new id (Device.Matches).
+            var isDeviceCurrentlyDefault = device != null && device.Matches(mgr.Default);
             switch (((DefaultDeviceCondition)condition).Option)
             {
                 case ComparisonBoolKind.Is:

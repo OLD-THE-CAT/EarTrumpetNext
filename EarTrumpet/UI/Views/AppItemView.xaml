@@ -37,7 +37,8 @@
                     <TextBlock Opacity="0.75" Text="{Binding ToggleMuteText}" />
                 </StackPanel>
             </Button.ToolTip>
-            <Grid>
+            <!--  IconRoot: also the picture that follows the pointer while the app is dragged to another device in the mixer  -->
+            <Grid x:Name="IconRoot">
                 <Border Width="{DynamicResource Mutable_AppIconSize}"
                         Height="{DynamicResource Mutable_AppIconSize}"
                         HorizontalAlignment="Center">
@@ -82,27 +83,43 @@
                         </Border>
                     </Grid>
                 </Border>
-                <TextBlock FontSize="{DynamicResource Mutable_DeviceVolumeTextFontSize}" Theme:Brush.Foreground="MutedGlyph">
-                    <TextBlock.Style>
-                        <Style BasedOn="{StaticResource GlyphTextBlockStyle}" TargetType="{x:Type TextBlock}">
-                            <Setter Property="Text" Value="&#xE74F;" />
+                <!--  Muted: the crossed-out speaker (or microphone) over the app icon  -->
+                <Grid HorizontalAlignment="Center" VerticalAlignment="Center">
+                    <Grid.Style>
+                        <Style TargetType="{x:Type Grid}">
                             <Setter Property="Visibility" Value="Collapsed" />
                             <Style.Triggers>
                                 <DataTrigger Binding="{Binding IsMuted}" Value="True">
                                     <Setter Property="Visibility" Value="Visible" />
                                 </DataTrigger>
-                                <!--  An app using a microphone: the crossed-out microphone, as on the microphone itself  -->
-                                <DataTrigger Binding="{Binding Parent.IsRecording}" Value="True">
-                                    <Setter Property="Text" Value="{x:Static vm:DeviceViewModel.MutedMicrophoneGlyph}" />
-                                </DataTrigger>
                             </Style.Triggers>
                         </Style>
-                    </TextBlock.Style>
-                </TextBlock>
+                    </Grid.Style>
+                    <TextBlock x:Name="MutedMarkGlyph" FontSize="{DynamicResource Mutable_DeviceVolumeTextFontSize}" Theme:Brush.Foreground="MutedGlyph">
+                        <TextBlock.Style>
+                            <Style BasedOn="{StaticResource VolumeGlyphTextBlockStyle}" TargetType="{x:Type TextBlock}">
+                                <Setter Property="Text" Value="&#xE74F;" />
+                                <Style.Triggers>
+                                    <!--  An app using a microphone: the crossed-out microphone, as on the microphone itself  -->
+                                    <DataTrigger Binding="{Binding Parent.IsRecording}" Value="True">
+                                        <Setter Property="Text" Value="{x:Static vm:DeviceViewModel.MutedMicrophoneGlyph}" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </TextBlock.Style>
+                    </TextBlock>
+                    <!--  Windows 11 style: the same glyph drawn as a shape, smoothed like the icons of Windows 11  -->
+                    <ctl:GlyphOutline Style="{StaticResource VolumeGlyphOutlineStyle}"
+                                      Fill="{Binding Foreground, ElementName=MutedMarkGlyph}"
+                                      FontSize="{Binding FontSize, ElementName=MutedMarkGlyph}"
+                                      Text="{Binding Text, ElementName=MutedMarkGlyph}" />
+                </Grid>
             </Grid>
         </Button>
-        <ctl:VolumeSlider Grid.Column="1"
+        <ctl:VolumeSlider x:Name="AppSlider"
+                          Grid.Column="1"
                           IsMuted="{Binding IsMuted}"
+                          IsRecording="{Binding Parent.IsRecording}"
                           PeakValue1="{Binding PeakValue1}"
                           PeakValue2="{Binding PeakValue2}"
                           Value="{Binding Volume, Mode=TwoWay}">

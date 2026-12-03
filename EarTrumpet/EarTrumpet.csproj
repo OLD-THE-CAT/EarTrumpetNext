@@ -23,7 +23,8 @@
         <SelfContained>true</SelfContained>
         <UseRidGraph>true</UseRidGraph>
         <PublishProfile>Properties\PublishProfiles\$(Platform).pubxml</PublishProfile>
-        <!-- Only the Russian translations of .NET, WPF and the packages (English is built in), see App.xaml.cs. -->
+        <!-- The translations of .NET, WPF and the packages themselves: Russian only (English is built in). Their texts
+             hardly ever show; EarTrumpet's own translations (Properties\Resources.*.resx) are all built regardless. -->
         <SatelliteResourceLanguages>ru</SatelliteResourceLanguages>
     </PropertyGroup>
     <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x86'">
@@ -81,10 +82,7 @@
         <PackageReference Include="System.Private.Uri" Version="4.3.2" />
     </ItemGroup>
     <ItemGroup>
-        <!-- EarTrumpet Next speaks English and Russian only (see App.xaml.cs): the original's other translations are
-             left out of the build, as their new settings would show up in English among translated text. -->
-        <EmbeddedResource Remove="Properties\Resources.*.resx" />
-        <EmbeddedResource Include="Properties\Resources.ru-RU.resx" />
+        <!-- Every translation in Properties is built (Resources.<code>.resx, see AppLanguages.cs). -->
         <None Update="ThirdPartyNotices.txt">
             <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
         </None>

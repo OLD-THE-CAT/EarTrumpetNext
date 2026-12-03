@@ -80,9 +80,12 @@ public class DeviceCollectionViewModel : BindableBase, IDisposable, IPeakMeterSo
 
     private void OnDefaultDevicePropertyChanged(object sender, PropertyChangedEventArgs e)
     {
+        // IconKind too: the tray icon is drawn from it, and it changes after IsMuted is reported (the device's own handler
+        // runs later), so a mute or unmute alone left the icon one step behind (the next change showed the previous state).
         if (e.PropertyName == DefaultDeviceChangedProperty ||
             e.PropertyName == nameof(Default.Volume) ||
             e.PropertyName == nameof(Default.IsMuted) ||
+            e.PropertyName == nameof(Default.IconKind) ||
             e.PropertyName == nameof(Default.DisplayName))
         {
             // Only the playback collection drives the tray icon. The recording one (microphones) has no subscriber:
@@ -144,6 +147,9 @@ public class DeviceCollectionViewModel : BindableBase, IDisposable, IPeakMeterSo
             device.UpdatePeakValueForeground();
         }
     }
+
+    // The name of a device of this kind by its id, connected or not (null if Windows doesn't know it).
+    public string GetDeviceDisplayName(string id) => (_deviceManager as IAudioDeviceManagerWindowsAudio)?.GetDeviceDisplayName(id);
 
     public void MoveAppToDevice(IAppItemViewModel app, DeviceViewModel dev)
     {

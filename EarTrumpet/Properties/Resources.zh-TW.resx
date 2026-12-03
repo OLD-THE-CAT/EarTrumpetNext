@@ -136,7 +136,7 @@
     <value>您似乎沒有任何播放裝置。</value>
   </data>
   <data name="NoDeviceTrayText" xml:space="preserve">
-    <value>EarTrumpet：沒有可播放音效的裝置</value>
+    <value>EarTrumpet Next：沒有播放裝置</value>
   </data>
   <data name="PlaybackDevicesText" xml:space="preserve">
     <value>播放裝置</value>
@@ -238,7 +238,7 @@
     <value>設定捷徑並尋求幫助</value>
   </data>
   <data name="SettingsTitle" xml:space="preserve">
-    <value>EarTrumpet 設定</value>
+    <value>EarTrumpet Next 設定</value>
   </data>
   <data name="ShortcutsPageText" xml:space="preserve">
     <value>捷徑</value>
@@ -277,7 +277,7 @@
     <value>關閉</value>
   </data>
   <data name="WelcomeDialogHeaderText" xml:space="preserve">
-    <value>歡迎使用 EarTrumpet</value>
+    <value>歡迎使用 EarTrumpet Next</value>
   </data>
   <data name="CriticalFailureDialogHeaderText" xml:space="preserve">
     <value>無法啟動 EarTrumpet</value>
@@ -288,7 +288,7 @@
 是否要開啟 [https://eartrumpet.app/jmp/fixfonts]？</value>
   </data>
   <data name="MissingPoliciesDialogHeaderText" xml:space="preserve">
-    <value>EarTrumpet</value>
+    <value>EarTrumpet Next</value>
   </data>
   <data name="MissingPoliciesHelpText" xml:space="preserve">
     <value>Windows 缺少了登錄項目，導致 EarTrumpet 無法自動啟動。
@@ -359,10 +359,10 @@
     <value>已移除</value>
   </data>
   <data name="BoolValue_False" xml:space="preserve">
-    <value>false</value>
+    <value>假</value>
   </data>
   <data name="BoolValue_True" xml:space="preserve">
-    <value>true</value>
+    <value>真</value>
   </data>
   <data name="ComparisonBoolKind_Is" xml:space="preserve">
     <value>是</value>
@@ -374,19 +374,19 @@
     <value>且</value>
   </data>
   <data name="ConditionsHelpText" xml:space="preserve">
-    <value>您不一定需要設定過濾器，但此功能可讓您做更進階的動作規劃。所有條件必須都是 true 時才會觸發動作。</value>
+    <value>選擇性。只有在符合所有這些條件時，才會執行動作。</value>
   </data>
   <data name="ConditionVerbText" xml:space="preserve">
-    <value>進階過濾器</value>
+    <value>僅在下列情況</value>
   </data>
   <data name="ContextMenuTrigger_AddText" xml:space="preserve">
-    <value>我使用這個動作的右鍵選單項目</value>
+    <value>我在系統匣圖示選單中選擇此動作</value>
   </data>
   <data name="ContextMenuTrigger_LinkText" xml:space="preserve">
-    <value>我使用這個動作的右鍵選單項目</value>
+    <value>我在系統匣圖示選單中選擇此動作</value>
   </data>
   <data name="DefaultDeviceCondition_AddText" xml:space="preserve">
-    <value>若預設播放裝置是或不是某裝置…</value>
+    <value>若某裝置是或不是預設裝置</value>
   </data>
   <data name="DefaultDeviceCondition_LinkText" xml:space="preserve">
     <value>{Device} {Option} 預設裝置</value>
@@ -416,7 +416,7 @@
     <value>EarTrumpet 啟動或結束時</value>
   </data>
   <data name="EventTrigger_LinkText" xml:space="preserve">
-    <value> EarTrumpet {Option}</value>
+    <value>EarTrumpet {Option}</value>
   </data>
   <data name="EveryAppText" xml:space="preserve">
     <value>每套應用程式</value>
@@ -428,10 +428,10 @@
     <value>將您目前設定好的動作匯出到檔案。</value>
   </data>
   <data name="ForegroundAppText" xml:space="preserve">
-    <value>前台應用程式</value>
+    <value>前景應用程式</value>
   </data>
   <data name="HotkeyTrigger_AddText" xml:space="preserve">
-    <value>自定義快捷鍵</value>
+    <value>按下熱鍵</value>
   </data>
   <data name="HotkeyTrigger_EmptyText" xml:space="preserve">
     <value>(請按熱鍵)</value>
@@ -446,7 +446,7 @@
     <value>匯入</value>
   </data>
   <data name="ImportHelpText" xml:space="preserve">
-    <value>從檔案寫回您之前設定好的動作。</value>
+    <value>從檔案新增動作。已存在的動作會由檔案中的副本取代。</value>
   </data>
   <data name="MuteKind_Mute" xml:space="preserve">
     <value>靜音</value>
@@ -473,13 +473,13 @@
     <value>當處理程序正在或不在執行中</value>
   </data>
   <data name="ProcessCondition_EmptyText" xml:space="preserve">
-    <value>(輸入進程名稱)</value>
+    <value>(輸入處理程序名稱)</value>
   </data>
   <data name="ProcessCondition_LinkText" xml:space="preserve">
-    <value>當 {Text} {Option}</value>
+    <value>處理程序 {Text} {Option}</value>
   </data>
   <data name="ProcessCondition_PromptText" xml:space="preserve">
-    <value>進程名稱 (例如記事本)</value>
+    <value>處理程序名稱 (例如 notepad)</value>
   </data>
   <data name="ProcessEventKind_Start" xml:space="preserve">
     <value>啟動</value>
@@ -494,16 +494,16 @@
     <value>正在運行</value>
   </data>
   <data name="ProcessTrigger_AddText" xml:space="preserve">
-    <value>進程開始或結束</value>
+    <value>處理程序啟動或結束</value>
   </data>
   <data name="ProcessTrigger_EmptyText" xml:space="preserve">
-    <value>(輸入進程名稱)</value>
+    <value>(輸入處理程序名稱)</value>
   </data>
   <data name="ProcessTrigger_LinkText" xml:space="preserve">
-    <value>當 {Text} {Option}</value>
+    <value>處理程序 {Text} {Option}</value>
   </data>
   <data name="ProcessTrigger_PromptText" xml:space="preserve">
-    <value>進程名稱 (例如記事本)</value>
+    <value>處理程序名稱 (例如 notepad)</value>
   </data>
   <data name="RecordingDeviceGroupText" xml:space="preserve">
     <value>錄音</value>
@@ -521,7 +521,7 @@
     <value>{Option} {App} 於 {Device}</value>
   </data>
   <data name="SetAppVolumeAction_AddText" xml:space="preserve">
-    <value>設置應用程式的音量</value>
+    <value>設定應用程式的音量</value>
   </data>
   <data name="SetAppVolumeAction_LinkText" xml:space="preserve">
     <value>{Option} {App} 音量至 {Volume}&#x200B;{Unit} 於 {Device}</value>
@@ -530,13 +530,13 @@
     <value>{Option} {App} 音量 {Volume}&#x200B;{Unit} 於 {Device}</value>
   </data>
   <data name="SetDefaultDeviceAction_AddText" xml:space="preserve">
-    <value>設定預設播放裝置</value>
+    <value>設定預設裝置</value>
   </data>
   <data name="SetDefaultDeviceAction_LinkText" xml:space="preserve">
-    <value>將 {Device} 設為預設播放裝置</value>
+    <value>將 {Device} 設為預設裝置</value>
   </data>
   <data name="SetDeviceMuteAction_AddText" xml:space="preserve">
-    <value>靜音或取消靜音設備</value>
+    <value>將裝置靜音或取消靜音</value>
   </data>
   <data name="SetDeviceMuteAction_LinkText" xml:space="preserve">
     <value>{Option} {Device}</value>
@@ -545,7 +545,7 @@
     <value>{Option} 於 {Device}</value>
   </data>
   <data name="SetDeviceVolumeAction_AddText" xml:space="preserve">
-    <value>設定設備音量</value>
+    <value>設定裝置音量</value>
   </data>
   <data name="SetDeviceVolumeAction_LinkText" xml:space="preserve">
     <value>{Option} {Device} 音量至 {Volume}&#x200B;{Unit}</value>
@@ -581,10 +581,10 @@
     <value>當</value>
   </data>
   <data name="VariableCondition_AddText" xml:space="preserve">
-    <value>當局部變數值是 true 或 false</value>
+    <value>當區域變數為真或假</value>
   </data>
   <data name="VariableCondition_EmptyText" xml:space="preserve">
-    <value>(自定文件變量名稱)</value>
+    <value>(輸入變數名稱)</value>
   </data>
   <data name="VariableCondition_LinkText" xml:space="preserve">
     <value>變數 {Text} 為 {Option}</value>
@@ -684,5 +684,362 @@
   </data>
   <data name="VolumeUnit_Decibel" xml:space="preserve">
     <value>分貝</value>
+  </data>
+  <data name="AppearanceSettingsPageText" xml:space="preserve">
+    <value>外觀</value>
+  </data>
+  <data name="SettingsLayoutDensityText" xml:space="preserve">
+    <value>彈出視窗和混音程式的大小</value>
+  </data>
+  <data name="SettingsLayoutDensityStandard" xml:space="preserve">
+    <value>標準</value>
+  </data>
+  <data name="SettingsLayoutDensityCompact" xml:space="preserve">
+    <value>精簡</value>
+  </data>
+  <data name="SettingsLayoutDensityVeryCompact" xml:space="preserve">
+    <value>非常精簡</value>
+  </data>
+  <data name="SettingsVisualStyleText" xml:space="preserve">
+    <value>樣式</value>
+  </data>
+  <data name="SettingsVisualStyleClassic" xml:space="preserve">
+    <value>Windows 10</value>
+  </data>
+  <data name="SettingsVisualStyleModern" xml:space="preserve">
+    <value>Windows 11</value>
+  </data>
+  <data name="SettingsSliderThumbRing" xml:space="preserve">
+    <value>滑桿圓鈕周圍的圓環</value>
+  </data>
+  <data name="SettingsRunAtStartup" xml:space="preserve">
+    <value>Windows 啟動時執行 EarTrumpet</value>
+  </data>
+  <data name="SettingsWindowBackdropText" xml:space="preserve">
+    <value>視窗背景</value>
+  </data>
+  <data name="SettingsWindowBackdropDescription" xml:space="preserve">
+    <value>音量視窗、混音程式和設定背後的 Windows 11 材質</value>
+  </data>
+  <data name="SettingsWindowBackdropUnsupportedText" xml:space="preserve">
+    <value>需要 Windows 11 22H2 版或更新版本，因此使用純色背景</value>
+  </data>
+  <data name="SettingsWindowBackdropNone" xml:space="preserve">
+    <value>純色</value>
+  </data>
+  <data name="SettingsWindowBackdropMica" xml:space="preserve">
+    <value>Mica</value>
+  </data>
+  <data name="SettingsWindowBackdropMicaAlt" xml:space="preserve">
+    <value>Mica Alt</value>
+  </data>
+  <data name="SettingsWindowBackdropAcrylic" xml:space="preserve">
+    <value>壓克力</value>
+  </data>
+  <data name="SettingsVisualStyleDescription" xml:space="preserve">
+    <value>彈出視窗和混音程式的外觀</value>
+  </data>
+  <data name="SettingsLayoutDensityDescription" xml:space="preserve">
+    <value>彈出視窗和混音程式中的列高與間距</value>
+  </data>
+  <data name="AboutModifiedByText" xml:space="preserve">
+    <value>修改者：{0}</value>
+  </data>
+  <data name="AboutModifiedByLabel" xml:space="preserve">
+    <value>修改者</value>
+  </data>
+  <data name="AboutLinksText" xml:space="preserve">
+    <value>相關連結</value>
+  </data>
+  <data name="SettingsHotkeyHintText" xml:space="preserve">
+    <value>按一下欄位並按下按鍵組合。按 Backspace 或 Esc 可移除快速鍵。</value>
+  </data>
+  <data name="SettingsUseLegacyEarTrumpetIconDescription" xml:space="preserve">
+    <value>舊版 EarTrumpet 的通知區域圖示</value>
+  </data>
+  <data name="SettingsShowRecordingDevicesText" xml:space="preserve">
+    <value>在音量視窗中顯示麥克風</value>
+  </data>
+  <data name="SettingsShowRecordingDevicesDescription" xml:space="preserve">
+    <value>錄音裝置及使用它們的應用程式</value>
+  </data>
+  <data name="DefaultRecordingDeviceText" xml:space="preserve">
+    <value>總是使用預設錄音裝置</value>
+  </data>
+  <data name="SettingsAppThemeText" xml:space="preserve">
+    <value>佈景主題</value>
+  </data>
+  <data name="SettingsAppThemeDescription" xml:space="preserve">
+    <value>EarTrumpet 視窗、彈出視窗和選單的色彩</value>
+  </data>
+  <data name="SettingsAppThemeSystem" xml:space="preserve">
+    <value>使用系統設定</value>
+  </data>
+  <data name="SettingsAppThemeLight" xml:space="preserve">
+    <value>淺色</value>
+  </data>
+  <data name="SettingsAppThemeDark" xml:space="preserve">
+    <value>深色</value>
+  </data>
+  <data name="SettingsWindowsSettingsHeader" xml:space="preserve">
+    <value>Windows 設定</value>
+  </data>
+  <data name="SettingsWindowsSoundText" xml:space="preserve">
+    <value>音效設定</value>
+  </data>
+  <data name="SettingsWindowsMixerText" xml:space="preserve">
+    <value>音量混音程式</value>
+  </data>
+  <data name="SettingsWindowsAppVolumeText" xml:space="preserve">
+    <value>應用程式音量</value>
+  </data>
+  <data name="SettingsTrayIconText" xml:space="preserve">
+    <value>通知區域圖示</value>
+  </data>
+  <data name="SettingsTrayIconDescription" xml:space="preserve">
+    <value>喇叭會顯示音量與靜音；「依裝置類型」會在聲音輸出至耳機、耳機麥克風或顯示器時顯示對應圖示；其他圖示維持不變</value>
+  </data>
+  <data name="SettingsTrayIconSystem" xml:space="preserve">
+    <value>Windows 喇叭</value>
+  </data>
+  <data name="SettingsTrayIconFilledSpeaker" xml:space="preserve">
+    <value>實心喇叭</value>
+  </data>
+  <data name="SettingsTrayIconLegacy" xml:space="preserve">
+    <value>經典 EarTrumpet 圖示</value>
+  </data>
+  <data name="SettingsTrayIconHeadphones" xml:space="preserve">
+    <value>彩色耳機</value>
+  </data>
+  <data name="SettingsTrayIconMegaphone" xml:space="preserve">
+    <value>彩色擴音器</value>
+  </data>
+  <data name="SettingsTrayIconHeadphonesWave" xml:space="preserve">
+    <value>有聲波的耳機</value>
+  </data>
+  <data name="SettingsTrayIconSoundWave" xml:space="preserve">
+    <value>聲波</value>
+  </data>
+  <data name="SettingsTrayIconSliders" xml:space="preserve">
+    <value>彩色滑桿</value>
+  </data>
+  <data name="SettingsSliderHoverStyleText" xml:space="preserve">
+    <value>暫留時醒目提示滑桿</value>
+  </data>
+  <data name="SettingsSliderHoverStyleDescription" xml:space="preserve">
+    <value>顯示滑鼠滾輪會調整哪個滑桿</value>
+  </data>
+  <data name="SettingsSliderHoverStyleThickRail" xml:space="preserve">
+    <value>加粗軌道</value>
+  </data>
+  <data name="SettingsSliderHoverStyleHighlight" xml:space="preserve">
+    <value>背景醒目提示</value>
+  </data>
+  <data name="SettingsSliderHoverStyleAccentRail" xml:space="preserve">
+    <value>彩色軌道</value>
+  </data>
+  <data name="SettingsSliderHoverStyleDot" xml:space="preserve">
+    <value>僅圓鈕</value>
+  </data>
+  <data name="SettingsColorMutedSlidersText" xml:space="preserve">
+    <value>靜音時音量滑桿顯示為紅色</value>
+  </data>
+  <data name="SettingsColorMutedSlidersDescription" xml:space="preserve">
+    <value>已靜音裝置或應用程式的滑桿會像其圖示一樣變成紅色，而不只是變淡</value>
+  </data>
+  <data name="SettingsRecordingDevicesSeparateColumnText" xml:space="preserve">
+    <value>麥克風獨立一欄</value>
+  </data>
+  <data name="SettingsRecordingDevicesSeparateColumnDescription" xml:space="preserve">
+    <value>音量視窗分為兩欄：左側為播放裝置，右側為錄音裝置</value>
+  </data>
+  <data name="MuteToolTip" xml:space="preserve">
+    <value>靜音</value>
+  </data>
+  <data name="UnmuteToolTip" xml:space="preserve">
+    <value>取消靜音</value>
+  </data>
+  <data name="HideInFlyoutButtonText" xml:space="preserve">
+    <value>從音量視窗中隱藏</value>
+  </data>
+  <data name="SettingsHiddenItemsPageText" xml:space="preserve">
+    <value>隱藏的項目</value>
+  </data>
+  <data name="SettingsHiddenItemsDescription" xml:space="preserve">
+    <value>隱藏的裝置和應用程式不會出現在音量視窗中，但仍會顯示在混音程式中。預設裝置一律會顯示。若要隱藏裝置或應用程式，請在音量視窗中以滑鼠右鍵按一下它，然後選取有斜線的眼睛圖示。</value>
+  </data>
+  <data name="SettingsHiddenItemsEmptyText" xml:space="preserve">
+    <value>沒有隱藏的項目</value>
+  </data>
+  <data name="SettingsHiddenItemShowButton" xml:space="preserve">
+    <value>顯示</value>
+  </data>
+  <data name="SettingsHiddenItemPlaybackDevice" xml:space="preserve">
+    <value>播放裝置</value>
+  </data>
+  <data name="SettingsHiddenItemRecordingDevice" xml:space="preserve">
+    <value>麥克風</value>
+  </data>
+  <data name="SettingsHiddenItemApp" xml:space="preserve">
+    <value>應用程式</value>
+  </data>
+  <data name="SettingsLanguageText" xml:space="preserve">
+    <value>語言</value>
+  </data>
+  <data name="SettingsLanguageDescription" xml:space="preserve">
+    <value>EarTrumpet Next 視窗和選單的語言</value>
+  </data>
+  <data name="SettingsLanguageAuto" xml:space="preserve">
+    <value>與 Windows 相同</value>
+  </data>
+  <data name="SettingsLanguageRestartText" xml:space="preserve">
+    <value>新語言將在 EarTrumpet Next 重新啟動後生效</value>
+  </data>
+  <data name="SettingsLanguageRestartButton" xml:space="preserve">
+    <value>重新啟動</value>
+  </data>
+  <data name="WelcomeSubtitle" xml:space="preserve">
+    <value>EarTrumpet Next 已在通知區域中。按一下其圖示即可調整每個應用程式的音量，以滑鼠右鍵按一下則可開啟混音程式和設定。</value>
+  </data>
+  <data name="WelcomeStartButton" xml:space="preserve">
+    <value>開始使用</value>
+  </data>
+  <data name="WelcomePreviousSlide" xml:space="preserve">
+    <value>上一張</value>
+  </data>
+  <data name="WelcomeNextSlide" xml:space="preserve">
+    <value>下一張</value>
+  </data>
+  <data name="WelcomeSlide1Title" xml:space="preserve">
+    <value>每個應用程式的音量</value>
+  </data>
+  <data name="WelcomeSlide1Text" xml:space="preserve">
+    <value>裝置和應用程式各有自己的滑桿與音量計，採用 Windows 11 樣式。</value>
+  </data>
+  <data name="WelcomeSlide2Title" xml:space="preserve">
+    <value>淺色和深色</value>
+  </data>
+  <data name="WelcomeSlide2Text" xml:space="preserve">
+    <value>跟隨 Windows，或在「設定 &gt; 外觀」中選擇。</value>
+  </data>
+  <data name="WelcomeSlide3Title" xml:space="preserve">
+    <value>麥克風</value>
+  </data>
+  <data name="WelcomeSlide3Text" xml:space="preserve">
+    <value>麥克風及使用它們的應用程式，顯示在喇叭下方或獨立的一欄中。</value>
+  </data>
+  <data name="WelcomeSlide4Title" xml:space="preserve">
+    <value>音量混音程式</value>
+  </data>
+  <data name="WelcomeSlide4Text" xml:space="preserve">
+    <value>所有裝置並排顯示。可從系統匣圖示選單開啟。</value>
+  </data>
+  <data name="WelcomeSlide5Title" xml:space="preserve">
+    <value>依您的喜好自訂</value>
+  </data>
+  <data name="WelcomeSlide5Text" xml:space="preserve">
+    <value>Mica、大小、語言、系統匣圖示、滑桿醒目提示、隱藏的裝置和應用程式等。</value>
+  </data>
+  <data name="WelcomeSlide6Title" xml:space="preserve">
+    <value>Windows 10 樣式</value>
+  </data>
+  <data name="WelcomeSlide6Text" xml:space="preserve">
+    <value>偏好經典的 EarTrumpet 外觀？可在「設定 &gt; 外觀」中切換。</value>
+  </data>
+  <data name="SettingsPlaybackVolumeStepText" xml:space="preserve">
+    <value>聲音的音量調整幅度</value>
+  </data>
+  <data name="SettingsPlaybackVolumeStepDescription" xml:space="preserve">
+    <value>喇叭、耳機及其應用程式：滑鼠滾輪每捲動一格或每按一次音量快速鍵，1 到 100%</value>
+  </data>
+  <data name="SettingsRecordingVolumeStepText" xml:space="preserve">
+    <value>麥克風的音量調整幅度</value>
+  </data>
+  <data name="SettingsRecordingVolumeStepDescription" xml:space="preserve">
+    <value>麥克風及使用它們的應用程式：滑鼠滾輪每捲動一格，1 到 100%</value>
+  </data>
+  <data name="AppOrDeviceDbFormatAccessibleText" xml:space="preserve">
+    <value>音量 {Volume} 分貝 - {Name}</value>
+  </data>
+  <data name="MoveMenuNotConnectedDeviceFormat" xml:space="preserve">
+    <value>{0}（未連線）</value>
+  </data>
+  <data name="MoveMenuUnknownDeviceText" xml:space="preserve">
+    <value>未知的裝置</value>
+  </data>
+  <data name="DefaultMicrophoneMenuText" xml:space="preserve">
+    <value>預設麥克風</value>
+  </data>
+  <data name="DefaultOutputDeviceMenuText" xml:space="preserve">
+    <value>預設輸出裝置</value>
+  </data>
+  <data name="ContextMenuNoRecordingDevices" xml:space="preserve">
+    <value>找不到錄音裝置</value>
+  </data>
+  <data name="TrayMenuMixerText" xml:space="preserve">
+    <value>音量混音程式</value>
+  </data>
+  <data name="TrayMenuSettingsText" xml:space="preserve">
+    <value>設定</value>
+  </data>
+  <data name="SettingsShowWindowsLegacyMenuText" xml:space="preserve">
+    <value>在系統匣圖示選單中顯示「Windows 傳統音效設定」</value>
+  </data>
+  <data name="SettingsShowWindowsLegacyMenuDescription" xml:space="preserve">
+    <value>包含 Windows 舊版音效視窗的子選單：舊版音量混音程式、裝置、音效</value>
+  </data>
+  <data name="SettingsChangeCommunicationsDeviceText" xml:space="preserve">
+    <value>同時變更通訊裝置</value>
+  </data>
+  <data name="SettingsChangeCommunicationsDeviceDescription" xml:space="preserve">
+    <value>在系統匣圖示選單中選擇的裝置也會成為預設通訊裝置，用於 Discord、Teams、Zoom 的通話（喇叭和麥克風）</value>
+  </data>
+  <data name="ActionsPageDescription" xml:space="preserve">
+    <value>熱鍵與自動化：當某件事發生時，EarTrumpet 會執行您設定的動作，例如切換預設裝置、變更音量，或將裝置或應用程式靜音。</value>
+  </data>
+  <data name="ActionsEmptyText" xml:space="preserve">
+    <value>尚無動作</value>
+  </data>
+  <data name="ActionsEmptyDescription" xml:space="preserve">
+    <value>使用「新增動作」建立一個，例如在耳機和喇叭之間切換的熱鍵。</value>
+  </data>
+  <data name="ActionNameText" xml:space="preserve">
+    <value>名稱</value>
+  </data>
+  <data name="ActionSummaryEmptyText" xml:space="preserve">
+    <value>尚未設定</value>
+  </data>
+  <data name="ImportFailedTitle" xml:space="preserve">
+    <value>無法匯入</value>
+  </data>
+  <data name="ImportFailedText" xml:space="preserve">
+    <value>此檔案不是 EarTrumpet 動作檔案，或已損毀。</value>
+  </data>
+  <data name="ImportFailedButtonText" xml:space="preserve">
+    <value>確定</value>
+  </data>
+  <data name="ExportButtonText" xml:space="preserve">
+    <value>匯出…</value>
+  </data>
+  <data name="ImportButtonText" xml:space="preserve">
+    <value>匯入…</value>
+  </data>
+  <data name="ActionsHotkeyPromptText" xml:space="preserve">
+    <value>請按下按鍵，例如 Ctrl+Alt+1</value>
+  </data>
+  <data name="ActionsVolumeText" xml:space="preserve">
+    <value>音量</value>
+  </data>
+  <data name="SettingsNewAppVolumeText" xml:space="preserve">
+    <value>新應用程式的音量</value>
+  </data>
+  <data name="SettingsNewAppVolumeDescription" xml:space="preserve">
+    <value>EarTrumpet 首次偵測到的應用程式會以此音量開始，而非 100%。已知的應用程式會保留 Windows 為其記住的音量。</value>
+  </data>
+  <data name="SettingsNewAppVolumeLevelText" xml:space="preserve">
+    <value>初始音量</value>
+  </data>
+  <data name="SettingsTrayIconByDeviceType" xml:space="preserve">
+    <value>依裝置類型</value>
   </data>
 </root>

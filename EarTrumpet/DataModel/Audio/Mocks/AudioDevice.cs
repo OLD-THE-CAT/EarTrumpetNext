@@ -58,6 +58,7 @@ internal class AudioDevice : BindableBase, IAudioDevice, IAudioDeviceInternal, I
     public string EnumeratorName => "Mock Enumerator";
     public string InterfaceName => "Mock Interface";
     public string DeviceDescription => "Mock Description";
+    public AudioDeviceType DeviceType => AudioDeviceType.Speakers;
 
     public void AddFilter(Func<ObservableCollection<IAudioDeviceSession>, ObservableCollection<IAudioDeviceSession>> filter)
     {

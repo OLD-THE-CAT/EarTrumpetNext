@@ -3,6 +3,7 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
 using System.Windows.Input;
+using EarTrumpet.UI.Helpers;
 
 namespace EarTrumpet.UI.Controls;
 
@@ -32,6 +33,16 @@ public class VolumeSlider : Slider
     public static readonly DependencyProperty UseCustomRangeProperty = DependencyProperty.Register(
       "UseCustomRange", typeof(bool), typeof(VolumeSlider), new PropertyMetadata(false));
 
+    // The slider is a microphone's or one of its apps' (bound by the app and device views): the mouse wheel then
+    // changes the volume by the microphones' step (Settings > Mouse) instead of the playback one.
+    public bool IsRecording
+    {
+        get { return (bool)this.GetValue(IsRecordingProperty); }
+        set { this.SetValue(IsRecordingProperty, value); }
+    }
+    public static readonly DependencyProperty IsRecordingProperty = DependencyProperty.Register(
+      "IsRecording", typeof(bool), typeof(VolumeSlider), new PropertyMetadata(false));
+
     // The app or device this slider controls is muted (bound by the app and device views).
     public bool IsMuted
     {
@@ -58,6 +69,7 @@ public class VolumeSlider : Slider
     private Border _peakMeter2;
     private Thumb _thumb;
     private Point _lastMousePosition;
+    private readonly MouseWheelAccumulator _wheel = new();
 
     public VolumeSlider() : base()
     {
@@ -254,8 +266,11 @@ public class VolumeSlider : Slider
 
     private void OnMouseWheel(object sender, MouseWheelEventArgs e)
     {
-        var amount = Math.Sign(e.Delta) * (App.Settings.UseLogarithmicVolume ? 0.2 : 2.0);
-        ChangePositionByAmount(amount);
+        var notches = _wheel.AddDelta(e.Delta);
+        if (notches != 0)
+        {
+            ChangePositionByAmount(notches * VolumeStep.Of(IsRecording, Minimum, Maximum));
+        }
         e.Handled = true;
     }
 

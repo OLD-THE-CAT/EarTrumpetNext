@@ -93,13 +93,17 @@
                                                FontSize="{DynamicResource Mutable_DeviceVolumeTextFontSize}"
                                                Opacity="0.4">
                                         <TextBlock.Style>
-                                            <Style BasedOn="{StaticResource GlyphTextBlockStyle}" TargetType="{x:Type TextBlock}">
+                                            <Style BasedOn="{StaticResource VolumeGlyphTextBlockStyle}" TargetType="{x:Type TextBlock}">
                                                 <Setter Property="Text" Value="&#xE995;" />
                                                 <Style.Triggers>
                                                     <!--  Muted: no faint layer, so the red glyph above is not mixed with grey  -->
                                                     <DataTrigger Binding="{Binding Device.IconKind}" Value="Mute">
                                                         <Setter Property="Visibility" Value="Collapsed" />
                                                     </DataTrigger>
+                                                    <!--  Windows 11 style: no faint waves, like the speaker icon of Windows 11  -->
+                                                    <DataTrigger Binding="{Binding Source={StaticResource ThemeManager}, Path=IsModernStyle}" Value="True">
+                                                        <Setter Property="Visibility" Value="Collapsed" />
+                                                    </DataTrigger>
                                                     <DataTrigger Binding="{Binding Device.IconKind}" Value="Microphone">
                                                         <Setter Property="Text" Value="&#xE720;" />
                                                     </DataTrigger>
@@ -110,47 +114,55 @@
                                             </Style>
                                         </TextBlock.Style>
                                     </TextBlock>
-                                    <TextBlock FontSize="{DynamicResource Mutable_DeviceVolumeTextFontSize}">
-                                        <TextBlock.Style>
-                                            <Style BasedOn="{StaticResource GlyphTextBlockStyle}" TargetType="{x:Type TextBlock}">
-                                                <!--  In the style, not on the element, so the muted triggers below can color it red  -->
-                                                <Setter Property="Theme:Brush.Foreground" Value="{Binding (Theme:Brush.Foreground), RelativeSource={RelativeSource AncestorType=Button}}" />
-                                                <Style.Triggers>
-                                                    <!--  Muted output: the crossed-out speaker in red  -->
-                                                    <DataTrigger Binding="{Binding Device.IconKind}" Value="Mute">
-                                                        <Setter Property="Text" Value="&#xE74F;" />
-                                                        <Setter Property="Theme:Brush.Foreground" Value="MutedGlyph" />
-                                                    </DataTrigger>
-                                                    <DataTrigger Binding="{Binding Device.IconKind}" Value="Microphone">
-                                                        <Setter Property="Text" Value="&#xE720;" />
-                                                    </DataTrigger>
-                                                    <!--  Muted microphone: the crossed-out microphone in red, like the speaker of a muted output  -->
-                                                    <DataTrigger Binding="{Binding Device.IconKind}" Value="MicrophoneMute">
-                                                        <Setter Property="Text" Value="{x:Static vm:DeviceViewModel.MutedMicrophoneGlyph}" />
-                                                        <Setter Property="Theme:Brush.Foreground" Value="MutedGlyph" />
-                                                    </DataTrigger>
-                                                    <DataTrigger Binding="{Binding Device.IconKind}" Value="Bar0">
-                                                        <Setter Property="Text" Value="&#xE992;" />
-                                                    </DataTrigger>
-                                                    <DataTrigger Binding="{Binding Device.IconKind}" Value="Bar1">
-                                                        <Setter Property="Text" Value="&#xE993;" />
-                                                    </DataTrigger>
-                                                    <DataTrigger Binding="{Binding Device.IconKind}" Value="Bar2">
-                                                        <Setter Property="Text" Value="&#xE994;" />
-                                                    </DataTrigger>
-                                                    <DataTrigger Binding="{Binding Device.IconKind}" Value="Bar3">
-                                                        <Setter Property="Text" Value="&#xE995;" />
-                                                    </DataTrigger>
-                                                </Style.Triggers>
-                                            </Style>
-                                        </TextBlock.Style>
-                                    </TextBlock>
+                                    <Grid HorizontalAlignment="Center" VerticalAlignment="Center">
+                                        <TextBlock x:Name="DeviceGlyph" FontSize="{DynamicResource Mutable_DeviceVolumeTextFontSize}">
+                                            <TextBlock.Style>
+                                                <Style BasedOn="{StaticResource VolumeGlyphTextBlockStyle}" TargetType="{x:Type TextBlock}">
+                                                    <!--  In the style, not on the element, so the muted triggers below can color it red  -->
+                                                    <Setter Property="Theme:Brush.Foreground" Value="{Binding (Theme:Brush.Foreground), RelativeSource={RelativeSource AncestorType=Button}}" />
+                                                    <Style.Triggers>
+                                                        <!--  Muted output: the crossed-out speaker in red  -->
+                                                        <DataTrigger Binding="{Binding Device.IconKind}" Value="Mute">
+                                                            <Setter Property="Text" Value="&#xE74F;" />
+                                                            <Setter Property="Theme:Brush.Foreground" Value="MutedGlyph" />
+                                                        </DataTrigger>
+                                                        <DataTrigger Binding="{Binding Device.IconKind}" Value="Microphone">
+                                                            <Setter Property="Text" Value="&#xE720;" />
+                                                        </DataTrigger>
+                                                        <!--  Muted microphone: the crossed-out microphone in red, like the speaker of a muted output  -->
+                                                        <DataTrigger Binding="{Binding Device.IconKind}" Value="MicrophoneMute">
+                                                            <Setter Property="Text" Value="{x:Static vm:DeviceViewModel.MutedMicrophoneGlyph}" />
+                                                            <Setter Property="Theme:Brush.Foreground" Value="MutedGlyph" />
+                                                        </DataTrigger>
+                                                        <DataTrigger Binding="{Binding Device.IconKind}" Value="Bar0">
+                                                            <Setter Property="Text" Value="&#xE992;" />
+                                                        </DataTrigger>
+                                                        <DataTrigger Binding="{Binding Device.IconKind}" Value="Bar1">
+                                                            <Setter Property="Text" Value="&#xE993;" />
+                                                        </DataTrigger>
+                                                        <DataTrigger Binding="{Binding Device.IconKind}" Value="Bar2">
+                                                            <Setter Property="Text" Value="&#xE994;" />
+                                                        </DataTrigger>
+                                                        <DataTrigger Binding="{Binding Device.IconKind}" Value="Bar3">
+                                                            <Setter Property="Text" Value="&#xE995;" />
+                                                        </DataTrigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </TextBlock.Style>
+                                        </TextBlock>
+                                        <!--  Windows 11 style: the same glyph drawn as a shape, smoothed like the icons of Windows 11  -->
+                                        <ctl:GlyphOutline Style="{StaticResource VolumeGlyphOutlineStyle}"
+                                                          Fill="{Binding Foreground, ElementName=DeviceGlyph}"
+                                                          FontSize="{Binding FontSize, ElementName=DeviceGlyph}"
+                                                          Text="{Binding Text, ElementName=DeviceGlyph}" />
+                                    </Grid>
                                 </Grid>
                             </Button.Content>
                         </Button>
 
                         <ctl:VolumeSlider Grid.Column="1"
                                           IsMuted="{Binding Device.IsMuted}"
+                                          IsRecording="{Binding Device.IsRecording}"
                                           PeakValue1="{Binding Device.PeakValue1}"
                                           PeakValue2="{Binding Device.PeakValue2}"
                                           PreviewMouseUp="TouchSlider_MouseUp"
@@ -185,6 +197,32 @@
             <ListView Name="AppList"
                       Margin="{StaticResource VolumeAppListMargin}"
                       AutomationProperties.Name="{x:Static resx:Resources.AppsListAccessibleText}" />
+        </Border>
+
+        <!--  Mixer and volume window: an app dragged over this device would move here if dropped (AppDragDrop)  -->
+        <Border x:Name="DropTargetHighlight"
+                Grid.RowSpan="2"
+                BorderThickness="2"
+                IsHitTestVisible="False">
+            <Border.Style>
+                <Style TargetType="Border">
+                    <Setter Property="Visibility" Value="Collapsed" />
+                    <Setter Property="Theme:Brush.Background" Value="Theme=SystemAccent/0.15, HighContrast=Transparent" />
+                    <Setter Property="Theme:Brush.BorderBrush" Value="Theme=SystemAccent, HighContrast=Highlight" />
+                    <Style.Triggers>
+                        <DataTrigger Binding="{Binding IsDropTarget}" Value="True">
+                            <Setter Property="Visibility" Value="Visible" />
+                        </DataTrigger>
+                        <!--  Windows 11 style: rounded like the device card, in the accent color Windows 11 uses for controls  -->
+                        <DataTrigger Binding="{Binding Source={StaticResource ThemeManager}, Path=IsModernStyle}" Value="True">
+                            <Setter Property="Margin" Value="6" />
+                            <Setter Property="CornerRadius" Value="{StaticResource ModernDeviceCardCornerRadius}" />
+                            <Setter Property="Theme:Brush.Background" Value="Light=SystemAccentDark1/0.08, Dark=SystemAccentLight2/0.12, HighContrast=Transparent" />
+                            <Setter Property="Theme:Brush.BorderBrush" Value="Light=SystemAccentDark1, Dark=SystemAccentLight2, HighContrast=Highlight" />
+                        </DataTrigger>
+                    </Style.Triggers>
+                </Style>
+            </Border.Style>
         </Border>
     </Grid>
 </UserControl>

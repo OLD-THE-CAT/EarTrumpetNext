@@ -1,4 +1,5 @@
 ﻿using EarTrumpet.DataModel;
+using EarTrumpet.DataModel.WindowsAudio;
 using EarTrumpet.Interop;
 using EarTrumpet.Interop.Helpers;
 using EarTrumpet.UI.ViewModels;
@@ -34,6 +35,7 @@ public class TaskbarIconSource : IShellNotifyIconSource
     private bool _isMouseOver;
     private string _hash;
     private IconKind _kind;
+    private AudioDeviceType _deviceType;
 
     public TaskbarIconSource(DeviceCollectionViewModel collection, AppSettings settings)
     {
@@ -70,6 +72,7 @@ public class TaskbarIconSource : IShellNotifyIconSource
     private void OnTrayPropertyChanged()
     {
         _kind = IconKindFromDeviceCollection(_collection);
+        _deviceType = _collection.Default?.DeviceType ?? AudioDeviceType.Speakers;
         CheckForUpdate();
     }
 
@@ -172,6 +175,13 @@ public class TaskbarIconSource : IShellNotifyIconSource
         {
             case TrayIconStyle.System: return RenderMonochromeIcon($"TrayIcon.Outline.{speaker}", size);
             case TrayIconStyle.FilledSpeaker: return RenderMonochromeIcon($"TrayIcon.{speaker}", size);
+            // The kind of the default device. Muted or no device: the crossed-out speaker of the Windows style (Fluent has
+            // no crossed-out headphones, headset or display); speakers follow the volume like it.
+            case TrayIconStyle.ByDeviceType when kind is IconKind.Muted or IconKind.NoDevice || _deviceType == AudioDeviceType.Speakers:
+                return RenderMonochromeIcon($"TrayIcon.Outline.{speaker}", size);
+            case TrayIconStyle.ByDeviceType when _deviceType == AudioDeviceType.Headphones: return RenderMonochromeIcon("TrayIcon.Outline.Headphones", size);
+            case TrayIconStyle.ByDeviceType when _deviceType == AudioDeviceType.Headset: return RenderMonochromeIcon("TrayIcon.Outline.Headset", size);
+            case TrayIconStyle.ByDeviceType: return RenderMonochromeIcon("TrayIcon.Outline.DesktopSpeaker", size, design: 20);
             case TrayIconStyle.HeadphonesWave: return RenderMonochromeIcon("TrayIcon.HeadphonesWave", size);
             case TrayIconStyle.SoundWave: return RenderMonochromeIcon("TrayIcon.SoundWave", size);
         }
@@ -188,11 +198,11 @@ public class TaskbarIconSource : IShellNotifyIconSource
 
     // A 16 px design ("{name}_16") in the taskbar's text color, scaled to the tray size. Drawn a third of a unit bolder:
     // its 1 unit lines become 4/3 px per 16 px of tray size, as thick as in the Settings list (which stretches the icon
-    // to its box), instead of the thin 1 px lines of a larger design drawn at its own size.
-    private Icon RenderMonochromeIcon(string name, int size)
+    // to its box), instead of the thin 1 px lines of a larger design drawn at its own size. An icon that only has a
+    // larger design (the desktop speaker: 20 px) gets the same third of a unit: more ran its small sound waves together.
+    private Icon RenderMonochromeIcon(string name, int size, int design = 16)
     {
-        const double design = 16;
-        var geometry = (Geometry)App.Current.FindResource($"{name}_16");
+        var geometry = (Geometry)App.Current.FindResource($"{name}_{design}");
         var color = System.Windows.SystemParameters.HighContrast
             ? (_isMouseOver ? System.Windows.SystemColors.HighlightTextColor : System.Windows.SystemColors.WindowTextColor)
             : SystemSettings.IsTaskbarLightTheme ? Colors.Black : Colors.White;
@@ -222,6 +232,7 @@ public class TaskbarIconSource : IShellNotifyIconSource
 
     private string GetHash() =>
         $"kind={_kind} " +
+        $"type={_deviceType} " +
         $"{(System.Windows.SystemParameters.HighContrast ? $"hc=true mouse={_isMouseOver} " : "")}" +
         $"dpi={WindowsTaskbar.Dpi} " +
         $"isSysLight={SystemSettings.IsTaskbarLightTheme} " +

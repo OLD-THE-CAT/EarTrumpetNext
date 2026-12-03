@@ -12,7 +12,7 @@ using Windows.Win32.UI.WindowsAndMessaging;
 
 namespace EarTrumpet.UI.Views;
 
-public partial class FlyoutWindow
+public partial class FlyoutWindow : IAppDragHost
 {
     private readonly IFlyoutViewModel _viewModel;
 
@@ -50,8 +50,10 @@ public partial class FlyoutWindow
         SourceInitialized += (_, __) =>
         {
             this.Cloak();
-            this.EnableRoundedCornersIfApplicable();
+            this.SetRoundedCornersIfApplicable(App.Settings.VisualStyle == VisualStyle.Modern);
         };
+        // The flyout lives as long as the app: follow Settings > Appearance > Style (round corners only in the Windows 11 style).
+        App.Settings.VisualStyleChanged += (_, style) => this.SetRoundedCornersIfApplicable(style == VisualStyle.Modern);
         Themes.Manager.Current.ThemeChanged += () => EnableAcrylicIfApplicable(WindowsTaskbar.Current);
 
         // The layer behind the app/device popup shows the flyout blurred: blur a picture of it once per popup.
@@ -66,7 +68,15 @@ public partial class FlyoutWindow
                 LightDismissSnapshot.Background = null;
             }
         };
+
+        // An app dragged onto another device moves there (AppDragDrop): speakers' apps between the speakers, microphones'
+        // apps between the microphones. Expanded only: collapsed, the window shows just the default devices.
+        _appDrag = new AppDragDrop(this, "FlyoutWindow", BaseVisual, DragLayer, DragGhost,
+            _viewModel.MoveApp, dragging => _viewModel.IsDraggingApp = dragging, DevicesList, RecordingDevicesList);
     }
+
+    private readonly AppDragDrop _appDrag;
+    AppDragDrop IAppDragHost.AppDrag => _appDrag;
 
     public void Initialize()
     {

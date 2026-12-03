@@ -1,6 +1,8 @@
 ﻿using EarTrumpet.Diagnosis;
 using EarTrumpet.Interop.Helpers;
 using System;
+using System.Globalization;
+using System.Windows;
 
 namespace EarTrumpet.UI.ViewModels;
 
@@ -67,6 +69,55 @@ public class EarTrumpetCommunitySettingsPageViewModel : SettingsPageViewModel
         set => _settings.ShowFullMixerWindowOnStartup = value;
     }
 
+    public bool ShowWindowsLegacyMenu
+    {
+        get => _settings.ShowWindowsLegacyMenu;
+        set => _settings.ShowWindowsLegacyMenu = value;
+    }
+
+    public bool ChangeCommunicationsDeviceWithDefault
+    {
+        get => _settings.ChangeCommunicationsDeviceWithDefault;
+        set => _settings.ChangeCommunicationsDeviceWithDefault = value;
+    }
+
+    // Volume of new apps (DataModel.Audio.NewAppVolume): on or off, and the volume they start at, typed in percent like
+    // the volume step: every keystroke that makes 1 or more is saved (above 100 saves 100); an empty box or 0 stays as
+    // typed until the box loses focus, then it shows the saved level again.
+    public bool NewAppVolumeEnabled
+    {
+        get => _settings.NewAppVolumeEnabled;
+        set
+        {
+            if (_settings.NewAppVolumeEnabled != value)
+            {
+                _settings.NewAppVolumeEnabled = value;
+                RaisePropertyChanged(nameof(NewAppVolumeEnabled));
+            }
+        }
+    }
+
+    private string _typedNewAppVolumeLevel;
+
+    public string NewAppVolumeLevelText
+    {
+        get => _typedNewAppVolumeLevel ?? _settings.NewAppVolumeLevel.ToString(CultureInfo.CurrentCulture);
+        set
+        {
+            _typedNewAppVolumeLevel = value;
+            if (!string.IsNullOrEmpty(value) && long.TryParse(value, NumberStyles.None, CultureInfo.InvariantCulture, out var level) && level >= AppSettings.MinNewAppVolumeLevel)
+            {
+                _settings.NewAppVolumeLevel = (int)Math.Min(level, AppSettings.MaxNewAppVolumeLevel);
+            }
+        }
+    }
+
+    public void OnNewAppVolumeLevelLostFocus(object sender, RoutedEventArgs e)
+    {
+        _typedNewAppVolumeLevel = null;
+        RaisePropertyChanged(nameof(NewAppVolumeLevelText));
+    }
+
     // Microphones (recording devices) and the apps using them in the volume flyout.
     public bool ShowRecordingDevices
     {
@@ -108,6 +159,9 @@ public class EarTrumpetCommunitySettingsPageViewModel : SettingsPageViewModel
         terms.Add(new(Properties.Resources.SettingsUseLogarithmicVolume));
         terms.Add(new(Properties.Resources.SettingsLogarithmicScaleMinimum, "dB"));
         terms.Add(new(Properties.Resources.SettingsShowFullMixerWindowOnStartup));
+        terms.Add(new(Properties.Resources.SettingsShowWindowsLegacyMenuText, $"{Properties.Resources.SettingsShowWindowsLegacyMenuDescription} {Properties.Resources.WindowsLegacyMenuText}"));
+        terms.Add(new(Properties.Resources.SettingsChangeCommunicationsDeviceText, Properties.Resources.SettingsChangeCommunicationsDeviceDescription));
+        terms.Add(new(Properties.Resources.SettingsNewAppVolumeText, Properties.Resources.SettingsNewAppVolumeDescription));
         terms.Add(new(Properties.Resources.SettingsShowRecordingDevicesText, Properties.Resources.SettingsShowRecordingDevicesDescription));
         terms.Add(new(Properties.Resources.SettingsRecordingDevicesSeparateColumnText, Properties.Resources.SettingsRecordingDevicesSeparateColumnDescription));
         SearchTerms = terms;

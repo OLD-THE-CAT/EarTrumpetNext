@@ -130,7 +130,7 @@
     <value>Микшер громкости EarTrumpet Next</value>
   </data>
   <data name="LegacyVolumeMixerText" xml:space="preserve">
-    <value>Микшер громкости(старый)</value>
+    <value>Микшер громкости (старый)</value>
   </data>
   <data name="NoDevicesPanelContent" xml:space="preserve">
     <value>Не похоже, что у вас есть какое-либо устройство воспроизведения.</value>
@@ -166,7 +166,7 @@
     <value>Узнать больше</value>
   </data>
   <data name="AppOrDeviceFormatAccessibleText" xml:space="preserve">
-    <value>{Volume} процент громкости - {Name}</value>
+    <value>Громкость {Volume}% - {Name}</value>
   </data>
   <data name="AppOrDeviceMutedFormatAccessibleText" xml:space="preserve">
     <value>Без звука - {Name}</value>
@@ -308,7 +308,7 @@
     <value>и</value>
   </data>
   <data name="ActionVerbText" xml:space="preserve">
-    <value>Выполнить</value>
+    <value>Сделать</value>
   </data>
   <data name="AddActionText" xml:space="preserve">
     <value>Добавить действие</value>
@@ -320,85 +320,85 @@
     <value>Настроить горячие клавиши и автоматизацию</value>
   </data>
   <data name="AddTriggerText" xml:space="preserve">
-    <value>Добавить условие</value>
+    <value>Добавить событие</value>
   </data>
   <data name="AppEventTrigger_AddText" xml:space="preserve">
-    <value>Сеанс приложения добавляется, удаляется, начинает воспроизводиться звук, ...</value>
+    <value>Приложение появляется, пропадает, начинает или перестаёт играть звук…</value>
   </data>
   <data name="AppEventTrigger_LinkText" xml:space="preserve">
-    <value>{App} {Option} на {Device}</value>
+    <value>Приложение {App} {Option} на устройстве {Device}</value>
   </data>
   <data name="AudioAppEventKind_Added" xml:space="preserve">
-    <value>добавлен</value>
+    <value>появляется</value>
   </data>
   <data name="AudioAppEventKind_Muted" xml:space="preserve">
-    <value>заглушен</value>
+    <value>переходит в «Без звука»</value>
   </data>
   <data name="AudioAppEventKind_NotPlayingSound" xml:space="preserve">
-    <value>прекращает воспроизведение звука</value>
+    <value>перестаёт играть звук</value>
   </data>
   <data name="AudioAppEventKind_PlayingSound" xml:space="preserve">
-    <value>начинает воспроизведение звука</value>
+    <value>начинает играть звук</value>
   </data>
   <data name="AudioAppEventKind_Removed" xml:space="preserve">
-    <value>удалено</value>
+    <value>пропадает</value>
   </data>
   <data name="AudioAppEventKind_Unmuted" xml:space="preserve">
-    <value>звук выключен</value>
+    <value>выходит из «Без звука»</value>
   </data>
   <data name="AudioDeviceEventKind_Added" xml:space="preserve">
-    <value>добавлено</value>
+    <value>подключено</value>
   </data>
   <data name="AudioDeviceEventKind_BecomingDefault" xml:space="preserve">
-    <value>стало "по умолчанию"</value>
+    <value>становится устройством по умолчанию</value>
   </data>
   <data name="AudioDeviceEventKind_LeavingDefault" xml:space="preserve">
-    <value>перестало быть "по умолчанию"</value>
+    <value>перестаёт быть устройством по умолчанию</value>
   </data>
   <data name="AudioDeviceEventKind_Removed" xml:space="preserve">
-    <value>удалено</value>
+    <value>отключено</value>
   </data>
   <data name="BoolValue_False" xml:space="preserve">
     <value>ложь</value>
   </data>
   <data name="BoolValue_True" xml:space="preserve">
-    <value>правда</value>
+    <value>истина</value>
   </data>
   <data name="ComparisonBoolKind_Is" xml:space="preserve">
-    <value>это</value>
+    <value>является</value>
   </data>
   <data name="ComparisonBoolKind_IsNot" xml:space="preserve">
-    <value>это не</value>
+    <value>не является</value>
   </data>
   <data name="ConditionAdditionalText" xml:space="preserve">
     <value>и</value>
   </data>
   <data name="ConditionsHelpText" xml:space="preserve">
-    <value>Настройка фильтра является необязательной, но позволяет создавать более продвинутые действия. Все условия должны быть "правдой" перед выполнением действий.</value>
+    <value>Необязательно. Действие выполняется, только если выполнены все эти условия.</value>
   </data>
   <data name="ConditionVerbText" xml:space="preserve">
-    <value>Расширенный фильтр</value>
+    <value>Только если</value>
   </data>
   <data name="ContextMenuTrigger_AddText" xml:space="preserve">
-    <value>Я использую пункт контекстного меню от этого действия</value>
+    <value>Выбран пункт этого действия в меню значка в трее</value>
   </data>
   <data name="ContextMenuTrigger_LinkText" xml:space="preserve">
-    <value>Я использую пункт контекстного меню от этого действия</value>
+    <value>Выбран пункт этого действия в меню значка в трее</value>
   </data>
   <data name="DefaultDeviceCondition_AddText" xml:space="preserve">
-    <value>Если устройство для воспроизведения по умолчанию является/не является</value>
+    <value>Устройство является или не является устройством по умолчанию</value>
   </data>
   <data name="DefaultDeviceCondition_LinkText" xml:space="preserve">
-    <value>{Device} {Option} устройство по умолчанию</value>
+    <value>{Device} {Option} устройством по умолчанию</value>
   </data>
   <data name="DefaultPlaybackDeviceText" xml:space="preserve">
     <value>Устройство воспроизведения по умолчанию</value>
   </data>
   <data name="DeviceEventTrigger_AddText" xml:space="preserve">
-    <value>Аудио устройство добавлено, удалено, установлено по умолчанию, ...</value>
+    <value>Устройство подключено, отключено, стало или перестало быть устройством по умолчанию</value>
   </data>
   <data name="DeviceEventTrigger_LinkText" xml:space="preserve">
-    <value>{Device} {Option}</value>
+    <value>Устройство {Device} {Option}</value>
   </data>
   <data name="EarTrumpetEventKind_Shutdown" xml:space="preserve">
     <value>завершается</value>
@@ -410,34 +410,34 @@
     <value>Редактировать</value>
   </data>
   <data name="EtaXmlFileText" xml:space="preserve">
-    <value>Действия EarTrumpet в формате XML</value>
+    <value>Действия EarTrumpet (XML)</value>
   </data>
   <data name="EventTrigger_AddText" xml:space="preserve">
-    <value>Запушен\завершен EarTrumpet</value>
+    <value>EarTrumpet запускается или завершается</value>
   </data>
   <data name="EventTrigger_LinkText" xml:space="preserve">
-    <value> EarTrumpet {Option}</value>
+    <value>EarTrumpet {Option}</value>
   </data>
   <data name="EveryAppText" xml:space="preserve">
-    <value>Каждая программа</value>
+    <value>Все приложения</value>
   </data>
   <data name="ExportHeaderText" xml:space="preserve">
     <value>Экспорт</value>
   </data>
   <data name="ExportHelpText" xml:space="preserve">
-    <value>Сохранить копию ваших действий в файл.</value>
+    <value>Сохранить копию всех действий в файл.</value>
   </data>
   <data name="ForegroundAppText" xml:space="preserve">
-    <value>Активная программа</value>
+    <value>Активное приложение</value>
   </data>
   <data name="HotkeyTrigger_AddText" xml:space="preserve">
-    <value>Нажато {Hotkey}</value>
+    <value>Нажато сочетание клавиш</value>
   </data>
   <data name="HotkeyTrigger_EmptyText" xml:space="preserve">
-    <value>(выберите горячую клавишу)</value>
+    <value>(выберите сочетание)</value>
   </data>
   <data name="HotkeyTrigger_LinkText" xml:space="preserve">
-    <value>Нажато {Hotkey}</value>
+    <value>Нажато сочетание {Hotkey}</value>
   </data>
   <data name="ImportAndExportTitle" xml:space="preserve">
     <value>Импорт и экспорт</value>
@@ -446,16 +446,16 @@
     <value>Импорт</value>
   </data>
   <data name="ImportHelpText" xml:space="preserve">
-    <value>Восстановить копию ваших действий из файла.</value>
+    <value>Добавить действия из файла. Действие, которое здесь уже есть, заменяется своей копией из файла.</value>
   </data>
   <data name="MuteKind_Mute" xml:space="preserve">
-    <value>Без звука</value>
+    <value>Выключить звук</value>
   </data>
   <data name="MuteKind_ToggleMute" xml:space="preserve">
-    <value>Вкл/выкл звук</value>
+    <value>Переключить звук</value>
   </data>
   <data name="MuteKind_Unmute" xml:space="preserve">
-    <value>Вкл. звук</value>
+    <value>Включить звук</value>
   </data>
   <data name="MyActionsText" xml:space="preserve">
     <value>Действия</value>
@@ -470,16 +470,16 @@
     <value>Воспроизведение</value>
   </data>
   <data name="ProcessCondition_AddText" xml:space="preserve">
-    <value>Если процесс запущен или не запущен</value>
+    <value>Процесс запущен или не запущен</value>
   </data>
   <data name="ProcessCondition_EmptyText" xml:space="preserve">
-    <value>(введите название процесса)</value>
+    <value>(введите имя процесса)</value>
   </data>
   <data name="ProcessCondition_LinkText" xml:space="preserve">
-    <value>Когда {Text} - {Option}</value>
+    <value>Процесс {Text} {Option}</value>
   </data>
   <data name="ProcessCondition_PromptText" xml:space="preserve">
-    <value>Название процесса (например notepad)</value>
+    <value>Имя процесса (например, notepad)</value>
   </data>
   <data name="ProcessEventKind_Start" xml:space="preserve">
     <value>запускается</value>
@@ -488,22 +488,22 @@
     <value>завершается</value>
   </data>
   <data name="ProcessStateKind_NotRunning" xml:space="preserve">
-    <value>не запущено</value>
+    <value>не запущен</value>
   </data>
   <data name="ProcessStateKind_Running" xml:space="preserve">
-    <value>запущено</value>
+    <value>запущен</value>
   </data>
   <data name="ProcessTrigger_AddText" xml:space="preserve">
     <value>Процесс запускается или завершается</value>
   </data>
   <data name="ProcessTrigger_EmptyText" xml:space="preserve">
-    <value>(введите название процесса)</value>
+    <value>(введите имя процесса)</value>
   </data>
   <data name="ProcessTrigger_LinkText" xml:space="preserve">
-    <value>Когда {Text} - {Option}</value>
+    <value>Процесс {Text} {Option}</value>
   </data>
   <data name="ProcessTrigger_PromptText" xml:space="preserve">
-    <value>Название процесса (например notepad)</value>
+    <value>Имя процесса (например, notepad)</value>
   </data>
   <data name="RecordingDeviceGroupText" xml:space="preserve">
     <value>Запись</value>
@@ -515,55 +515,55 @@
     <value>(обязательно)</value>
   </data>
   <data name="SetAppMuteAction_AddText" xml:space="preserve">
-    <value>Выкл. или вкл. звук программы</value>
+    <value>Выключить или включить звук приложения</value>
   </data>
   <data name="SetAppMuteAction_LinkText" xml:space="preserve">
-    <value>{Option} {App} на {Device}</value>
+    <value>{Option}: {App} на устройстве {Device}</value>
   </data>
   <data name="SetAppVolumeAction_AddText" xml:space="preserve">
-    <value>Установить громкость программы</value>
+    <value>Изменить громкость приложения</value>
   </data>
   <data name="SetAppVolumeAction_LinkText" xml:space="preserve">
-    <value>{Option} громкость {App} на {Volume}&#x200B;{Unit} на {Device}</value>
+    <value>{Option} громкость {App} до {Volume}&#x200B;{Unit} на устройстве {Device}</value>
   </data>
   <data name="SetAppVolumeAction_LinkTextIncrement" xml:space="preserve">
-    <value>{Option} громкость {App} на {Volume}&#x200B;{Unit} на {Device}</value>
+    <value>{Option} громкость {App} на {Volume}&#x200B;{Unit} на устройстве {Device}</value>
   </data>
   <data name="SetDefaultDeviceAction_AddText" xml:space="preserve">
-    <value>Установить устройство воспроизведения по умолчанию</value>
+    <value>Выбрать устройство по умолчанию</value>
   </data>
   <data name="SetDefaultDeviceAction_LinkText" xml:space="preserve">
-    <value>Установить {Device} как устройство воспроизведения по умолчанию</value>
+    <value>Сделать {Device} устройством по умолчанию</value>
   </data>
   <data name="SetDeviceMuteAction_AddText" xml:space="preserve">
-    <value>Отключить или включить звук устройства</value>
+    <value>Выключить или включить звук устройства</value>
   </data>
   <data name="SetDeviceMuteAction_LinkText" xml:space="preserve">
-    <value>{Option} {Device}</value>
+    <value>{Option}: {Device}</value>
   </data>
   <data name="SetDeviceMuteAction_LinkTextToggle" xml:space="preserve">
-    <value>{Option} на {Device}</value>
+    <value>{Option}: {Device}</value>
   </data>
   <data name="SetDeviceVolumeAction_AddText" xml:space="preserve">
-    <value>Установить громкость устройства</value>
+    <value>Изменить громкость устройства</value>
   </data>
   <data name="SetDeviceVolumeAction_LinkText" xml:space="preserve">
-    <value>{Option} громкость на {Volume}&#x200B;{Unit} на {Device}</value>
+    <value>{Option} громкость устройства {Device} до {Volume}&#x200B;{Unit}</value>
   </data>
   <data name="SetDeviceVolumeAction_LinkTextIncrement" xml:space="preserve">
-    <value>{Option} громкость на {Volume}&#x200B;{Unit} на {Device}</value>
+    <value>{Option} громкость устройства {Device} на {Volume}&#x200B;{Unit}</value>
   </data>
   <data name="SetVariableAction_AddText" xml:space="preserve">
-    <value>Установить локальную переменную</value>
+    <value>Задать значение локальной переменной</value>
   </data>
   <data name="SetVariableAction_EmptyText" xml:space="preserve">
     <value>(задайте имя переменной)</value>
   </data>
   <data name="SetVariableAction_LinkText" xml:space="preserve">
-    <value>Установить значение {Option} для переменной {Text}</value>
+    <value>Присвоить переменной {Text} значение {Option}</value>
   </data>
   <data name="SetVariableAction_PromptText" xml:space="preserve">
-    <value>Введите имя переменной (например, isInGameMode)</value>
+    <value>Имя переменной (например, isInGameMode)</value>
   </data>
   <data name="SetVolumeKind_Decrement" xml:space="preserve">
     <value>Уменьшить</value>
@@ -581,7 +581,7 @@
     <value>Когда</value>
   </data>
   <data name="VariableCondition_AddText" xml:space="preserve">
-    <value>Если локальная переменная правда или ложь</value>
+    <value>Локальная переменная — истина или ложь</value>
   </data>
   <data name="VariableCondition_EmptyText" xml:space="preserve">
     <value>(введите имя переменной)</value>
@@ -590,7 +590,7 @@
     <value>Переменная {Text} — {Option}</value>
   </data>
   <data name="VariableCondition_PromptText" xml:space="preserve">
-    <value>Введите имя переменной (например, isInGameMode)</value>
+    <value>Имя переменной (например, isInGameMode)</value>
   </data>
   <data name="ToolbarDeleteText" xml:space="preserve">
     <value>Удалить</value>
@@ -602,10 +602,10 @@
     <value>Сохранить</value>
   </data>
   <data name="ChooseADeviceTitle" xml:space="preserve">
-    <value>Выбрать устройство</value>
+    <value>Выберите устройство</value>
   </data>
   <data name="ChooseAnAppTitle" xml:space="preserve">
-    <value>Выбрать программу</value>
+    <value>Выберите приложение</value>
   </data>
   <data name="DeleteActionDialogNoText" xml:space="preserve">
     <value>Отмена</value>
@@ -635,16 +635,16 @@
     <value>Удалить действие</value>
   </data>
   <data name="RemoveActionDescriptionText" xml:space="preserve">
-    <value>Это действие не может быть отменено.</value>
+    <value>Это нельзя отменить.</value>
   </data>
   <data name="RemoveActionHeadingText" xml:space="preserve">
-    <value>Убрать действие</value>
+    <value>Удалить действие</value>
   </data>
   <data name="RemoveButtonAccessibleName" xml:space="preserve">
     <value>Удалить</value>
   </data>
   <data name="ChooseAnAppHelpText" xml:space="preserve">
-    <value>Программы выше недавно проигрывали звук.</value>
+    <value>Здесь приложения, которые недавно воспроизводили звук.</value>
   </data>
   <data name="SettingsAbsoluteVolumeDownText" xml:space="preserve">
     <value>Уменьшить громкость для всех устройств</value>
@@ -791,7 +791,7 @@
     <value>Значок в области уведомлений</value>
   </data>
   <data name="SettingsTrayIconDescription" xml:space="preserve">
-    <value>Динамики показывают громкость и выключенный звук, остальные значки не меняются</value>
+    <value>Динамики показывают громкость и выключенный звук; «По типу устройства» — наушники, гарнитура или монитор, если звук идёт туда; остальные значки не меняются</value>
   </data>
   <data name="SettingsTrayIconSystem" xml:space="preserve">
     <value>Динамик Windows</value>
@@ -939,5 +939,107 @@
   </data>
   <data name="WelcomeSlide6Text" xml:space="preserve">
     <value>Привычнее классический вид EarTrumpet? Он включается в «Параметры &gt; Внешний вид».</value>
+  </data>
+  <data name="SettingsPlaybackVolumeStepText" xml:space="preserve">
+    <value>Шаг громкости звука</value>
+  </data>
+  <data name="SettingsPlaybackVolumeStepDescription" xml:space="preserve">
+    <value>Динамики, наушники и их приложения: один щелчок колеса мыши или одно нажатие сочетаний громкости, от 1 до 100%</value>
+  </data>
+  <data name="SettingsRecordingVolumeStepText" xml:space="preserve">
+    <value>Шаг громкости микрофонов</value>
+  </data>
+  <data name="SettingsRecordingVolumeStepDescription" xml:space="preserve">
+    <value>Микрофоны и приложения, которые их используют: один щелчок колеса мыши, от 1 до 100%</value>
+  </data>
+  <data name="AppOrDeviceDbFormatAccessibleText" xml:space="preserve">
+    <value>Громкость {Volume} дБ - {Name}</value>
+  </data>
+  <data name="MoveMenuNotConnectedDeviceFormat" xml:space="preserve">
+    <value>{0} (не подключено)</value>
+  </data>
+  <data name="MoveMenuUnknownDeviceText" xml:space="preserve">
+    <value>Неизвестное устройство</value>
+  </data>
+  <data name="DefaultMicrophoneMenuText" xml:space="preserve">
+    <value>Микрофон по умолчанию</value>
+  </data>
+  <data name="DefaultOutputDeviceMenuText" xml:space="preserve">
+    <value>Устройство вывода по умолчанию</value>
+  </data>
+  <data name="ContextMenuNoRecordingDevices" xml:space="preserve">
+    <value>Не найдено устройств записи</value>
+  </data>
+  <data name="TrayMenuMixerText" xml:space="preserve">
+    <value>Микшер громкости</value>
+  </data>
+  <data name="TrayMenuSettingsText" xml:space="preserve">
+    <value>Параметры</value>
+  </data>
+  <data name="SettingsShowWindowsLegacyMenuText" xml:space="preserve">
+    <value>Показывать «Старое меню Windows» в меню значка</value>
+  </data>
+  <data name="SettingsShowWindowsLegacyMenuDescription" xml:space="preserve">
+    <value>Подменю со старыми окнами звука Windows: старый микшер громкости, устройства, звуки</value>
+  </data>
+  <data name="SettingsChangeCommunicationsDeviceText" xml:space="preserve">
+    <value>Менять и устройство связи</value>
+  </data>
+  <data name="SettingsChangeCommunicationsDeviceDescription" xml:space="preserve">
+    <value>Устройство, выбранное в меню значка, становится и устройством связи по умолчанию — для звонков в Discord, Teams, Zoom (динамики и микрофоны)</value>
+  </data>
+  <data name="ActionsPageDescription" xml:space="preserve">
+    <value>Горячие клавиши и автоматизация: когда что-то происходит, EarTrumpet делает то, что вы задали, — переключает устройство по умолчанию, меняет громкость или выключает звук устройства или приложения.</value>
+  </data>
+  <data name="ActionsEmptyText" xml:space="preserve">
+    <value>Действий пока нет</value>
+  </data>
+  <data name="ActionsEmptyDescription" xml:space="preserve">
+    <value>Создайте первое кнопкой «Новое действие» — например, сочетание клавиш, которое переключает наушники и динамики.</value>
+  </data>
+  <data name="ActionNameText" xml:space="preserve">
+    <value>Название</value>
+  </data>
+  <data name="ActionSummaryEmptyText" xml:space="preserve">
+    <value>Пока не настроено</value>
+  </data>
+  <data name="ImportFailedTitle" xml:space="preserve">
+    <value>Не удалось импортировать</value>
+  </data>
+  <data name="ImportFailedText" xml:space="preserve">
+    <value>Это не файл действий EarTrumpet, или он повреждён.</value>
+  </data>
+  <data name="ImportFailedButtonText" xml:space="preserve">
+    <value>ОК</value>
+  </data>
+  <data name="ExportButtonText" xml:space="preserve">
+    <value>Экспортировать…</value>
+  </data>
+  <data name="ImportButtonText" xml:space="preserve">
+    <value>Импортировать…</value>
+  </data>
+  <data name="ActionsHotkeyPromptText" xml:space="preserve">
+    <value>Нажмите сочетание клавиш, например Ctrl+Alt+1</value>
+  </data>
+  <data name="ActionsVolumeText" xml:space="preserve">
+    <value>Громкость</value>
+  </data>
+  <data name="VolumeUnit_Percentage" xml:space="preserve">
+    <value>%</value>
+  </data>
+  <data name="VolumeUnit_Decibel" xml:space="preserve">
+    <value>дБ</value>
+  </data>
+  <data name="SettingsNewAppVolumeText" xml:space="preserve">
+    <value>Громкость новых приложений</value>
+  </data>
+  <data name="SettingsNewAppVolumeDescription" xml:space="preserve">
+    <value>Приложение, которое EarTrumpet видит впервые, начинает с этой громкости, а не со 100%. Знакомые приложения сохраняют громкость, которую для них помнит Windows.</value>
+  </data>
+  <data name="SettingsNewAppVolumeLevelText" xml:space="preserve">
+    <value>С какой громкости они начинают</value>
+  </data>
+  <data name="SettingsTrayIconByDeviceType" xml:space="preserve">
+    <value>По типу устройства</value>
   </data>
 </root>

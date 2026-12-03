@@ -1,112 +1,161 @@
-﻿using System.Collections.ObjectModel;
-using System.Linq;
-using EarTrumpet.Actions.DataModel.Serialization;
-using EarTrumpet.Extensions;
-using EarTrumpet.UI.Helpers;
+﻿using EarTrumpet.Actions.DataModel.Serialization;
 using EarTrumpet.UI.ViewModels;
+using System;
+using System.Collections.ObjectModel;
+using System.Diagnostics;
+using System.IO;
+using System.Linq;
+using System.Text;
 
 namespace EarTrumpet.Actions.ViewModel;
 
+// Settings > Actions. One page in the navigation pane, the list of actions (ActionsOverviewPageViewModel); an action
+// opens on a page of its own (EarTrumpetActionViewModel), saved as it is edited, as in Windows 11 Settings. The original
+// listed every action in the navigation pane, with Save and Edit buttons and a separate import and export page.
 public class ActionsCategoryViewModel : SettingsCategoryViewModel
 {
+    public ActionsOverviewPageViewModel Overview { get; }
+
     public ActionsCategoryViewModel()
-        : base(Properties.Resources.MyActionsText, "\xE950", Properties.Resources.AddonDescriptionText, EarTrumpetActionsAddon.Current.Manifest.Id, new ObservableCollection<SettingsPageViewModel>())
+        : base(Properties.Resources.MyActionsText, "\xE945", Properties.Resources.AddonDescriptionText, EarTrumpetActionsAddon.Current.Manifest.Id, new ObservableCollection<SettingsPageViewModel>())
     {
-        // Get a 'fresh' copy so that we can edit the objects and still go back later.
-        var actions = EarTrumpetActionsAddon.Current.Actions;
-        EarTrumpetActionsAddon.Current.Actions = EarTrumpetActionsAddon.Current.Actions;
+        IsBuiltIn = true;
+        Overview = new ActionsOverviewPageViewModel(this);
+        Pages.Add(Overview);
 
-        Pages.AddRange(actions.Select(a => new EarTrumpetActionViewModel(this, a)));
-        Pages.Add(new ImportExportPageViewModel(this));
+        // Nothing is made up on opening: an empty, unsaved "New action" used to appear each time (original EarTrumpet
+        // issues #834, #1647). A new action is saved once something in it is changed.
+    }
 
-        Toolbar = [ new() {
-            Command = new RelayCommand(() =>
-            {
-                var vm = new EarTrumpetActionViewModel(this, new EarTrumpetAction { DisplayName = Properties.Resources.NewActionText }) { IsWorkSaved = false,
-                IsPersisted = false };
-
-                vm.PropertyChanged += (_, e) =>
-                {
-                    if (e.PropertyName == nameof(vm.IsSelected) &&
-                        vm.IsSelected && !Pages.Contains(vm))
-                    {
-                        Pages.Insert(0, vm);
-                    }
-                };
-
-                Selected = vm;
-            }),
-            DisplayName = Properties.Resources.NewActionText,
-            Glyph = "\xE948",
-            GlyphFontSize = 15,
-        } ];
-
-        if (Pages.Count == 2)
+    public void CreateNew()
+    {
+        var names = EarTrumpetActionsAddon.Current.GetActionsCopy().Select(a => a.DisplayName).ToHashSet();
+        var name = Properties.Resources.NewActionText;
+        for (var i = 2; names.Contains(name); i++)
         {
-            Toolbar[0].Command.Execute(null);
+            name = $"{Properties.Resources.NewActionText} {i}";
+        }
+
+        Selected = new EarTrumpetActionViewModel(this, new EarTrumpetAction { DisplayName = name }, isNew: true);
+    }
+
+    public void Open(Guid id)
+    {
+        var action = EarTrumpetActionsAddon.Current.GetActionsCopy().FirstOrDefault(a => a.Id == id);
+        if (action != null)
+        {
+            Selected = new EarTrumpetActionViewModel(this, action, isNew: false);
         }
     }
 
-    internal void ReloadSavedPages()
+    // Back to the list; the action's page saves itself on the way out (NavigatingFrom).
+    public void ShowOverview()
     {
-        foreach (var item in Pages.Where(p => p is EarTrumpetActionViewModel).ToList())
-        {
-            Pages.Remove(item);
-        }
-
-        Pages.InsertRange(0, new System.Collections.ObjectModel.ObservableCollection<SettingsPageViewModel>(EarTrumpetActionsAddon.Current.Actions.Select(a => new EarTrumpetActionViewModel(this, a))));
-        Selected = Pages[0];
+        Selected = Overview;
     }
 
-    public void Delete(EarTrumpetActionViewModel earTrumpetActionViewModel, bool promptOverride = false)
+    // In place: the list keeps its order (a saved action used to jump to the top).
+    public void Save(EarTrumpetActionViewModel editor)
     {
-        void doRemove()
+        var action = editor.GetAction();
+        var actions = EarTrumpetActionsAddon.Current.GetActionsCopy().ToList();
+        var index = actions.FindIndex(a => a.Id == action.Id);
+        if (index >= 0)
         {
-            var actions = EarTrumpetActionsAddon.Current.Actions.ToList();
-            if (actions.Any(a => a.Id == earTrumpetActionViewModel.Id))
-            {
-                actions.Remove(item => item.Id == earTrumpetActionViewModel.Id);
-            }
-            EarTrumpetActionsAddon.Current.Actions = [.. actions];
-
-            if (Pages.Any(a => a == earTrumpetActionViewModel))
-            {
-                Pages.Remove(earTrumpetActionViewModel);
-            }
-        }
-
-        if (earTrumpetActionViewModel.IsPersisted && !promptOverride)
-        {
-            _parent.ShowDialog(Properties.Resources.DeleteActionDialogTitle, Properties.Resources.DeleteActionDialogText,
-                Properties.Resources.DeleteActionDialogYesText, Properties.Resources.DeleteActionDialogNoText, doRemove, () => { });
+            actions[index] = action;
         }
         else
         {
-            doRemove();
+            actions.Add(action);
         }
-    }
 
-    public void Save(EarTrumpetActionViewModel earTrumpetActionViewModel)
-    {
-        var actions = EarTrumpetActionsAddon.Current.Actions.ToList();
-        if (actions.Any(a => a.Id == earTrumpetActionViewModel.Id))
-        {
-            actions.Remove(item => item.Id == earTrumpetActionViewModel.Id);
-        }
-        actions.Insert(0, earTrumpetActionViewModel.GetAction());
         EarTrumpetActionsAddon.Current.Actions = [.. actions];
-        earTrumpetActionViewModel.IsWorkSaved = true;
-
-        if (Pages.Any(a => a == earTrumpetActionViewModel))
-        {
-            Pages.Remove(earTrumpetActionViewModel);
-        }
-        Pages.Insert(0, earTrumpetActionViewModel);
-        Selected = Pages[0];
+        Trace.WriteLine($"ActionsCategoryViewModel Save: '{action.DisplayName}', {actions.Count} actions");
     }
 
-    public void CompleteNavigation(NavigationCookie cookie)
+    public void Delete(EarTrumpetActionViewModel editor)
     {
-        _parent.CompleteNavigation(cookie);
+        if (editor.IsNew)
+        {
+            // Never saved: nothing to delete.
+            editor.Discard();
+            ShowOverview();
+            return;
+        }
+
+        ShowDialog(Properties.Resources.DeleteActionDialogTitle, Properties.Resources.DeleteActionDialogText,
+            Properties.Resources.DeleteActionDialogYesText, () =>
+            {
+                editor.Discard();
+                EarTrumpetActionsAddon.Current.Actions = [.. EarTrumpetActionsAddon.Current.GetActionsCopy().Where(a => a.Id != editor.Id)];
+                Trace.WriteLine($"ActionsCategoryViewModel Delete: '{editor.DisplayName}'");
+                ShowOverview();
+            },
+            Properties.Resources.DeleteActionDialogNoText, () => { });
+    }
+
+    // Automated tests: EARTRUMPET_ACTIONS_FILE=<path> makes Import and Export use that file without the file dialog,
+    // which would show the user's own folders (like EARTRUMPET_DEMO, nothing a user sets).
+    private static string TestFile => Environment.GetEnvironmentVariable("EARTRUMPET_ACTIONS_FILE");
+
+    public void Import()
+    {
+        var fileName = TestFile;
+        if (string.IsNullOrEmpty(fileName))
+        {
+            var dlg = new Microsoft.Win32.OpenFileDialog
+            {
+                DefaultExt = ".eta-xml",
+                Filter = $"{Properties.Resources.EtaXmlFileText}|*.eta-xml"
+            };
+            if (dlg.ShowDialog() != true)
+            {
+                return;
+            }
+            fileName = dlg.FileName;
+        }
+
+        try
+        {
+            var count = EarTrumpetActionsAddon.Current.Import(fileName);
+            Trace.WriteLine($"ActionsCategoryViewModel Import: {count} actions");
+            Overview.Refresh();
+        }
+        catch (Exception ex)
+        {
+            // It used to fail without a word.
+            Trace.WriteLine($"ActionsCategoryViewModel Import failed: {ex}");
+            ShowDialog(Properties.Resources.ImportFailedTitle, Properties.Resources.ImportFailedText,
+                Properties.Resources.ImportFailedButtonText, () => { }, null, null);
+        }
+    }
+
+    public void Export()
+    {
+        var fileName = TestFile;
+        if (string.IsNullOrEmpty(fileName))
+        {
+            var dlg = new Microsoft.Win32.SaveFileDialog
+            {
+                FileName = Properties.Resources.MyActionsText,
+                DefaultExt = ".eta-xml",
+                Filter = $"{Properties.Resources.EtaXmlFileText}|*.eta-xml"
+            };
+            if (dlg.ShowDialog() != true)
+            {
+                return;
+            }
+            fileName = dlg.FileName;
+        }
+
+        try
+        {
+            File.WriteAllText(fileName, EarTrumpetActionsAddon.Current.Export(), Encoding.Unicode);
+            Trace.WriteLine("ActionsCategoryViewModel Export: done");
+        }
+        catch (Exception ex)
+        {
+            Trace.WriteLine($"ActionsCategoryViewModel Export failed: {ex}");
+        }
     }
 }

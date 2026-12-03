@@ -36,15 +36,20 @@ public static class WindowExtensions
         }
     }
 
-    public static void EnableRoundedCornersIfApplicable(this Window window)
+    // Windows 11 rounds the corners of normal (not layered) windows by itself, so square corners (the Windows 10 style)
+    // have to be asked for. Windows 10 has square corners anyway.
+    public static void SetRoundedCornersIfApplicable(this Window window, bool rounded = true)
     {
-        if (Environment.OSVersion.IsAtLeast(OSVersions.Windows11))
+        var handle = window.GetHandle();
+        if (handle == IntPtr.Zero || !Environment.OSVersion.IsAtLeast(OSVersions.Windows11))
         {
-            var attributeValue = (int)DWM_WINDOW_CORNER_PREFERENCE.DWMWCP_ROUND;
-            unsafe
-            {
-                _ = PInvoke.DwmSetWindowAttribute(new HWND(window.GetHandle().ToPointer()), DWMWINDOWATTRIBUTE.DWMWA_WINDOW_CORNER_PREFERENCE, &attributeValue, (uint)Marshal.SizeOf(attributeValue));
-            }
+            return;
+        }
+
+        var attributeValue = (int)(rounded ? DWM_WINDOW_CORNER_PREFERENCE.DWMWCP_ROUND : DWM_WINDOW_CORNER_PREFERENCE.DWMWCP_DONOTROUND);
+        unsafe
+        {
+            _ = PInvoke.DwmSetWindowAttribute(new HWND(handle.ToPointer()), DWMWINDOWATTRIBUTE.DWMWA_WINDOW_CORNER_PREFERENCE, &attributeValue, (uint)Marshal.SizeOf(attributeValue));
         }
     }
 

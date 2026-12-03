@@ -11,7 +11,7 @@ using Windows.Win32.UI.WindowsAndMessaging;
 
 namespace EarTrumpet.UI.Views;
 
-public partial class FullWindow : Window
+public partial class FullWindow : Window, IAppDragHost
 {
     private readonly double _windowAndItemSize;
     private FullWindowViewModel ViewModel => (FullWindowViewModel)DataContext;
@@ -52,7 +52,7 @@ public partial class FullWindow : Window
         SourceInitialized += (sender, __) =>
         {
             this.Cloak();
-            this.EnableRoundedCornersIfApplicable();
+            this.SetRoundedCornersIfApplicable(_isWindows11Style);
 
             if (_isWindows11Style)
             {
@@ -91,7 +91,14 @@ public partial class FullWindow : Window
                 viewModel.AllDevices.CollectionChanged -= OnDevicesChanged;
             }
         };
+
+        // An app dragged onto another device column moves there (AppDragDrop).
+        _appDrag = new AppDragDrop(this, "FullWindow", BaseVisual, DragLayer, DragGhost,
+            (app, device) => ViewModel.MoveApp(app, device), dragging => ViewModel.IsDraggingApp = dragging, DeviceList);
     }
+
+    private readonly AppDragDrop _appDrag;
+    AppDragDrop IAppDragHost.AppDrag => _appDrag;
 
     private readonly bool _isWindows11Style;
 

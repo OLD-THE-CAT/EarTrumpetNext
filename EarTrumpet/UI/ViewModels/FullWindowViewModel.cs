@@ -1,6 +1,7 @@
 ﻿using EarTrumpet.UI.Helpers;
 using System;
 using System.Collections.ObjectModel;
+using System.Diagnostics;
 using System.Windows;
 using System.Windows.Input;
 
@@ -88,9 +89,26 @@ public class FullWindowViewModel : BindableBase, IPopupHostViewModel
         }
     }
 
+    // Set by the window while an app is dragged to another device: Esc then only cancels the drag.
+    public bool IsDraggingApp { get; set; }
+
+    // An app dropped on another device in the mixer: the same as picking it in the app's Move menu. Dropped on the default
+    // device, it goes back to "Default" in that menu (follows the default device), which is how it was before it was moved.
+    public void MoveApp(IAppItemViewModel app, DeviceViewModel device)
+    {
+        var target = device == _mainViewModel.Default ? null : device;
+        Trace.WriteLine($"FullWindowViewModel MoveApp {app.ExeName} to {(target == null ? "default device" : target.DisplayName)}");
+        Dialog.IsVisible = false;
+        _mainViewModel.MoveAppToDevice(app, target);
+    }
+
     public void OnPreviewKeyDown(object sender, KeyEventArgs e)
     {
-        if (e.Key == Key.Escape)
+        if (e.Key == Key.Escape && IsDraggingApp)
+        {
+            e.Handled = true;
+        }
+        else if (e.Key == Key.Escape)
         {
             if (Dialog.IsVisible)
             {

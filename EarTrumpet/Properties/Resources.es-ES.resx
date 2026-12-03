@@ -136,7 +136,7 @@
     <value>Parece que no tienes dispositivos de reproducción.</value>
   </data>
   <data name="NoDeviceTrayText" xml:space="preserve">
-    <value>EarTrumpet: No hay dispositivos de reproducción</value>
+    <value>EarTrumpet Next: no hay dispositivos de reproducción</value>
   </data>
   <data name="PlaybackDevicesText" xml:space="preserve">
     <value>Dispositivos de reproducción</value>
@@ -238,7 +238,7 @@
     <value>Configurar atajos y obtener ayuda</value>
   </data>
   <data name="SettingsTitle" xml:space="preserve">
-    <value>Ajustes de EarTrumpet</value>
+    <value>Ajustes de EarTrumpet Next</value>
   </data>
   <data name="ShortcutsPageText" xml:space="preserve">
     <value>Atajos</value>
@@ -277,7 +277,7 @@
     <value>Cerrar</value>
   </data>
   <data name="WelcomeDialogHeaderText" xml:space="preserve">
-    <value>Bienvenido a EarTrumpet</value>
+    <value>Te damos la bienvenida a EarTrumpet Next</value>
   </data>
   <data name="CriticalFailureDialogHeaderText" xml:space="preserve">
     <value>EarTrumpet no pudo iniciar</value>
@@ -288,7 +288,7 @@
 Deseas abrir [https://eartrumpet.app/jmp/fixfonts] ahora?</value>
   </data>
   <data name="MissingPoliciesDialogHeaderText" xml:space="preserve">
-    <value>EarTrumpet</value>
+    <value>EarTrumpet Next</value>
   </data>
   <data name="MissingPoliciesHelpText" xml:space="preserve">
     <value>Windows carece de entradas en el registro del sistema evitando que EarTrumpet se ejecute automáticamente.
@@ -344,7 +344,7 @@ Deseas abrir [https://eartrumpet.app/jmp/fixfonts] ahora?</value>
     <value>es removido</value>
   </data>
   <data name="AudioAppEventKind_Unmuted" xml:space="preserve">
-    <value>es desilenciado</value>
+    <value>deja de estar silenciado</value>
   </data>
   <data name="AudioDeviceEventKind_Added" xml:space="preserve">
     <value>es añadido</value>
@@ -374,25 +374,25 @@ Deseas abrir [https://eartrumpet.app/jmp/fixfonts] ahora?</value>
     <value>y</value>
   </data>
   <data name="ConditionsHelpText" xml:space="preserve">
-    <value>Configurar un filtro es opcional, pero te permite armar acciones más avanzadas. Todas las condiciones deben ser verdaderas antes de que las acciones se lleven a cabo.</value>
+    <value>Opcional. La acción solo se ejecuta si se cumplen todas estas condiciones.</value>
   </data>
   <data name="ConditionVerbText" xml:space="preserve">
-    <value>Filtro Avanzado</value>
+    <value>Solo si</value>
   </data>
   <data name="ContextMenuTrigger_AddText" xml:space="preserve">
-    <value>Yo uso el menú de contexto de esta acción</value>
+    <value>Elijo esta acción en el menú del icono de la bandeja del sistema</value>
   </data>
   <data name="ContextMenuTrigger_LinkText" xml:space="preserve">
-    <value>Yo uso el menú de contexto de esta acción</value>
+    <value>Elijo esta acción en el menú del icono de la bandeja del sistema</value>
   </data>
   <data name="DefaultDeviceCondition_AddText" xml:space="preserve">
-    <value>Si el dispositivo de reproducción por defecto es o no es</value>
+    <value>Si un dispositivo es o no es el dispositivo predeterminado</value>
   </data>
   <data name="DefaultDeviceCondition_LinkText" xml:space="preserve">
-    <value>{Device} {Option} el dispositivo por defecto</value>
+    <value>{Device} {Option} el dispositivo predeterminado</value>
   </data>
   <data name="DefaultPlaybackDeviceText" xml:space="preserve">
-    <value>Velocidad de reproducción por defecto</value>
+    <value>Dispositivo de reproducción predeterminado</value>
   </data>
   <data name="DeviceEventTrigger_AddText" xml:space="preserve">
     <value>Un dispositivo de audio es añadido, removido, establecido como predeterminado, ...</value>
@@ -416,7 +416,7 @@ Deseas abrir [https://eartrumpet.app/jmp/fixfonts] ahora?</value>
     <value>EarTrumpet comienza o termina</value>
   </data>
   <data name="EventTrigger_LinkText" xml:space="preserve">
-    <value> EarTrumpet {Option}</value>
+    <value>EarTrumpet {Option}</value>
   </data>
   <data name="EveryAppText" xml:space="preserve">
     <value>Todas las aplicaciones</value>
@@ -431,13 +431,13 @@ Deseas abrir [https://eartrumpet.app/jmp/fixfonts] ahora?</value>
     <value>Aplicación en primer plano</value>
   </data>
   <data name="HotkeyTrigger_AddText" xml:space="preserve">
-    <value>Una tecla de atajo fue presionada</value>
+    <value>Se pulsa un atajo de teclado</value>
   </data>
   <data name="HotkeyTrigger_EmptyText" xml:space="preserve">
     <value>(escoja su tecla de atajo)</value>
   </data>
   <data name="HotkeyTrigger_LinkText" xml:space="preserve">
-    <value>{Hotkey} fue presionada</value>
+    <value>Se pulsa {Hotkey}</value>
   </data>
   <data name="ImportAndExportTitle" xml:space="preserve">
     <value>Importar o exportar</value>
@@ -446,7 +446,7 @@ Deseas abrir [https://eartrumpet.app/jmp/fixfonts] ahora?</value>
     <value>Importar</value>
   </data>
   <data name="ImportHelpText" xml:space="preserve">
-    <value>Restaura una copia de tus acciones desde un archivo.</value>
+    <value>Añadir acciones desde un archivo. Una acción que ya está aquí se reemplaza por su copia del archivo.</value>
   </data>
   <data name="MuteKind_Mute" xml:space="preserve">
     <value>Silenciar</value>
@@ -455,7 +455,7 @@ Deseas abrir [https://eartrumpet.app/jmp/fixfonts] ahora?</value>
     <value>Activar/Desactivar el audio</value>
   </data>
   <data name="MuteKind_Unmute" xml:space="preserve">
-    <value>Desilenciar</value>
+    <value>Activar el sonido</value>
   </data>
   <data name="MyActionsText" xml:space="preserve">
     <value>Acciones</value>
@@ -467,7 +467,7 @@ Deseas abrir [https://eartrumpet.app/jmp/fixfonts] ahora?</value>
     <value>(opcional)</value>
   </data>
   <data name="PlaybackDeviceGroupText" xml:space="preserve">
-    <value>Repetir</value>
+    <value>Reproducción</value>
   </data>
   <data name="ProcessCondition_AddText" xml:space="preserve">
     <value>Si un proceso está ejecutándose o no</value>
@@ -476,10 +476,10 @@ Deseas abrir [https://eartrumpet.app/jmp/fixfonts] ahora?</value>
     <value>(introduzca el nombre del proceso)</value>
   </data>
   <data name="ProcessCondition_LinkText" xml:space="preserve">
-    <value>Cuando {Text} {Option}</value>
+    <value>El proceso {Text} {Option}</value>
   </data>
   <data name="ProcessCondition_PromptText" xml:space="preserve">
-    <value>Nombre del proceso (ej. bloc de notas)</value>
+    <value>Nombre del proceso (ej. notepad)</value>
   </data>
   <data name="ProcessEventKind_Start" xml:space="preserve">
     <value>comienza</value>
@@ -500,13 +500,13 @@ Deseas abrir [https://eartrumpet.app/jmp/fixfonts] ahora?</value>
     <value>(introduzca el nombre del proceso)</value>
   </data>
   <data name="ProcessTrigger_LinkText" xml:space="preserve">
-    <value>Cuando {Text} {Option}</value>
+    <value>El proceso {Text} {Option}</value>
   </data>
   <data name="ProcessTrigger_PromptText" xml:space="preserve">
-    <value>Nombre del proceso (ej. bloc de notas)</value>
+    <value>Nombre del proceso (ej. notepad)</value>
   </data>
   <data name="RecordingDeviceGroupText" xml:space="preserve">
-    <value>Grabando</value>
+    <value>Grabación</value>
   </data>
   <data name="RemoveText" xml:space="preserve">
     <value>Remover</value>
@@ -515,31 +515,31 @@ Deseas abrir [https://eartrumpet.app/jmp/fixfonts] ahora?</value>
     <value>(requerido)</value>
   </data>
   <data name="SetAppMuteAction_AddText" xml:space="preserve">
-    <value>Silencia o desilencia una aplicación</value>
+    <value>Silenciar o activar el sonido de una aplicación</value>
   </data>
   <data name="SetAppMuteAction_LinkText" xml:space="preserve">
-    <value>{Option} {App} en {Device}</value>
+    <value>{Option}: {App} en {Device}</value>
   </data>
   <data name="SetAppVolumeAction_AddText" xml:space="preserve">
     <value>Establece el volumen de una aplicación</value>
   </data>
   <data name="SetAppVolumeAction_LinkText" xml:space="preserve">
-    <value>{Option} {App} volumen a {Volume}&#x200B;{Unit} en {Device}</value>
+    <value>{Option} el volumen de {App} a {Volume}&#x200B;{Unit} en {Device}</value>
   </data>
   <data name="SetAppVolumeAction_LinkTextIncrement" xml:space="preserve">
-    <value>{Option} {App} volumen por {Volume}&#x200B;{Unit} en {Device}</value>
+    <value>{Option} el volumen de {App} en {Volume}&#x200B;{Unit} en {Device}</value>
   </data>
   <data name="SetDefaultDeviceAction_AddText" xml:space="preserve">
-    <value>Poner por predeterminado la reproducción</value>
+    <value>Establecer el dispositivo predeterminado</value>
   </data>
   <data name="SetDefaultDeviceAction_LinkText" xml:space="preserve">
-    <value>Establecer {Device} como reproducción predeterminada</value>
+    <value>Establecer {Device} como dispositivo predeterminado</value>
   </data>
   <data name="SetDeviceMuteAction_AddText" xml:space="preserve">
-    <value>Silencia o desilencia un dispositivo</value>
+    <value>Silenciar o activar el sonido de un dispositivo</value>
   </data>
   <data name="SetDeviceMuteAction_LinkText" xml:space="preserve">
-    <value>{Option} {Device}</value>
+    <value>{Option}: {Device}</value>
   </data>
   <data name="SetDeviceMuteAction_LinkTextToggle" xml:space="preserve">
     <value>{Option} en {Device}</value>
@@ -548,10 +548,10 @@ Deseas abrir [https://eartrumpet.app/jmp/fixfonts] ahora?</value>
     <value>Establecer el volumen de un dispositivo</value>
   </data>
   <data name="SetDeviceVolumeAction_LinkText" xml:space="preserve">
-    <value>{Option} {Device} volumen a {Volume}&#x200B;{Unit}</value>
+    <value>{Option} el volumen de {Device} a {Volume}&#x200B;{Unit}</value>
   </data>
   <data name="SetDeviceVolumeAction_LinkTextIncrement" xml:space="preserve">
-    <value>{Option} {Device} volumen a {Volume}&#x200B;{Unit}</value>
+    <value>{Option} el volumen de {Device} en {Volume}&#x200B;{Unit}</value>
   </data>
   <data name="SetVariableAction_AddText" xml:space="preserve">
     <value>Establecer una variable local</value>
@@ -675,5 +675,371 @@ Deseas abrir [https://eartrumpet.app/jmp/fixfonts] ahora?</value>
   </data>
   <data name="SettingsShowFullMixerWindowOnStartup" xml:space="preserve">
     <value>Mostrar la ventana completa del mezclador al iniciar</value>
+  </data>
+  <data name="SettingsLogarithmicScaleMinimum" xml:space="preserve">
+    <value>Mínimo de la escala logarítmica</value>
+  </data>
+  <data name="VolumeUnit_Percentage" xml:space="preserve">
+    <value>%</value>
+  </data>
+  <data name="VolumeUnit_Decibel" xml:space="preserve">
+    <value>dB</value>
+  </data>
+  <data name="AppearanceSettingsPageText" xml:space="preserve">
+    <value>Apariencia</value>
+  </data>
+  <data name="SettingsLayoutDensityText" xml:space="preserve">
+    <value>Tamaño de la ventana de volumen y del mezclador</value>
+  </data>
+  <data name="SettingsLayoutDensityStandard" xml:space="preserve">
+    <value>Estándar</value>
+  </data>
+  <data name="SettingsLayoutDensityCompact" xml:space="preserve">
+    <value>Compacto</value>
+  </data>
+  <data name="SettingsLayoutDensityVeryCompact" xml:space="preserve">
+    <value>Muy compacto</value>
+  </data>
+  <data name="SettingsVisualStyleText" xml:space="preserve">
+    <value>Estilo</value>
+  </data>
+  <data name="SettingsVisualStyleClassic" xml:space="preserve">
+    <value>Windows 10</value>
+  </data>
+  <data name="SettingsVisualStyleModern" xml:space="preserve">
+    <value>Windows 11</value>
+  </data>
+  <data name="SettingsSliderThumbRing" xml:space="preserve">
+    <value>Anillo alrededor del botón del control deslizante</value>
+  </data>
+  <data name="SettingsRunAtStartup" xml:space="preserve">
+    <value>Iniciar EarTrumpet con Windows</value>
+  </data>
+  <data name="SettingsWindowBackdropText" xml:space="preserve">
+    <value>Fondo de la ventana</value>
+  </data>
+  <data name="SettingsWindowBackdropDescription" xml:space="preserve">
+    <value>Material de Windows 11 detrás de la ventana de volumen, el mezclador y los ajustes</value>
+  </data>
+  <data name="SettingsWindowBackdropUnsupportedText" xml:space="preserve">
+    <value>Requiere Windows 11 versión 22H2 o posterior, por lo que se usa un fondo sólido</value>
+  </data>
+  <data name="SettingsWindowBackdropNone" xml:space="preserve">
+    <value>Sólido</value>
+  </data>
+  <data name="SettingsWindowBackdropMica" xml:space="preserve">
+    <value>Mica</value>
+  </data>
+  <data name="SettingsWindowBackdropMicaAlt" xml:space="preserve">
+    <value>Mica Alt</value>
+  </data>
+  <data name="SettingsWindowBackdropAcrylic" xml:space="preserve">
+    <value>Acrílico</value>
+  </data>
+  <data name="SettingsVisualStyleDescription" xml:space="preserve">
+    <value>Aspecto de la ventana de volumen y del mezclador</value>
+  </data>
+  <data name="SettingsLayoutDensityDescription" xml:space="preserve">
+    <value>Altura de las filas y espaciado en la ventana de volumen y el mezclador</value>
+  </data>
+  <data name="AboutModifiedByText" xml:space="preserve">
+    <value>Modificado por {0}</value>
+  </data>
+  <data name="AboutModifiedByLabel" xml:space="preserve">
+    <value>Modificado por</value>
+  </data>
+  <data name="AboutLinksText" xml:space="preserve">
+    <value>Vínculos relacionados</value>
+  </data>
+  <data name="SettingsHotkeyHintText" xml:space="preserve">
+    <value>Haz clic en un campo y pulsa una combinación de teclas. Backspace o Esc quita el atajo.</value>
+  </data>
+  <data name="SettingsUseLegacyEarTrumpetIconDescription" xml:space="preserve">
+    <value>Icono del área de notificación de versiones anteriores de EarTrumpet</value>
+  </data>
+  <data name="SettingsShowRecordingDevicesText" xml:space="preserve">
+    <value>Mostrar los micrófonos en la ventana de volumen</value>
+  </data>
+  <data name="SettingsShowRecordingDevicesDescription" xml:space="preserve">
+    <value>Los dispositivos de grabación y las aplicaciones que los usan</value>
+  </data>
+  <data name="DefaultRecordingDeviceText" xml:space="preserve">
+    <value>Usar siempre el dispositivo de grabación predeterminado</value>
+  </data>
+  <data name="SettingsAppThemeText" xml:space="preserve">
+    <value>Tema</value>
+  </data>
+  <data name="SettingsAppThemeDescription" xml:space="preserve">
+    <value>Colores de las ventanas, la ventana de volumen y los menús de EarTrumpet</value>
+  </data>
+  <data name="SettingsAppThemeSystem" xml:space="preserve">
+    <value>Usar la configuración del sistema</value>
+  </data>
+  <data name="SettingsAppThemeLight" xml:space="preserve">
+    <value>Claro</value>
+  </data>
+  <data name="SettingsAppThemeDark" xml:space="preserve">
+    <value>Oscuro</value>
+  </data>
+  <data name="SettingsWindowsSettingsHeader" xml:space="preserve">
+    <value>Configuración de Windows</value>
+  </data>
+  <data name="SettingsWindowsSoundText" xml:space="preserve">
+    <value>Configuración de sonido</value>
+  </data>
+  <data name="SettingsWindowsMixerText" xml:space="preserve">
+    <value>Mezclador de volumen</value>
+  </data>
+  <data name="SettingsWindowsAppVolumeText" xml:space="preserve">
+    <value>Volumen de aplicaciones</value>
+  </data>
+  <data name="SettingsTrayIconText" xml:space="preserve">
+    <value>Icono del área de notificación</value>
+  </data>
+  <data name="SettingsTrayIconDescription" xml:space="preserve">
+    <value>Los altavoces muestran el volumen y el silencio; «Por tipo de dispositivo» muestra auriculares, auriculares con micrófono o una pantalla cuando el sonido sale por ellos; los demás iconos no cambian</value>
+  </data>
+  <data name="SettingsTrayIconSystem" xml:space="preserve">
+    <value>Altavoz de Windows</value>
+  </data>
+  <data name="SettingsTrayIconFilledSpeaker" xml:space="preserve">
+    <value>Altavoz relleno</value>
+  </data>
+  <data name="SettingsTrayIconLegacy" xml:space="preserve">
+    <value>Icono clásico de EarTrumpet</value>
+  </data>
+  <data name="SettingsTrayIconHeadphones" xml:space="preserve">
+    <value>Auriculares de color</value>
+  </data>
+  <data name="SettingsTrayIconMegaphone" xml:space="preserve">
+    <value>Megáfono de color</value>
+  </data>
+  <data name="SettingsTrayIconHeadphonesWave" xml:space="preserve">
+    <value>Auriculares con sonido</value>
+  </data>
+  <data name="SettingsTrayIconSoundWave" xml:space="preserve">
+    <value>Onda de sonido</value>
+  </data>
+  <data name="SettingsTrayIconSliders" xml:space="preserve">
+    <value>Controles deslizantes de color</value>
+  </data>
+  <data name="SettingsSliderHoverStyleText" xml:space="preserve">
+    <value>Resaltado del control deslizante al pasar el ratón</value>
+  </data>
+  <data name="SettingsSliderHoverStyleDescription" xml:space="preserve">
+    <value>Muestra qué control deslizante cambia la rueda del ratón</value>
+  </data>
+  <data name="SettingsSliderHoverStyleThickRail" xml:space="preserve">
+    <value>Barra más gruesa</value>
+  </data>
+  <data name="SettingsSliderHoverStyleHighlight" xml:space="preserve">
+    <value>Fondo resaltado</value>
+  </data>
+  <data name="SettingsSliderHoverStyleAccentRail" xml:space="preserve">
+    <value>Barra de color</value>
+  </data>
+  <data name="SettingsSliderHoverStyleDot" xml:space="preserve">
+    <value>Solo el botón</value>
+  </data>
+  <data name="SettingsColorMutedSlidersText" xml:space="preserve">
+    <value>Control deslizante rojo al silenciar</value>
+  </data>
+  <data name="SettingsColorMutedSlidersDescription" xml:space="preserve">
+    <value>El control deslizante de un dispositivo o una aplicación silenciados se vuelve rojo, como su icono, en lugar de solo atenuarse</value>
+  </data>
+  <data name="SettingsRecordingDevicesSeparateColumnText" xml:space="preserve">
+    <value>Micrófonos en una columna aparte</value>
+  </data>
+  <data name="SettingsRecordingDevicesSeparateColumnDescription" xml:space="preserve">
+    <value>La ventana de volumen en dos columnas: dispositivos de reproducción a la izquierda, dispositivos de grabación a la derecha</value>
+  </data>
+  <data name="MuteToolTip" xml:space="preserve">
+    <value>Silenciar</value>
+  </data>
+  <data name="UnmuteToolTip" xml:space="preserve">
+    <value>Activar el sonido</value>
+  </data>
+  <data name="HideInFlyoutButtonText" xml:space="preserve">
+    <value>Ocultar en la ventana de volumen</value>
+  </data>
+  <data name="SettingsHiddenItemsPageText" xml:space="preserve">
+    <value>Elementos ocultos</value>
+  </data>
+  <data name="SettingsHiddenItemsDescription" xml:space="preserve">
+    <value>Los dispositivos y aplicaciones ocultos no aparecen en la ventana de volumen, pero el mezclador sigue mostrándolos. El dispositivo predeterminado siempre se muestra. Para ocultar un dispositivo o una aplicación, haz clic con el botón derecho en él en la ventana de volumen y selecciona el ojo tachado.</value>
+  </data>
+  <data name="SettingsHiddenItemsEmptyText" xml:space="preserve">
+    <value>No hay nada oculto</value>
+  </data>
+  <data name="SettingsHiddenItemShowButton" xml:space="preserve">
+    <value>Mostrar</value>
+  </data>
+  <data name="SettingsHiddenItemPlaybackDevice" xml:space="preserve">
+    <value>Dispositivo de reproducción</value>
+  </data>
+  <data name="SettingsHiddenItemRecordingDevice" xml:space="preserve">
+    <value>Micrófono</value>
+  </data>
+  <data name="SettingsHiddenItemApp" xml:space="preserve">
+    <value>Aplicación</value>
+  </data>
+  <data name="SettingsLanguageText" xml:space="preserve">
+    <value>Idioma</value>
+  </data>
+  <data name="SettingsLanguageDescription" xml:space="preserve">
+    <value>Idioma de las ventanas y los menús de EarTrumpet Next</value>
+  </data>
+  <data name="SettingsLanguageAuto" xml:space="preserve">
+    <value>Igual que Windows</value>
+  </data>
+  <data name="SettingsLanguageRestartText" xml:space="preserve">
+    <value>El nuevo idioma se usará después de reiniciar EarTrumpet Next</value>
+  </data>
+  <data name="SettingsLanguageRestartButton" xml:space="preserve">
+    <value>Reiniciar</value>
+  </data>
+  <data name="WelcomeSubtitle" xml:space="preserve">
+    <value>EarTrumpet Next ya está en el área de notificación. Haz clic en su icono para ver el volumen de cada aplicación, o haz clic con el botón derecho para abrir el mezclador y los ajustes.</value>
+  </data>
+  <data name="WelcomeStartButton" xml:space="preserve">
+    <value>Empezar</value>
+  </data>
+  <data name="WelcomePreviousSlide" xml:space="preserve">
+    <value>Anterior</value>
+  </data>
+  <data name="WelcomeNextSlide" xml:space="preserve">
+    <value>Siguiente</value>
+  </data>
+  <data name="WelcomeSlide1Title" xml:space="preserve">
+    <value>Volumen para cada aplicación</value>
+  </data>
+  <data name="WelcomeSlide1Text" xml:space="preserve">
+    <value>Dispositivos y aplicaciones, cada uno con su propio control deslizante e indicador de nivel, con el estilo de Windows 11.</value>
+  </data>
+  <data name="WelcomeSlide2Title" xml:space="preserve">
+    <value>Claro y oscuro</value>
+  </data>
+  <data name="WelcomeSlide2Text" xml:space="preserve">
+    <value>Sigue a Windows, o elige uno en Ajustes &gt; Apariencia.</value>
+  </data>
+  <data name="WelcomeSlide3Title" xml:space="preserve">
+    <value>Micrófonos</value>
+  </data>
+  <data name="WelcomeSlide3Text" xml:space="preserve">
+    <value>Los micrófonos y las aplicaciones que los usan, debajo de los altavoces o en su propia columna.</value>
+  </data>
+  <data name="WelcomeSlide4Title" xml:space="preserve">
+    <value>Mezclador de volumen</value>
+  </data>
+  <data name="WelcomeSlide4Text" xml:space="preserve">
+    <value>Todos los dispositivos uno al lado del otro. Ábrelo desde el menú del icono de la bandeja del sistema.</value>
+  </data>
+  <data name="WelcomeSlide5Title" xml:space="preserve">
+    <value>Hazlo tuyo</value>
+  </data>
+  <data name="WelcomeSlide5Text" xml:space="preserve">
+    <value>Mica, tamaño, idioma, icono de la bandeja del sistema, resaltado de los controles deslizantes, dispositivos y aplicaciones ocultos, y mucho más.</value>
+  </data>
+  <data name="WelcomeSlide6Title" xml:space="preserve">
+    <value>Estilo de Windows 10</value>
+  </data>
+  <data name="WelcomeSlide6Text" xml:space="preserve">
+    <value>¿Prefieres el aspecto clásico de EarTrumpet? Actívalo en Ajustes &gt; Apariencia.</value>
+  </data>
+  <data name="SettingsPlaybackVolumeStepText" xml:space="preserve">
+    <value>Incremento de volumen para el sonido</value>
+  </data>
+  <data name="SettingsPlaybackVolumeStepDescription" xml:space="preserve">
+    <value>Altavoces, auriculares y sus aplicaciones: un clic de la rueda del ratón o una pulsación de los atajos de volumen, de 1 a 100 %</value>
+  </data>
+  <data name="SettingsRecordingVolumeStepText" xml:space="preserve">
+    <value>Incremento de volumen para los micrófonos</value>
+  </data>
+  <data name="SettingsRecordingVolumeStepDescription" xml:space="preserve">
+    <value>Micrófonos y aplicaciones que los usan: un clic de la rueda del ratón, de 1 a 100 %</value>
+  </data>
+  <data name="AppOrDeviceDbFormatAccessibleText" xml:space="preserve">
+    <value>Volumen {Volume} dB - {Name}</value>
+  </data>
+  <data name="MoveMenuNotConnectedDeviceFormat" xml:space="preserve">
+    <value>{0} (no conectado)</value>
+  </data>
+  <data name="MoveMenuUnknownDeviceText" xml:space="preserve">
+    <value>Dispositivo desconocido</value>
+  </data>
+  <data name="DefaultMicrophoneMenuText" xml:space="preserve">
+    <value>Micrófono predeterminado</value>
+  </data>
+  <data name="DefaultOutputDeviceMenuText" xml:space="preserve">
+    <value>Dispositivo de salida predeterminado</value>
+  </data>
+  <data name="ContextMenuNoRecordingDevices" xml:space="preserve">
+    <value>No se encontraron dispositivos de grabación</value>
+  </data>
+  <data name="TrayMenuMixerText" xml:space="preserve">
+    <value>Mezclador de volumen</value>
+  </data>
+  <data name="TrayMenuSettingsText" xml:space="preserve">
+    <value>Ajustes</value>
+  </data>
+  <data name="SettingsShowWindowsLegacyMenuText" xml:space="preserve">
+    <value>Mostrar «Windows Tradicional» en el menú del icono</value>
+  </data>
+  <data name="SettingsShowWindowsLegacyMenuDescription" xml:space="preserve">
+    <value>Un submenú con las antiguas ventanas de sonido de Windows: el antiguo mezclador de volumen, los dispositivos, los sonidos</value>
+  </data>
+  <data name="SettingsChangeCommunicationsDeviceText" xml:space="preserve">
+    <value>Cambiar también el dispositivo de comunicaciones</value>
+  </data>
+  <data name="SettingsChangeCommunicationsDeviceDescription" xml:space="preserve">
+    <value>Un dispositivo elegido en el menú del icono de la bandeja del sistema también pasa a ser el dispositivo de comunicaciones predeterminado, para las llamadas en Discord, Teams, Zoom (altavoces y micrófonos)</value>
+  </data>
+  <data name="ActionsPageDescription" xml:space="preserve">
+    <value>Atajos de teclado y automatización: cuando ocurre algo, EarTrumpet hace lo que hayas configurado — cambia el dispositivo predeterminado, ajusta el volumen o silencia un dispositivo o una aplicación.</value>
+  </data>
+  <data name="ActionsEmptyText" xml:space="preserve">
+    <value>Aún no hay acciones</value>
+  </data>
+  <data name="ActionsEmptyDescription" xml:space="preserve">
+    <value>Crea una con «Nueva acción», por ejemplo, un atajo de teclado que cambie entre los auriculares y los altavoces.</value>
+  </data>
+  <data name="ActionNameText" xml:space="preserve">
+    <value>Nombre</value>
+  </data>
+  <data name="ActionSummaryEmptyText" xml:space="preserve">
+    <value>Aún sin configurar</value>
+  </data>
+  <data name="ImportFailedTitle" xml:space="preserve">
+    <value>No se pudo importar</value>
+  </data>
+  <data name="ImportFailedText" xml:space="preserve">
+    <value>Este archivo no es un archivo de acciones de EarTrumpet, o está dañado.</value>
+  </data>
+  <data name="ImportFailedButtonText" xml:space="preserve">
+    <value>Aceptar</value>
+  </data>
+  <data name="ExportButtonText" xml:space="preserve">
+    <value>Exportar…</value>
+  </data>
+  <data name="ImportButtonText" xml:space="preserve">
+    <value>Importar…</value>
+  </data>
+  <data name="ActionsHotkeyPromptText" xml:space="preserve">
+    <value>Pulsa las teclas, por ejemplo, Ctrl+Alt+1</value>
+  </data>
+  <data name="ActionsVolumeText" xml:space="preserve">
+    <value>Volumen</value>
+  </data>
+  <data name="SettingsNewAppVolumeText" xml:space="preserve">
+    <value>Volumen de las aplicaciones nuevas</value>
+  </data>
+  <data name="SettingsNewAppVolumeDescription" xml:space="preserve">
+    <value>Una aplicación que EarTrumpet ve por primera vez empieza con este volumen en lugar del 100 %. Las aplicaciones que ya conoce mantienen el volumen que Windows recuerda para ellas.</value>
+  </data>
+  <data name="SettingsNewAppVolumeLevelText" xml:space="preserve">
+    <value>Volumen inicial</value>
+  </data>
+  <data name="SettingsTrayIconByDeviceType" xml:space="preserve">
+    <value>Por tipo de dispositivo</value>
   </data>
 </root>

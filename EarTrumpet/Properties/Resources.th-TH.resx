@@ -136,7 +136,7 @@
     <value>ดูเหมือนว่าคุณไม่มีอุปกรณ์เล่นกลับ</value>
   </data>
   <data name="NoDeviceTrayText" xml:space="preserve">
-    <value>EarTrumpe: ไม่มีอุปกรณ์เล่นกลับ</value>
+    <value>EarTrumpet Next: ไม่มีอุปกรณ์เล่นกลับ</value>
   </data>
   <data name="PlaybackDevicesText" xml:space="preserve">
     <value>อุปกรณ์เล่นกลับ</value>
@@ -238,7 +238,7 @@
     <value>ตั้งค่าทางลัดแลัขอความช่ายเหลือ</value>
   </data>
   <data name="SettingsTitle" xml:space="preserve">
-    <value>การตั้งค่า EarTrumpet</value>
+    <value>การตั้งค่า EarTrumpet Next</value>
   </data>
   <data name="ShortcutsPageText" xml:space="preserve">
     <value>ทางลัด</value>
@@ -277,7 +277,7 @@
     <value>ปิด</value>
   </data>
   <data name="WelcomeDialogHeaderText" xml:space="preserve">
-    <value>ขอต้อนัรบสู่ EarTrumpet</value>
+    <value>ยินดีต้อนรับสู่ EarTrumpet Next</value>
   </data>
   <data name="CriticalFailureDialogHeaderText" xml:space="preserve">
     <value>ไม่สามารถเริ่ม EarTrumpet ได้</value>
@@ -321,10 +321,10 @@
     <value>{App} {Option} บน {Device}</value>
   </data>
   <data name="AudioAppEventKind_Added" xml:space="preserve">
-    <value>ได้เพิ่ม</value>
+    <value>ถูกเพิ่ม</value>
   </data>
   <data name="AudioAppEventKind_Muted" xml:space="preserve">
-    <value>ได้ปิดเสียง</value>
+    <value>ถูกปิดเสียง</value>
   </data>
   <data name="AudioAppEventKind_NotPlayingSound" xml:space="preserve">
     <value>หยุดเล่นเสียง</value>
@@ -333,22 +333,22 @@
     <value>เริ่มเล่นเสียง</value>
   </data>
   <data name="AudioAppEventKind_Removed" xml:space="preserve">
-    <value>ได้เอาออก</value>
+    <value>ถูกเอาออก</value>
   </data>
   <data name="AudioAppEventKind_Unmuted" xml:space="preserve">
-    <value>ได้เปิดเสียง</value>
+    <value>ถูกเปิดเสียง</value>
   </data>
   <data name="AudioDeviceEventKind_Added" xml:space="preserve">
-    <value>ได้เพิ่ม</value>
+    <value>ถูกเพิ่ม</value>
   </data>
   <data name="AudioDeviceEventKind_BecomingDefault" xml:space="preserve">
-    <value>ให้เป็นค่าเริ่มต้น</value>
+    <value>กลายเป็นค่าเริ่มต้น</value>
   </data>
   <data name="AudioDeviceEventKind_LeavingDefault" xml:space="preserve">
-    <value>ปล่อยให้เป็นค่าเริ่มต้น</value>
+    <value>เลิกเป็นค่าเริ่มต้น</value>
   </data>
   <data name="AudioDeviceEventKind_Removed" xml:space="preserve">
-    <value>ได้เอาออก</value>
+    <value>ถูกเอาออก</value>
   </data>
   <data name="BoolValue_False" xml:space="preserve">
     <value>ไม่จริง</value>
@@ -366,19 +366,19 @@
     <value>และ</value>
   </data>
   <data name="ConditionsHelpText" xml:space="preserve">
-    <value>ตั้งค่าการกรองมันไม่จำเป็นแต่มันทำให้คุณสร้างการกระทำขั้นสูงได้ เงื่อนไขควรตั้งเป็นจริงก่อนการดำเนินการ</value>
+    <value>ไม่บังคับ การกระทำจะทำงานเมื่อเป็นไปตามเงื่อนไขทั้งหมดนี้เท่านั้น</value>
   </data>
   <data name="ConditionVerbText" xml:space="preserve">
-    <value>ตัวกรองขั้นสูง</value>
+    <value>เฉพาะเมื่อ</value>
   </data>
   <data name="ContextMenuTrigger_AddText" xml:space="preserve">
-    <value>ฉันใช้การกระทำนี้ในเมนู</value>
+    <value>เลือกการกระทำนี้จากเมนูของไอคอนในถาดระบบ</value>
   </data>
   <data name="ContextMenuTrigger_LinkText" xml:space="preserve">
-    <value>ฉันใช้การกระทำนี้ในเมนู</value>
+    <value>เลือกการกระทำนี้จากเมนูของไอคอนในถาดระบบ</value>
   </data>
   <data name="DefaultDeviceCondition_AddText" xml:space="preserve">
-    <value>ถ้าอุปกรณ์เล่นกลับเป็นหรือไม่เป็น</value>
+    <value>ถ้าอุปกรณ์เป็นหรือไม่เป็นอุปกรณ์ค่าเริ่มต้น</value>
   </data>
   <data name="DefaultDeviceCondition_LinkText" xml:space="preserve">
     <value>{Device} {Option} อุปกรณ์ค่าเริ่มต้น</value>
@@ -408,7 +408,7 @@
     <value>EarTrumpet เริ่มหรือจบ</value>
   </data>
   <data name="EventTrigger_LinkText" xml:space="preserve">
-    <value> EarTrumpet {Option}</value>
+    <value>EarTrumpet {Option}</value>
   </data>
   <data name="EveryAppText" xml:space="preserve">
     <value>ทุกแอป</value>
@@ -423,13 +423,13 @@
     <value>แอปเบื้องหน้า</value>
   </data>
   <data name="HotkeyTrigger_AddText" xml:space="preserve">
-    <value>ปุ่มลัดถูกกด</value>
+    <value>มีการกดปุ่มลัด</value>
   </data>
   <data name="HotkeyTrigger_EmptyText" xml:space="preserve">
     <value>(เลือกปุ่มลัด)</value>
   </data>
   <data name="HotkeyTrigger_LinkText" xml:space="preserve">
-    <value>{Hotkey} ถูกกด</value>
+    <value>มีการกด {Hotkey}</value>
   </data>
   <data name="ImportAndExportTitle" xml:space="preserve">
     <value>นำเข้าและส่งออก</value>
@@ -438,7 +438,7 @@
     <value>นำเข้า</value>
   </data>
   <data name="ImportHelpText" xml:space="preserve">
-    <value>กู้คืนสำเนาการกระทำของคุณจากไฟล์</value>
+    <value>เพิ่มการกระทำจากไฟล์ การกระทำที่มีอยู่แล้วที่นี่จะถูกแทนที่ด้วยสำเนาจากไฟล์</value>
   </data>
   <data name="MuteKind_Mute" xml:space="preserve">
     <value>ปิดเสียง</value>
@@ -453,22 +453,22 @@
     <value>การกระทำ</value>
   </data>
   <data name="NewActionText" xml:space="preserve">
-    <value>เพิ่มการกระทำ</value>
+    <value>การกระทำใหม่</value>
   </data>
   <data name="OptionalText" xml:space="preserve">
     <value>(เพิ่มเติม)</value>
   </data>
   <data name="PlaybackDeviceGroupText" xml:space="preserve">
-    <value>เล่น</value>
+    <value>การเล่น</value>
   </data>
   <data name="ProcessCondition_AddText" xml:space="preserve">
-    <value>ถ้ากระบวนการวิ่งหรือไม่</value>
+    <value>ถ้ากระบวนการทำงานอยู่หรือไม่</value>
   </data>
   <data name="ProcessCondition_EmptyText" xml:space="preserve">
-    <value>(ใช่ชื่อของกระบวนการ)</value>
+    <value>(ใส่ชื่อกระบวนการ)</value>
   </data>
   <data name="ProcessCondition_LinkText" xml:space="preserve">
-    <value>เมื่อ {Text} {Option}</value>
+    <value>กระบวนการ {Text} {Option}</value>
   </data>
   <data name="ProcessCondition_PromptText" xml:space="preserve">
     <value>ชื่อกระบวนการ (เช่น notepad)</value>
@@ -489,16 +489,16 @@
     <value>กระบวนการเริ่มหรือจบ</value>
   </data>
   <data name="ProcessTrigger_EmptyText" xml:space="preserve">
-    <value>(ใช่ชื่อของกระบวนการ)</value>
+    <value>(ใส่ชื่อกระบวนการ)</value>
   </data>
   <data name="ProcessTrigger_LinkText" xml:space="preserve">
-    <value>เมื่อ {Text} {Option}</value>
+    <value>กระบวนการ {Text} {Option}</value>
   </data>
   <data name="ProcessTrigger_PromptText" xml:space="preserve">
     <value>ชื่อกระบวนการ (เช่น notepad)</value>
   </data>
   <data name="RecordingDeviceGroupText" xml:space="preserve">
-    <value>กำลังบันทึก</value>
+    <value>การบันทึก</value>
   </data>
   <data name="RemoveText" xml:space="preserve">
     <value>เอาออก</value>
@@ -516,16 +516,16 @@
     <value>ปรับความดังของแอป</value>
   </data>
   <data name="SetAppVolumeAction_LinkText" xml:space="preserve">
-    <value>{Option} {App} ปรับเสียงไป {Volume}&#x200B;{Unit} บน {Device}</value>
+    <value>{Option} ระดับเสียงของ {App} เป็น {Volume}&#x200B;{Unit} บน {Device}</value>
   </data>
   <data name="SetAppVolumeAction_LinkTextIncrement" xml:space="preserve">
-    <value>{Option} {App} ปรับเสียงให้ {Volume}&#x200B;{Unit} บน {Device}</value>
+    <value>ปรับระดับเสียงของ {App} {Option} {Volume}&#x200B;{Unit} บน {Device}</value>
   </data>
   <data name="SetDefaultDeviceAction_AddText" xml:space="preserve">
-    <value>ตั้งให้เป็นอุปกรณ์ค่าเริ่มต้น</value>
+    <value>ตั้งอุปกรณ์ค่าเริ่มต้น</value>
   </data>
   <data name="SetDefaultDeviceAction_LinkText" xml:space="preserve">
-    <value>ตั้ง {Device} นี้เป็นตัวเล่นเสียงค่าเริ่มต้น</value>
+    <value>ตั้ง {Device} เป็นอุปกรณ์ค่าเริ่มต้น</value>
   </data>
   <data name="SetDeviceMuteAction_AddText" xml:space="preserve">
     <value>ปิดหรือเปิดเสียงอุปกรณ์</value>
@@ -540,10 +540,10 @@
     <value>ปรับเสียงของอุปกรณ์</value>
   </data>
   <data name="SetDeviceVolumeAction_LinkText" xml:space="preserve">
-    <value>{Option} {Device} ปรับเสียงไป {Volume}&#x200B;{Unit}</value>
+    <value>{Option} ระดับเสียงของ {Device} เป็น {Volume}&#x200B;{Unit}</value>
   </data>
   <data name="SetDeviceVolumeAction_LinkTextIncrement" xml:space="preserve">
-    <value>{Option} {Device} ปรับเสียงให้ {Volume}&#x200B;{Unit}</value>
+    <value>ปรับระดับเสียงของ {Device} {Option} {Volume}&#x200B;{Unit}</value>
   </data>
   <data name="SetVariableAction_AddText" xml:space="preserve">
     <value>ตั้งตัวแปรภายใน</value>
@@ -627,7 +627,7 @@
     <value>ลบการกระทำนี้</value>
   </data>
   <data name="RemoveActionDescriptionText" xml:space="preserve">
-    <value>การกระทำนี้ไม่สามารถยกเลิกได้</value>
+    <value>การลบนี้ไม่สามารถเลิกทำได้</value>
   </data>
   <data name="RemoveActionHeadingText" xml:space="preserve">
     <value>เอาการกระทำออก</value>
@@ -643,5 +643,403 @@
   </data>
   <data name="SettingsAbsoluteVolumeUpText" xml:space="preserve">
     <value>เพิ่มเสียงทุกอุปกรณ์</value>
+  </data>
+  <data name="MissingPoliciesDialogHeaderText" xml:space="preserve">
+    <value>EarTrumpet Next</value>
+  </data>
+  <data name="MissingPoliciesHelpText" xml:space="preserve">
+    <value>Windows ไม่มีรายการในรีจิสทรีที่จำเป็น ทำให้ EarTrumpet เริ่มทำงานโดยอัตโนมัติไม่ได้
+
+เปิด [https://eartrumpet.app/jmp/fixstartup] เพื่อแก้ไขปัญหานี้หรือไม่</value>
+  </data>
+  <data name="OpenAppsVolume_Windows10_Text" xml:space="preserve">
+    <value>ระดับเสียงของแอปและการกำหนดลักษณะอุปกรณ์</value>
+  </data>
+  <data name="OpenAppsVolume_Windows11_Text" xml:space="preserve">
+    <value>วอลลุ่มมิกเซอร์ (การตั้งค่า Windows)</value>
+  </data>
+  <data name="MouseSettingsPageText" xml:space="preserve">
+    <value>การตั้งค่าเมาส์</value>
+  </data>
+  <data name="SettingsUseScrollWheelInTray" xml:space="preserve">
+    <value>ใช้ล้อเลื่อนเพื่อปรับระดับเสียงขณะชี้เมาส์ที่ไอคอน EarTrumpet</value>
+  </data>
+  <data name="SettingsUseGlobalMouseWheelHook" xml:space="preserve">
+    <value>ใช้ล้อเลื่อนเพื่อปรับระดับเสียงขณะเปิดหน้าต่างระดับเสียง</value>
+  </data>
+  <data name="CommunitySettingsPageText" xml:space="preserve">
+    <value>การตั้งค่าจากชุมชน</value>
+  </data>
+  <data name="SettingsUseLogarithmicVolume" xml:space="preserve">
+    <value>ใช้สเกลระดับเสียงแบบลอการิทึม</value>
+  </data>
+  <data name="SettingsShowFullMixerWindowOnStartup" xml:space="preserve">
+    <value>แสดงหน้าต่างมิกเซอร์แบบเต็มเมื่อเริ่มต้น</value>
+  </data>
+  <data name="SettingsLogarithmicScaleMinimum" xml:space="preserve">
+    <value>ค่าต่ำสุดของสเกลลอการิทึม</value>
+  </data>
+  <data name="VolumeUnit_Percentage" xml:space="preserve">
+    <value>%</value>
+  </data>
+  <data name="VolumeUnit_Decibel" xml:space="preserve">
+    <value>dB</value>
+  </data>
+  <data name="AppearanceSettingsPageText" xml:space="preserve">
+    <value>ลักษณะที่ปรากฏ</value>
+  </data>
+  <data name="SettingsLayoutDensityText" xml:space="preserve">
+    <value>ขนาดหน้าต่างระดับเสียงและมิกเซอร์</value>
+  </data>
+  <data name="SettingsLayoutDensityStandard" xml:space="preserve">
+    <value>มาตรฐาน</value>
+  </data>
+  <data name="SettingsLayoutDensityCompact" xml:space="preserve">
+    <value>กะทัดรัด</value>
+  </data>
+  <data name="SettingsLayoutDensityVeryCompact" xml:space="preserve">
+    <value>กะทัดรัดมาก</value>
+  </data>
+  <data name="SettingsVisualStyleText" xml:space="preserve">
+    <value>สไตล์</value>
+  </data>
+  <data name="SettingsVisualStyleClassic" xml:space="preserve">
+    <value>Windows 10</value>
+  </data>
+  <data name="SettingsVisualStyleModern" xml:space="preserve">
+    <value>Windows 11</value>
+  </data>
+  <data name="SettingsSliderThumbRing" xml:space="preserve">
+    <value>วงแหวนรอบปุ่มของแถบเลื่อน</value>
+  </data>
+  <data name="SettingsRunAtStartup" xml:space="preserve">
+    <value>เริ่ม EarTrumpet พร้อมกับ Windows</value>
+  </data>
+  <data name="SettingsWindowBackdropText" xml:space="preserve">
+    <value>พื้นหลังหน้าต่าง</value>
+  </data>
+  <data name="SettingsWindowBackdropDescription" xml:space="preserve">
+    <value>วัสดุของ Windows 11 ด้านหลังหน้าต่างระดับเสียง มิกเซอร์ และการตั้งค่า</value>
+  </data>
+  <data name="SettingsWindowBackdropUnsupportedText" xml:space="preserve">
+    <value>ต้องใช้ Windows 11 เวอร์ชัน 22H2 ขึ้นไป จึงใช้พื้นหลังสีทึบแทน</value>
+  </data>
+  <data name="SettingsWindowBackdropNone" xml:space="preserve">
+    <value>สีทึบ</value>
+  </data>
+  <data name="SettingsWindowBackdropMica" xml:space="preserve">
+    <value>Mica</value>
+  </data>
+  <data name="SettingsWindowBackdropMicaAlt" xml:space="preserve">
+    <value>Mica Alt</value>
+  </data>
+  <data name="SettingsWindowBackdropAcrylic" xml:space="preserve">
+    <value>อะคริลิก</value>
+  </data>
+  <data name="SettingsVisualStyleDescription" xml:space="preserve">
+    <value>รูปลักษณ์ของหน้าต่างระดับเสียงและมิกเซอร์</value>
+  </data>
+  <data name="SettingsLayoutDensityDescription" xml:space="preserve">
+    <value>ความสูงของแถวและระยะห่างในหน้าต่างระดับเสียงและมิกเซอร์</value>
+  </data>
+  <data name="AboutModifiedByText" xml:space="preserve">
+    <value>ปรับปรุงโดย {0}</value>
+  </data>
+  <data name="AboutModifiedByLabel" xml:space="preserve">
+    <value>ปรับปรุงโดย</value>
+  </data>
+  <data name="AboutLinksText" xml:space="preserve">
+    <value>ลิงก์ที่เกี่ยวข้อง</value>
+  </data>
+  <data name="SettingsHotkeyHintText" xml:space="preserve">
+    <value>คลิกช่องแล้วกดแป้นผสม Backspace หรือ Esc จะลบทางลัดออก</value>
+  </data>
+  <data name="SettingsUseLegacyEarTrumpetIconDescription" xml:space="preserve">
+    <value>ไอคอนในพื้นที่แจ้งเตือนจาก EarTrumpet เวอร์ชันก่อนหน้า</value>
+  </data>
+  <data name="SettingsShowRecordingDevicesText" xml:space="preserve">
+    <value>แสดงไมโครโฟนในหน้าต่างระดับเสียง</value>
+  </data>
+  <data name="SettingsShowRecordingDevicesDescription" xml:space="preserve">
+    <value>อุปกรณ์บันทึกเสียงและแอปที่ใช้อุปกรณ์เหล่านั้น</value>
+  </data>
+  <data name="DefaultRecordingDeviceText" xml:space="preserve">
+    <value>ใช้อุปกรณ์บันทึกเสียงค่าเริ่มต้นทุกครั้ง</value>
+  </data>
+  <data name="SettingsAppThemeText" xml:space="preserve">
+    <value>ธีม</value>
+  </data>
+  <data name="SettingsAppThemeDescription" xml:space="preserve">
+    <value>สีของหน้าต่าง หน้าต่างระดับเสียง และเมนูของ EarTrumpet</value>
+  </data>
+  <data name="SettingsAppThemeSystem" xml:space="preserve">
+    <value>ใช้การตั้งค่าระบบ</value>
+  </data>
+  <data name="SettingsAppThemeLight" xml:space="preserve">
+    <value>สว่าง</value>
+  </data>
+  <data name="SettingsAppThemeDark" xml:space="preserve">
+    <value>มืด</value>
+  </data>
+  <data name="SettingsWindowsSettingsHeader" xml:space="preserve">
+    <value>การตั้งค่า Windows</value>
+  </data>
+  <data name="SettingsWindowsSoundText" xml:space="preserve">
+    <value>การตั้งค่าเสียง</value>
+  </data>
+  <data name="SettingsWindowsMixerText" xml:space="preserve">
+    <value>วอลลุ่มมิกเซอร์</value>
+  </data>
+  <data name="SettingsWindowsAppVolumeText" xml:space="preserve">
+    <value>ระดับเสียงของแอป</value>
+  </data>
+  <data name="SettingsTrayIconText" xml:space="preserve">
+    <value>ไอคอนในพื้นที่แจ้งเตือน</value>
+  </data>
+  <data name="SettingsTrayIconDescription" xml:space="preserve">
+    <value>ไอคอนลำโพงแสดงระดับเสียงและการปิดเสียง “ตามประเภทอุปกรณ์” แสดงหูฟัง ชุดหูฟัง หรือจอแสดงผลเมื่อเสียงออกทางอุปกรณ์นั้น ส่วนไอคอนอื่นไม่เปลี่ยนแปลง</value>
+  </data>
+  <data name="SettingsTrayIconSystem" xml:space="preserve">
+    <value>ลำโพงของ Windows</value>
+  </data>
+  <data name="SettingsTrayIconFilledSpeaker" xml:space="preserve">
+    <value>ลำโพงแบบทึบ</value>
+  </data>
+  <data name="SettingsTrayIconLegacy" xml:space="preserve">
+    <value>ไอคอน EarTrumpet แบบคลาสสิก</value>
+  </data>
+  <data name="SettingsTrayIconHeadphones" xml:space="preserve">
+    <value>หูฟังสี</value>
+  </data>
+  <data name="SettingsTrayIconMegaphone" xml:space="preserve">
+    <value>โทรโข่งสี</value>
+  </data>
+  <data name="SettingsTrayIconHeadphonesWave" xml:space="preserve">
+    <value>หูฟังพร้อมเสียง</value>
+  </data>
+  <data name="SettingsTrayIconSoundWave" xml:space="preserve">
+    <value>คลื่นเสียง</value>
+  </data>
+  <data name="SettingsTrayIconSliders" xml:space="preserve">
+    <value>แถบเลื่อนสี</value>
+  </data>
+  <data name="SettingsSliderHoverStyleText" xml:space="preserve">
+    <value>ไฮไลต์แถบเลื่อนเมื่อชี้เมาส์</value>
+  </data>
+  <data name="SettingsSliderHoverStyleDescription" xml:space="preserve">
+    <value>แสดงว่าล้อเมาส์กำลังปรับแถบเลื่อนใด</value>
+  </data>
+  <data name="SettingsSliderHoverStyleThickRail" xml:space="preserve">
+    <value>รางหนาขึ้น</value>
+  </data>
+  <data name="SettingsSliderHoverStyleHighlight" xml:space="preserve">
+    <value>ไฮไลต์พื้นหลัง</value>
+  </data>
+  <data name="SettingsSliderHoverStyleAccentRail" xml:space="preserve">
+    <value>รางสี</value>
+  </data>
+  <data name="SettingsSliderHoverStyleDot" xml:space="preserve">
+    <value>เฉพาะปุ่ม</value>
+  </data>
+  <data name="SettingsColorMutedSlidersText" xml:space="preserve">
+    <value>แถบเลื่อนระดับเสียงสีแดงเมื่อปิดเสียง</value>
+  </data>
+  <data name="SettingsColorMutedSlidersDescription" xml:space="preserve">
+    <value>แถบเลื่อนของอุปกรณ์หรือแอปที่ปิดเสียงจะเปลี่ยนเป็นสีแดงเหมือนไอคอน แทนที่จะแค่จางลง</value>
+  </data>
+  <data name="SettingsRecordingDevicesSeparateColumnText" xml:space="preserve">
+    <value>ไมโครโฟนในคอลัมน์แยก</value>
+  </data>
+  <data name="SettingsRecordingDevicesSeparateColumnDescription" xml:space="preserve">
+    <value>หน้าต่างระดับเสียงแบบสองคอลัมน์: อุปกรณ์เล่นกลับทางซ้าย อุปกรณ์บันทึกเสียงทางขวา</value>
+  </data>
+  <data name="MuteToolTip" xml:space="preserve">
+    <value>ปิดเสียง</value>
+  </data>
+  <data name="UnmuteToolTip" xml:space="preserve">
+    <value>เปิดเสียง</value>
+  </data>
+  <data name="HideInFlyoutButtonText" xml:space="preserve">
+    <value>ซ่อนจากหน้าต่างระดับเสียง</value>
+  </data>
+  <data name="SettingsHiddenItemsPageText" xml:space="preserve">
+    <value>รายการที่ซ่อน</value>
+  </data>
+  <data name="SettingsHiddenItemsDescription" xml:space="preserve">
+    <value>อุปกรณ์และแอปที่ซ่อนไว้จะไม่ปรากฏในหน้าต่างระดับเสียง แต่ยังแสดงในมิกเซอร์ อุปกรณ์ค่าเริ่มต้นจะแสดงเสมอ หากต้องการซ่อนอุปกรณ์หรือแอป ให้คลิกขวาที่รายการนั้นในหน้าต่างระดับเสียงแล้วเลือกรูปตาที่มีขีดฆ่า</value>
+  </data>
+  <data name="SettingsHiddenItemsEmptyText" xml:space="preserve">
+    <value>ไม่มีรายการที่ซ่อน</value>
+  </data>
+  <data name="SettingsHiddenItemShowButton" xml:space="preserve">
+    <value>แสดง</value>
+  </data>
+  <data name="SettingsHiddenItemPlaybackDevice" xml:space="preserve">
+    <value>อุปกรณ์เล่นกลับ</value>
+  </data>
+  <data name="SettingsHiddenItemRecordingDevice" xml:space="preserve">
+    <value>ไมโครโฟน</value>
+  </data>
+  <data name="SettingsHiddenItemApp" xml:space="preserve">
+    <value>แอป</value>
+  </data>
+  <data name="SettingsLanguageText" xml:space="preserve">
+    <value>ภาษา</value>
+  </data>
+  <data name="SettingsLanguageDescription" xml:space="preserve">
+    <value>ภาษาของหน้าต่างและเมนูของ EarTrumpet Next</value>
+  </data>
+  <data name="SettingsLanguageAuto" xml:space="preserve">
+    <value>เหมือนกับ Windows</value>
+  </data>
+  <data name="SettingsLanguageRestartText" xml:space="preserve">
+    <value>ภาษาใหม่จะใช้งานได้หลังจากรีสตาร์ท EarTrumpet Next</value>
+  </data>
+  <data name="SettingsLanguageRestartButton" xml:space="preserve">
+    <value>รีสตาร์ท</value>
+  </data>
+  <data name="WelcomeSubtitle" xml:space="preserve">
+    <value>EarTrumpet Next อยู่ในพื้นที่แจ้งเตือนแล้ว คลิกไอคอนเพื่อปรับระดับเสียงของทุกแอป หรือคลิกขวาเพื่อเปิดมิกเซอร์และการตั้งค่า</value>
+  </data>
+  <data name="WelcomeStartButton" xml:space="preserve">
+    <value>เริ่มต้นใช้งาน</value>
+  </data>
+  <data name="WelcomePreviousSlide" xml:space="preserve">
+    <value>ก่อนหน้า</value>
+  </data>
+  <data name="WelcomeNextSlide" xml:space="preserve">
+    <value>ถัดไป</value>
+  </data>
+  <data name="WelcomeSlide1Title" xml:space="preserve">
+    <value>ระดับเสียงของทุกแอป</value>
+  </data>
+  <data name="WelcomeSlide1Text" xml:space="preserve">
+    <value>อุปกรณ์และแอปแต่ละรายการมีแถบเลื่อนและมาตรวัดระดับเสียงของตัวเอง ในสไตล์ Windows 11</value>
+  </data>
+  <data name="WelcomeSlide2Title" xml:space="preserve">
+    <value>สว่างและมืด</value>
+  </data>
+  <data name="WelcomeSlide2Text" xml:space="preserve">
+    <value>ตาม Windows หรือเลือกเองใน การตั้งค่า &gt; ลักษณะที่ปรากฏ</value>
+  </data>
+  <data name="WelcomeSlide3Title" xml:space="preserve">
+    <value>ไมโครโฟน</value>
+  </data>
+  <data name="WelcomeSlide3Text" xml:space="preserve">
+    <value>ไมโครโฟนและแอปที่ใช้งาน อยู่ใต้ลำโพงหรือในคอลัมน์ของตัวเอง</value>
+  </data>
+  <data name="WelcomeSlide4Title" xml:space="preserve">
+    <value>วอลลุ่มมิกเซอร์</value>
+  </data>
+  <data name="WelcomeSlide4Text" xml:space="preserve">
+    <value>อุปกรณ์ทั้งหมดเรียงเคียงกัน เปิดได้จากเมนูของไอคอนในถาดระบบ</value>
+  </data>
+  <data name="WelcomeSlide5Title" xml:space="preserve">
+    <value>ปรับแต่งตามใจคุณ</value>
+  </data>
+  <data name="WelcomeSlide5Text" xml:space="preserve">
+    <value>Mica ขนาด ภาษา ไอคอนในถาดระบบ ไฮไลต์แถบเลื่อน อุปกรณ์และแอปที่ซ่อน และอื่นๆ อีกมากมาย</value>
+  </data>
+  <data name="WelcomeSlide6Title" xml:space="preserve">
+    <value>สไตล์ Windows 10</value>
+  </data>
+  <data name="WelcomeSlide6Text" xml:space="preserve">
+    <value>ชอบรูปลักษณ์ EarTrumpet แบบคลาสสิกใช่ไหม เปลี่ยนได้ใน การตั้งค่า &gt; ลักษณะที่ปรากฏ</value>
+  </data>
+  <data name="SettingsPlaybackVolumeStepText" xml:space="preserve">
+    <value>ขั้นการปรับระดับเสียงสำหรับการเล่น</value>
+  </data>
+  <data name="SettingsPlaybackVolumeStepDescription" xml:space="preserve">
+    <value>ลำโพง หูฟัง และแอปของอุปกรณ์เหล่านั้น: หมุนล้อเมาส์หนึ่งขั้นหรือกดทางลัดระดับเสียงหนึ่งครั้ง ตั้งแต่ 1 ถึง 100%</value>
+  </data>
+  <data name="SettingsRecordingVolumeStepText" xml:space="preserve">
+    <value>ขั้นการปรับระดับเสียงสำหรับไมโครโฟน</value>
+  </data>
+  <data name="SettingsRecordingVolumeStepDescription" xml:space="preserve">
+    <value>ไมโครโฟนและแอปที่ใช้งาน: หมุนล้อเมาส์หนึ่งขั้น ตั้งแต่ 1 ถึง 100%</value>
+  </data>
+  <data name="AppOrDeviceDbFormatAccessibleText" xml:space="preserve">
+    <value>"ระดับเสียง {Volume} dB - {Name}"</value>
+  </data>
+  <data name="MoveMenuNotConnectedDeviceFormat" xml:space="preserve">
+    <value>{0} (ไม่ได้เชื่อมต่อ)</value>
+  </data>
+  <data name="MoveMenuUnknownDeviceText" xml:space="preserve">
+    <value>อุปกรณ์ที่ไม่รู้จัก</value>
+  </data>
+  <data name="DefaultMicrophoneMenuText" xml:space="preserve">
+    <value>ไมโครโฟนค่าเริ่มต้น</value>
+  </data>
+  <data name="DefaultOutputDeviceMenuText" xml:space="preserve">
+    <value>อุปกรณ์เอาต์พุตค่าเริ่มต้น</value>
+  </data>
+  <data name="ContextMenuNoRecordingDevices" xml:space="preserve">
+    <value>ไม่พบอุปกรณ์บันทึกเสียง</value>
+  </data>
+  <data name="TrayMenuMixerText" xml:space="preserve">
+    <value>วอลลุ่มมิกเซอร์</value>
+  </data>
+  <data name="TrayMenuSettingsText" xml:space="preserve">
+    <value>การตั้งค่า</value>
+  </data>
+  <data name="SettingsShowWindowsLegacyMenuText" xml:space="preserve">
+    <value>แสดง “วินโดว์เลกาซี่” ในเมนูของไอคอนในถาดระบบ</value>
+  </data>
+  <data name="SettingsShowWindowsLegacyMenuDescription" xml:space="preserve">
+    <value>เมนูย่อยที่มีหน้าต่างเสียงแบบเก่าของ Windows: วอลลุ่มมิกเซอร์แบบเก่า อุปกรณ์ เสียง</value>
+  </data>
+  <data name="SettingsChangeCommunicationsDeviceText" xml:space="preserve">
+    <value>เปลี่ยนอุปกรณ์การสื่อสารด้วย</value>
+  </data>
+  <data name="SettingsChangeCommunicationsDeviceDescription" xml:space="preserve">
+    <value>อุปกรณ์ที่เลือกในเมนูของไอคอนในถาดระบบจะเป็นอุปกรณ์การสื่อสารค่าเริ่มต้นด้วย สำหรับการโทรใน Discord, Teams, Zoom (ลำโพงและไมโครโฟน)</value>
+  </data>
+  <data name="ActionsPageDescription" xml:space="preserve">
+    <value>ปุ่มลัดและระบบอัตโนมัติ: เมื่อมีบางอย่างเกิดขึ้น EarTrumpet จะทำตามที่คุณตั้งไว้ — สลับอุปกรณ์ค่าเริ่มต้น เปลี่ยนระดับเสียง หรือปิดเสียงอุปกรณ์หรือแอป</value>
+  </data>
+  <data name="ActionsEmptyText" xml:space="preserve">
+    <value>ยังไม่มีการกระทำ</value>
+  </data>
+  <data name="ActionsEmptyDescription" xml:space="preserve">
+    <value>สร้างด้วย “การกระทำใหม่” เช่น ปุ่มลัดที่สลับระหว่างหูฟังกับลำโพง</value>
+  </data>
+  <data name="ActionNameText" xml:space="preserve">
+    <value>ชื่อ</value>
+  </data>
+  <data name="ActionSummaryEmptyText" xml:space="preserve">
+    <value>ยังไม่ได้ตั้งค่า</value>
+  </data>
+  <data name="ImportFailedTitle" xml:space="preserve">
+    <value>นำเข้าไม่ได้</value>
+  </data>
+  <data name="ImportFailedText" xml:space="preserve">
+    <value>ไฟล์นี้ไม่ใช่ไฟล์การกระทำของ EarTrumpet หรือไฟล์เสียหาย</value>
+  </data>
+  <data name="ImportFailedButtonText" xml:space="preserve">
+    <value>ตกลง</value>
+  </data>
+  <data name="ExportButtonText" xml:space="preserve">
+    <value>ส่งออก…</value>
+  </data>
+  <data name="ImportButtonText" xml:space="preserve">
+    <value>นำเข้า…</value>
+  </data>
+  <data name="ActionsHotkeyPromptText" xml:space="preserve">
+    <value>กดแป้น เช่น Ctrl+Alt+1</value>
+  </data>
+  <data name="ActionsVolumeText" xml:space="preserve">
+    <value>ระดับเสียง</value>
+  </data>
+  <data name="SettingsNewAppVolumeText" xml:space="preserve">
+    <value>ระดับเสียงของแอปใหม่</value>
+  </data>
+  <data name="SettingsNewAppVolumeDescription" xml:space="preserve">
+    <value>แอปที่ EarTrumpet พบเป็นครั้งแรกจะเริ่มที่ระดับเสียงนี้แทน 100% ส่วนแอปที่รู้จักอยู่แล้วจะใช้ระดับเสียงที่ Windows จำไว้ให้</value>
+  </data>
+  <data name="SettingsNewAppVolumeLevelText" xml:space="preserve">
+    <value>ระดับเสียงเริ่มต้นของแอป</value>
+  </data>
+  <data name="SettingsTrayIconByDeviceType" xml:space="preserve">
+    <value>ตามประเภทอุปกรณ์</value>
   </data>
 </root>

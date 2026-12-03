@@ -101,7 +101,10 @@
     </Window.Resources>
     <Grid x:Name="LayoutRoot">
         <ScrollViewer Name="BaseVisual" VerticalScrollBarVisibility="Auto">
-            <Grid Name="ContentGrid" VerticalAlignment="Top">
+            <!--  Transparent, not empty: an app dragged over a gap between the devices is still over the window (AppDragDrop)  -->
+            <Grid Name="ContentGrid"
+                  VerticalAlignment="Top"
+                  Background="Transparent">
                 <Grid.RowDefinitions>
                     <RowDefinition Height="Auto" />
                     <RowDefinition Height="Auto" />
@@ -323,5 +326,13 @@
                       Style="{StaticResource AppPopup}">
             <ContentControl Content="{Binding Dialog.Focused}" />
         </ctl:AppPopup>
+        <!--  An app dragged to another device: its icon follows the pointer (AppDragDrop)  -->
+        <Canvas x:Name="DragLayer"
+                ClipToBounds="True"
+                IsHitTestVisible="False">
+            <Rectangle x:Name="DragGhost"
+                       Opacity="0.8"
+                       Visibility="Collapsed" />
+        </Canvas>
     </Grid>
 </Window>

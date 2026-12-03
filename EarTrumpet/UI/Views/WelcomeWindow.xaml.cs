@@ -39,7 +39,7 @@ public partial class WelcomeWindow : Window
 
         SourceInitialized += (_, __) =>
         {
-            this.EnableRoundedCornersIfApplicable();
+            this.SetRoundedCornersIfApplicable();
             ApplyBackdrop();
         };
         App.Settings.WindowBackdropChanged += OnWindowBackdropChanged;

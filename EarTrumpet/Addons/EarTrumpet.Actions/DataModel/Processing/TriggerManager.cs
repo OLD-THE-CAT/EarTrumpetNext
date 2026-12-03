@@ -12,19 +12,41 @@ internal class TriggerManager
     public event Action<BaseTrigger> Triggered;
 
     private List<EventTrigger> _eventTriggers = [];
+    private readonly List<HotkeyTrigger> _hotkeyTriggers = [];
     private AudioTriggerManager _audioManager;
 
     public TriggerManager()
     {
         _audioManager = new AudioTriggerManager();
         _audioManager.Triggered += (t) => Triggered?.Invoke(t);
+        HotkeyManager.Current.KeyPressed += OnHotkeyPressed;
     }
 
+    // Called before the triggers are registered again (each time the actions are saved). The hotkeys are released too:
+    // a hotkey of a deleted or changed action used to stay taken (no other program got it) until EarTrumpet restarted,
+    // and every save added one more KeyPressed handler.
     public void Clear()
     {
         ProcessWatcher.Current.Clear();
         _eventTriggers.Clear();
         _audioManager.Clear();
+
+        foreach (var trigger in _hotkeyTriggers)
+        {
+            HotkeyManager.Current.Unregister(trigger.Option);
+        }
+        _hotkeyTriggers.Clear();
+    }
+
+    private void OnHotkeyPressed(HotkeyData data)
+    {
+        foreach (var trigger in _hotkeyTriggers.ToArray())
+        {
+            if (data.Equals(trigger.Option))
+            {
+                Triggered?.Invoke(trigger);
+            }
+        }
     }
 
     public void OnEvent(AddonEventKind evt)
@@ -71,15 +93,11 @@ internal class TriggerManager
         else if (trig is HotkeyTrigger)
         {
             var trigger = (HotkeyTrigger)trig;
-
-            HotkeyManager.Current.Register(trigger.Option);
-            HotkeyManager.Current.KeyPressed += (data) =>
+            if (trigger.Option != null && !trigger.Option.IsEmpty)
             {
-                if (data.Equals(trigger.Option))
-                {
-                    Triggered?.Invoke(trig);
-                }
-            };
+                HotkeyManager.Current.Register(trigger.Option);
+                _hotkeyTriggers.Add(trigger);
+            }
         }
         else if (trig is ContextMenuTrigger)
         {

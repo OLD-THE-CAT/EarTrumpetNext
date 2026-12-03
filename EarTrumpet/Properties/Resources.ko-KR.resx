@@ -136,7 +136,7 @@
     <value>재생 장치가 없는 것 같습니다.</value>
   </data>
   <data name="NoDeviceTrayText" xml:space="preserve">
-    <value>EarTrumpet: 재생 장치 없음</value>
+    <value>EarTrumpet Next: 재생 장치 없음</value>
   </data>
   <data name="PlaybackDevicesText" xml:space="preserve">
     <value>재생 장치</value>
@@ -208,7 +208,7 @@
     <value>소리 설정</value>
   </data>
   <data name="WindowsLegacyMenuText" xml:space="preserve">
-    <value>Windows 설정 메뉴</value>
+    <value>이전 Windows 메뉴</value>
   </data>
   <data name="AboutThisAddonText" xml:space="preserve">
     <value>추가 기능 {Name} 정보</value>
@@ -238,7 +238,7 @@
     <value>단축키를 구성하거나 도움말을 확인합니다.</value>
   </data>
   <data name="SettingsTitle" xml:space="preserve">
-    <value>EarTrumpet 설정</value>
+    <value>EarTrumpet Next 설정</value>
   </data>
   <data name="ShortcutsPageText" xml:space="preserve">
     <value>단축키</value>
@@ -277,7 +277,7 @@
     <value>닫기</value>
   </data>
   <data name="WelcomeDialogHeaderText" xml:space="preserve">
-    <value>EarTrumpet 에 오신 것을 환영합니다</value>
+    <value>EarTrumpet Next에 오신 것을 환영합니다</value>
   </data>
   <data name="CriticalFailureDialogHeaderText" xml:space="preserve">
     <value>EarTrumpet을 실행할 수 없습니다</value>
@@ -288,7 +288,7 @@
 [https://eartrumpet.app/jmp/fixfonts]에 접속하여 도움말을 확인하시겠습니까?</value>
   </data>
   <data name="MissingPoliciesDialogHeaderText" xml:space="preserve">
-    <value>EarTrumpet</value>
+    <value>EarTrumpet Next</value>
   </data>
   <data name="MissingPoliciesHelpText" xml:space="preserve">
     <value>Windows 에 EarTrumpet을 자동 시작하기 위한 레지스트리 항목이 없습니다.
@@ -320,7 +320,7 @@
     <value>단축키 및 자동화를 설정합니다.</value>
   </data>
   <data name="AddTriggerText" xml:space="preserve">
-    <value>조건 추가</value>
+    <value>트리거 추가</value>
   </data>
   <data name="AppEventTrigger_AddText" xml:space="preserve">
     <value>앱 세션이 추가되거나 제거되거나 소리 재생중 ...</value>
@@ -335,10 +335,10 @@
     <value>음소거될 때</value>
   </data>
   <data name="AudioAppEventKind_NotPlayingSound" xml:space="preserve">
-    <value>소리가 재생중이지 않을 때</value>
+    <value>소리 재생을 멈출 때</value>
   </data>
   <data name="AudioAppEventKind_PlayingSound" xml:space="preserve">
-    <value>소리가 재생중일 때</value>
+    <value>소리 재생을 시작할 때</value>
   </data>
   <data name="AudioAppEventKind_Removed" xml:space="preserve">
     <value>제거될 때</value>
@@ -374,22 +374,22 @@
     <value>그리고</value>
   </data>
   <data name="ConditionsHelpText" xml:space="preserve">
-    <value>필터는 선택 사항이지만 더 고품질의 명령을 만들 수 있습니다. 모든 조건이 충족되어야만 동작이 실행됩니다.</value>
+    <value>선택 사항입니다. 이 조건이 모두 충족될 때만 동작이 실행됩니다.</value>
   </data>
   <data name="ConditionVerbText" xml:space="preserve">
-    <value>고급 필터</value>
+    <value>다음 경우에만</value>
   </data>
   <data name="ContextMenuTrigger_AddText" xml:space="preserve">
-    <value>이 동작의 메뉴 항목 사용</value>
+    <value>트레이 아이콘 메뉴에서 이 동작을 선택할 때</value>
   </data>
   <data name="ContextMenuTrigger_LinkText" xml:space="preserve">
-    <value>이 동작의 메뉴 항목 사용</value>
+    <value>트레이 아이콘 메뉴에서 이 동작을 선택할 때</value>
   </data>
   <data name="DefaultDeviceCondition_AddText" xml:space="preserve">
-    <value>기본 재생 장치거나 아닐 때</value>
+    <value>장치가 기본 장치인지 여부</value>
   </data>
   <data name="DefaultDeviceCondition_LinkText" xml:space="preserve">
-    <value>{Device}은(는) 기본 장치 {Option}</value>
+    <value>{Device}은(는) 기본 장치{Option}</value>
   </data>
   <data name="DefaultPlaybackDeviceText" xml:space="preserve">
     <value>기본 재생 장치</value>
@@ -398,7 +398,7 @@
     <value>오디오 장치가 추가되거나 제거되거나 기본 장치로 설정됐을 때</value>
   </data>
   <data name="DeviceEventTrigger_LinkText" xml:space="preserve">
-    <value>{Device} 이(가) {Option}</value>
+    <value>{Device}이(가) {Option}</value>
   </data>
   <data name="EarTrumpetEventKind_Shutdown" xml:space="preserve">
     <value>종료될 때</value>
@@ -413,10 +413,10 @@
     <value>EarTrumpet 동작 XML</value>
   </data>
   <data name="EventTrigger_AddText" xml:space="preserve">
-    <value>EarTrumpet 이 시작되거나 종료될 때</value>
+    <value>EarTrumpet이 시작되거나 종료될 때</value>
   </data>
   <data name="EventTrigger_LinkText" xml:space="preserve">
-    <value> EarTrumpet 이 {Option}</value>
+    <value>EarTrumpet이 {Option}</value>
   </data>
   <data name="EveryAppText" xml:space="preserve">
     <value>모든 앱</value>
@@ -431,13 +431,13 @@
     <value>포그라운드 앱</value>
   </data>
   <data name="HotkeyTrigger_AddText" xml:space="preserve">
-    <value>단축키가 입력됐을 때</value>
+    <value>단축키를 누를 때</value>
   </data>
   <data name="HotkeyTrigger_EmptyText" xml:space="preserve">
     <value>(단축키 선택)</value>
   </data>
   <data name="HotkeyTrigger_LinkText" xml:space="preserve">
-    <value>{Hotkey}이(가) 입력됐을 때</value>
+    <value>{Hotkey} 키를 누를 때</value>
   </data>
   <data name="ImportAndExportTitle" xml:space="preserve">
     <value>내보내기 및 가져오기</value>
@@ -446,7 +446,7 @@
     <value>가져오기</value>
   </data>
   <data name="ImportHelpText" xml:space="preserve">
-    <value>사용자의 동작을 파일로 부터 복원합니다.</value>
+    <value>파일에서 동작을 추가합니다. 이미 있는 동작은 파일에 있는 동작으로 바뀝니다.</value>
   </data>
   <data name="MuteKind_Mute" xml:space="preserve">
     <value>음소거</value>
@@ -476,7 +476,7 @@
     <value>(프로세스명 입력)</value>
   </data>
   <data name="ProcessCondition_LinkText" xml:space="preserve">
-    <value>{Text}이(가) {Option}일 때</value>
+    <value>프로세스 {Text}이(가) {Option}</value>
   </data>
   <data name="ProcessCondition_PromptText" xml:space="preserve">
     <value>프로세스명 (예시: notepad)</value>
@@ -500,13 +500,13 @@
     <value>(프로세스명 입력)</value>
   </data>
   <data name="ProcessTrigger_LinkText" xml:space="preserve">
-    <value>{Text} 이(가) {Option}될 때</value>
+    <value>프로세스 {Text}이(가) {Option}될 때</value>
   </data>
   <data name="ProcessTrigger_PromptText" xml:space="preserve">
     <value>프로세스명 (예시: notepad)</value>
   </data>
   <data name="RecordingDeviceGroupText" xml:space="preserve">
-    <value>녹음 장치</value>
+    <value>녹음</value>
   </data>
   <data name="RemoveText" xml:space="preserve">
     <value>제거</value>
@@ -518,40 +518,40 @@
     <value>앱 음소거 또는 음소거 해제</value>
   </data>
   <data name="SetAppMuteAction_LinkText" xml:space="preserve">
-    <value>{Device} 장치의 {App} 앱을 {Option}</value>
+    <value>{Device}에서 {App}을(를) {Option}</value>
   </data>
   <data name="SetAppVolumeAction_AddText" xml:space="preserve">
     <value>앱 음량 설정</value>
   </data>
   <data name="SetAppVolumeAction_LinkText" xml:space="preserve">
-    <value>{Device} 장치의 {App} 앱 음량을 {Volume}&#x200B;{Unit} (으)로 {Option}</value>
+    <value>{Device}에서 {App}의 음량을 {Volume}&#x200B;{Unit}(으)로 {Option}</value>
   </data>
   <data name="SetAppVolumeAction_LinkTextIncrement" xml:space="preserve">
-    <value>{Device} 장치의 {App} 앱 음량을 {Volume}&#x200B;{Unit} 만큼 {Option}</value>
+    <value>{Device}에서 {App}의 음량을 {Volume}&#x200B;{Unit}만큼 {Option}</value>
   </data>
   <data name="SetDefaultDeviceAction_AddText" xml:space="preserve">
-    <value>기본 재생 장치 설정</value>
+    <value>기본 장치 설정</value>
   </data>
   <data name="SetDefaultDeviceAction_LinkText" xml:space="preserve">
-    <value>{Device}을(를) 기본 재생 장치로 설정</value>
+    <value>{Device}을(를) 기본 장치로 설정</value>
   </data>
   <data name="SetDeviceMuteAction_AddText" xml:space="preserve">
     <value>장치 음소거 또는 음소거 해제</value>
   </data>
   <data name="SetDeviceMuteAction_LinkText" xml:space="preserve">
-    <value>{Device} 장치를 {Option}</value>
+    <value>{Device}을(를) {Option}</value>
   </data>
   <data name="SetDeviceMuteAction_LinkTextToggle" xml:space="preserve">
-    <value>{Device} 장치의 {Option}</value>
+    <value>{Device}의 {Option}</value>
   </data>
   <data name="SetDeviceVolumeAction_AddText" xml:space="preserve">
     <value>장치 음량 설정</value>
   </data>
   <data name="SetDeviceVolumeAction_LinkText" xml:space="preserve">
-    <value>{Device} 장치의 음량을 {Volume}&#x200B;{Unit} (으)로 {Option}</value>
+    <value>{Device}의 음량을 {Volume}&#x200B;{Unit}(으)로 {Option}</value>
   </data>
   <data name="SetDeviceVolumeAction_LinkTextIncrement" xml:space="preserve">
-    <value>{Device} 장치의 음량을 {Volume}&#x200B;{Unit} 만큼 {Option}</value>
+    <value>{Device}의 음량을 {Volume}&#x200B;{Unit}만큼 {Option}</value>
   </data>
   <data name="SetVariableAction_AddText" xml:space="preserve">
     <value>지역 변수 설정</value>
@@ -578,7 +578,7 @@
     <value>또는</value>
   </data>
   <data name="TriggerVerbText" xml:space="preserve">
-    <value>조건</value>
+    <value>다음 경우에</value>
   </data>
   <data name="VariableCondition_AddText" xml:space="preserve">
     <value>지역 변수가 참이거나 거짓인 경우</value>
@@ -587,7 +587,7 @@
     <value>(변수명 입력)</value>
   </data>
   <data name="VariableCondition_LinkText" xml:space="preserve">
-    <value>변수 {Text} 이(가) {Option} 인 경우</value>
+    <value>변수 {Text}이(가) {Option}인 경우</value>
   </data>
   <data name="VariableCondition_PromptText" xml:space="preserve">
     <value>변수명을 입력하세요. (예시: isInGameMode)</value>
@@ -675,5 +675,371 @@
   </data>
   <data name="SettingsShowFullMixerWindowOnStartup" xml:space="preserve">
     <value>시작 시 전체 믹서 창이 표시됩니다</value>
+  </data>
+  <data name="SettingsLogarithmicScaleMinimum" xml:space="preserve">
+    <value>로그 스케일 최솟값</value>
+  </data>
+  <data name="VolumeUnit_Percentage" xml:space="preserve">
+    <value>%</value>
+  </data>
+  <data name="VolumeUnit_Decibel" xml:space="preserve">
+    <value>dB</value>
+  </data>
+  <data name="AppearanceSettingsPageText" xml:space="preserve">
+    <value>모양</value>
+  </data>
+  <data name="SettingsLayoutDensityText" xml:space="preserve">
+    <value>플라이아웃 및 믹서 크기</value>
+  </data>
+  <data name="SettingsLayoutDensityStandard" xml:space="preserve">
+    <value>표준</value>
+  </data>
+  <data name="SettingsLayoutDensityCompact" xml:space="preserve">
+    <value>컴팩트</value>
+  </data>
+  <data name="SettingsLayoutDensityVeryCompact" xml:space="preserve">
+    <value>매우 컴팩트</value>
+  </data>
+  <data name="SettingsVisualStyleText" xml:space="preserve">
+    <value>스타일</value>
+  </data>
+  <data name="SettingsVisualStyleClassic" xml:space="preserve">
+    <value>Windows 10</value>
+  </data>
+  <data name="SettingsVisualStyleModern" xml:space="preserve">
+    <value>Windows 11</value>
+  </data>
+  <data name="SettingsSliderThumbRing" xml:space="preserve">
+    <value>슬라이더 손잡이 주위 테두리</value>
+  </data>
+  <data name="SettingsRunAtStartup" xml:space="preserve">
+    <value>Windows 시작 시 EarTrumpet 실행</value>
+  </data>
+  <data name="SettingsWindowBackdropText" xml:space="preserve">
+    <value>창 배경</value>
+  </data>
+  <data name="SettingsWindowBackdropDescription" xml:space="preserve">
+    <value>볼륨 창, 믹서, 설정 뒤에 표시되는 Windows 11 재질</value>
+  </data>
+  <data name="SettingsWindowBackdropUnsupportedText" xml:space="preserve">
+    <value>Windows 11 버전 22H2 이상이 필요하므로 단색 배경을 사용합니다</value>
+  </data>
+  <data name="SettingsWindowBackdropNone" xml:space="preserve">
+    <value>단색</value>
+  </data>
+  <data name="SettingsWindowBackdropMica" xml:space="preserve">
+    <value>Mica</value>
+  </data>
+  <data name="SettingsWindowBackdropMicaAlt" xml:space="preserve">
+    <value>Mica Alt</value>
+  </data>
+  <data name="SettingsWindowBackdropAcrylic" xml:space="preserve">
+    <value>아크릴</value>
+  </data>
+  <data name="SettingsVisualStyleDescription" xml:space="preserve">
+    <value>플라이아웃과 믹서의 모양</value>
+  </data>
+  <data name="SettingsLayoutDensityDescription" xml:space="preserve">
+    <value>플라이아웃과 믹서의 행 높이 및 간격</value>
+  </data>
+  <data name="AboutModifiedByText" xml:space="preserve">
+    <value>수정한 사람: {0}</value>
+  </data>
+  <data name="AboutModifiedByLabel" xml:space="preserve">
+    <value>수정한 사람</value>
+  </data>
+  <data name="AboutLinksText" xml:space="preserve">
+    <value>관련 링크</value>
+  </data>
+  <data name="SettingsHotkeyHintText" xml:space="preserve">
+    <value>필드를 클릭하고 키 조합을 누르세요. Backspace 또는 Esc를 누르면 단축키가 제거됩니다.</value>
+  </data>
+  <data name="SettingsUseLegacyEarTrumpetIconDescription" xml:space="preserve">
+    <value>이전 버전 EarTrumpet의 알림 영역 아이콘</value>
+  </data>
+  <data name="SettingsShowRecordingDevicesText" xml:space="preserve">
+    <value>볼륨 창에 마이크 표시</value>
+  </data>
+  <data name="SettingsShowRecordingDevicesDescription" xml:space="preserve">
+    <value>녹음 장치 및 이를 사용하는 앱</value>
+  </data>
+  <data name="DefaultRecordingDeviceText" xml:space="preserve">
+    <value>항상 기본 녹음 장치를 사용</value>
+  </data>
+  <data name="SettingsAppThemeText" xml:space="preserve">
+    <value>테마</value>
+  </data>
+  <data name="SettingsAppThemeDescription" xml:space="preserve">
+    <value>EarTrumpet 창, 플라이아웃 및 메뉴의 색</value>
+  </data>
+  <data name="SettingsAppThemeSystem" xml:space="preserve">
+    <value>시스템 설정 사용</value>
+  </data>
+  <data name="SettingsAppThemeLight" xml:space="preserve">
+    <value>밝게</value>
+  </data>
+  <data name="SettingsAppThemeDark" xml:space="preserve">
+    <value>어둡게</value>
+  </data>
+  <data name="SettingsWindowsSettingsHeader" xml:space="preserve">
+    <value>Windows 설정</value>
+  </data>
+  <data name="SettingsWindowsSoundText" xml:space="preserve">
+    <value>소리 설정</value>
+  </data>
+  <data name="SettingsWindowsMixerText" xml:space="preserve">
+    <value>볼륨 믹서</value>
+  </data>
+  <data name="SettingsWindowsAppVolumeText" xml:space="preserve">
+    <value>앱 볼륨</value>
+  </data>
+  <data name="SettingsTrayIconText" xml:space="preserve">
+    <value>알림 영역 아이콘</value>
+  </data>
+  <data name="SettingsTrayIconDescription" xml:space="preserve">
+    <value>스피커는 볼륨과 음소거를 표시합니다. ‘장치 유형별’은 소리가 헤드폰, 헤드셋 또는 디스플레이로 출력될 때 해당 아이콘을 표시합니다. 다른 아이콘은 바뀌지 않습니다</value>
+  </data>
+  <data name="SettingsTrayIconSystem" xml:space="preserve">
+    <value>Windows 스피커</value>
+  </data>
+  <data name="SettingsTrayIconFilledSpeaker" xml:space="preserve">
+    <value>채워진 스피커</value>
+  </data>
+  <data name="SettingsTrayIconLegacy" xml:space="preserve">
+    <value>클래식 EarTrumpet 아이콘</value>
+  </data>
+  <data name="SettingsTrayIconHeadphones" xml:space="preserve">
+    <value>컬러 헤드폰</value>
+  </data>
+  <data name="SettingsTrayIconMegaphone" xml:space="preserve">
+    <value>컬러 메가폰</value>
+  </data>
+  <data name="SettingsTrayIconHeadphonesWave" xml:space="preserve">
+    <value>소리가 나는 헤드폰</value>
+  </data>
+  <data name="SettingsTrayIconSoundWave" xml:space="preserve">
+    <value>음파</value>
+  </data>
+  <data name="SettingsTrayIconSliders" xml:space="preserve">
+    <value>컬러 슬라이더</value>
+  </data>
+  <data name="SettingsSliderHoverStyleText" xml:space="preserve">
+    <value>마우스를 올렸을 때 슬라이더 강조 표시</value>
+  </data>
+  <data name="SettingsSliderHoverStyleDescription" xml:space="preserve">
+    <value>마우스 휠로 변경되는 슬라이더를 표시합니다</value>
+  </data>
+  <data name="SettingsSliderHoverStyleThickRail" xml:space="preserve">
+    <value>두꺼운 레일</value>
+  </data>
+  <data name="SettingsSliderHoverStyleHighlight" xml:space="preserve">
+    <value>배경 강조</value>
+  </data>
+  <data name="SettingsSliderHoverStyleAccentRail" xml:space="preserve">
+    <value>컬러 레일</value>
+  </data>
+  <data name="SettingsSliderHoverStyleDot" xml:space="preserve">
+    <value>손잡이만</value>
+  </data>
+  <data name="SettingsColorMutedSlidersText" xml:space="preserve">
+    <value>음소거 시 빨간색 볼륨 슬라이더</value>
+  </data>
+  <data name="SettingsColorMutedSlidersDescription" xml:space="preserve">
+    <value>음소거된 장치나 앱의 슬라이더가 흐려지기만 하는 대신 아이콘처럼 빨간색으로 바뀝니다</value>
+  </data>
+  <data name="SettingsRecordingDevicesSeparateColumnText" xml:space="preserve">
+    <value>마이크를 별도 열에 표시</value>
+  </data>
+  <data name="SettingsRecordingDevicesSeparateColumnDescription" xml:space="preserve">
+    <value>볼륨 창을 두 열로 표시: 왼쪽에 재생 장치, 오른쪽에 녹음 장치</value>
+  </data>
+  <data name="MuteToolTip" xml:space="preserve">
+    <value>음소거</value>
+  </data>
+  <data name="UnmuteToolTip" xml:space="preserve">
+    <value>음소거 해제</value>
+  </data>
+  <data name="HideInFlyoutButtonText" xml:space="preserve">
+    <value>볼륨 창에서 숨기기</value>
+  </data>
+  <data name="SettingsHiddenItemsPageText" xml:space="preserve">
+    <value>숨긴 항목</value>
+  </data>
+  <data name="SettingsHiddenItemsDescription" xml:space="preserve">
+    <value>숨긴 장치와 앱은 볼륨 창에 표시되지 않지만 믹서에는 계속 표시됩니다. 기본 장치는 항상 표시됩니다. 장치나 앱을 숨기려면 볼륨 창에서 해당 항목을 마우스 오른쪽 단추로 클릭하고 줄이 그어진 눈 아이콘을 선택하세요.</value>
+  </data>
+  <data name="SettingsHiddenItemsEmptyText" xml:space="preserve">
+    <value>숨긴 항목이 없습니다</value>
+  </data>
+  <data name="SettingsHiddenItemShowButton" xml:space="preserve">
+    <value>표시</value>
+  </data>
+  <data name="SettingsHiddenItemPlaybackDevice" xml:space="preserve">
+    <value>재생 장치</value>
+  </data>
+  <data name="SettingsHiddenItemRecordingDevice" xml:space="preserve">
+    <value>마이크</value>
+  </data>
+  <data name="SettingsHiddenItemApp" xml:space="preserve">
+    <value>앱</value>
+  </data>
+  <data name="SettingsLanguageText" xml:space="preserve">
+    <value>언어</value>
+  </data>
+  <data name="SettingsLanguageDescription" xml:space="preserve">
+    <value>EarTrumpet Next 창 및 메뉴의 언어</value>
+  </data>
+  <data name="SettingsLanguageAuto" xml:space="preserve">
+    <value>Windows와 동일</value>
+  </data>
+  <data name="SettingsLanguageRestartText" xml:space="preserve">
+    <value>새 언어는 EarTrumpet Next를 다시 시작한 후 적용됩니다</value>
+  </data>
+  <data name="SettingsLanguageRestartButton" xml:space="preserve">
+    <value>다시 시작</value>
+  </data>
+  <data name="WelcomeSubtitle" xml:space="preserve">
+    <value>EarTrumpet Next가 이미 알림 영역에 있습니다. 아이콘을 클릭하면 각 앱의 볼륨을, 마우스 오른쪽 단추로 클릭하면 믹서와 설정을 열 수 있습니다.</value>
+  </data>
+  <data name="WelcomeStartButton" xml:space="preserve">
+    <value>시작</value>
+  </data>
+  <data name="WelcomePreviousSlide" xml:space="preserve">
+    <value>이전</value>
+  </data>
+  <data name="WelcomeNextSlide" xml:space="preserve">
+    <value>다음</value>
+  </data>
+  <data name="WelcomeSlide1Title" xml:space="preserve">
+    <value>앱별 볼륨</value>
+  </data>
+  <data name="WelcomeSlide1Text" xml:space="preserve">
+    <value>장치와 앱마다 자체 슬라이더와 레벨 미터가 있으며, Windows 11 스타일로 표시됩니다.</value>
+  </data>
+  <data name="WelcomeSlide2Title" xml:space="preserve">
+    <value>밝은 테마와 어두운 테마</value>
+  </data>
+  <data name="WelcomeSlide2Text" xml:space="preserve">
+    <value>Windows를 따르거나 설정 &gt; 모양에서 선택하세요.</value>
+  </data>
+  <data name="WelcomeSlide3Title" xml:space="preserve">
+    <value>마이크</value>
+  </data>
+  <data name="WelcomeSlide3Text" xml:space="preserve">
+    <value>마이크와 이를 사용하는 앱을 스피커 아래 또는 별도 열에 표시합니다.</value>
+  </data>
+  <data name="WelcomeSlide4Title" xml:space="preserve">
+    <value>볼륨 믹서</value>
+  </data>
+  <data name="WelcomeSlide4Text" xml:space="preserve">
+    <value>모든 장치를 나란히 표시합니다. 트레이 아이콘 메뉴에서 여세요.</value>
+  </data>
+  <data name="WelcomeSlide5Title" xml:space="preserve">
+    <value>원하는 대로 설정</value>
+  </data>
+  <data name="WelcomeSlide5Text" xml:space="preserve">
+    <value>Mica, 크기, 언어, 트레이 아이콘, 슬라이더 강조, 숨긴 장치와 앱 등.</value>
+  </data>
+  <data name="WelcomeSlide6Title" xml:space="preserve">
+    <value>Windows 10 스타일</value>
+  </data>
+  <data name="WelcomeSlide6Text" xml:space="preserve">
+    <value>클래식 EarTrumpet 모양이 더 좋으신가요? 설정 &gt; 모양에서 전환할 수 있습니다.</value>
+  </data>
+  <data name="SettingsPlaybackVolumeStepText" xml:space="preserve">
+    <value>소리 볼륨 조절 간격</value>
+  </data>
+  <data name="SettingsPlaybackVolumeStepDescription" xml:space="preserve">
+    <value>스피커, 헤드폰 및 해당 앱: 마우스 휠 한 칸 또는 볼륨 단축키 한 번 누를 때마다, 1~100%</value>
+  </data>
+  <data name="SettingsRecordingVolumeStepText" xml:space="preserve">
+    <value>마이크 볼륨 조절 간격</value>
+  </data>
+  <data name="SettingsRecordingVolumeStepDescription" xml:space="preserve">
+    <value>마이크 및 이를 사용하는 앱: 마우스 휠 한 칸마다, 1~100%</value>
+  </data>
+  <data name="AppOrDeviceDbFormatAccessibleText" xml:space="preserve">
+    <value>"음량 {Volume}dB - {Name}"</value>
+  </data>
+  <data name="MoveMenuNotConnectedDeviceFormat" xml:space="preserve">
+    <value>{0} (연결 안 됨)</value>
+  </data>
+  <data name="MoveMenuUnknownDeviceText" xml:space="preserve">
+    <value>알 수 없는 장치</value>
+  </data>
+  <data name="DefaultMicrophoneMenuText" xml:space="preserve">
+    <value>기본 마이크</value>
+  </data>
+  <data name="DefaultOutputDeviceMenuText" xml:space="preserve">
+    <value>기본 출력 장치</value>
+  </data>
+  <data name="ContextMenuNoRecordingDevices" xml:space="preserve">
+    <value>녹음 장치를 찾을 수 없습니다</value>
+  </data>
+  <data name="TrayMenuMixerText" xml:space="preserve">
+    <value>볼륨 믹서</value>
+  </data>
+  <data name="TrayMenuSettingsText" xml:space="preserve">
+    <value>설정</value>
+  </data>
+  <data name="SettingsShowWindowsLegacyMenuText" xml:space="preserve">
+    <value>트레이 아이콘 메뉴에 ‘이전 Windows 메뉴’ 표시</value>
+  </data>
+  <data name="SettingsShowWindowsLegacyMenuDescription" xml:space="preserve">
+    <value>Windows의 이전 소리 창을 여는 하위 메뉴: 이전 볼륨 믹서, 장치, 소리</value>
+  </data>
+  <data name="SettingsChangeCommunicationsDeviceText" xml:space="preserve">
+    <value>통신 장치도 변경</value>
+  </data>
+  <data name="SettingsChangeCommunicationsDeviceDescription" xml:space="preserve">
+    <value>트레이 아이콘 메뉴에서 선택한 장치가 Discord, Teams, Zoom 통화에 사용되는 기본 통신 장치로도 설정됩니다(스피커 및 마이크)</value>
+  </data>
+  <data name="ActionsPageDescription" xml:space="preserve">
+    <value>단축키 및 자동화: 어떤 일이 발생하면 EarTrumpet이 설정한 작업을 수행합니다. 기본 장치를 전환하거나, 볼륨을 변경하거나, 장치나 앱을 음소거합니다.</value>
+  </data>
+  <data name="ActionsEmptyText" xml:space="preserve">
+    <value>아직 동작이 없습니다</value>
+  </data>
+  <data name="ActionsEmptyDescription" xml:space="preserve">
+    <value>‘새 동작’으로 만들어 보세요. 예를 들어 헤드폰과 스피커를 전환하는 단축키를 만들 수 있습니다.</value>
+  </data>
+  <data name="ActionNameText" xml:space="preserve">
+    <value>이름</value>
+  </data>
+  <data name="ActionSummaryEmptyText" xml:space="preserve">
+    <value>아직 설정되지 않음</value>
+  </data>
+  <data name="ImportFailedTitle" xml:space="preserve">
+    <value>가져올 수 없음</value>
+  </data>
+  <data name="ImportFailedText" xml:space="preserve">
+    <value>이 파일은 EarTrumpet 동작 파일이 아니거나 손상되었습니다.</value>
+  </data>
+  <data name="ImportFailedButtonText" xml:space="preserve">
+    <value>확인</value>
+  </data>
+  <data name="ExportButtonText" xml:space="preserve">
+    <value>내보내기…</value>
+  </data>
+  <data name="ImportButtonText" xml:space="preserve">
+    <value>가져오기…</value>
+  </data>
+  <data name="ActionsHotkeyPromptText" xml:space="preserve">
+    <value>키를 누르세요(예: Ctrl+Alt+1)</value>
+  </data>
+  <data name="ActionsVolumeText" xml:space="preserve">
+    <value>볼륨</value>
+  </data>
+  <data name="SettingsNewAppVolumeText" xml:space="preserve">
+    <value>새 앱의 볼륨</value>
+  </data>
+  <data name="SettingsNewAppVolumeDescription" xml:space="preserve">
+    <value>EarTrumpet이 처음 감지한 앱은 100% 대신 이 볼륨으로 시작합니다. 이미 알고 있는 앱은 Windows가 기억하는 볼륨을 유지합니다.</value>
+  </data>
+  <data name="SettingsNewAppVolumeLevelText" xml:space="preserve">
+    <value>시작 볼륨</value>
+  </data>
+  <data name="SettingsTrayIconByDeviceType" xml:space="preserve">
+    <value>장치 유형별</value>
   </data>
 </root>

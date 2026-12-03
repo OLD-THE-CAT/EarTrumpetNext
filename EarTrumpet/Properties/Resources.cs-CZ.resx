@@ -136,7 +136,7 @@
     <value>Vypadá to, že nemáte žádná zařízení pro přehrávání.</value>
   </data>
   <data name="NoDeviceTrayText" xml:space="preserve">
-    <value>EarTrumpet: Žádná zařízení pro přehrávání</value>
+    <value>EarTrumpet Next: Žádná zařízení pro přehrávání</value>
   </data>
   <data name="PlaybackDevicesText" xml:space="preserve">
     <value>Zařízení pro přehrávání</value>
@@ -238,7 +238,7 @@
     <value>Konfigurovat klávesové zkratky a získat pomoc</value>
   </data>
   <data name="SettingsTitle" xml:space="preserve">
-    <value>Nastavení EarTrumpet</value>
+    <value>Nastavení EarTrumpet Next</value>
   </data>
   <data name="ShortcutsPageText" xml:space="preserve">
     <value>Klávesové zkratky</value>
@@ -277,7 +277,7 @@
     <value>Zavřít</value>
   </data>
   <data name="WelcomeDialogHeaderText" xml:space="preserve">
-    <value>Vítejte v EarTrumpet</value>
+    <value>Vítejte v EarTrumpet Next</value>
   </data>
   <data name="CriticalFailureDialogHeaderText" xml:space="preserve">
     <value>EarTrumpet se nepodařilo spustit</value>
@@ -315,16 +315,16 @@ Přejete si nyní otevřít [https://eartrumpet.app/jmp/fixfonts]?</value>
     <value>Přidat spouštěč</value>
   </data>
   <data name="AppEventTrigger_AddText" xml:space="preserve">
-    <value>Přidána relace aplikace, odstraněna, začne přehrávat zvuk, ...</value>
+    <value>Relace aplikace je přidána, odstraněna, začne přehrávat zvuk, ...</value>
   </data>
   <data name="AppEventTrigger_LinkText" xml:space="preserve">
-    <value>{App} {Option} na {Device}</value>
+    <value>Aplikace {App} {Option} na zařízení {Device}</value>
   </data>
   <data name="AudioAppEventKind_Added" xml:space="preserve">
-    <value>je přidán</value>
+    <value>je přidána</value>
   </data>
   <data name="AudioAppEventKind_Muted" xml:space="preserve">
-    <value>je ztlumeno</value>
+    <value>je ztlumena</value>
   </data>
   <data name="AudioAppEventKind_NotPlayingSound" xml:space="preserve">
     <value>přestane přehrávat zvuk</value>
@@ -333,25 +333,25 @@ Přejete si nyní otevřít [https://eartrumpet.app/jmp/fixfonts]?</value>
     <value>začíná přehrávat zvuk</value>
   </data>
   <data name="AudioAppEventKind_Removed" xml:space="preserve">
-    <value>je odstraněno</value>
+    <value>je odstraněna</value>
   </data>
   <data name="AudioAppEventKind_Unmuted" xml:space="preserve">
-    <value>není ztlumeno</value>
+    <value>přestane být ztlumena</value>
   </data>
   <data name="AudioDeviceEventKind_Added" xml:space="preserve">
-    <value>je přidán</value>
+    <value>je přidáno</value>
   </data>
   <data name="AudioDeviceEventKind_BecomingDefault" xml:space="preserve">
-    <value>stává se výchozím</value>
+    <value>je nastaveno jako výchozí</value>
   </data>
   <data name="AudioDeviceEventKind_LeavingDefault" xml:space="preserve">
-    <value>ponechá výchozí</value>
+    <value>přestane být výchozím</value>
   </data>
   <data name="AudioDeviceEventKind_Removed" xml:space="preserve">
     <value>je odstraněno</value>
   </data>
   <data name="BoolValue_False" xml:space="preserve">
-    <value>chybný</value>
+    <value>nepravda</value>
   </data>
   <data name="BoolValue_True" xml:space="preserve">
     <value>pravda</value>
@@ -366,19 +366,19 @@ Přejete si nyní otevřít [https://eartrumpet.app/jmp/fixfonts]?</value>
     <value>a</value>
   </data>
   <data name="ConditionsHelpText" xml:space="preserve">
-    <value>Nastavení filtru je volitelné, ale umožňuje vytvářet pokročilejší akce. Všechny podmínky musí být platné před provedením akcí.</value>
+    <value>Volitelné. Akce se provede, jen když jsou splněny všechny tyto podmínky.</value>
   </data>
   <data name="ConditionVerbText" xml:space="preserve">
-    <value>Rozšířený filtr</value>
+    <value>Pouze pokud</value>
   </data>
   <data name="ContextMenuTrigger_AddText" xml:space="preserve">
-    <value>Používám kontextovou položku této akce</value>
+    <value>Vyberu tuto akci v nabídce ikony v oznamovací oblasti</value>
   </data>
   <data name="ContextMenuTrigger_LinkText" xml:space="preserve">
-    <value>Používám kontextovou položku této akce</value>
+    <value>Vyberu tuto akci v nabídce ikony v oznamovací oblasti</value>
   </data>
   <data name="DefaultDeviceCondition_AddText" xml:space="preserve">
-    <value>Pokud je nebo není výchozí přehrávací zařízení</value>
+    <value>Pokud zařízení je nebo není výchozím zařízením</value>
   </data>
   <data name="DefaultDeviceCondition_LinkText" xml:space="preserve">
     <value>{Device} {Option} výchozí zařízení</value>
@@ -390,7 +390,7 @@ Přejete si nyní otevřít [https://eartrumpet.app/jmp/fixfonts]?</value>
     <value>Zvukové zařízení je přidáno, odstraněno, nastaveno jako výchozí, ...</value>
   </data>
   <data name="DeviceEventTrigger_LinkText" xml:space="preserve">
-    <value>{Device} {Option}</value>
+    <value>Zařízení {Device} {Option}</value>
   </data>
   <data name="EarTrumpetEventKind_Shutdown" xml:space="preserve">
     <value>končí</value>
@@ -408,7 +408,7 @@ Přejete si nyní otevřít [https://eartrumpet.app/jmp/fixfonts]?</value>
     <value>EarTrumpet začíná nebo končí</value>
   </data>
   <data name="EventTrigger_LinkText" xml:space="preserve">
-    <value> EarTrumpet {Option}</value>
+    <value>EarTrumpet {Option}</value>
   </data>
   <data name="EveryAppText" xml:space="preserve">
     <value>Každá aplikace</value>
@@ -423,22 +423,22 @@ Přejete si nyní otevřít [https://eartrumpet.app/jmp/fixfonts]?</value>
     <value>Aplikace v popředí</value>
   </data>
   <data name="HotkeyTrigger_AddText" xml:space="preserve">
-    <value>Klávesová zkratka je zadána</value>
+    <value>Je stisknuta klávesová zkratka</value>
   </data>
   <data name="HotkeyTrigger_EmptyText" xml:space="preserve">
     <value>(vyberte klávesovou zkratku)</value>
   </data>
   <data name="HotkeyTrigger_LinkText" xml:space="preserve">
-    <value>{Hotkey} je zadán</value>
+    <value>Je stisknuta klávesová zkratka {Hotkey}</value>
   </data>
   <data name="ImportAndExportTitle" xml:space="preserve">
     <value>Importovat a exportovat</value>
   </data>
   <data name="ImportHeaderText" xml:space="preserve">
-    <value>Nahrát</value>
+    <value>Importovat</value>
   </data>
   <data name="ImportHelpText" xml:space="preserve">
-    <value>Obnovit kopii vašich akcí ze souboru.</value>
+    <value>Přidat akce ze souboru. Akce, která tu už je, se nahradí svou kopií ze souboru.</value>
   </data>
   <data name="MuteKind_Mute" xml:space="preserve">
     <value>Ztlumit</value>
@@ -468,10 +468,10 @@ Přejete si nyní otevřít [https://eartrumpet.app/jmp/fixfonts]?</value>
     <value>(zadejte název procesu)</value>
   </data>
   <data name="ProcessCondition_LinkText" xml:space="preserve">
-    <value>Když {Text} {Option}</value>
+    <value>Proces {Text} {Option}</value>
   </data>
   <data name="ProcessCondition_PromptText" xml:space="preserve">
-    <value>Název procesu (např. poznámkový blok)</value>
+    <value>Název procesu (např. notepad)</value>
   </data>
   <data name="ProcessEventKind_Start" xml:space="preserve">
     <value>začíná</value>
@@ -480,10 +480,10 @@ Přejete si nyní otevřít [https://eartrumpet.app/jmp/fixfonts]?</value>
     <value>končí</value>
   </data>
   <data name="ProcessStateKind_NotRunning" xml:space="preserve">
-    <value>není spuštěno</value>
+    <value>není spuštěn</value>
   </data>
   <data name="ProcessStateKind_Running" xml:space="preserve">
-    <value>je spuštěno</value>
+    <value>je spuštěn</value>
   </data>
   <data name="ProcessTrigger_AddText" xml:space="preserve">
     <value>Proces začíná nebo končí</value>
@@ -492,10 +492,10 @@ Přejete si nyní otevřít [https://eartrumpet.app/jmp/fixfonts]?</value>
     <value>(zadejte název procesu)</value>
   </data>
   <data name="ProcessTrigger_LinkText" xml:space="preserve">
-    <value>Když {Text} {Option}</value>
+    <value>Proces {Text} {Option}</value>
   </data>
   <data name="ProcessTrigger_PromptText" xml:space="preserve">
-    <value>Název procesu (např. poznámkový blok)</value>
+    <value>Název procesu (např. notepad)</value>
   </data>
   <data name="RecordingDeviceGroupText" xml:space="preserve">
     <value>Nahrávání</value>
@@ -510,40 +510,40 @@ Přejete si nyní otevřít [https://eartrumpet.app/jmp/fixfonts]?</value>
     <value>Ztlumit nebo zrušit ztlumení aplikace</value>
   </data>
   <data name="SetAppMuteAction_LinkText" xml:space="preserve">
-    <value>{Option} {App} na {Device}</value>
+    <value>{Option}: {App} na zařízení {Device}</value>
   </data>
   <data name="SetAppVolumeAction_AddText" xml:space="preserve">
     <value>Nastavit hlasitost aplikace</value>
   </data>
   <data name="SetAppVolumeAction_LinkText" xml:space="preserve">
-    <value>{Option} {App} hlasitost k {Volume}&#x200B;{Unit} na {Device}</value>
+    <value>{Option} hlasitost {App} na {Volume}&#x200B;{Unit} na zařízení {Device}</value>
   </data>
   <data name="SetAppVolumeAction_LinkTextIncrement" xml:space="preserve">
-    <value>{Option} {App} hlasitost od {Volume}&#x200B;{Unit} na {Device}</value>
+    <value>{Option} hlasitost {App} o {Volume}&#x200B;{Unit} na zařízení {Device}</value>
   </data>
   <data name="SetDefaultDeviceAction_AddText" xml:space="preserve">
-    <value>Nastavit výchozí přehrávací zařízení</value>
+    <value>Nastavit výchozí zařízení</value>
   </data>
   <data name="SetDefaultDeviceAction_LinkText" xml:space="preserve">
-    <value>Nastavit {Device} jako výchozí přehrávač</value>
+    <value>Nastavit {Device} jako výchozí zařízení</value>
   </data>
   <data name="SetDeviceMuteAction_AddText" xml:space="preserve">
     <value>Ztlumit nebo zrušit ztlumení zařízení</value>
   </data>
   <data name="SetDeviceMuteAction_LinkText" xml:space="preserve">
-    <value>{Option} {Device}</value>
+    <value>{Option}: {Device}</value>
   </data>
   <data name="SetDeviceMuteAction_LinkTextToggle" xml:space="preserve">
-    <value>{Option} na {Device}</value>
+    <value>{Option}: {Device}</value>
   </data>
   <data name="SetDeviceVolumeAction_AddText" xml:space="preserve">
     <value>Nastavit hlasitost zařízení</value>
   </data>
   <data name="SetDeviceVolumeAction_LinkText" xml:space="preserve">
-    <value>{Option} {Device} hlasitost pro {Volume}&#x200B;{Unit}</value>
+    <value>{Option} hlasitost zařízení {Device} na {Volume}&#x200B;{Unit}</value>
   </data>
   <data name="SetDeviceVolumeAction_LinkTextIncrement" xml:space="preserve">
-    <value>{Option} {Device} hlasitost od {Volume}&#x200B;{Unit}</value>
+    <value>{Option} hlasitost zařízení {Device} o {Volume}&#x200B;{Unit}</value>
   </data>
   <data name="SetVariableAction_AddText" xml:space="preserve">
     <value>Nastavit místní proměnnou</value>
@@ -552,16 +552,16 @@ Přejete si nyní otevřít [https://eartrumpet.app/jmp/fixfonts]?</value>
     <value>(nastavit název proměnné)</value>
   </data>
   <data name="SetVariableAction_LinkText" xml:space="preserve">
-    <value>Nastavit proměnnou {Text} na {Option}</value>
+    <value>Nastavit proměnné {Text} hodnotu {Option}</value>
   </data>
   <data name="SetVariableAction_PromptText" xml:space="preserve">
     <value>Zadejte název proměnné (např. isInGameMode)</value>
   </data>
   <data name="SetVolumeKind_Decrement" xml:space="preserve">
-    <value>Snížení</value>
+    <value>Snížit</value>
   </data>
   <data name="SetVolumeKind_Increment" xml:space="preserve">
-    <value>Zvýšení</value>
+    <value>Zvýšit</value>
   </data>
   <data name="SetVolumeKind_Set" xml:space="preserve">
     <value>Nastavit</value>
@@ -643,5 +643,403 @@ Přejete si nyní otevřít [https://eartrumpet.app/jmp/fixfonts]?</value>
   </data>
   <data name="SettingsAbsoluteVolumeUpText" xml:space="preserve">
     <value>Zvýšit hlasitost pro všechna zařízení</value>
+  </data>
+  <data name="MissingPoliciesDialogHeaderText" xml:space="preserve">
+    <value>EarTrumpet Next</value>
+  </data>
+  <data name="MissingPoliciesHelpText" xml:space="preserve">
+    <value>Ve Windows chybí položky registru, a proto se EarTrumpet nemůže spouštět automaticky.
+
+Přejete si otevřít [https://eartrumpet.app/jmp/fixstartup] a vyřešit tento problém?</value>
+  </data>
+  <data name="OpenAppsVolume_Windows10_Text" xml:space="preserve">
+    <value>Hlasitost aplikací a předvolby zařízení</value>
+  </data>
+  <data name="OpenAppsVolume_Windows11_Text" xml:space="preserve">
+    <value>Směšovač hlasitosti (Nastavení Windows)</value>
+  </data>
+  <data name="MouseSettingsPageText" xml:space="preserve">
+    <value>Nastavení myši</value>
+  </data>
+  <data name="SettingsUseScrollWheelInTray" xml:space="preserve">
+    <value>Měnit hlasitost kolečkem myši, když je ukazatel nad ikonou EarTrumpet</value>
+  </data>
+  <data name="SettingsUseGlobalMouseWheelHook" xml:space="preserve">
+    <value>Měnit hlasitost kolečkem myši, když je otevřené okno hlasitosti</value>
+  </data>
+  <data name="CommunitySettingsPageText" xml:space="preserve">
+    <value>Nastavení od komunity</value>
+  </data>
+  <data name="SettingsUseLogarithmicVolume" xml:space="preserve">
+    <value>Používat logaritmickou stupnici hlasitosti</value>
+  </data>
+  <data name="SettingsShowFullMixerWindowOnStartup" xml:space="preserve">
+    <value>Při spuštění zobrazit celé okno směšovače</value>
+  </data>
+  <data name="SettingsLogarithmicScaleMinimum" xml:space="preserve">
+    <value>Minimum logaritmické stupnice</value>
+  </data>
+  <data name="VolumeUnit_Percentage" xml:space="preserve">
+    <value>%</value>
+  </data>
+  <data name="VolumeUnit_Decibel" xml:space="preserve">
+    <value>dB</value>
+  </data>
+  <data name="AppearanceSettingsPageText" xml:space="preserve">
+    <value>Vzhled</value>
+  </data>
+  <data name="SettingsLayoutDensityText" xml:space="preserve">
+    <value>Velikost okna hlasitosti a směšovače</value>
+  </data>
+  <data name="SettingsLayoutDensityStandard" xml:space="preserve">
+    <value>Standardní</value>
+  </data>
+  <data name="SettingsLayoutDensityCompact" xml:space="preserve">
+    <value>Kompaktní</value>
+  </data>
+  <data name="SettingsLayoutDensityVeryCompact" xml:space="preserve">
+    <value>Velmi kompaktní</value>
+  </data>
+  <data name="SettingsVisualStyleText" xml:space="preserve">
+    <value>Styl</value>
+  </data>
+  <data name="SettingsVisualStyleClassic" xml:space="preserve">
+    <value>Windows 10</value>
+  </data>
+  <data name="SettingsVisualStyleModern" xml:space="preserve">
+    <value>Windows 11</value>
+  </data>
+  <data name="SettingsSliderThumbRing" xml:space="preserve">
+    <value>Kroužek kolem jezdce posuvníku</value>
+  </data>
+  <data name="SettingsRunAtStartup" xml:space="preserve">
+    <value>Spouštět EarTrumpet se systémem Windows</value>
+  </data>
+  <data name="SettingsWindowBackdropText" xml:space="preserve">
+    <value>Pozadí okna</value>
+  </data>
+  <data name="SettingsWindowBackdropDescription" xml:space="preserve">
+    <value>Materiál Windows 11 za oknem hlasitosti, směšovačem a nastavením</value>
+  </data>
+  <data name="SettingsWindowBackdropUnsupportedText" xml:space="preserve">
+    <value>Vyžaduje Windows 11 verze 22H2 nebo novější, proto se používá plné pozadí</value>
+  </data>
+  <data name="SettingsWindowBackdropNone" xml:space="preserve">
+    <value>Plné</value>
+  </data>
+  <data name="SettingsWindowBackdropMica" xml:space="preserve">
+    <value>Mica</value>
+  </data>
+  <data name="SettingsWindowBackdropMicaAlt" xml:space="preserve">
+    <value>Mica Alt</value>
+  </data>
+  <data name="SettingsWindowBackdropAcrylic" xml:space="preserve">
+    <value>Akryl</value>
+  </data>
+  <data name="SettingsVisualStyleDescription" xml:space="preserve">
+    <value>Vzhled okna hlasitosti a směšovače</value>
+  </data>
+  <data name="SettingsLayoutDensityDescription" xml:space="preserve">
+    <value>Výška řádků a mezery v okně hlasitosti a směšovači</value>
+  </data>
+  <data name="AboutModifiedByText" xml:space="preserve">
+    <value>Upravil: {0}</value>
+  </data>
+  <data name="AboutModifiedByLabel" xml:space="preserve">
+    <value>Upravil</value>
+  </data>
+  <data name="AboutLinksText" xml:space="preserve">
+    <value>Související odkazy</value>
+  </data>
+  <data name="SettingsHotkeyHintText" xml:space="preserve">
+    <value>Klikněte na pole a stiskněte kombinaci kláves. Backspace nebo Esc zkratku odstraní.</value>
+  </data>
+  <data name="SettingsUseLegacyEarTrumpetIconDescription" xml:space="preserve">
+    <value>Ikona v oznamovací oblasti z dřívějších verzí EarTrumpet</value>
+  </data>
+  <data name="SettingsShowRecordingDevicesText" xml:space="preserve">
+    <value>Zobrazovat mikrofony v okně hlasitosti</value>
+  </data>
+  <data name="SettingsShowRecordingDevicesDescription" xml:space="preserve">
+    <value>Zařízení pro záznam a aplikace, které je používají</value>
+  </data>
+  <data name="DefaultRecordingDeviceText" xml:space="preserve">
+    <value>Vždy používat výchozí zařízení pro záznam</value>
+  </data>
+  <data name="SettingsAppThemeText" xml:space="preserve">
+    <value>Motiv</value>
+  </data>
+  <data name="SettingsAppThemeDescription" xml:space="preserve">
+    <value>Barvy oken, okna hlasitosti a nabídek EarTrumpet</value>
+  </data>
+  <data name="SettingsAppThemeSystem" xml:space="preserve">
+    <value>Použít nastavení systému</value>
+  </data>
+  <data name="SettingsAppThemeLight" xml:space="preserve">
+    <value>Světlý</value>
+  </data>
+  <data name="SettingsAppThemeDark" xml:space="preserve">
+    <value>Tmavý</value>
+  </data>
+  <data name="SettingsWindowsSettingsHeader" xml:space="preserve">
+    <value>Nastavení Windows</value>
+  </data>
+  <data name="SettingsWindowsSoundText" xml:space="preserve">
+    <value>Nastavení zvuku</value>
+  </data>
+  <data name="SettingsWindowsMixerText" xml:space="preserve">
+    <value>Směšovač hlasitosti</value>
+  </data>
+  <data name="SettingsWindowsAppVolumeText" xml:space="preserve">
+    <value>Hlasitost aplikací</value>
+  </data>
+  <data name="SettingsTrayIconText" xml:space="preserve">
+    <value>Ikona v oznamovací oblasti</value>
+  </data>
+  <data name="SettingsTrayIconDescription" xml:space="preserve">
+    <value>Reproduktory ukazují hlasitost a ztlumení; „Podle typu zařízení“ ukazuje sluchátka, náhlavní soupravu nebo monitor, když jde zvuk tam; ostatní ikony se nemění</value>
+  </data>
+  <data name="SettingsTrayIconSystem" xml:space="preserve">
+    <value>Reproduktor Windows</value>
+  </data>
+  <data name="SettingsTrayIconFilledSpeaker" xml:space="preserve">
+    <value>Vyplněný reproduktor</value>
+  </data>
+  <data name="SettingsTrayIconLegacy" xml:space="preserve">
+    <value>Klasická ikona EarTrumpet</value>
+  </data>
+  <data name="SettingsTrayIconHeadphones" xml:space="preserve">
+    <value>Barevná sluchátka</value>
+  </data>
+  <data name="SettingsTrayIconMegaphone" xml:space="preserve">
+    <value>Barevný megafon</value>
+  </data>
+  <data name="SettingsTrayIconHeadphonesWave" xml:space="preserve">
+    <value>Sluchátka se zvukem</value>
+  </data>
+  <data name="SettingsTrayIconSoundWave" xml:space="preserve">
+    <value>Zvuková vlna</value>
+  </data>
+  <data name="SettingsTrayIconSliders" xml:space="preserve">
+    <value>Barevné posuvníky</value>
+  </data>
+  <data name="SettingsSliderHoverStyleText" xml:space="preserve">
+    <value>Zvýraznění posuvníku při najetí myší</value>
+  </data>
+  <data name="SettingsSliderHoverStyleDescription" xml:space="preserve">
+    <value>Ukazuje, který posuvník mění kolečko myši</value>
+  </data>
+  <data name="SettingsSliderHoverStyleThickRail" xml:space="preserve">
+    <value>Silnější dráha</value>
+  </data>
+  <data name="SettingsSliderHoverStyleHighlight" xml:space="preserve">
+    <value>Zvýrazněné pozadí</value>
+  </data>
+  <data name="SettingsSliderHoverStyleAccentRail" xml:space="preserve">
+    <value>Barevná dráha</value>
+  </data>
+  <data name="SettingsSliderHoverStyleDot" xml:space="preserve">
+    <value>Jen jezdec</value>
+  </data>
+  <data name="SettingsColorMutedSlidersText" xml:space="preserve">
+    <value>Červený posuvník hlasitosti při ztlumení</value>
+  </data>
+  <data name="SettingsColorMutedSlidersDescription" xml:space="preserve">
+    <value>Posuvník ztlumeného zařízení nebo aplikace zčervená jako jeho ikona, místo aby jen vybledl</value>
+  </data>
+  <data name="SettingsRecordingDevicesSeparateColumnText" xml:space="preserve">
+    <value>Mikrofony v samostatném sloupci</value>
+  </data>
+  <data name="SettingsRecordingDevicesSeparateColumnDescription" xml:space="preserve">
+    <value>Okno hlasitosti ve dvou sloupcích: zařízení pro přehrávání vlevo, zařízení pro záznam vpravo</value>
+  </data>
+  <data name="MuteToolTip" xml:space="preserve">
+    <value>Ztlumit</value>
+  </data>
+  <data name="UnmuteToolTip" xml:space="preserve">
+    <value>Zrušit ztlumení</value>
+  </data>
+  <data name="HideInFlyoutButtonText" xml:space="preserve">
+    <value>Skrýt v okně hlasitosti</value>
+  </data>
+  <data name="SettingsHiddenItemsPageText" xml:space="preserve">
+    <value>Skryté položky</value>
+  </data>
+  <data name="SettingsHiddenItemsDescription" xml:space="preserve">
+    <value>Skrytá zařízení a aplikace se v okně hlasitosti nezobrazují, směšovač je ale stále ukazuje. Výchozí zařízení se zobrazuje vždy. Chcete-li zařízení nebo aplikaci skrýt, klikněte na ně v okně hlasitosti pravým tlačítkem myši a vyberte přeškrtnuté oko.</value>
+  </data>
+  <data name="SettingsHiddenItemsEmptyText" xml:space="preserve">
+    <value>Nic není skryto</value>
+  </data>
+  <data name="SettingsHiddenItemShowButton" xml:space="preserve">
+    <value>Zobrazit</value>
+  </data>
+  <data name="SettingsHiddenItemPlaybackDevice" xml:space="preserve">
+    <value>Zařízení pro přehrávání</value>
+  </data>
+  <data name="SettingsHiddenItemRecordingDevice" xml:space="preserve">
+    <value>Mikrofon</value>
+  </data>
+  <data name="SettingsHiddenItemApp" xml:space="preserve">
+    <value>Aplikace</value>
+  </data>
+  <data name="SettingsLanguageText" xml:space="preserve">
+    <value>Jazyk</value>
+  </data>
+  <data name="SettingsLanguageDescription" xml:space="preserve">
+    <value>Jazyk oken a nabídek EarTrumpet Next</value>
+  </data>
+  <data name="SettingsLanguageAuto" xml:space="preserve">
+    <value>Podle Windows</value>
+  </data>
+  <data name="SettingsLanguageRestartText" xml:space="preserve">
+    <value>Nový jazyk se použije po restartování EarTrumpet Next</value>
+  </data>
+  <data name="SettingsLanguageRestartButton" xml:space="preserve">
+    <value>Restartovat</value>
+  </data>
+  <data name="WelcomeSubtitle" xml:space="preserve">
+    <value>EarTrumpet Next už je v oznamovací oblasti. Kliknutím na jeho ikonu nastavíte hlasitost každé aplikace, kliknutím pravým tlačítkem otevřete směšovač a nastavení.</value>
+  </data>
+  <data name="WelcomeStartButton" xml:space="preserve">
+    <value>Začínáme</value>
+  </data>
+  <data name="WelcomePreviousSlide" xml:space="preserve">
+    <value>Zpět</value>
+  </data>
+  <data name="WelcomeNextSlide" xml:space="preserve">
+    <value>Další</value>
+  </data>
+  <data name="WelcomeSlide1Title" xml:space="preserve">
+    <value>Hlasitost každé aplikace</value>
+  </data>
+  <data name="WelcomeSlide1Text" xml:space="preserve">
+    <value>Zařízení a aplikace, každé s vlastním posuvníkem a ukazatelem úrovně, ve stylu Windows 11.</value>
+  </data>
+  <data name="WelcomeSlide2Title" xml:space="preserve">
+    <value>Světlý i tmavý</value>
+  </data>
+  <data name="WelcomeSlide2Text" xml:space="preserve">
+    <value>Podle Windows, nebo si vyberte v Nastavení &gt; Vzhled.</value>
+  </data>
+  <data name="WelcomeSlide3Title" xml:space="preserve">
+    <value>Mikrofony</value>
+  </data>
+  <data name="WelcomeSlide3Text" xml:space="preserve">
+    <value>Mikrofony a aplikace, které je používají, pod reproduktory nebo ve vlastním sloupci.</value>
+  </data>
+  <data name="WelcomeSlide4Title" xml:space="preserve">
+    <value>Směšovač hlasitosti</value>
+  </data>
+  <data name="WelcomeSlide4Text" xml:space="preserve">
+    <value>Všechna zařízení vedle sebe. Otevřete ho z nabídky ikony v oznamovací oblasti.</value>
+  </data>
+  <data name="WelcomeSlide5Title" xml:space="preserve">
+    <value>Přizpůsobte si ho</value>
+  </data>
+  <data name="WelcomeSlide5Text" xml:space="preserve">
+    <value>Mica, velikost, jazyk, ikona v oznamovací oblasti, zvýraznění posuvníků, skrytá zařízení a aplikace a další.</value>
+  </data>
+  <data name="WelcomeSlide6Title" xml:space="preserve">
+    <value>Styl Windows 10</value>
+  </data>
+  <data name="WelcomeSlide6Text" xml:space="preserve">
+    <value>Dáváte přednost klasickému vzhledu EarTrumpet? Přepněte na něj v Nastavení &gt; Vzhled.</value>
+  </data>
+  <data name="SettingsPlaybackVolumeStepText" xml:space="preserve">
+    <value>Krok hlasitosti zvuku</value>
+  </data>
+  <data name="SettingsPlaybackVolumeStepDescription" xml:space="preserve">
+    <value>Reproduktory, sluchátka a jejich aplikace: jedno cvaknutí kolečka myši nebo jedno stisknutí zkratek hlasitosti, 1 až 100 %</value>
+  </data>
+  <data name="SettingsRecordingVolumeStepText" xml:space="preserve">
+    <value>Krok hlasitosti mikrofonů</value>
+  </data>
+  <data name="SettingsRecordingVolumeStepDescription" xml:space="preserve">
+    <value>Mikrofony a aplikace, které je používají: jedno cvaknutí kolečka myši, 1 až 100 %</value>
+  </data>
+  <data name="AppOrDeviceDbFormatAccessibleText" xml:space="preserve">
+    <value>"Hlasitost {Volume} dB - {Name}"</value>
+  </data>
+  <data name="MoveMenuNotConnectedDeviceFormat" xml:space="preserve">
+    <value>{0} (nepřipojeno)</value>
+  </data>
+  <data name="MoveMenuUnknownDeviceText" xml:space="preserve">
+    <value>Neznámé zařízení</value>
+  </data>
+  <data name="DefaultMicrophoneMenuText" xml:space="preserve">
+    <value>Výchozí mikrofon</value>
+  </data>
+  <data name="DefaultOutputDeviceMenuText" xml:space="preserve">
+    <value>Výchozí výstupní zařízení</value>
+  </data>
+  <data name="ContextMenuNoRecordingDevices" xml:space="preserve">
+    <value>Nebyla nalezena žádná zařízení pro záznam</value>
+  </data>
+  <data name="TrayMenuMixerText" xml:space="preserve">
+    <value>Směšovač hlasitosti</value>
+  </data>
+  <data name="TrayMenuSettingsText" xml:space="preserve">
+    <value>Nastavení</value>
+  </data>
+  <data name="SettingsShowWindowsLegacyMenuText" xml:space="preserve">
+    <value>Zobrazovat „Původní nastavení Windows“ v nabídce ikony</value>
+  </data>
+  <data name="SettingsShowWindowsLegacyMenuDescription" xml:space="preserve">
+    <value>Podnabídka se starými okny zvuku Windows: původní směšovač hlasitosti, zařízení, zvuky</value>
+  </data>
+  <data name="SettingsChangeCommunicationsDeviceText" xml:space="preserve">
+    <value>Měnit i komunikační zařízení</value>
+  </data>
+  <data name="SettingsChangeCommunicationsDeviceDescription" xml:space="preserve">
+    <value>Zařízení vybrané v nabídce ikony se stane i výchozím komunikačním zařízením pro hovory v aplikacích Discord, Teams, Zoom (reproduktory i mikrofony)</value>
+  </data>
+  <data name="ActionsPageDescription" xml:space="preserve">
+    <value>Klávesové zkratky a automatizace: když se něco stane, EarTrumpet udělá, co nastavíte — přepne výchozí zařízení, změní hlasitost nebo ztlumí zařízení či aplikaci.</value>
+  </data>
+  <data name="ActionsEmptyText" xml:space="preserve">
+    <value>Zatím žádné akce</value>
+  </data>
+  <data name="ActionsEmptyDescription" xml:space="preserve">
+    <value>Vytvořte ji tlačítkem „Nová akce“, například klávesovou zkratku, která přepíná mezi sluchátky a reproduktory.</value>
+  </data>
+  <data name="ActionNameText" xml:space="preserve">
+    <value>Název</value>
+  </data>
+  <data name="ActionSummaryEmptyText" xml:space="preserve">
+    <value>Zatím nenastaveno</value>
+  </data>
+  <data name="ImportFailedTitle" xml:space="preserve">
+    <value>Import se nezdařil</value>
+  </data>
+  <data name="ImportFailedText" xml:space="preserve">
+    <value>Tento soubor není soubor akcí EarTrumpet, nebo je poškozený.</value>
+  </data>
+  <data name="ImportFailedButtonText" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="ExportButtonText" xml:space="preserve">
+    <value>Exportovat…</value>
+  </data>
+  <data name="ImportButtonText" xml:space="preserve">
+    <value>Importovat…</value>
+  </data>
+  <data name="ActionsHotkeyPromptText" xml:space="preserve">
+    <value>Stiskněte klávesy, například Ctrl+Alt+1</value>
+  </data>
+  <data name="ActionsVolumeText" xml:space="preserve">
+    <value>Hlasitost</value>
+  </data>
+  <data name="SettingsNewAppVolumeText" xml:space="preserve">
+    <value>Hlasitost nových aplikací</value>
+  </data>
+  <data name="SettingsNewAppVolumeDescription" xml:space="preserve">
+    <value>Aplikace, kterou EarTrumpet vidí poprvé, začne s touto hlasitostí místo 100 %. Známé aplikace si ponechají hlasitost, kterou si pro ně pamatuje Windows.</value>
+  </data>
+  <data name="SettingsNewAppVolumeLevelText" xml:space="preserve">
+    <value>Počáteční hlasitost</value>
+  </data>
+  <data name="SettingsTrayIconByDeviceType" xml:space="preserve">
+    <value>Podle typu zařízení</value>
   </data>
 </root>

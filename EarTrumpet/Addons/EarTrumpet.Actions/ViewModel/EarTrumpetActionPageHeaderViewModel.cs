@@ -1,24 +1,30 @@
 ﻿using EarTrumpet.UI.ViewModels;
 using System.ComponentModel;
+using System.Windows.Input;
 
 namespace EarTrumpet.Actions.ViewModel;
 
+// The title of an action's page: "Actions > the action's name", the first part leading back to the list (breadcrumb,
+// as in Windows 11 Settings).
 public class EarTrumpetActionPageHeaderViewModel : SettingsPageHeaderViewModel
 {
-    private EarTrumpetActionViewModel _parent;
+    public string ParentTitle => Properties.Resources.MyActionsText;
+    public string DisplayName => _parent.Title;
+    public ICommand GoBack => _parent.GoBack;
 
-    public ToolbarItemViewModel[] Toolbar => _parent.Toolbar;
-    public string DisplayName { get => _parent.DisplayName; set => _parent.DisplayName = value; }
-    public bool IsEditClicked { get => _parent.IsEditClicked; set => _parent.IsEditClicked = value; }
-    public bool IsWorkSaved => _parent.IsWorkSaved;
+    private readonly EarTrumpetActionViewModel _parent;
+
     public EarTrumpetActionPageHeaderViewModel(EarTrumpetActionViewModel parent) : base(parent)
     {
         _parent = parent;
-        ((INotifyPropertyChanged)_parent).PropertyChanged += EarTrumpetActionPageHeaderViewModel_PropertyChanged;
+        ((INotifyPropertyChanged)_parent).PropertyChanged += OnParentPropertyChanged;
     }
 
-    private void EarTrumpetActionPageHeaderViewModel_PropertyChanged(object sender, PropertyChangedEventArgs e)
+    private void OnParentPropertyChanged(object sender, PropertyChangedEventArgs e)
     {
-        RaisePropertyChanged(e.PropertyName);
+        if (e.PropertyName == nameof(SettingsPageViewModel.Title))
+        {
+            RaisePropertyChanged(nameof(DisplayName));
+        }
     }
 }

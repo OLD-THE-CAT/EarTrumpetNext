@@ -1,9 +1,25 @@
 # Changelog
 
+## 3.1.0 — EarTrumpet Next
+- 34 languages: English, Russian and all 32 translations of the original are back, completed with every setting EarTrumpet Next added (Settings > Appearance > Language). Each language is listed under its own name with its code (DE, JA…); Same as Windows, the default, takes the language of Windows when there is a translation for it and English otherwise. Many old translations were corrected along the way, most of all the phrases of Actions. If something reads wrong in your language, please open an issue
+- Actions (Settings > Actions) are on for everyone: hotkeys and automation, built from "When → Only if → Do" ("when Ctrl+Alt+1 is pressed, make the headphones the default device", "when a game starts, lower the browser's volume"). Redesigned in the Windows 11 style: a list of actions, each opened on its own page and saved as you edit it, and import and export of actions. Fixed: opening Actions created an empty, unsaved action by itself (File-New-Project/EarTrumpet#834, #1647); an action stopped finding its device after Windows changed the device's ID (#1712); actions reacting to the default device changing could set each other off endlessly until EarTrumpet crashed (#1720); importing the same file twice duplicated the actions, and their hotkeys clashed (#1775); the hotkey of a deleted or changed action stayed taken until a restart
+- Drag an app onto another device to move it there, in the mixer and in the expanded volume window, the same as picking the device in the app's menu; apps of microphones too, between microphones. Dropped on the default device, the app follows the default device again
+- Volume of new apps (Settings > Community settings, off by default): an app EarTrumpet sees for the first time starts at the volume you set instead of 100%; apps it already knows keep the volume Windows remembers for them
+- New tray icon: By device type, showing speakers, headphones, a headset or a display, wherever the sound goes; muted, it shows the crossed-out speaker
+- Fixed the tray icon lagging one step behind when only mute changed
+- The tray icon menu: the playback devices moved into a Default output device submenu, next to a new Default microphone submenu; every item has an icon; Volume mixer and Settings are named without "EarTrumpet Next"; the Windows Legacy submenu can be turned off (Settings > Community settings)
+- Also change the communications device (Settings > Community settings, off by default): a device picked in the tray icon menu also becomes the communications device, which Discord, Teams and Zoom use for calls; for speakers and microphones alike
+- The volume step: how much one mouse wheel notch and the volume shortcuts change the volume, 1 to 100% (2% by default), separately for sound and for microphones (Settings > Mouse settings)
+- On the logarithmic scale one mouse wheel notch now changes the volume by the same step everywhere (the step from Settings > Mouse settings, 2% of the scale by default): it used to be 0.2 dB on the tray icon and the sliders but 2 dB with the wheel outside the window and the volume shortcuts
+- Fixed touchpads and smooth-scrolling mouse wheels changing the volume in jumps: the volume now changes once per whole notch, however the wheel reports it
+- An app assigned to a device that is unplugged shows that device in its Move menu, marked "not connected", instead of showing no device at all
+- In the Windows 11 style the speaker and microphone icons of devices are the ones Windows 11 shows, drawn as smoothly as in Windows Settings > Sound; in the Windows 10 style the volume window and the mixer have square corners, as in Windows 10
+- Screen readers: Narrator now names every toggle, list, slider and shortcut box in Settings (by the title of its card), reads the whole microphones column of the volume window, and reads the volume in dB on the logarithmic scale
+
 ## 3.0.1 — EarTrumpet Next
 - Fixed app volume sliders jumping to the end and showing NaN for a moment while being dragged on the logarithmic scale (also reported for the original EarTrumpet as File-New-Project/EarTrumpet#1859)
 - An app at zero volume shows the bottom of the logarithmic scale instead of -∞
-- Fixed the channel (balance) sliders of a device getting a wrong level on the logarithmic scale after the volume changed
+- Fixed the per-channel levels of a device being read wrong on the logarithmic scale after the volume changed (EarTrumpet keeps them internally; there are no balance sliders yet)
 
 ## 3.0.0 — EarTrumpet Next (modified build by OLD_THE_CAT)
 - Renamed to EarTrumpet Next: window titles, the About page, the tray tooltip and the file's properties (the file is still EarTrumpet.exe, so the startup shortcut and portable folders keep working)

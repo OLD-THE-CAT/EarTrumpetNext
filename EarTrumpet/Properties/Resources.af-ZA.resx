@@ -136,7 +136,7 @@
     <value>Dit kom voor of daar geen terugspeeltoestelle is nie.</value>
   </data>
   <data name="NoDeviceTrayText" xml:space="preserve">
-    <value>EarTrumpet: Geen terugspeeltoestelle</value>
+    <value>EarTrumpet Next: Geen terugspeeltoestelle</value>
   </data>
   <data name="PlaybackDevicesText" xml:space="preserve">
     <value>Terugspeeltoestelle</value>
@@ -208,7 +208,7 @@
     <value>Klankinstellings</value>
   </data>
   <data name="WindowsLegacyMenuText" xml:space="preserve">
-    <value>Windows verstek</value>
+    <value>Ou Windows-kieslys</value>
   </data>
   <data name="AboutThisAddonText" xml:space="preserve">
     <value>Aangaande {Name} byvoeging</value>
@@ -238,7 +238,7 @@
     <value>Stel kortpaaie op en kry hulp</value>
   </data>
   <data name="SettingsTitle" xml:space="preserve">
-    <value>EarTrumpet Instellings</value>
+    <value>EarTrumpet Next-instellings</value>
   </data>
   <data name="ShortcutsPageText" xml:space="preserve">
     <value>Kortpaaie</value>
@@ -277,7 +277,7 @@
     <value>Maak toe</value>
   </data>
   <data name="WelcomeDialogHeaderText" xml:space="preserve">
-    <value>Welkom by EarTrumpet</value>
+    <value>Welkom by EarTrumpet Next</value>
   </data>
   <data name="CriticalFailureDialogHeaderText" xml:space="preserve">
     <value>EarTrumpet kon nie begin nie</value>
@@ -295,5 +295,751 @@ Wil u na [https://eartrumpet.app/jmp/fixfonts] gaan vir moontlike oplossings?</v
   </data>
   <data name="PrivacyCheckboxText" xml:space="preserve">
     <value>Stuur foutdata na die EarTrumpet span</value>
+  </data>
+  <data name="MissingPoliciesDialogHeaderText" xml:space="preserve">
+    <value>EarTrumpet Next</value>
+  </data>
+  <data name="MissingPoliciesHelpText" xml:space="preserve">
+    <value>Windows kort registerinskrywings, en dit verhoed dat EarTrumpet outomaties begin.
+
+Maak [https://eartrumpet.app/jmp/fixstartup] oop om dit op te los?</value>
+  </data>
+  <data name="ActionAdditionalText" xml:space="preserve">
+    <value>en</value>
+  </data>
+  <data name="ActionVerbText" xml:space="preserve">
+    <value>Doen</value>
+  </data>
+  <data name="AddActionText" xml:space="preserve">
+    <value>Voeg aksie by</value>
+  </data>
+  <data name="AddConditionText" xml:space="preserve">
+    <value>Voeg voorwaarde by</value>
+  </data>
+  <data name="AddonDescriptionText" xml:space="preserve">
+    <value>Stel kortpaaie en outomatisering op</value>
+  </data>
+  <data name="AddTriggerText" xml:space="preserve">
+    <value>Voeg sneller by</value>
+  </data>
+  <data name="AppEventTrigger_AddText" xml:space="preserve">
+    <value>'n Toep word bygevoeg, verwyder, begin klank speel, ...</value>
+  </data>
+  <data name="AppEventTrigger_LinkText" xml:space="preserve">
+    <value>{App} {Option} op {Device}</value>
+  </data>
+  <data name="AudioAppEventKind_Added" xml:space="preserve">
+    <value>word bygevoeg</value>
+  </data>
+  <data name="AudioAppEventKind_Muted" xml:space="preserve">
+    <value>word gedemp</value>
+  </data>
+  <data name="AudioAppEventKind_NotPlayingSound" xml:space="preserve">
+    <value>hou op om klank te speel</value>
+  </data>
+  <data name="AudioAppEventKind_PlayingSound" xml:space="preserve">
+    <value>begin klank speel</value>
+  </data>
+  <data name="AudioAppEventKind_Removed" xml:space="preserve">
+    <value>word verwyder</value>
+  </data>
+  <data name="AudioAppEventKind_Unmuted" xml:space="preserve">
+    <value>word ontdemp</value>
+  </data>
+  <data name="AudioDeviceEventKind_Added" xml:space="preserve">
+    <value>word bygevoeg</value>
+  </data>
+  <data name="AudioDeviceEventKind_BecomingDefault" xml:space="preserve">
+    <value>word die verstektoestel</value>
+  </data>
+  <data name="AudioDeviceEventKind_LeavingDefault" xml:space="preserve">
+    <value>is nie meer die verstektoestel nie</value>
+  </data>
+  <data name="AudioDeviceEventKind_Removed" xml:space="preserve">
+    <value>word verwyder</value>
+  </data>
+  <data name="BoolValue_False" xml:space="preserve">
+    <value>onwaar</value>
+  </data>
+  <data name="BoolValue_True" xml:space="preserve">
+    <value>waar</value>
+  </data>
+  <data name="ComparisonBoolKind_Is" xml:space="preserve">
+    <value>is die verstektoestel</value>
+  </data>
+  <data name="ComparisonBoolKind_IsNot" xml:space="preserve">
+    <value>is nie die verstektoestel nie</value>
+  </data>
+  <data name="ConditionAdditionalText" xml:space="preserve">
+    <value>en</value>
+  </data>
+  <data name="ConditionsHelpText" xml:space="preserve">
+    <value>Opsioneel. Die aksie word slegs uitgevoer wanneer al hierdie voorwaardes vervul is.</value>
+  </data>
+  <data name="ConditionVerbText" xml:space="preserve">
+    <value>Slegs as</value>
+  </data>
+  <data name="ContextMenuTrigger_AddText" xml:space="preserve">
+    <value>Ek kies hierdie aksie in die kieslys van die kennisgewingarea-ikoon</value>
+  </data>
+  <data name="ContextMenuTrigger_LinkText" xml:space="preserve">
+    <value>Ek kies hierdie aksie in die kieslys van die kennisgewingarea-ikoon</value>
+  </data>
+  <data name="DefaultDeviceCondition_AddText" xml:space="preserve">
+    <value>As 'n toestel die verstektoestel is of nie</value>
+  </data>
+  <data name="DefaultDeviceCondition_LinkText" xml:space="preserve">
+    <value>{Device} {Option}</value>
+  </data>
+  <data name="DefaultPlaybackDeviceText" xml:space="preserve">
+    <value>Verstek terugspeeltoestel</value>
+  </data>
+  <data name="DeviceEventTrigger_AddText" xml:space="preserve">
+    <value>'n Klanktoestel word bygevoeg, verwyder, as verstek gestel, ...</value>
+  </data>
+  <data name="DeviceEventTrigger_LinkText" xml:space="preserve">
+    <value>{Device} {Option}</value>
+  </data>
+  <data name="EarTrumpetEventKind_Shutdown" xml:space="preserve">
+    <value>eindig</value>
+  </data>
+  <data name="EarTrumpetEventKind_Startup" xml:space="preserve">
+    <value>begin</value>
+  </data>
+  <data name="EditText" xml:space="preserve">
+    <value>Wysig</value>
+  </data>
+  <data name="EtaXmlFileText" xml:space="preserve">
+    <value>EarTrumpet-aksies (XML)</value>
+  </data>
+  <data name="EventTrigger_AddText" xml:space="preserve">
+    <value>EarTrumpet begin of eindig</value>
+  </data>
+  <data name="EventTrigger_LinkText" xml:space="preserve">
+    <value>EarTrumpet {Option}</value>
+  </data>
+  <data name="EveryAppText" xml:space="preserve">
+    <value>Elke toep</value>
+  </data>
+  <data name="ExportHeaderText" xml:space="preserve">
+    <value>Voer uit</value>
+  </data>
+  <data name="ExportHelpText" xml:space="preserve">
+    <value>Stoor 'n kopie van u aksies in 'n lêer.</value>
+  </data>
+  <data name="ForegroundAppText" xml:space="preserve">
+    <value>Voorgrondtoep</value>
+  </data>
+  <data name="HotkeyTrigger_AddText" xml:space="preserve">
+    <value>'n Kortpad word gedruk</value>
+  </data>
+  <data name="HotkeyTrigger_EmptyText" xml:space="preserve">
+    <value>(kies 'n kortpad)</value>
+  </data>
+  <data name="HotkeyTrigger_LinkText" xml:space="preserve">
+    <value>{Hotkey} word gedruk</value>
+  </data>
+  <data name="ImportAndExportTitle" xml:space="preserve">
+    <value>Invoer en uitvoer</value>
+  </data>
+  <data name="ImportHeaderText" xml:space="preserve">
+    <value>Voer in</value>
+  </data>
+  <data name="ImportHelpText" xml:space="preserve">
+    <value>Voeg aksies uit 'n lêer by. 'n Aksie wat reeds hier is, word deur sy kopie uit die lêer vervang.</value>
+  </data>
+  <data name="MuteKind_Mute" xml:space="preserve">
+    <value>Demp</value>
+  </data>
+  <data name="MuteKind_ToggleMute" xml:space="preserve">
+    <value>Demp/Ontdemp</value>
+  </data>
+  <data name="MuteKind_Unmute" xml:space="preserve">
+    <value>Ontdemp</value>
+  </data>
+  <data name="MyActionsText" xml:space="preserve">
+    <value>Aksies</value>
+  </data>
+  <data name="NewActionText" xml:space="preserve">
+    <value>Nuwe aksie</value>
+  </data>
+  <data name="OptionalText" xml:space="preserve">
+    <value>(opsioneel)</value>
+  </data>
+  <data name="PlaybackDeviceGroupText" xml:space="preserve">
+    <value>Terugspeel</value>
+  </data>
+  <data name="ProcessCondition_AddText" xml:space="preserve">
+    <value>As 'n proses loop of nie</value>
+  </data>
+  <data name="ProcessCondition_EmptyText" xml:space="preserve">
+    <value>(voer 'n prosesnaam in)</value>
+  </data>
+  <data name="ProcessCondition_LinkText" xml:space="preserve">
+    <value>Proses {Text} {Option}</value>
+  </data>
+  <data name="ProcessCondition_PromptText" xml:space="preserve">
+    <value>Prosesnaam (bv. notepad)</value>
+  </data>
+  <data name="ProcessEventKind_Start" xml:space="preserve">
+    <value>begin</value>
+  </data>
+  <data name="ProcessEventKind_Stop" xml:space="preserve">
+    <value>eindig</value>
+  </data>
+  <data name="ProcessStateKind_NotRunning" xml:space="preserve">
+    <value>loop nie</value>
+  </data>
+  <data name="ProcessStateKind_Running" xml:space="preserve">
+    <value>loop</value>
+  </data>
+  <data name="ProcessTrigger_AddText" xml:space="preserve">
+    <value>'n Proses begin of eindig</value>
+  </data>
+  <data name="ProcessTrigger_EmptyText" xml:space="preserve">
+    <value>(voer 'n prosesnaam in)</value>
+  </data>
+  <data name="ProcessTrigger_LinkText" xml:space="preserve">
+    <value>Proses {Text} {Option}</value>
+  </data>
+  <data name="ProcessTrigger_PromptText" xml:space="preserve">
+    <value>Prosesnaam (bv. notepad)</value>
+  </data>
+  <data name="RecordingDeviceGroupText" xml:space="preserve">
+    <value>Opneem</value>
+  </data>
+  <data name="RemoveText" xml:space="preserve">
+    <value>Verwyder</value>
+  </data>
+  <data name="RequiredText" xml:space="preserve">
+    <value>(vereis)</value>
+  </data>
+  <data name="SetAppMuteAction_AddText" xml:space="preserve">
+    <value>Demp of ontdemp 'n toep</value>
+  </data>
+  <data name="SetAppMuteAction_LinkText" xml:space="preserve">
+    <value>{Option} {App} op {Device}</value>
+  </data>
+  <data name="SetAppVolumeAction_AddText" xml:space="preserve">
+    <value>Stel die volume van 'n toep</value>
+  </data>
+  <data name="SetAppVolumeAction_LinkText" xml:space="preserve">
+    <value>{Option} {App} se volume na {Volume}&#x200B;{Unit} op {Device}</value>
+  </data>
+  <data name="SetAppVolumeAction_LinkTextIncrement" xml:space="preserve">
+    <value>{Option} {App} se volume met {Volume}&#x200B;{Unit} op {Device}</value>
+  </data>
+  <data name="SetDefaultDeviceAction_AddText" xml:space="preserve">
+    <value>Stel die verstektoestel</value>
+  </data>
+  <data name="SetDefaultDeviceAction_LinkText" xml:space="preserve">
+    <value>Maak {Device} die verstektoestel</value>
+  </data>
+  <data name="SetDeviceMuteAction_AddText" xml:space="preserve">
+    <value>Demp of ontdemp 'n toestel</value>
+  </data>
+  <data name="SetDeviceMuteAction_LinkText" xml:space="preserve">
+    <value>{Option} {Device}</value>
+  </data>
+  <data name="SetDeviceMuteAction_LinkTextToggle" xml:space="preserve">
+    <value>{Option} {Device}</value>
+  </data>
+  <data name="SetDeviceVolumeAction_AddText" xml:space="preserve">
+    <value>Stel 'n toestel se volume</value>
+  </data>
+  <data name="SetDeviceVolumeAction_LinkText" xml:space="preserve">
+    <value>{Option} {Device} se volume na {Volume}&#x200B;{Unit}</value>
+  </data>
+  <data name="SetDeviceVolumeAction_LinkTextIncrement" xml:space="preserve">
+    <value>{Option} {Device} se volume met {Volume}&#x200B;{Unit}</value>
+  </data>
+  <data name="SetVariableAction_AddText" xml:space="preserve">
+    <value>Stel 'n plaaslike veranderlike</value>
+  </data>
+  <data name="SetVariableAction_EmptyText" xml:space="preserve">
+    <value>(stel veranderlikenaam)</value>
+  </data>
+  <data name="SetVariableAction_LinkText" xml:space="preserve">
+    <value>Stel veranderlike {Text} na {Option}</value>
+  </data>
+  <data name="SetVariableAction_PromptText" xml:space="preserve">
+    <value>Voer 'n veranderlikenaam in (bv. isInGameMode)</value>
+  </data>
+  <data name="SetVolumeKind_Decrement" xml:space="preserve">
+    <value>Verlaag</value>
+  </data>
+  <data name="SetVolumeKind_Increment" xml:space="preserve">
+    <value>Verhoog</value>
+  </data>
+  <data name="SetVolumeKind_Set" xml:space="preserve">
+    <value>Stel</value>
+  </data>
+  <data name="TriggerAdditionalText" xml:space="preserve">
+    <value>of</value>
+  </data>
+  <data name="TriggerVerbText" xml:space="preserve">
+    <value>Wanneer</value>
+  </data>
+  <data name="VariableCondition_AddText" xml:space="preserve">
+    <value>As 'n plaaslike veranderlike waar of onwaar is</value>
+  </data>
+  <data name="VariableCondition_EmptyText" xml:space="preserve">
+    <value>(voer 'n veranderlikenaam in)</value>
+  </data>
+  <data name="VariableCondition_LinkText" xml:space="preserve">
+    <value>Veranderlike {Text} is {Option}</value>
+  </data>
+  <data name="VariableCondition_PromptText" xml:space="preserve">
+    <value>Voer 'n veranderlikenaam in (bv. isInGameMode)</value>
+  </data>
+  <data name="ToolbarDeleteText" xml:space="preserve">
+    <value>Skrap</value>
+  </data>
+  <data name="ToolbarEditText" xml:space="preserve">
+    <value>Wysig</value>
+  </data>
+  <data name="ToolbarSaveText" xml:space="preserve">
+    <value>Stoor</value>
+  </data>
+  <data name="ChooseADeviceTitle" xml:space="preserve">
+    <value>Kies 'n toestel</value>
+  </data>
+  <data name="ChooseAnAppTitle" xml:space="preserve">
+    <value>Kies 'n toep</value>
+  </data>
+  <data name="DeleteActionDialogNoText" xml:space="preserve">
+    <value>Kanselleer</value>
+  </data>
+  <data name="DeleteActionDialogText" xml:space="preserve">
+    <value>Skrap hierdie aksie?</value>
+  </data>
+  <data name="DeleteActionDialogTitle" xml:space="preserve">
+    <value>Skrap</value>
+  </data>
+  <data name="DeleteActionDialogYesText" xml:space="preserve">
+    <value>Skrap</value>
+  </data>
+  <data name="LeavingPageDialogNoText" xml:space="preserve">
+    <value>Kanselleer</value>
+  </data>
+  <data name="LeavingPageDialogText" xml:space="preserve">
+    <value>Verlaat sonder om te stoor?</value>
+  </data>
+  <data name="LeavingPageDialogTitle" xml:space="preserve">
+    <value>Stoor</value>
+  </data>
+  <data name="LeavingPageDialogYesText" xml:space="preserve">
+    <value>Verlaat</value>
+  </data>
+  <data name="RemoveActionButtonText" xml:space="preserve">
+    <value>Verwyder hierdie aksie</value>
+  </data>
+  <data name="RemoveActionDescriptionText" xml:space="preserve">
+    <value>Dit kan nie ontdoen word nie.</value>
+  </data>
+  <data name="RemoveActionHeadingText" xml:space="preserve">
+    <value>Verwyder aksie</value>
+  </data>
+  <data name="RemoveButtonAccessibleName" xml:space="preserve">
+    <value>Verwyder</value>
+  </data>
+  <data name="ChooseAnAppHelpText" xml:space="preserve">
+    <value>Toepe hierbo het onlangs klank gespeel.</value>
+  </data>
+  <data name="SettingsAbsoluteVolumeDownText" xml:space="preserve">
+    <value>Verlaag volume vir alle toestelle</value>
+  </data>
+  <data name="SettingsAbsoluteVolumeUpText" xml:space="preserve">
+    <value>Verhoog volume vir alle toestelle</value>
+  </data>
+  <data name="OpenAppsVolume_Windows10_Text" xml:space="preserve">
+    <value>Toepvolume en toestelvoorkeure</value>
+  </data>
+  <data name="OpenAppsVolume_Windows11_Text" xml:space="preserve">
+    <value>Volumemenger (Windows-instellings)</value>
+  </data>
+  <data name="MouseSettingsPageText" xml:space="preserve">
+    <value>Muisinstellings</value>
+  </data>
+  <data name="SettingsUseScrollWheelInTray" xml:space="preserve">
+    <value>Gebruik die rolwiel om die volume te verander terwyl die muis oor die EarTrumpet-ikoon is</value>
+  </data>
+  <data name="SettingsUseGlobalMouseWheelHook" xml:space="preserve">
+    <value>Gebruik die rolwiel om die volume te verander terwyl die volumevenster oop is</value>
+  </data>
+  <data name="CommunitySettingsPageText" xml:space="preserve">
+    <value>Gemeenskapsinstellings</value>
+  </data>
+  <data name="SettingsUseLogarithmicVolume" xml:space="preserve">
+    <value>Gebruik logaritmiese volumeskaal</value>
+  </data>
+  <data name="SettingsShowFullMixerWindowOnStartup" xml:space="preserve">
+    <value>Wys volle mengervenster by opstart</value>
+  </data>
+  <data name="SettingsLogarithmicScaleMinimum" xml:space="preserve">
+    <value>Minimum van logaritmiese skaal</value>
+  </data>
+  <data name="VolumeUnit_Percentage" xml:space="preserve">
+    <value>%</value>
+  </data>
+  <data name="VolumeUnit_Decibel" xml:space="preserve">
+    <value>dB</value>
+  </data>
+  <data name="AppearanceSettingsPageText" xml:space="preserve">
+    <value>Voorkoms</value>
+  </data>
+  <data name="SettingsLayoutDensityText" xml:space="preserve">
+    <value>Grootte van volumevenster en menger</value>
+  </data>
+  <data name="SettingsLayoutDensityStandard" xml:space="preserve">
+    <value>Standaard</value>
+  </data>
+  <data name="SettingsLayoutDensityCompact" xml:space="preserve">
+    <value>Kompak</value>
+  </data>
+  <data name="SettingsLayoutDensityVeryCompact" xml:space="preserve">
+    <value>Baie kompak</value>
+  </data>
+  <data name="SettingsVisualStyleText" xml:space="preserve">
+    <value>Styl</value>
+  </data>
+  <data name="SettingsVisualStyleClassic" xml:space="preserve">
+    <value>Windows 10</value>
+  </data>
+  <data name="SettingsVisualStyleModern" xml:space="preserve">
+    <value>Windows 11</value>
+  </data>
+  <data name="SettingsSliderThumbRing" xml:space="preserve">
+    <value>Ring om die knop van die skuifbalk</value>
+  </data>
+  <data name="SettingsRunAtStartup" xml:space="preserve">
+    <value>Begin EarTrumpet saam met Windows</value>
+  </data>
+  <data name="SettingsWindowBackdropText" xml:space="preserve">
+    <value>Vensteragtergrond</value>
+  </data>
+  <data name="SettingsWindowBackdropDescription" xml:space="preserve">
+    <value>Windows 11-materiaal agter die volumevenster, die menger en die instellings</value>
+  </data>
+  <data name="SettingsWindowBackdropUnsupportedText" xml:space="preserve">
+    <value>Vereis Windows 11 weergawe 22H2 of later, dus word 'n soliede agtergrond gebruik</value>
+  </data>
+  <data name="SettingsWindowBackdropNone" xml:space="preserve">
+    <value>Solied</value>
+  </data>
+  <data name="SettingsWindowBackdropMica" xml:space="preserve">
+    <value>Mica</value>
+  </data>
+  <data name="SettingsWindowBackdropMicaAlt" xml:space="preserve">
+    <value>Mica Alt</value>
+  </data>
+  <data name="SettingsWindowBackdropAcrylic" xml:space="preserve">
+    <value>Akriel</value>
+  </data>
+  <data name="SettingsVisualStyleDescription" xml:space="preserve">
+    <value>Voorkoms van die volumevenster en die menger</value>
+  </data>
+  <data name="SettingsLayoutDensityDescription" xml:space="preserve">
+    <value>Ryhoogte en spasiëring in die volumevenster en die menger</value>
+  </data>
+  <data name="AboutModifiedByText" xml:space="preserve">
+    <value>Aangepas deur {0}</value>
+  </data>
+  <data name="AboutModifiedByLabel" xml:space="preserve">
+    <value>Aangepas deur</value>
+  </data>
+  <data name="AboutLinksText" xml:space="preserve">
+    <value>Verwante skakels</value>
+  </data>
+  <data name="SettingsHotkeyHintText" xml:space="preserve">
+    <value>Klik op 'n veld en druk 'n sleutelkombinasie. Backspace of Esc verwyder die kortpad.</value>
+  </data>
+  <data name="SettingsUseLegacyEarTrumpetIconDescription" xml:space="preserve">
+    <value>Kennisgewingarea-ikoon van vroeëre EarTrumpet-weergawes</value>
+  </data>
+  <data name="SettingsShowRecordingDevicesText" xml:space="preserve">
+    <value>Wys mikrofone in die volumevenster</value>
+  </data>
+  <data name="SettingsShowRecordingDevicesDescription" xml:space="preserve">
+    <value>Opneemtoestelle en die toepe wat hulle gebruik</value>
+  </data>
+  <data name="DefaultRecordingDeviceText" xml:space="preserve">
+    <value>Gebruik altyd verstek opneemtoestel</value>
+  </data>
+  <data name="SettingsAppThemeText" xml:space="preserve">
+    <value>Tema</value>
+  </data>
+  <data name="SettingsAppThemeDescription" xml:space="preserve">
+    <value>Kleure van EarTrumpet se vensters, volumevenster en kieslyste</value>
+  </data>
+  <data name="SettingsAppThemeSystem" xml:space="preserve">
+    <value>Gebruik stelselinstelling</value>
+  </data>
+  <data name="SettingsAppThemeLight" xml:space="preserve">
+    <value>Lig</value>
+  </data>
+  <data name="SettingsAppThemeDark" xml:space="preserve">
+    <value>Donker</value>
+  </data>
+  <data name="SettingsWindowsSettingsHeader" xml:space="preserve">
+    <value>Windows-instellings</value>
+  </data>
+  <data name="SettingsWindowsSoundText" xml:space="preserve">
+    <value>Klankinstellings</value>
+  </data>
+  <data name="SettingsWindowsMixerText" xml:space="preserve">
+    <value>Volumemenger</value>
+  </data>
+  <data name="SettingsWindowsAppVolumeText" xml:space="preserve">
+    <value>Toepvolume</value>
+  </data>
+  <data name="SettingsTrayIconText" xml:space="preserve">
+    <value>Kennisgewingarea-ikoon</value>
+  </data>
+  <data name="SettingsTrayIconDescription" xml:space="preserve">
+    <value>Die luidsprekers wys die volume en demping; “Volgens toesteltipe” wys oorfone, 'n kopstuk of 'n skerm wanneer die klank daarheen gaan; die ander ikone bly dieselfde</value>
+  </data>
+  <data name="SettingsTrayIconSystem" xml:space="preserve">
+    <value>Windows-luidspreker</value>
+  </data>
+  <data name="SettingsTrayIconFilledSpeaker" xml:space="preserve">
+    <value>Gevulde luidspreker</value>
+  </data>
+  <data name="SettingsTrayIconLegacy" xml:space="preserve">
+    <value>Klassieke EarTrumpet-ikoon</value>
+  </data>
+  <data name="SettingsTrayIconHeadphones" xml:space="preserve">
+    <value>Gekleurde oorfone</value>
+  </data>
+  <data name="SettingsTrayIconMegaphone" xml:space="preserve">
+    <value>Gekleurde megafoon</value>
+  </data>
+  <data name="SettingsTrayIconHeadphonesWave" xml:space="preserve">
+    <value>Oorfone met klank</value>
+  </data>
+  <data name="SettingsTrayIconSoundWave" xml:space="preserve">
+    <value>Klankgolf</value>
+  </data>
+  <data name="SettingsTrayIconSliders" xml:space="preserve">
+    <value>Gekleurde skuifbalke</value>
+  </data>
+  <data name="SettingsSliderHoverStyleText" xml:space="preserve">
+    <value>Skuifbalk uitlig wanneer die muis daaroor is</value>
+  </data>
+  <data name="SettingsSliderHoverStyleDescription" xml:space="preserve">
+    <value>Wys watter skuifbalk die muiswiel verander</value>
+  </data>
+  <data name="SettingsSliderHoverStyleThickRail" xml:space="preserve">
+    <value>Dikker spoor</value>
+  </data>
+  <data name="SettingsSliderHoverStyleHighlight" xml:space="preserve">
+    <value>Agtergrond-uitligting</value>
+  </data>
+  <data name="SettingsSliderHoverStyleAccentRail" xml:space="preserve">
+    <value>Gekleurde spoor</value>
+  </data>
+  <data name="SettingsSliderHoverStyleDot" xml:space="preserve">
+    <value>Slegs knop</value>
+  </data>
+  <data name="SettingsColorMutedSlidersText" xml:space="preserve">
+    <value>Rooi volumeskuifbalk wanneer gedemp</value>
+  </data>
+  <data name="SettingsColorMutedSlidersDescription" xml:space="preserve">
+    <value>Die skuifbalk van 'n gedempte toestel of toep word rooi, soos sy ikoon, in plaas daarvan om net te verdof</value>
+  </data>
+  <data name="SettingsRecordingDevicesSeparateColumnText" xml:space="preserve">
+    <value>Mikrofone in 'n aparte kolom</value>
+  </data>
+  <data name="SettingsRecordingDevicesSeparateColumnDescription" xml:space="preserve">
+    <value>Die volumevenster in twee kolomme: terugspeeltoestelle links, opneemtoestelle regs</value>
+  </data>
+  <data name="MuteToolTip" xml:space="preserve">
+    <value>Demp</value>
+  </data>
+  <data name="UnmuteToolTip" xml:space="preserve">
+    <value>Ontdemp</value>
+  </data>
+  <data name="HideInFlyoutButtonText" xml:space="preserve">
+    <value>Versteek uit die volumevenster</value>
+  </data>
+  <data name="SettingsHiddenItemsPageText" xml:space="preserve">
+    <value>Versteekte items</value>
+  </data>
+  <data name="SettingsHiddenItemsDescription" xml:space="preserve">
+    <value>Versteekte toestelle en toepe verskyn nie in die volumevenster nie, maar die menger wys hulle steeds. Die verstektoestel word altyd gewys. Om 'n toestel of toep te versteek, regsklik daarop in die volumevenster en kies die deurgehaalde oog.</value>
+  </data>
+  <data name="SettingsHiddenItemsEmptyText" xml:space="preserve">
+    <value>Niks is versteek nie</value>
+  </data>
+  <data name="SettingsHiddenItemShowButton" xml:space="preserve">
+    <value>Wys</value>
+  </data>
+  <data name="SettingsHiddenItemPlaybackDevice" xml:space="preserve">
+    <value>Terugspeeltoestel</value>
+  </data>
+  <data name="SettingsHiddenItemRecordingDevice" xml:space="preserve">
+    <value>Mikrofoon</value>
+  </data>
+  <data name="SettingsHiddenItemApp" xml:space="preserve">
+    <value>Toep</value>
+  </data>
+  <data name="SettingsLanguageText" xml:space="preserve">
+    <value>Taal</value>
+  </data>
+  <data name="SettingsLanguageDescription" xml:space="preserve">
+    <value>Taal van EarTrumpet Next se vensters en kieslyste</value>
+  </data>
+  <data name="SettingsLanguageAuto" xml:space="preserve">
+    <value>Dieselfde as Windows</value>
+  </data>
+  <data name="SettingsLanguageRestartText" xml:space="preserve">
+    <value>Die nuwe taal word gebruik nadat EarTrumpet Next herbegin het</value>
+  </data>
+  <data name="SettingsLanguageRestartButton" xml:space="preserve">
+    <value>Herbegin</value>
+  </data>
+  <data name="WelcomeSubtitle" xml:space="preserve">
+    <value>EarTrumpet Next is reeds in die kennisgewingarea. Klik op sy ikoon vir die volume van elke toep, of regsklik daarop vir die menger en instellings.</value>
+  </data>
+  <data name="WelcomeStartButton" xml:space="preserve">
+    <value>Begin</value>
+  </data>
+  <data name="WelcomePreviousSlide" xml:space="preserve">
+    <value>Vorige</value>
+  </data>
+  <data name="WelcomeNextSlide" xml:space="preserve">
+    <value>Volgende</value>
+  </data>
+  <data name="WelcomeSlide1Title" xml:space="preserve">
+    <value>Volume van elke toep</value>
+  </data>
+  <data name="WelcomeSlide1Text" xml:space="preserve">
+    <value>Toestelle en toepe, elk met sy eie skuifbalk en vlakmeter, in die styl van Windows 11.</value>
+  </data>
+  <data name="WelcomeSlide2Title" xml:space="preserve">
+    <value>Lig en donker</value>
+  </data>
+  <data name="WelcomeSlide2Text" xml:space="preserve">
+    <value>Volg Windows, of kies self in Instellings &gt; Voorkoms.</value>
+  </data>
+  <data name="WelcomeSlide3Title" xml:space="preserve">
+    <value>Mikrofone</value>
+  </data>
+  <data name="WelcomeSlide3Text" xml:space="preserve">
+    <value>Mikrofone en die toepe wat hulle gebruik, onder die luidsprekers of in hul eie kolom.</value>
+  </data>
+  <data name="WelcomeSlide4Title" xml:space="preserve">
+    <value>Volumemenger</value>
+  </data>
+  <data name="WelcomeSlide4Text" xml:space="preserve">
+    <value>Alle toestelle langs mekaar. Maak dit oop uit die kieslys van die kennisgewingarea-ikoon.</value>
+  </data>
+  <data name="WelcomeSlide5Title" xml:space="preserve">
+    <value>Maak dit u eie</value>
+  </data>
+  <data name="WelcomeSlide5Text" xml:space="preserve">
+    <value>Mica, grootte, taal, kennisgewingarea-ikoon, skuifbalk-uitligting, versteekte toestelle en toepe, en meer.</value>
+  </data>
+  <data name="WelcomeSlide6Title" xml:space="preserve">
+    <value>Windows 10-styl</value>
+  </data>
+  <data name="WelcomeSlide6Text" xml:space="preserve">
+    <value>Verkies u die klassieke EarTrumpet-voorkoms? Skakel daarna oor in Instellings &gt; Voorkoms.</value>
+  </data>
+  <data name="SettingsPlaybackVolumeStepText" xml:space="preserve">
+    <value>Volumestap vir klank</value>
+  </data>
+  <data name="SettingsPlaybackVolumeStepDescription" xml:space="preserve">
+    <value>Luidsprekers, oorfone en hul toepe: een kerf van die muiswiel of een druk van die volumekortpaaie, 1 tot 100%</value>
+  </data>
+  <data name="SettingsRecordingVolumeStepText" xml:space="preserve">
+    <value>Volumestap vir mikrofone</value>
+  </data>
+  <data name="SettingsRecordingVolumeStepDescription" xml:space="preserve">
+    <value>Mikrofone en die toepe wat hulle gebruik: een kerf van die muiswiel, 1 tot 100%</value>
+  </data>
+  <data name="AppOrDeviceDbFormatAccessibleText" xml:space="preserve">
+    <value>{Volume} dB volume - {Name}</value>
+  </data>
+  <data name="MoveMenuNotConnectedDeviceFormat" xml:space="preserve">
+    <value>{0} (nie gekoppel nie)</value>
+  </data>
+  <data name="MoveMenuUnknownDeviceText" xml:space="preserve">
+    <value>Onbekende toestel</value>
+  </data>
+  <data name="DefaultMicrophoneMenuText" xml:space="preserve">
+    <value>Verstekmikrofoon</value>
+  </data>
+  <data name="DefaultOutputDeviceMenuText" xml:space="preserve">
+    <value>Verstek-uitsettoestel</value>
+  </data>
+  <data name="ContextMenuNoRecordingDevices" xml:space="preserve">
+    <value>Geen opneemtoestelle gevind nie</value>
+  </data>
+  <data name="TrayMenuMixerText" xml:space="preserve">
+    <value>Volumemenger</value>
+  </data>
+  <data name="TrayMenuSettingsText" xml:space="preserve">
+    <value>Instellings</value>
+  </data>
+  <data name="SettingsShowWindowsLegacyMenuText" xml:space="preserve">
+    <value>Wys “Ou Windows-kieslys” in die kieslys van die kennisgewingarea-ikoon</value>
+  </data>
+  <data name="SettingsShowWindowsLegacyMenuDescription" xml:space="preserve">
+    <value>'n Subkieslys met die ou klankvensters van Windows: die ou volumemenger, toestelle, klanke</value>
+  </data>
+  <data name="SettingsChangeCommunicationsDeviceText" xml:space="preserve">
+    <value>Verander ook die kommunikasietoestel</value>
+  </data>
+  <data name="SettingsChangeCommunicationsDeviceDescription" xml:space="preserve">
+    <value>'n Toestel wat in die kieslys van die kennisgewingarea-ikoon gekies word, word ook die verstek-kommunikasietoestel, vir oproepe in Discord, Teams, Zoom (luidsprekers en mikrofone)</value>
+  </data>
+  <data name="ActionsPageDescription" xml:space="preserve">
+    <value>Kortpaaie en outomatisering: wanneer iets gebeur, doen EarTrumpet wat u gestel het – wissel die verstektoestel, verander die volume of demp 'n toestel of 'n toep.</value>
+  </data>
+  <data name="ActionsEmptyText" xml:space="preserve">
+    <value>Nog geen aksies nie</value>
+  </data>
+  <data name="ActionsEmptyDescription" xml:space="preserve">
+    <value>Skep een met “Nuwe aksie”, byvoorbeeld 'n kortpad wat tussen u oorfone en luidsprekers wissel.</value>
+  </data>
+  <data name="ActionNameText" xml:space="preserve">
+    <value>Naam</value>
+  </data>
+  <data name="ActionSummaryEmptyText" xml:space="preserve">
+    <value>Nog nie opgestel nie</value>
+  </data>
+  <data name="ImportFailedTitle" xml:space="preserve">
+    <value>Kon nie invoer nie</value>
+  </data>
+  <data name="ImportFailedText" xml:space="preserve">
+    <value>Hierdie lêer is nie 'n EarTrumpet-aksielêer nie, of dit is beskadig.</value>
+  </data>
+  <data name="ImportFailedButtonText" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="ExportButtonText" xml:space="preserve">
+    <value>Voer uit…</value>
+  </data>
+  <data name="ImportButtonText" xml:space="preserve">
+    <value>Voer in…</value>
+  </data>
+  <data name="ActionsHotkeyPromptText" xml:space="preserve">
+    <value>Druk die sleutels, byvoorbeeld Ctrl+Alt+1</value>
+  </data>
+  <data name="ActionsVolumeText" xml:space="preserve">
+    <value>Volume</value>
+  </data>
+  <data name="SettingsNewAppVolumeText" xml:space="preserve">
+    <value>Volume van nuwe toepe</value>
+  </data>
+  <data name="SettingsNewAppVolumeDescription" xml:space="preserve">
+    <value>'n Toep wat EarTrumpet vir die eerste keer sien, begin by hierdie volume in plaas van 100%. Toepe wat dit reeds ken, behou die volume wat Windows vir hulle onthou.</value>
+  </data>
+  <data name="SettingsNewAppVolumeLevelText" xml:space="preserve">
+    <value>Die volume waarby hulle begin</value>
+  </data>
+  <data name="SettingsTrayIconByDeviceType" xml:space="preserve">
+    <value>Volgens toesteltipe</value>
   </data>
 </root>

@@ -136,7 +136,7 @@
     <value>Det ser inte ut som att du har några uppspelningsenheter.</value>
   </data>
   <data name="NoDeviceTrayText" xml:space="preserve">
-    <value>EarTrumpet: Inga uppspelningsenheter</value>
+    <value>EarTrumpet Next: Inga uppspelningsenheter</value>
   </data>
   <data name="PlaybackDevicesText" xml:space="preserve">
     <value>Uppspelningsenheter</value>
@@ -238,7 +238,7 @@
     <value>Konfigurera genvägar och få hjälp</value>
   </data>
   <data name="SettingsTitle" xml:space="preserve">
-    <value>EarTrumpet-inställningar</value>
+    <value>EarTrumpet Next-inställningar</value>
   </data>
   <data name="ShortcutsPageText" xml:space="preserve">
     <value>Genvägar</value>
@@ -277,7 +277,7 @@
     <value>Stäng</value>
   </data>
   <data name="WelcomeDialogHeaderText" xml:space="preserve">
-    <value>Välkommen till EarTrumpet</value>
+    <value>Välkommen till EarTrumpet Next</value>
   </data>
   <data name="CriticalFailureDialogHeaderText" xml:space="preserve">
     <value>EarTrumpet kunde inte starta</value>
@@ -288,7 +288,7 @@
 Öppna [https://eartrumpet.app/jmp/fixfonts] nu?</value>
   </data>
   <data name="MissingPoliciesDialogHeaderText" xml:space="preserve">
-    <value>EarTrumpet</value>
+    <value>EarTrumpet Next</value>
   </data>
   <data name="MissingPoliciesHelpText" xml:space="preserve">
     <value>Windows saknar registerposter som hindrar EarTrumpet från att starta automatiskt.
@@ -341,10 +341,10 @@
     <value>börjar spela upp ljud</value>
   </data>
   <data name="AudioAppEventKind_Removed" xml:space="preserve">
-    <value>är borttaget</value>
+    <value>är borttagen</value>
   </data>
   <data name="AudioAppEventKind_Unmuted" xml:space="preserve">
-    <value>har ljud på</value>
+    <value>är inte längre tystad</value>
   </data>
   <data name="AudioDeviceEventKind_Added" xml:space="preserve">
     <value>är tillagd</value>
@@ -353,13 +353,13 @@
     <value>blir standard</value>
   </data>
   <data name="AudioDeviceEventKind_LeavingDefault" xml:space="preserve">
-    <value>lämnar standard</value>
+    <value>är inte längre standard</value>
   </data>
   <data name="AudioDeviceEventKind_Removed" xml:space="preserve">
-    <value>är borttaget</value>
+    <value>är borttagen</value>
   </data>
   <data name="BoolValue_False" xml:space="preserve">
-    <value>falsk</value>
+    <value>falskt</value>
   </data>
   <data name="BoolValue_True" xml:space="preserve">
     <value>sant</value>
@@ -374,19 +374,19 @@
     <value>och</value>
   </data>
   <data name="ConditionsHelpText" xml:space="preserve">
-    <value>Konfigurera ett filter är valfritt, men det låter dig bygga mer avancerade åtgärder. Alla villkor måste vara sanna innan åtgärder utförs.</value>
+    <value>Valfritt. Åtgärden körs bara när alla dessa villkor är uppfyllda.</value>
   </data>
   <data name="ConditionVerbText" xml:space="preserve">
-    <value>Avancerat filter</value>
+    <value>Endast om</value>
   </data>
   <data name="ContextMenuTrigger_AddText" xml:space="preserve">
-    <value>Jag använder den här åtgärdens innehållsmenyobjekt</value>
+    <value>Jag väljer den här åtgärden i menyn för ikonen i meddelandefältet</value>
   </data>
   <data name="ContextMenuTrigger_LinkText" xml:space="preserve">
-    <value>Jag använder den här åtgärdens innehållsmenyobjekt</value>
+    <value>Jag väljer den här åtgärden i menyn för ikonen i meddelandefältet</value>
   </data>
   <data name="DefaultDeviceCondition_AddText" xml:space="preserve">
-    <value>Om standardenheten för uppspelning är eller inte är</value>
+    <value>Om en enhet är eller inte är standardenheten</value>
   </data>
   <data name="DefaultDeviceCondition_LinkText" xml:space="preserve">
     <value>{Device} {Option} standardenhet</value>
@@ -395,7 +395,7 @@
     <value>Standardenhet för uppspelning</value>
   </data>
   <data name="DeviceEventTrigger_AddText" xml:space="preserve">
-    <value>En ljudenhet har lagts till, tagits bort, ange som standard, ...</value>
+    <value>En ljudenhet har lagts till, tagits bort, angetts som standard, ...</value>
   </data>
   <data name="DeviceEventTrigger_LinkText" xml:space="preserve">
     <value>{Device} {Option}</value>
@@ -416,7 +416,7 @@
     <value>EarTrumpet startar eller slutar</value>
   </data>
   <data name="EventTrigger_LinkText" xml:space="preserve">
-    <value> EarTrumpet {Option}</value>
+    <value>EarTrumpet {Option}</value>
   </data>
   <data name="EveryAppText" xml:space="preserve">
     <value>Alla appar</value>
@@ -431,13 +431,13 @@
     <value>Förgrundsapp</value>
   </data>
   <data name="HotkeyTrigger_AddText" xml:space="preserve">
-    <value>En snabbtangent har tryckts ner</value>
+    <value>En snabbtangent trycks ned</value>
   </data>
   <data name="HotkeyTrigger_EmptyText" xml:space="preserve">
     <value>(välj en snabbtangent)</value>
   </data>
   <data name="HotkeyTrigger_LinkText" xml:space="preserve">
-    <value>{Hotkey} har tryckts ner</value>
+    <value>{Hotkey} trycks ned</value>
   </data>
   <data name="ImportAndExportTitle" xml:space="preserve">
     <value>Importera och exportera</value>
@@ -446,16 +446,16 @@
     <value>Importera</value>
   </data>
   <data name="ImportHelpText" xml:space="preserve">
-    <value>Återställer dina åtgärder från en fil.</value>
+    <value>Lägg till åtgärder från en fil. En åtgärd som redan finns här ersätts av kopian från filen.</value>
   </data>
   <data name="MuteKind_Mute" xml:space="preserve">
-    <value>Tyst</value>
+    <value>Stäng av ljudet</value>
   </data>
   <data name="MuteKind_ToggleMute" xml:space="preserve">
-    <value>Växla tyst</value>
+    <value>Växla ljud av/på</value>
   </data>
   <data name="MuteKind_Unmute" xml:space="preserve">
-    <value>Ljud på</value>
+    <value>Slå på ljudet</value>
   </data>
   <data name="MyActionsText" xml:space="preserve">
     <value>Åtgärder</value>
@@ -476,10 +476,10 @@
     <value>(ange ett processnamn)</value>
   </data>
   <data name="ProcessCondition_LinkText" xml:space="preserve">
-    <value>När {Text} {Option}</value>
+    <value>Processen {Text} {Option}</value>
   </data>
   <data name="ProcessCondition_PromptText" xml:space="preserve">
-    <value>Processnamn (t.ex. anteckningar)</value>
+    <value>Processnamn (t.ex. notepad)</value>
   </data>
   <data name="ProcessEventKind_Start" xml:space="preserve">
     <value>börjar</value>
@@ -500,13 +500,13 @@
     <value>(ange ett processnamn)</value>
   </data>
   <data name="ProcessTrigger_LinkText" xml:space="preserve">
-    <value>När {Text} {Option}</value>
+    <value>Processen {Text} {Option}</value>
   </data>
   <data name="ProcessTrigger_PromptText" xml:space="preserve">
-    <value>Processnamn (t.ex. anteckningar)</value>
+    <value>Processnamn (t.ex. notepad)</value>
   </data>
   <data name="RecordingDeviceGroupText" xml:space="preserve">
-    <value>Spelar in</value>
+    <value>Inspelning</value>
   </data>
   <data name="RemoveText" xml:space="preserve">
     <value>Ta bort</value>
@@ -515,43 +515,43 @@
     <value>(obligatorisk)</value>
   </data>
   <data name="SetAppMuteAction_AddText" xml:space="preserve">
-    <value>Tysta eller på med ljudet för en app</value>
+    <value>Stäng av eller slå på ljudet för en app</value>
   </data>
   <data name="SetAppMuteAction_LinkText" xml:space="preserve">
-    <value>{Option} {App} på {Device}</value>
+    <value>{Option} för {App} på {Device}</value>
   </data>
   <data name="SetAppVolumeAction_AddText" xml:space="preserve">
     <value>Ange volymen för en app</value>
   </data>
   <data name="SetAppVolumeAction_LinkText" xml:space="preserve">
-    <value>{Option} {App} volym till {Volume}&#x200B;{Unit} på {Device}</value>
+    <value>{Option} volymen för {App} till {Volume}&#x200B;{Unit} på {Device}</value>
   </data>
   <data name="SetAppVolumeAction_LinkTextIncrement" xml:space="preserve">
-    <value>{Option} {App} volym av {Volume}&#x200B;{Unit} på {Device}</value>
+    <value>{Option} volymen för {App} med {Volume}&#x200B;{Unit} på {Device}</value>
   </data>
   <data name="SetDefaultDeviceAction_AddText" xml:space="preserve">
-    <value>Ställ in standardenhet för uppspelning</value>
+    <value>Ange standardenhet</value>
   </data>
   <data name="SetDefaultDeviceAction_LinkText" xml:space="preserve">
-    <value>Ange {Device} som standardenhet för uppspelning</value>
+    <value>Gör {Device} till standardenhet</value>
   </data>
   <data name="SetDeviceMuteAction_AddText" xml:space="preserve">
-    <value>Tysta eller på med ljudet för en enhet</value>
+    <value>Stäng av eller slå på ljudet för en enhet</value>
   </data>
   <data name="SetDeviceMuteAction_LinkText" xml:space="preserve">
-    <value>{Option} {Device}</value>
+    <value>{Option} för {Device}</value>
   </data>
   <data name="SetDeviceMuteAction_LinkTextToggle" xml:space="preserve">
-    <value>{Option} på {Device}</value>
+    <value>{Option} för {Device}</value>
   </data>
   <data name="SetDeviceVolumeAction_AddText" xml:space="preserve">
     <value>Ställ in enhetsvolym</value>
   </data>
   <data name="SetDeviceVolumeAction_LinkText" xml:space="preserve">
-    <value>{Option} {Device} volym till {Volume}&#x200B;{Unit}</value>
+    <value>{Option} volymen för {Device} till {Volume}&#x200B;{Unit}</value>
   </data>
   <data name="SetDeviceVolumeAction_LinkTextIncrement" xml:space="preserve">
-    <value>{Option} {Device} volym av {Volume}&#x200B;{Unit}</value>
+    <value>{Option} volymen för {Device} med {Volume}&#x200B;{Unit}</value>
   </data>
   <data name="SetVariableAction_AddText" xml:space="preserve">
     <value>Ställ in en lokal variabel</value>
@@ -566,10 +566,10 @@
     <value>Ange ett variabelnamn (t.ex isInGameMode)</value>
   </data>
   <data name="SetVolumeKind_Decrement" xml:space="preserve">
-    <value>Minskning</value>
+    <value>Minska</value>
   </data>
   <data name="SetVolumeKind_Increment" xml:space="preserve">
-    <value>Ökning</value>
+    <value>Öka</value>
   </data>
   <data name="SetVolumeKind_Set" xml:space="preserve">
     <value>Ange</value>
@@ -581,7 +581,7 @@
     <value>När</value>
   </data>
   <data name="VariableCondition_AddText" xml:space="preserve">
-    <value>Om en lokal variabel är sann eller falskt</value>
+    <value>Om en lokal variabel är sann eller falsk</value>
   </data>
   <data name="VariableCondition_EmptyText" xml:space="preserve">
     <value>(ange ett variabelnamn)</value>
@@ -675,5 +675,371 @@
   </data>
   <data name="SettingsShowFullMixerWindowOnStartup" xml:space="preserve">
     <value>Visa hela volymkontrollfönstret vid start</value>
+  </data>
+  <data name="SettingsLogarithmicScaleMinimum" xml:space="preserve">
+    <value>Minimum för logaritmisk skala</value>
+  </data>
+  <data name="VolumeUnit_Percentage" xml:space="preserve">
+    <value>%</value>
+  </data>
+  <data name="VolumeUnit_Decibel" xml:space="preserve">
+    <value>dB</value>
+  </data>
+  <data name="AppearanceSettingsPageText" xml:space="preserve">
+    <value>Utseende</value>
+  </data>
+  <data name="SettingsLayoutDensityText" xml:space="preserve">
+    <value>Storlek på volymfönster och volymkontroll</value>
+  </data>
+  <data name="SettingsLayoutDensityStandard" xml:space="preserve">
+    <value>Standard</value>
+  </data>
+  <data name="SettingsLayoutDensityCompact" xml:space="preserve">
+    <value>Kompakt</value>
+  </data>
+  <data name="SettingsLayoutDensityVeryCompact" xml:space="preserve">
+    <value>Mycket kompakt</value>
+  </data>
+  <data name="SettingsVisualStyleText" xml:space="preserve">
+    <value>Stil</value>
+  </data>
+  <data name="SettingsVisualStyleClassic" xml:space="preserve">
+    <value>Windows 10</value>
+  </data>
+  <data name="SettingsVisualStyleModern" xml:space="preserve">
+    <value>Windows 11</value>
+  </data>
+  <data name="SettingsSliderThumbRing" xml:space="preserve">
+    <value>Ring runt skjutreglagets knopp</value>
+  </data>
+  <data name="SettingsRunAtStartup" xml:space="preserve">
+    <value>Starta EarTrumpet med Windows</value>
+  </data>
+  <data name="SettingsWindowBackdropText" xml:space="preserve">
+    <value>Fönsterbakgrund</value>
+  </data>
+  <data name="SettingsWindowBackdropDescription" xml:space="preserve">
+    <value>Windows 11-material bakom volymfönstret, volymkontrollen och inställningarna</value>
+  </data>
+  <data name="SettingsWindowBackdropUnsupportedText" xml:space="preserve">
+    <value>Kräver Windows 11 version 22H2 eller senare, så en enfärgad bakgrund används</value>
+  </data>
+  <data name="SettingsWindowBackdropNone" xml:space="preserve">
+    <value>Enfärgad</value>
+  </data>
+  <data name="SettingsWindowBackdropMica" xml:space="preserve">
+    <value>Mica</value>
+  </data>
+  <data name="SettingsWindowBackdropMicaAlt" xml:space="preserve">
+    <value>Mica Alt</value>
+  </data>
+  <data name="SettingsWindowBackdropAcrylic" xml:space="preserve">
+    <value>Akryl</value>
+  </data>
+  <data name="SettingsVisualStyleDescription" xml:space="preserve">
+    <value>Utseendet på volymfönstret och volymkontrollen</value>
+  </data>
+  <data name="SettingsLayoutDensityDescription" xml:space="preserve">
+    <value>Radhöjd och avstånd i volymfönstret och volymkontrollen</value>
+  </data>
+  <data name="AboutModifiedByText" xml:space="preserve">
+    <value>Anpassad av {0}</value>
+  </data>
+  <data name="AboutModifiedByLabel" xml:space="preserve">
+    <value>Anpassad av</value>
+  </data>
+  <data name="AboutLinksText" xml:space="preserve">
+    <value>Relaterade länkar</value>
+  </data>
+  <data name="SettingsHotkeyHintText" xml:space="preserve">
+    <value>Klicka på ett fält och tryck på en tangentkombination. Backspace eller Esc tar bort genvägen.</value>
+  </data>
+  <data name="SettingsUseLegacyEarTrumpetIconDescription" xml:space="preserve">
+    <value>Ikon i meddelandefältet från tidigare EarTrumpet-versioner</value>
+  </data>
+  <data name="SettingsShowRecordingDevicesText" xml:space="preserve">
+    <value>Visa mikrofoner i volymfönstret</value>
+  </data>
+  <data name="SettingsShowRecordingDevicesDescription" xml:space="preserve">
+    <value>Inspelningsenheter och apparna som använder dem</value>
+  </data>
+  <data name="DefaultRecordingDeviceText" xml:space="preserve">
+    <value>Använd alltid standardenheten för inspelning</value>
+  </data>
+  <data name="SettingsAppThemeText" xml:space="preserve">
+    <value>Tema</value>
+  </data>
+  <data name="SettingsAppThemeDescription" xml:space="preserve">
+    <value>Färger för EarTrumpets fönster, volymfönster och menyer</value>
+  </data>
+  <data name="SettingsAppThemeSystem" xml:space="preserve">
+    <value>Använd systeminställning</value>
+  </data>
+  <data name="SettingsAppThemeLight" xml:space="preserve">
+    <value>Ljust</value>
+  </data>
+  <data name="SettingsAppThemeDark" xml:space="preserve">
+    <value>Mörkt</value>
+  </data>
+  <data name="SettingsWindowsSettingsHeader" xml:space="preserve">
+    <value>Windows-inställningar</value>
+  </data>
+  <data name="SettingsWindowsSoundText" xml:space="preserve">
+    <value>Ljudinställningar</value>
+  </data>
+  <data name="SettingsWindowsMixerText" xml:space="preserve">
+    <value>Volymkontroll</value>
+  </data>
+  <data name="SettingsWindowsAppVolumeText" xml:space="preserve">
+    <value>Appvolym</value>
+  </data>
+  <data name="SettingsTrayIconText" xml:space="preserve">
+    <value>Ikon i meddelandefältet</value>
+  </data>
+  <data name="SettingsTrayIconDescription" xml:space="preserve">
+    <value>Högtalarna visar volym och om ljudet är av; ”Efter enhetstyp” visar hörlurar, headset eller skärm när ljudet går dit; de andra ikonerna förblir oförändrade</value>
+  </data>
+  <data name="SettingsTrayIconSystem" xml:space="preserve">
+    <value>Windows-högtalare</value>
+  </data>
+  <data name="SettingsTrayIconFilledSpeaker" xml:space="preserve">
+    <value>Fylld högtalare</value>
+  </data>
+  <data name="SettingsTrayIconLegacy" xml:space="preserve">
+    <value>Klassisk EarTrumpet-ikon</value>
+  </data>
+  <data name="SettingsTrayIconHeadphones" xml:space="preserve">
+    <value>Färgade hörlurar</value>
+  </data>
+  <data name="SettingsTrayIconMegaphone" xml:space="preserve">
+    <value>Färgad megafon</value>
+  </data>
+  <data name="SettingsTrayIconHeadphonesWave" xml:space="preserve">
+    <value>Hörlurar med ljud</value>
+  </data>
+  <data name="SettingsTrayIconSoundWave" xml:space="preserve">
+    <value>Ljudvåg</value>
+  </data>
+  <data name="SettingsTrayIconSliders" xml:space="preserve">
+    <value>Färgade skjutreglage</value>
+  </data>
+  <data name="SettingsSliderHoverStyleText" xml:space="preserve">
+    <value>Markera skjutreglaget under muspekaren</value>
+  </data>
+  <data name="SettingsSliderHoverStyleDescription" xml:space="preserve">
+    <value>Visar vilket skjutreglage mushjulet ändrar</value>
+  </data>
+  <data name="SettingsSliderHoverStyleThickRail" xml:space="preserve">
+    <value>Tjockare spår</value>
+  </data>
+  <data name="SettingsSliderHoverStyleHighlight" xml:space="preserve">
+    <value>Markerad bakgrund</value>
+  </data>
+  <data name="SettingsSliderHoverStyleAccentRail" xml:space="preserve">
+    <value>Färgat spår</value>
+  </data>
+  <data name="SettingsSliderHoverStyleDot" xml:space="preserve">
+    <value>Endast knopp</value>
+  </data>
+  <data name="SettingsColorMutedSlidersText" xml:space="preserve">
+    <value>Rött volymreglage när ljudet är av</value>
+  </data>
+  <data name="SettingsColorMutedSlidersDescription" xml:space="preserve">
+    <value>Skjutreglaget för en enhet eller app med ljudet av blir rött, som dess ikon, i stället för att bara tonas ned</value>
+  </data>
+  <data name="SettingsRecordingDevicesSeparateColumnText" xml:space="preserve">
+    <value>Mikrofoner i en separat kolumn</value>
+  </data>
+  <data name="SettingsRecordingDevicesSeparateColumnDescription" xml:space="preserve">
+    <value>Volymfönstret i två kolumner: uppspelningsenheter till vänster, inspelningsenheter till höger</value>
+  </data>
+  <data name="MuteToolTip" xml:space="preserve">
+    <value>Stäng av ljudet</value>
+  </data>
+  <data name="UnmuteToolTip" xml:space="preserve">
+    <value>Slå på ljudet</value>
+  </data>
+  <data name="HideInFlyoutButtonText" xml:space="preserve">
+    <value>Dölj i volymfönstret</value>
+  </data>
+  <data name="SettingsHiddenItemsPageText" xml:space="preserve">
+    <value>Dolda objekt</value>
+  </data>
+  <data name="SettingsHiddenItemsDescription" xml:space="preserve">
+    <value>Dolda enheter och appar visas inte i volymfönstret, men volymkontrollen visar dem fortfarande. Standardenheten visas alltid. Om du vill dölja en enhet eller app högerklickar du på den i volymfönstret och väljer det överstrukna ögat.</value>
+  </data>
+  <data name="SettingsHiddenItemsEmptyText" xml:space="preserve">
+    <value>Inget är dolt</value>
+  </data>
+  <data name="SettingsHiddenItemShowButton" xml:space="preserve">
+    <value>Visa</value>
+  </data>
+  <data name="SettingsHiddenItemPlaybackDevice" xml:space="preserve">
+    <value>Uppspelningsenhet</value>
+  </data>
+  <data name="SettingsHiddenItemRecordingDevice" xml:space="preserve">
+    <value>Mikrofon</value>
+  </data>
+  <data name="SettingsHiddenItemApp" xml:space="preserve">
+    <value>App</value>
+  </data>
+  <data name="SettingsLanguageText" xml:space="preserve">
+    <value>Språk</value>
+  </data>
+  <data name="SettingsLanguageDescription" xml:space="preserve">
+    <value>Språk i EarTrumpet Nexts fönster och menyer</value>
+  </data>
+  <data name="SettingsLanguageAuto" xml:space="preserve">
+    <value>Samma som Windows</value>
+  </data>
+  <data name="SettingsLanguageRestartText" xml:space="preserve">
+    <value>Det nya språket används när EarTrumpet Next har startats om</value>
+  </data>
+  <data name="SettingsLanguageRestartButton" xml:space="preserve">
+    <value>Starta om</value>
+  </data>
+  <data name="WelcomeSubtitle" xml:space="preserve">
+    <value>EarTrumpet Next finns redan i meddelandefältet. Klicka på ikonen för att se volymen för varje app, eller högerklicka på den för volymkontrollen och inställningarna.</value>
+  </data>
+  <data name="WelcomeStartButton" xml:space="preserve">
+    <value>Kom igång</value>
+  </data>
+  <data name="WelcomePreviousSlide" xml:space="preserve">
+    <value>Föregående</value>
+  </data>
+  <data name="WelcomeNextSlide" xml:space="preserve">
+    <value>Nästa</value>
+  </data>
+  <data name="WelcomeSlide1Title" xml:space="preserve">
+    <value>Volym för varje app</value>
+  </data>
+  <data name="WelcomeSlide1Text" xml:space="preserve">
+    <value>Enheter och appar, var och en med eget skjutreglage och egen nivåmätare, i Windows 11-stil.</value>
+  </data>
+  <data name="WelcomeSlide2Title" xml:space="preserve">
+    <value>Ljust och mörkt</value>
+  </data>
+  <data name="WelcomeSlide2Text" xml:space="preserve">
+    <value>Följer Windows, eller välj själv under Inställningar &gt; Utseende.</value>
+  </data>
+  <data name="WelcomeSlide3Title" xml:space="preserve">
+    <value>Mikrofoner</value>
+  </data>
+  <data name="WelcomeSlide3Text" xml:space="preserve">
+    <value>Mikrofoner och apparna som använder dem, under högtalarna eller i en egen kolumn.</value>
+  </data>
+  <data name="WelcomeSlide4Title" xml:space="preserve">
+    <value>Volymkontroll</value>
+  </data>
+  <data name="WelcomeSlide4Text" xml:space="preserve">
+    <value>Alla enheter sida vid sida. Öppna den från menyn för ikonen i meddelandefältet.</value>
+  </data>
+  <data name="WelcomeSlide5Title" xml:space="preserve">
+    <value>Gör den till din egen</value>
+  </data>
+  <data name="WelcomeSlide5Text" xml:space="preserve">
+    <value>Mica, storlek, språk, ikon i meddelandefältet, markering av skjutreglage, dolda enheter och appar med mera.</value>
+  </data>
+  <data name="WelcomeSlide6Title" xml:space="preserve">
+    <value>Windows 10-stil</value>
+  </data>
+  <data name="WelcomeSlide6Text" xml:space="preserve">
+    <value>Föredrar du EarTrumpets klassiska utseende? Byt under Inställningar &gt; Utseende.</value>
+  </data>
+  <data name="SettingsPlaybackVolumeStepText" xml:space="preserve">
+    <value>Volymsteg för ljud</value>
+  </data>
+  <data name="SettingsPlaybackVolumeStepDescription" xml:space="preserve">
+    <value>Högtalare, hörlurar och deras appar: ett hack på mushjulet eller ett tryck på volymgenvägarna, 1 till 100 %</value>
+  </data>
+  <data name="SettingsRecordingVolumeStepText" xml:space="preserve">
+    <value>Volymsteg för mikrofoner</value>
+  </data>
+  <data name="SettingsRecordingVolumeStepDescription" xml:space="preserve">
+    <value>Mikrofoner och apparna som använder dem: ett hack på mushjulet, 1 till 100 %</value>
+  </data>
+  <data name="AppOrDeviceDbFormatAccessibleText" xml:space="preserve">
+    <value>"{Volume} dB volym - {Name}"</value>
+  </data>
+  <data name="MoveMenuNotConnectedDeviceFormat" xml:space="preserve">
+    <value>{0} (inte ansluten)</value>
+  </data>
+  <data name="MoveMenuUnknownDeviceText" xml:space="preserve">
+    <value>Okänd enhet</value>
+  </data>
+  <data name="DefaultMicrophoneMenuText" xml:space="preserve">
+    <value>Standardmikrofon</value>
+  </data>
+  <data name="DefaultOutputDeviceMenuText" xml:space="preserve">
+    <value>Standardenhet för utdata</value>
+  </data>
+  <data name="ContextMenuNoRecordingDevices" xml:space="preserve">
+    <value>Hittade inga inspelningsenheter</value>
+  </data>
+  <data name="TrayMenuMixerText" xml:space="preserve">
+    <value>Volymkontroll</value>
+  </data>
+  <data name="TrayMenuSettingsText" xml:space="preserve">
+    <value>Inställningar</value>
+  </data>
+  <data name="SettingsShowWindowsLegacyMenuText" xml:space="preserve">
+    <value>Visa ”Windows-originalinställningar” i menyn för ikonen i meddelandefältet</value>
+  </data>
+  <data name="SettingsShowWindowsLegacyMenuDescription" xml:space="preserve">
+    <value>En undermeny med Windows gamla ljudfönster: den äldre volymkontrollen, enheter, ljud</value>
+  </data>
+  <data name="SettingsChangeCommunicationsDeviceText" xml:space="preserve">
+    <value>Byt även kommunikationsenhet</value>
+  </data>
+  <data name="SettingsChangeCommunicationsDeviceDescription" xml:space="preserve">
+    <value>En enhet som väljs i menyn för ikonen i meddelandefältet blir även standardenhet för kommunikation, för samtal i Discord, Teams, Zoom (högtalare och mikrofoner)</value>
+  </data>
+  <data name="ActionsPageDescription" xml:space="preserve">
+    <value>Snabbtangenter och automatisering: när något händer gör EarTrumpet det du har angett – byter standardenhet, ändrar volymen eller stänger av ljudet för en enhet eller app.</value>
+  </data>
+  <data name="ActionsEmptyText" xml:space="preserve">
+    <value>Inga åtgärder än</value>
+  </data>
+  <data name="ActionsEmptyDescription" xml:space="preserve">
+    <value>Skapa en med ”Ny åtgärd”, till exempel en snabbtangent som växlar mellan dina hörlurar och högtalare.</value>
+  </data>
+  <data name="ActionNameText" xml:space="preserve">
+    <value>Namn</value>
+  </data>
+  <data name="ActionSummaryEmptyText" xml:space="preserve">
+    <value>Inte konfigurerad än</value>
+  </data>
+  <data name="ImportFailedTitle" xml:space="preserve">
+    <value>Det gick inte att importera</value>
+  </data>
+  <data name="ImportFailedText" xml:space="preserve">
+    <value>Filen är inte en EarTrumpet-åtgärdsfil, eller så är den skadad.</value>
+  </data>
+  <data name="ImportFailedButtonText" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="ExportButtonText" xml:space="preserve">
+    <value>Exportera…</value>
+  </data>
+  <data name="ImportButtonText" xml:space="preserve">
+    <value>Importera…</value>
+  </data>
+  <data name="ActionsHotkeyPromptText" xml:space="preserve">
+    <value>Tryck på tangenterna, till exempel Ctrl+Alt+1</value>
+  </data>
+  <data name="ActionsVolumeText" xml:space="preserve">
+    <value>Volym</value>
+  </data>
+  <data name="SettingsNewAppVolumeText" xml:space="preserve">
+    <value>Volym för nya appar</value>
+  </data>
+  <data name="SettingsNewAppVolumeDescription" xml:space="preserve">
+    <value>En app som EarTrumpet ser för första gången startar på den här volymen i stället för 100 %. Appar som redan är kända behåller volymen som Windows kommer ihåg för dem.</value>
+  </data>
+  <data name="SettingsNewAppVolumeLevelText" xml:space="preserve">
+    <value>Startvolym</value>
+  </data>
+  <data name="SettingsTrayIconByDeviceType" xml:space="preserve">
+    <value>Efter enhetstyp</value>
   </data>
 </root>
